@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="79 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="90 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>14</span></a><a href="#g-iconos-estados">Iconos y estados <span>10</span></a><a href="#g-numeros">Números <span>3</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>5</span></a><a href="#g-superficies">Menús y modales <span>6</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>6</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>3</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>16</span></a><a href="#g-iconos-estados">Iconos y estados <span>13</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>5</span></a><a href="#g-superficies">Menús y modales <span>7</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>7</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>5</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>79 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>90 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -399,6 +399,109 @@ for (const c of __r.querySelectorAll('.cantidad')) {
 <div class="mu-pie"><h3>De agregar a cantidad</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre stepper">stepper</button><p>Agregar al carrito y ajustar cantidades chicas.</p>
 <details><summary>Detalles</summary><p>El botón se convierte en el control, en el mismo lugar. El número sube o baja según el sentido y, al llegar a cero, vuelve el botón.</p><p><strong>Evitar:</strong> cantidades grandes: ahí va un campo numérico.</p></details></div>
 </article>
+<article id="enviar-avion" class="mu-ficha " data-busca="Avión que sale del botón enviar-avion Fold and send / paper plane button un envío con peso que se hace de a uno: contacto, invitación, postulación">
+<div class="mu-escena"><style>
+.vuelo { position:relative; isolation:isolate; display:inline-grid; justify-items:center; } .volar { position:relative; overflow:hidden; height:46px; padding:0; border-radius:var(--r-md); text-align:left; transition: width var(--t-surface) var(--ease-out), scale var(--t-press); }
+.v-avion { position:absolute; left:16px; top:calc(50% - 12px); width:24px; height:24px; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; pointer-events:none; } .v-avion polygon:nth-of-type(2) { fill:currentColor; fill-opacity:.3; } .v-estela { stroke-width:1.2; stroke-linecap:butt; }
+.vuelo > .v-avion { z-index:-1; left:calc(50% - 12px); color:var(--acento); visibility:hidden; } .volar[data-e=vuela] + .v-avion { visibility:visible; } /* la copia de afuera va detrás del botón, que la tapa hasta que cruza el borde */
+.volar > span { position:absolute; left:0; top:0; width:max-content; padding:0 18px 0 48px; line-height:46px; opacity:0; visibility:hidden; transition: opacity var(--t-press), visibility var(--t-press); } .volar > .v-listo { position:static; display:block; }
+.volar[data-e=listo] > .v-listo, .volar[data-e=error] > .v-error, .volar[data-e=hecho] > .v-hecho, .volar[data-e=calmo] > .v-espera { opacity:1; visibility:visible; transition: opacity var(--t-enter) 100ms, visibility 0s; }
+.volar .v-tilde { position:absolute; left:18px; top:13px; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; stroke-dashoffset:1; opacity:0; transition: opacity var(--t-press), stroke-dashoffset 0s var(--t-press); } .volar[data-e=hecho] .v-tilde { opacity:1; stroke-dashoffset:0; transition: stroke-dashoffset 300ms 80ms var(--ease-out); }
+.volar > .v-avion { transition: opacity var(--t-enter); } .volar[data-e=hecho] > .v-avion { opacity:0; transition:none; }
+.v-aviso { min-height:1.5em; margin:8px 0 0; font-size:.92rem; color:var(--mal); } .v-aviso:not(.mal) { clip-path:inset(50%); }
+@media (prefers-reduced-motion: reduce) { .volar { transition:none; } .volar[data-e=hecho] .v-tilde { transition: opacity var(--t-enter); } }
+</style>
+<div class="demo"><div><div class="vuelo"><button class="btn volar" data-e="listo"><svg class="v-avion" viewBox="-12 -12 24 24" aria-hidden="true"><path class="v-estela" transform="translate(-2 -3)"/><path class="v-estela" transform="translate(2 4)"/><g><polygon/><polygon/><polygon/></g></svg><svg class="v-tilde" viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg><span class="v-listo">Enviar mensaje</span><span class="v-espera">Enviando</span><span class="v-hecho">Enviado</span><span class="v-error">Reintentar</span></button></div><p class="v-aviso" role="status"></p></div><label><input type="checkbox" class="v-falla"> Simular que falla</label></div>
+<script type="module">const __r = document.getElementById('enviar-avion');
+
+// Cinco puntos (nariz, ala, pliegue, quilla, otra ala) en tres momentos: el icono de enviar, de canto y plegado. Las tres caras los comparten.
+const PASOS = [[9, -9, -9, -2.5, -1.5, 1.5, -1.5, 1.5, 2.5, 9], [9, -3, -9, -1, -3, .5, -2.5, .8, -6, 2], [10.5, -5, -10.5, -7.5, -4.5, -.2, -1.6, 2.4, -6, 9.5]], CARAS = [[0, 1, 2], [0, 2, 3], [0, 3, 4]];
+const ARCO = 'M-9 1C30 0 62-18 112-100', INCLINADO = 19, suave = t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2;
+// enviar: función que devuelve una promesa. Si se rechaza, el botón ofrece reintentar.
+export function avion(b, aviso, enviar) {
+  const $ = s => b.querySelector(s), lugar = b.parentElement, dentro = $('.v-avion'), fuera = dentro.cloneNode(true), capas = [dentro, fuera], calmo = matchMedia('(prefers-reduced-motion: reduce)'); lugar.append(fuera);
+  capas.forEach(c => c.querySelectorAll('.v-estela').forEach(p => p.setAttribute('d', ARCO))); const arco = $('.v-estela'), total = arco.getTotalLength();
+  let q = 0, v = 0, meta = 0, vuela = false, raf = 0, antes, llego; // q: cuánto se plegó; v: avance del vuelo
+  const dibujar = t => { const i = q < .5 ? 0 : 1, f = suave(q * 2 - i), p = PASOS[i].map((n, k) => n + (PASOS[i + 1][k] - n) * f);
+    const atras = 1 - (1 - Math.min(v / .24, 1)) ** 2, s = Math.max(0, (v - .24) / .76) ** 1.7 * total, a = arco.getPointAtLength(s), z = arco.getPointAtLength(Math.min(s + 1, total)), y = arco.getPointAtLength(Math.max(0, Math.min(s, total - 1))); // primero retrocede, después acelera por el arco
+    const giro = atras * (Math.atan2(z.y - y.y, z.x - y.x) * 180 / Math.PI + INCLINADO), x = s ? a.x : -9 * atras, alto = (s ? a.y : atras) + Math.sin(t / 240) * 1.4 * q * (1 - atras), cola = Math.max(0, s - 11), largo = Math.min(cola, 38), op = Math.min(1, (1 - v) / .18);
+    for (const c of capas) { const g = c.lastElementChild; g.setAttribute('transform', `translate(${x} ${alto}) rotate(${giro})`); g.style.opacity = op; [...g.children].forEach((e, k) => e.setAttribute('points', CARAS[k].flatMap(n => [p[n * 2], p[n * 2 + 1]])));
+      c.querySelectorAll('.v-estela').forEach((e, k) => { const l = largo * (k ? .6 : 1); e.style.strokeDasharray = `0 ${cola - l} ${l} 999`; e.style.opacity = l ? op * .7 : 0; }); } };
+  const cuadro = t => { const d = Math.max(0, t - antes); antes = t; q = meta ? Math.min(1, q + d / 460) : Math.max(0, q - d / 280); if (vuela && q === 1) v = Math.min(1, v + d / 700); dibujar(t); // si falla a mitad del pliegue, vuelve desde ahí
+    raf = v < 1 && (meta || q) ? requestAnimationFrame(cuadro) : 0; if (v === 1) llego(); };
+  const plegar = m => { if (calmo.matches) return; meta = m; if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  const pasar = e => { const texto = $('.v-' + (e === 'calmo' ? 'espera' : e)); b.style.width = (e === 'vuela' ? 56 : texto.offsetWidth) + 'px'; b.dataset.e = e; const ocupado = e === 'vuela' || e === 'calmo'; b.ariaBusy = String(ocupado); b.ariaLabel = ocupado ? 'Enviando' : null; };
+  const decir = (t, mal = false) => { aviso.textContent = t; aviso.classList.toggle('mal', mal); };
+  b.addEventListener('click', async () => {
+    if (b.dataset.e !== 'listo' && b.dataset.e !== 'error') return; // doble clic
+    lugar.style.minWidth = lugar.offsetWidth + 'px'; b.style.width = b.offsetWidth + 'px'; void b.offsetWidth; // fija el lugar y da un ancho desde el cual animar
+    decir('Enviando'); pasar(calmo.matches ? 'calmo' : 'vuela'); plegar(1);
+    try { await enviar(); } catch { plegar(0); pasar('error'); decir('No se pudo enviar. Probá de nuevo.', true); return; }
+    decir('Mensaje enviado'); if (meta) await new Promise(ok => { llego = ok; vuela = true; });
+    pasar('hecho'); setTimeout(() => { q = v = meta = 0; vuela = false; dibujar(0); pasar('listo'); decir(''); }, 1800);
+  });
+  dibujar(0);
+}
+const falla = __r.querySelector('.v-falla');
+avion(__r.querySelector('.volar'), __r.querySelector('.v-aviso'), () => new Promise((ok, mal) => setTimeout(falla.checked ? mal : ok, 1200))); // reemplazar por el fetch real y rechazar si !respuesta.ok
+</script></div>
+<div class="mu-pie"><h3>Avión que sale del botón</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre enviar-avion">enviar-avion</button><p>Un envío con peso que se hace de a uno: contacto, invitación, postulación.</p>
+<details><summary>Detalles</summary><p>El botón se achica y el avión se pliega mientras el pedido viaja. Despega solo cuando el servidor aceptó: toma impulso, sale por la esquina y cambia de color al cruzar el borde. Si falla, se despliega y ofrece reintentar. El lugar del botón queda reservado, así nada alrededor se mueve.</p><p><strong>Evitar:</strong> chats y envíos que se repiten todo el día (usar boton-estado); trámites y temas serios.</p></details></div>
+</article>
+<article id="deslizar-confirmar" class="mu-ficha " data-busca="Deslizar para confirmar deslizar-confirmar Slide to confirm / slide to pay una acción importante y puntual, sobre todo en celular: pagar, transferir, dar de baja, abrir una puerta">
+<div class="mu-escena"><style>
+.desliza { --alto:56px; --bola:calc(var(--alto) - 8px); --x:0px; --tono:var(--tinta); position:relative; display:block; width:300px; max-width:100%; height:var(--alto); padding:0; border:0; border-radius:999px; background:color-mix(in oklab,var(--tinta) 9%,var(--hoja)); color:var(--tinta); font:inherit; font-weight:600; font-size:.96rem; line-height:1.2; cursor:pointer; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+.desliza svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+.desliza .d-guia { position:absolute; inset:0 40px 0 calc(var(--bola) + 12px); display:grid; place-items:center; text-align:center; opacity:var(--ve,1); transition:color .2s; } .desliza .d-flechas { position:absolute; right:16px; top:calc(50% - 10px); color:var(--suave); opacity:var(--ve,1); }
+/* La cápsula ocupa toda la pista y se recorta: así crece sin deformar las puntas */
+.desliza .d-capsula { position:absolute; inset:4px; border-radius:999px; background:var(--tono); color:#fff; clip-path:inset(0 calc(100% - var(--x) - var(--bola)) 0 0 round 999px); transform:scale(var(--sx,1),var(--sy,1)); transform-origin:0 50%; transition:background .25s; }
+.desliza .d-mango { position:absolute; left:0; top:0; display:grid; place-items:center; width:var(--bola); height:var(--bola); translate:var(--x); } .desliza .d-mango svg { grid-area:1/1; transition:opacity .15s, scale .2s var(--ease-out); } .desliza .d-gira { opacity:0; scale:.6; }
+.desliza .d-listo { position:absolute; inset:0; display:flex; gap:8px; align-items:center; justify-content:center; opacity:0; translate:28% 0; transition:opacity .12s; } .desliza .d-listo path { stroke-dasharray:1; stroke-dashoffset:1; }
+.desliza[data-e=yendo] { cursor:progress; } .desliza[data-e=yendo] .d-flecha, .desliza[data-e=hecho] .d-flecha { opacity:0; scale:.6; } .desliza[data-e=yendo] .d-gira { opacity:1; scale:1; animation:d-gira .8s linear infinite; } @keyframes d-gira { to { rotate:1turn; } }
+.desliza[data-e=hecho] { --tono:var(--bien); cursor:default; } .desliza[data-e=hecho] .d-listo { opacity:1; translate:0; transition:opacity .2s, translate .5s var(--ease-out); } .desliza[data-e=hecho] .d-listo path { stroke-dashoffset:0; transition:stroke-dashoffset .3s .18s var(--ease-out); }
+.desliza[data-e=falla] { --tono:var(--mal); } .desliza[data-e=falla] .d-guia { color:var(--mal); }
+@media (hover:hover) { .desliza:hover .d-flecha { transform:translateX(2px); } } .desliza .d-flecha { transform:none; transition:opacity .15s, scale .2s, transform .2s var(--ease-out); }
+.d-dicho { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+@media (prefers-reduced-motion:reduce) { .desliza .d-listo { translate:0; } .desliza[data-e=hecho] .d-listo { transition:opacity .2s; } .desliza[data-e=yendo] .d-gira { animation:d-late 1.4s ease-in-out infinite; } @keyframes d-late { 50% { opacity:.4; } } }
+@media (forced-colors:active) { .desliza { border:1px solid; } .desliza .d-capsula { background:Highlight; } }
+</style>
+<div class="demo" style="flex-direction:column;align-items:center;gap:18px"><button type="button" class="desliza" data-accion="pagar" data-hecho="Pagado">Deslizá para pagar</button><button type="button" class="desliza" data-accion="cancelar el plan" data-hecho="Plan cancelado">Deslizá para cancelar el plan</button></div>
+<script type="module">const __r = document.getElementById('deslizar-confirmar');
+
+// confirmar puede devolver una promesa: mientras tanto gira. Si se rechaza, se muestra el mensaje del error.
+// vuelve: milisegundos hasta quedar listo otra vez. Con 0 se queda en hecho, que es lo normal en un pago.
+export function deslizar(b, confirmar, { vuelve = 0 } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), texto = b.textContent.trim(), dicho = document.createElement('span'), otra = `Tocá otra vez para ${b.dataset.accion}`; dicho.className = 'd-dicho'; dicho.setAttribute('role', 'status'); b.after(dicho);
+  b.innerHTML = '<span class="d-guia"></span><svg class="d-flechas" viewBox="0 0 20 20" aria-hidden="true"><path opacity=".45" d="M4 5l5 5-5 5"/><path d="M11 5l5 5-5 5"/></svg><span class="d-capsula" aria-hidden="true"><span class="d-mango"><svg class="d-flecha" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg><svg class="d-gira" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" opacity=".3"/><path d="M10 2.5a7.5 7.5 0 0 1 7.5 7.5"/></svg></span><span class="d-listo"><svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg><span></span></span></span>';
+  const guia = b.querySelector('.d-guia'), capsula = b.querySelector('.d-capsula'); b.querySelector('.d-listo span').textContent = b.dataset.hecho; let bola, fin, x = 0, v = 0, meta = 0, raf = 0, antes, toma = null, armado = 0, reloj, tapa = false;
+  const medir = () => { bola = capsula.offsetHeight; fin = capsula.offsetWidth - bola; };
+  const poner = (e, t = texto, decir = '') => { b.dataset.e = e; guia.textContent = t; b.setAttribute('aria-label', e === 'hecho' ? b.dataset.hecho : t); b.ariaDisabled = String(e === 'yendo' || e === 'hecho'); dicho.textContent = decir; };
+  const pintar = () => { const choque = calmo.matches ? 0 : Math.min(.12, Math.max(0, -x) / bola * .9), s = b.style; // lo que se pasa de la pared se vuelve aplaste
+    s.setProperty('--x', Math.max(0, Math.min(fin, x)) + 'px'); s.setProperty('--sx', 1 - choque); s.setProperty('--sy', 1 + choque * .6); s.setProperty('--ve', Math.max(0, 1 - Math.max(0, x) / fin * 1.9)); };
+  const cuadro = t => { let dt = Math.min((t - antes) / 1000, .04); antes = t; for (; dt > 0; dt -= .004) { v += ((meta - x) * 260 - v * 21) * Math.min(dt, .004); x += v * Math.min(dt, .004); if (meta && x > fin) { x = fin; v = 0; } }
+    const quieto = Math.abs(meta - x) < .2 && Math.abs(v) < 4; if (quieto) { x = meta; v = 0; } pintar(); raf = quieto ? 0 : requestAnimationFrame(cuadro); };
+  const ir = a => { meta = a; if (calmo.matches) { x = a; v = 0; return pintar(); } if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } }, parar = () => { cancelAnimationFrame(raf); raf = 0; };
+  const mover = (cuadros, ms) => calmo.matches || b.animate(cuadros, { duration: ms, easing: 'ease-out' });
+  const cumplir = async () => { if (toma) tapa = true; toma = null; armado = 0; clearTimeout(reloj); medir(); poner('yendo', texto, 'Procesando'); ir(fin);
+    try { await confirmar?.(); poner('hecho', texto, b.dataset.hecho); mover({ transform: ['scale(1)', 'scale(.975)', 'scale(1)'] }, 320); if (vuelve) setTimeout(() => { poner('listo'); ir(0); }, vuelve); }
+    catch (e) { const porque = e?.message || 'No se pudo, probá de nuevo'; poner('falla', porque, porque); mover({ transform: [0, -6, 5, -3, 2, 0].map(d => `translateX(${d}px)`) }, 340); setTimeout(() => ir(0), calmo.matches ? 0 : 300); } };
+  const libre = () => b.dataset.e !== 'yendo' && b.dataset.e !== 'hecho';
+  b.addEventListener('pointerdown', e => { tapa = false; if (e.button || !libre()) return; medir(); if (e.clientX - b.getBoundingClientRect().left > bola + 20 + x) return; // se agarra del botón, no de cualquier parte: un barrido al pasar no confirma
+    b.setPointerCapture(e.pointerId); toma = { id: e.pointerId, desde: e.clientX - Math.max(0, x), va: false }; });
+  b.addEventListener('pointermove', e => { if (toma?.id !== e.pointerId) return; const d = e.clientX - toma.desde; if (!toma.va) { if (Math.abs(d - Math.max(0, x)) < 4) return; toma.va = tapa = true; parar(); v = 0; clearTimeout(reloj); armado = 0; if (b.dataset.e !== 'listo') poner('listo'); }
+    x = Math.max(0, Math.min(fin, d)); pintar(); if (x > fin * .95) cumplir(); });
+  for (const s of ['pointerup', 'pointercancel']) b.addEventListener(s, e => { if (toma?.id !== e.pointerId) return; const va = toma.va; toma = null; if (va) ir(0); });
+  b.addEventListener('click', () => { if (tapa) return void (tapa = false); if (!libre()) return; const hace = Date.now() - armado; if (armado && hace < 450) return; // un doble clic apurado no cuenta como dos decisiones
+    if (armado) return cumplir(); armado = Date.now(); poner('listo', otra, otra); if (!calmo.matches) { v = 620; ir(0); } clearTimeout(reloj); reloj = setTimeout(() => { armado = 0; poner('listo'); }, 5000); });
+  new ResizeObserver(() => { medir(); if (!raf && !toma) { x = meta = b.dataset.e === 'yendo' || b.dataset.e === 'hecho' ? fin : 0; pintar(); } }).observe(b); medir(); poner('listo'); pintar();
+}
+const [pago, baja] = __r.querySelectorAll('.desliza'), espera = ms => new Promise(r => setTimeout(r, ms)); let intentos = 0; // reemplazar por el pedido real
+deslizar(pago, () => espera(1300), { vuelve: 2200 });
+deslizar(baja, async () => { await espera(1100); if (intentos++ % 2 === 0) throw new Error('Sin conexión, reintentá'); }, { vuelve: 2200 });
+</script></div>
+<div class="mu-pie"><h3>Deslizar para confirmar</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre deslizar-confirmar">deslizar-confirmar</button><p>Una acción importante y puntual, sobre todo en celular: pagar, transferir, dar de baja, abrir una puerta.</p>
+<details><summary>Detalles</summary><p>Un toque sin querer no alcanza: hay que llevar el botón hasta el final. Si se suelta antes, vuelve. Si falla, dice por qué y queda listo para reintentar. Quien no puede arrastrar toca dos veces, y con teclado se usa Enter dos veces.</p><p><strong>Evitar:</strong> acciones que se repiten seguido (usar mantener-confirmar); lo que se puede deshacer (usar deshacer).</p></details></div>
+</article>
 </div></section>
 <section class="mu-grupo" id="g-iconos-estados" aria-labelledby="t-iconos-estados"><h2 id="t-iconos-estados">Iconos y estados</h2><div class="mu-grilla">
 <article id="icon-swap" class="mu-ficha " data-busca="Cambio de icono icon-swap Icon swap / crossfade con blur copiar, silenciar, play/pausa: dos iconos en el mismo lugar">
@@ -620,6 +723,134 @@ const b = __r.querySelector('.tirar'); b.onclick = () => confeti(b);
 <div class="mu-pie"><h3>Confeti</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre confetti">confetti</button><p>Un hito real y poco frecuente.</p>
 <details><summary>Detalles</summary><p>Sin librerías: un canvas que se crea, cae y se borra solo.</p><p><strong>Evitar:</strong> acciones repetidas; temas serios (salud, deudas, bajas).</p></details></div>
 </article>
+<article id="revelar-clave" class="mu-ficha " data-busca="Clave que se destapa revelar-clave Key reveal / masked secret with copy claves de API, tokens, números de cuenta o tarjeta que alguien ya puede ver">
+<div class="mu-escena"><style>
+.clave { position:relative; display:flex; align-items:center; gap:6px; width:min(372px,100%); padding:7px 7px 7px 16px; border-radius:18px; background:var(--hoja); box-shadow:var(--elev-2); } .clave svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.k-llave { flex:none; width:20px; height:20px; color:var(--suave); transition: rotate var(--t-enter) var(--ease-out), color var(--t-enter); } .clave.visible .k-llave { rotate:-28deg; color:var(--acento); transition: rotate var(--t-emphasis) var(--ease-spring), color var(--t-enter); }
+.k-texto { flex:1; min-width:0; margin-left:6px; font:600 .95rem/1.5 Consolas,ui-monospace,monospace; } .k-lectura { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.k-texto i { position:relative; display:inline-block; width:1ch; font-style:normal; } .k-texto i::before { content:""; position:absolute; left:calc(50% - 2.5px); top:calc(50% - 2.5px); width:5px; height:5px; border-radius:50%; background:var(--suave); transition: scale var(--t-enter) var(--ease-out), opacity var(--t-enter); }
+.k-texto b { display:inline-block; min-width:1ch; font-weight:inherit; opacity:0; translate:0 7px; filter:blur(3px); transition: opacity var(--t-press), translate 0s var(--t-press), filter var(--t-press); }
+.clave.visible i::before { opacity:0; scale:.2; transition-duration:var(--t-press); } .clave.visible .k-texto b { opacity:1; translate:0; filter:none; transition: opacity var(--t-enter), translate var(--t-surface) var(--ease-out), filter var(--t-enter); transition-delay:calc(var(--i) * var(--paso)); }
+.clave button { position:relative; flex:none; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:11px; background:rgb(29 36 34 / .06); color:inherit; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition: background var(--t-exit), scale var(--t-press); } .clave button:active { scale:.95; } @media (hover: hover) { .clave button:hover { background:rgb(29 36 34 / .11); } }
+.clave button svg { grid-area:1/1; width:20px; height:20px; } .k-ojo path { vector-effect:non-scaling-stroke; } .k-parpado { transform-origin:10px 10px; transition: transform var(--t-enter) var(--ease-out); } .k-pupila { transform-origin:10px 10px; transition: transform var(--t-exit), opacity var(--t-exit); } .k-pestanas { opacity:0; transition: opacity var(--t-press); }
+.clave.visible .k-parpado { transform:scaleY(-1); } .clave.visible .k-pupila { transform:scale(.3); opacity:0; } .clave.visible .k-pestanas { opacity:1; transition: opacity var(--t-enter) 90ms; } /* el párpado de arriba baja hasta calzar con el de abajo */
+.clave button .k-borde { position:absolute; inset:0; width:100%; height:100%; stroke:var(--acento); stroke-width:2; opacity:0; transition: opacity var(--t-enter); } .k-borde rect { x:1px; y:1px; width:calc(100% - 2px); height:calc(100% - 2px); rx:10px; stroke-dasharray:1; stroke-linecap:butt; transition: stroke-dashoffset 0s var(--t-enter); } .clave.visible .k-borde { opacity:1; } .clave.visible .k-borde rect { stroke-dashoffset:-1; transition: stroke-dashoffset var(--dura) linear; }
+.k-copiar svg { transition: opacity var(--t-enter), scale var(--t-enter) var(--ease-out), filter var(--t-enter); } .k-copiar .k-ok, .k-copiar.hecho .k-hojas { opacity:0; scale:.6; filter:blur(3px); } .k-copiar.hecho .k-ok { opacity:1; scale:1; filter:none; color:var(--bien); }
+.k-globo { position:absolute; right:0; bottom:calc(100% + 8px); padding:6px 12px; border-radius:9px; background:var(--tinta); color:var(--hoja); font-size:.86rem; font-weight:600; line-height:1.4; white-space:nowrap; pointer-events:none; opacity:0; translate:0 5px; transition: opacity var(--t-exit), translate var(--t-exit) var(--ease-out); } .k-globo.va { opacity:1; translate:0; transition-duration:var(--t-enter); }
+@media (prefers-reduced-motion: reduce) { .clave.visible .k-llave { rotate:none; } .clave.visible .k-texto b { transition: opacity var(--t-enter); } .k-texto b, .k-globo { translate:0; filter:none; } .clave button, .k-parpado { transition:none; } .clave button:active { scale:1; } }
+</style>
+<div class="demo"><div class="clave"><svg class="k-llave" viewBox="0 0 20 20" aria-hidden="true"><circle cx="13" cy="7" r="4"/><path d="M10.2 9.8L3 17m2.6-2.6l2.2 2.2M8 12l1.6 1.6"/></svg><span class="k-texto" aria-hidden="true"></span><span class="k-lectura"></span>
+<button class="k-ver" aria-pressed="false" aria-label="Mostrar la clave de API"><svg class="k-borde" aria-hidden="true"><rect pathLength="1"/></svg><svg class="k-ojo" viewBox="0 0 20 20" aria-hidden="true"><path class="k-parpado" d="M2.5 10Q10 1.5 17.5 10"/><path d="M2.5 10Q10 18.5 17.5 10"/><circle class="k-pupila" cx="10" cy="10" r="2.3"/><path class="k-pestanas" d="M5.4 13l-1.2 1.9M10 14.4v2.3M14.6 13l1.2 1.9"/></svg></button>
+<button class="k-copiar" aria-label="Copiar la clave de API"><svg class="k-hojas" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M4 12V5a1 1 0 0 1 1-1h7"/></svg><svg class="k-ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button><span class="k-globo" role="status"></span></div></div>
+<script type="module">const __r = document.getElementById('revelar-clave');
+
+// valor: solo algo que esta persona ya puede ver. Lo tapado se agrega a la página recién al destaparlo y se saca al tapar, pero sigue estando en el navegador.
+export function clave(el, valor, { nombre = 'Clave', inicio = 3, final = 4, dura = 5000 } = {}) {
+  const $ = s => el.querySelector(s), texto = $('.k-texto'), ver = $('.k-ver'), copiar = $('.k-copiar'), globo = $('.k-globo'), hasta = Math.max(inicio + 1, valor.length - final); let vence, limpia, avisa, desde = 0;
+  const letras = [...valor.slice(inicio, hasta)].map((_, i) => { const c = document.createElement('i'), b = document.createElement('b'); b.textContent = '\u00a0'; b.style.setProperty('--i', i); c.append(b); return c; }); texto.replaceChildren(valor.slice(0, inicio), ...letras, valor.slice(hasta));
+  el.style.setProperty('--dura', dura + 'ms'); el.style.setProperty('--paso', Math.min(18, 300 / letras.length) + 'ms'); // la cascada nunca pasa de 300ms
+  const visible = () => el.classList.contains('visible'), leer = () => { $('.k-lectura').textContent = `${nombre}: ${visible() ? valor : `oculta, termina en ${valor.slice(hasta)}`}`; };
+  const poner = si => { clearTimeout(vence); clearTimeout(limpia); if (si) { letras.forEach((c, i) => { c.firstChild.textContent = valor[inicio + i]; }); void el.offsetWidth; vence = setTimeout(poner, dura, false); } else { desde = 0; limpia = setTimeout(() => letras.forEach(c => { c.firstChild.textContent = '\u00a0'; }), 120); }
+    el.classList.toggle('visible', si); ver.ariaPressed = String(si); leer(); };
+  const apretar = () => { if (visible()) poner(false); else { poner(true); desde = performance.now(); } }, soltar = () => { if (desde && performance.now() - desde > 350) poner(false); desde = 0; }; // toque corto: queda visible hasta que vence
+  ver.addEventListener('pointerdown', e => { if (e.button) return; ver.setPointerCapture(e.pointerId); apretar(); }); ver.addEventListener('pointerup', soltar);
+  ver.addEventListener('pointercancel', () => desde && poner(false)); ver.addEventListener('blur', () => desde && poner(false)); ver.addEventListener('contextmenu', e => e.preventDefault());
+  const tecla = e => e.key === 'Enter' || e.key === ' '; ver.addEventListener('keydown', e => { if (tecla(e)) { e.preventDefault(); if (!e.repeat) apretar(); } }); ver.addEventListener('keyup', e => { if (tecla(e)) { e.preventDefault(); soltar(); } });
+  ver.addEventListener('click', e => { if (!e.detail) poner(!visible()); }); // clic sin mouse ni teclado: lector de pantalla o control por voz
+  document.addEventListener('visibilitychange', () => { if (document.hidden && visible()) poner(false); }); // al cambiar de pestaña no queda expuesta
+  copiar.addEventListener('click', async () => { let bien = true; try { await navigator.clipboard.writeText(valor); } catch { bien = false; }
+    copiar.classList.toggle('hecho', bien); globo.textContent = bien ? 'Copiada' : 'No se pudo copiar'; globo.classList.add('va'); clearTimeout(avisa); avisa = setTimeout(() => { copiar.classList.remove('hecho'); globo.classList.remove('va'); avisa = setTimeout(() => { globo.textContent = ''; }, 200); }, 1600); });
+  leer();
+}
+clave(__r.querySelector('.clave'), 'sk_demo_4Tq8vR2mWx71', { nombre: 'Clave de API' });
+</script></div>
+<div class="mu-pie"><h3>Clave que se destapa</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre revelar-clave">revelar-clave</button><p>Claves de API, tokens, números de cuenta o tarjeta que alguien ya puede ver.</p>
+<details><summary>Detalles</summary><p>Con un toque queda visible hasta que se consume el borde del botón; manteniendo apretado, se ve solo mientras tanto. Se copia sin destaparla. El principio y el final siempre a la vista alcanzan para saber cuál es.</p><p><strong>Evitar:</strong> escribir una contraseña (ahí va un campo password); datos que la persona no debería recibir: taparlos en pantalla no los protege.</p></details></div>
+</article>
+<article id="marca-estado" class="mu-ficha mu-doble" data-busca="Marca de estado marca-estado Status mark / task state glyph listas de tareas que corren solas: lo que hace un asistente, una importación, una publicación por pasos">
+<div class="mu-escena"><style>
+@property --tramo { syntax:"<number>"; inherits:false; initial-value:5; } @property --hueco { syntax:"<number>"; inherits:false; initial-value:7.5; } @property --resto { syntax:"<number>"; inherits:false; initial-value:7.5; }
+.marca { --lado:22px; --tono:var(--suave); position:relative; display:inline-flex; align-items:flex-start; gap:calc(var(--lado) * .5); color:var(--tinta); line-height:1.4; } .marca svg { flex:none; width:var(--lado); height:var(--lado); margin-block:calc((1.4em - var(--lado)) / 2); overflow:visible; fill:none; stroke:var(--tono); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s; }
+.marca .m-riel { stroke-opacity:0; transition:stroke-opacity .25s; }
+/* Ocho tramos y ocho huecos que siempre suman 100: con hueco 0 se ven como un arco solo */
+.marca .m-anillo { --t:calc(var(--tramo) * 1px); --h:calc(var(--hueco) * 1px); transform-origin:12px 12px; fill:var(--tono); fill-opacity:0; stroke-dasharray:var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) calc(var(--resto) * 1px); transition:--tramo .26s var(--ease-out), --hueco .26s var(--ease-out), --resto .26s var(--ease-out), fill-opacity .08s; }
+.marca .m-signo { stroke-dasharray:1; stroke-dashoffset:1; opacity:0; transition:stroke-dashoffset .1s, opacity .1s; }
+.marca .m-rotulo { background:linear-gradient(currentColor,currentColor) 0 56% / 0 1.5px no-repeat; transition:color .25s, background-size .16s var(--ease-out); } /* fondo y no un elemento: tacha también los textos de dos renglones */
+.m-leer { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.marca[data-estado=pendiente] .m-rotulo, .marca[data-estado=cancelada] .m-rotulo, .marca[data-estado=lista] .m-rotulo { color:var(--suave); }
+.marca[data-estado=curso] { --tono:var(--tinta); } .marca[data-estado=curso] .m-riel { stroke-opacity:.16; } .marca[data-estado=curso] .m-anillo { --tramo:calc(var(--avance,.64) * 12.5); --hueco:0; --resto:calc(100 - var(--avance,.64) * 100); transition-duration:.42s,.42s,.42s,.08s; transition-timing-function:var(--ease-in-out); }
+.marca[data-estado=lista] { --tono:var(--bien); } .marca[data-estado=fallida] { --tono:var(--mal); } .marca:is([data-estado=lista],[data-estado=fallida]) .m-anillo { --tramo:12.5; --hueco:0; --resto:0; fill-opacity:.09; }
+.marca[data-estado=lista] .m-tilde, .marca:is([data-estado=fallida],[data-estado=cancelada]) .m-cruz { stroke-dashoffset:0; opacity:1; transition:stroke-dashoffset .24s .14s var(--ease-out), opacity .01s .14s; }
+.marca[data-estado=lista] .m-rotulo { background-size:100% 1.5px; transition:color .3s .2s, background-size .34s .2s var(--ease-in-out); }
+@media (prefers-reduced-motion:reduce) { .marca :is(.m-anillo,.m-signo,.m-rotulo) { transition-duration:.01s !important; transition-delay:0s !important; } }
+/* De acá para abajo, solo la demo */
+.me-panel { width:min(400px,100%); } .me-lista { list-style:none; margin:0 0 16px; padding:0; } .me-lista li { display:flex; justify-content:space-between; gap:16px; padding:11px 0; } .me-lista li + li { border-top:1px solid var(--linea); } .me-dato { flex:none; line-height:1.4; color:var(--suave); font-variant-numeric:tabular-nums; } .me-panel button { min-width:178px; min-height:44px; }
+.me-todos { display:grid; gap:14px; margin:0; padding:0; list-style:none; } .me-todos .marca { --lado:28px; }
+</style>
+<div class="demo" style="justify-content:center;align-items:center;gap:36px 72px">
+<div class="me-panel"><ul class="me-lista"><li><span class="marca" data-estado="pendiente">Subir las fotos</span><span class="me-dato"></span></li><li><span class="marca" data-estado="pendiente">Revisar los textos</span><span class="me-dato"></span></li><li><span class="marca" data-estado="pendiente">Publicar la página</span><span class="me-dato"></span></li><li><span class="marca" data-estado="pendiente">Avisar a los suscriptores</span><span class="me-dato"></span></li></ul><button type="button" class="btn">Empezar</button><p class="m-leer" role="status"></p></div>
+<ul class="me-todos"><li><span class="marca" data-estado="pendiente">En espera</span></li><li><span class="marca" data-estado="curso">En curso</span></li><li><span class="marca" data-estado="lista">Terminada</span></li><li><span class="marca" data-estado="fallida">Con error</span></li><li><span class="marca" data-estado="cancelada">Cancelada</span></li></ul></div>
+<script type="module">const __r = document.getElementById('marca-estado');
+
+const NOMBRES = { pendiente: 'En espera', curso: 'En curso', lista: 'Terminada', fallida: 'Con error', cancelada: 'Cancelada' };
+// Devuelve poner(estado, avance). Sin avance, el arco gira; con avance de 0 a 1, crece desde arriba.
+export function marca(el) {
+  const rotulo = document.createElement('span'); rotulo.className = 'm-rotulo'; rotulo.append(...el.childNodes); const cuerpo = document.createElement('span'); cuerpo.append(rotulo);
+  el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="m-riel" cx="12" cy="12" r="9.5"/><circle class="m-anillo" cx="12" cy="12" r="9.5" pathLength="100"/><path class="m-signo m-tilde" pathLength="1" d="M7.9 12.4l2.8 2.8 5.5-5.9"/><path class="m-signo m-cruz" pathLength="1" d="M9 9l6 6M15 9l-6 6"/></svg><span class="m-leer"></span>'; el.append(cuerpo);
+  const anillo = el.querySelector('.m-anillo'), leer = el.querySelector('.m-leer'), calmo = matchMedia('(prefers-reduced-motion: reduce)'); let giro, frena, base = -90, visto = true;
+  const angulo = () => { const m = new DOMMatrix(getComputedStyle(anillo).transform); return Math.atan2(m.b, m.a) * 180 / Math.PI; };
+  const girar = si => { if (si === !!giro) return; const de = angulo(); frena?.cancel();
+    if (si) { giro = calmo.matches ? anillo.animate({ opacity: [1, .35, 1] }, { duration: 1800, iterations: Infinity }) : anillo.animate({ transform: [`rotate(${de}deg)`, `rotate(${de + 360}deg)`] }, { duration: 1100, iterations: Infinity }); if (!visto) giro.pause(); return; }
+    giro.cancel(); giro = null; if (calmo.matches) return; // no se corta en seco: sigue de largo hasta quedar derecho
+    let a = base; while (a < de + 60) a += el.dataset.estado === 'curso' ? 360 : 45; frena = anillo.animate({ transform: [`rotate(${de}deg)`, `rotate(${a}deg)`] }, { duration: 420, easing: 'cubic-bezier(.2,.7,.3,1)' }); };
+  const poner = (estado, avance) => { const antes = el.dataset.estado; el.dataset.estado = estado; if (avance == null) el.style.removeProperty('--avance'); else el.style.setProperty('--avance', Math.max(0, Math.min(1, avance)));
+    leer.textContent = NOMBRES[estado] + ': '; girar(estado === 'curso' && avance == null); if (estado !== antes && estado === 'lista' && !calmo.matches) anillo.parentNode.animate({ transform: ['scale(1)', 'scale(1.12)', 'scale(1)'] }, { duration: 320, delay: 120, easing: 'ease-out' }); };
+  anillo.style.transform = `rotate(${base}deg)`; new IntersectionObserver(([e]) => { visto = e.isIntersecting; giro?.[visto ? 'play' : 'pause'](); }).observe(el); poner(el.dataset.estado); return poner;
+}
+__r.querySelectorAll('.me-todos .marca').forEach(marca);
+const panel = __r.querySelector('.me-panel'), boton = panel.querySelector('button'), aviso = panel.querySelector('[role=status]'), espera = ms => new Promise(r => setTimeout(r, ms));
+const filas = [...panel.querySelectorAll('li')].map(li => ({ poner: marca(li.firstElementChild), dato: li.querySelector('.me-dato'), nombre: li.querySelector('.m-rotulo').textContent })); let turno = 0, van = 0, fallo = false, corre = false;
+const cerrar = (texto, dicho) => { corre = false; boton.textContent = texto; aviso.textContent = dicho; };
+const correr = async () => { const mio = ++turno, sigo = () => mio === turno; corre = true; boton.textContent = 'Cancelar'; aviso.textContent = '';
+  for (; van < filas.length; van++) { const f = filas[van]; f.dato.textContent = '';
+    if (van === 0) for (let p = 0; p < 1; p += .04 + Math.random() * .08) { f.poner('curso', p); f.dato.textContent = Math.round(p * 100) + ' %'; await espera(130); if (!sigo()) return; } else { f.poner('curso'); await espera(1500); if (!sigo()) return; }
+    if (van === 2 && !fallo) { fallo = true; f.poner('fallida'); f.dato.textContent = 'Sin conexión'; return cerrar('Reintentar', f.nombre + ': sin conexión'); } f.dato.textContent = ''; f.poner('lista'); await espera(420); if (!sigo()) return; } cerrar('Empezar de nuevo', 'Todo terminado'); };
+boton.addEventListener('click', () => { if (corre) { turno++; filas.slice(van).forEach(f => { f.poner('cancelada'); f.dato.textContent = ''; }); van = filas.length; return cerrar('Empezar de nuevo', 'Cancelado'); }
+  if (van >= filas.length) { van = 0; fallo = false; filas.forEach(f => f.poner('pendiente')); } correr(); });
+</script></div>
+<div class="mu-pie"><h3>Marca de estado</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre marca-estado">marca-estado</button><p>Listas de tareas que corren solas: lo que hace un asistente, una importación, una publicación por pasos.</p>
+<details><summary>Detalles</summary><p>Un solo anillo cuenta toda la vida de una tarea. Las ocho rayitas de la espera se funden en el arco que avanza, el arco se cierra y recién ahí se dibuja la tilde o la cruz. Nada se reemplaza, así que se sigue con la vista.</p><p><strong>Evitar:</strong> tareas que tilda la persona, ahí va checkbox; una sola espera sin pasos.</p></details></div>
+</article>
+<article id="tacha" class="mu-ficha " data-busca="Pendiente que se tacha tacha Spring check / strike-through to-do listas de pendientes que marca la persona: tareas, compras, pasos de una receta, equipaje">
+<div class="mu-escena"><style>
+@property --pulso { syntax:"<number>"; inherits:true; initial-value:0; }
+.tacha { --lado:24px; --pulso:0; display:flex; gap:12px; padding:11px 0; line-height:1.45; cursor:pointer; transition:--pulso .2s var(--ease-out); } /* al desmarcar no rebota: no hay nada contra qué */
+.tacha:has(:checked,:indeterminate) { --pulso:1; transition:--pulso .56s linear(0,.043 4%,.158 8%,.318 12%,.497 16%,.672 20%,.825 24%,.944 28%,1.026 32%,1.073 36%,1.091 40%,1.088 44%,1.072 48%,1.029 56%,1 64%,.991 72%,.992 80%,1); }
+.tacha input { appearance:none; position:relative; font-size:inherit; flex:none; width:var(--lado); height:var(--lado); margin:calc((1.45em - var(--lado)) / 2) 0; border-radius:32%; background:var(--hoja); box-shadow:inset 0 0 0 1.5px #7c8784; cursor:inherit; transition:transform .16s var(--ease-out), box-shadow .16s; }
+.tacha input::before { content:""; position:absolute; inset:0; border-radius:inherit; background:var(--acento); scale:max(0,var(--pulso)); }
+.tacha input::after { content:""; position:absolute; left:24%; top:28%; width:52%; height:27%; border:solid #fff; border-width:0 0 2.2px 2.2px; rotate:-45deg; clip-path:inset(-3px calc(100% - 106% * clamp(0,(var(--pulso) - .4) / .6,1)) -3px -3px); }
+.tacha input:indeterminate::after { top:14%; height:36%; border-left-width:0; rotate:none; }
+/* Fondo y no text-decoration: se puede dibujar de a poco y sigue cada renglón */
+.tacha .t-texto { color:color-mix(in oklab,var(--suave) calc(100% * clamp(0,var(--pulso),1)),var(--tinta)); background:linear-gradient(currentColor,currentColor) 0 56% / calc(100% * clamp(0,(var(--pulso) - .12) / .88,1)) 1.5px no-repeat; } .tacha.t-todas .t-texto { background:none; color:inherit; }
+@media (hover:hover) { .tacha:hover input:enabled { box-shadow:inset 0 0 0 2px var(--acento); } } .tacha:active input:enabled { transform:scale(.88); }
+.tacha:has(:disabled) { cursor:not-allowed; opacity:.5; }
+@media (prefers-reduced-motion:reduce) { .tacha, .tacha:has(:checked,:indeterminate) { transition:none; } .tacha:active input:enabled { transform:none; } }
+@media (forced-colors:active) { .tacha input { appearance:auto; } .tacha input::before, .tacha input::after { display:none; } }
+/* De acá para abajo, solo la demo */
+.t-caja { width:min(100%,380px); padding:8px 20px 12px; } .t-cab { display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--linea); font-weight:600; } .t-cab output { color:var(--suave); font-weight:400; font-variant-numeric:tabular-nums; } .t-caja ul { list-style:none; margin:4px 0 0; padding:0; } .t-caja.en-fila li .tacha { transition-delay:calc(var(--i) * 45ms); }
+</style>
+<div class="demo" style="justify-content:center"><div class="caja t-caja"><div class="t-cab"><label class="tacha t-todas"><input type="checkbox"><span><span class="t-texto">Para el viaje</span></span></label><output></output></div>
+<ul><li style="--i:0"><label class="tacha"><input type="checkbox" checked><span><span class="t-texto">Sacar los pasajes</span></span></label></li><li style="--i:1"><label class="tacha"><input type="checkbox"><span><span class="t-texto">Cargar el teléfono</span></span></label></li><li style="--i:2"><label class="tacha"><input type="checkbox"><span><span class="t-texto">Dejarle las llaves a la vecina y explicarle cómo regar las plantas</span></span></label></li><li style="--i:3"><label class="tacha"><input type="checkbox"><span><span class="t-texto">Cerrar el gas</span></span></label></li></ul></div></div>
+<script type="module">const __r = document.getElementById('tacha');
+
+// El efecto no necesita script: esto solo cuenta y une la casilla general con las demás.
+const caja = __r.querySelector('.t-caja'), todas = caja.querySelector('.t-todas input'), una = [...caja.querySelectorAll('li input')], cuenta = caja.querySelector('output');
+const contar = () => { const n = una.filter(i => i.checked).length; todas.checked = n === una.length; todas.indeterminate = n > 0 && n < una.length; cuenta.textContent = `${n} de ${una.length}`; };
+caja.addEventListener('change', e => { caja.classList.toggle('en-fila', e.target === todas); if (e.target === todas) una.forEach(i => i.checked = todas.checked); contar(); }); contar();
+</script></div>
+<div class="mu-pie"><h3>Pendiente que se tacha</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre tacha">tacha</button><p>Listas de pendientes que marca la persona: tareas, compras, pasos de una receta, equipaje.</p>
+<details><summary>Detalles</summary><p>Un solo resorte mueve todo: el relleno crece desde el centro y se pasa apenas, la tilde se dibuja encima y el texto se tacha a la par. Es CSS puro sobre casillas nativas, así que marcar y arrepentirse a mitad de camino no da saltos.</p><p><strong>Evitar:</strong> permisos y condiciones (usar checkbox): un Acepto tachado dice lo contrario; tareas que corren solas (usar marca-estado).</p></details></div>
+</article>
 </div></section>
 <section class="mu-grupo" id="g-numeros" aria-labelledby="t-numeros"><h2 id="t-numeros">Números</h2><div class="mu-grilla">
 <article id="contador" class="mu-ficha " data-busca="Contar hasta el valor contador Number counter una cifra que cambia por una acción, o un logro al entrar en pantalla">
@@ -677,6 +908,103 @@ __r.querySelector('.menos-uno').onclick = () => rodar(el, n = Math.max(0, n - 1)
 const n = __r.querySelector('.pop-n'); __r.querySelector('.agregar').onclick = () => { n.textContent = +n.textContent + 1; n.classList.remove('va'); void n.offsetWidth; n.classList.add('va'); };</script></div>
 <div class="mu-pie"><h3>Número que aparece</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre numero-pop">numero-pop</button><p>Insignias de notificación, cantidad del carrito.</p>
 <details><summary>Detalles</summary><p>Un salto chico avisa que algo cambió lejos de donde estabas mirando.</p></details></div>
+</article>
+<article id="recorrer-serie" class="mu-ficha " data-busca="Curva que se recorre recorrer-serie Chart scrubber / sparkline scrub una métrica en el tiempo dentro de una tarjeta: visitas, ventas, consumo">
+<div class="mu-escena"><style>
+.serie { --x:100; --y:50; --pastilla:54px; width:min(420px,100%); } .serie label { font-weight:600; }
+.serie-cifra { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0 12px; font-variant-numeric:tabular-nums; } .serie-valor { font-size:2rem; line-height:1.25; font-weight:700; letter-spacing:-.02em; }
+.serie-cambio { font-size:.88rem; color:var(--suave); } .serie-cambio b { font-weight:600; } .serie-cambio .sube { color:var(--bien); } .serie-cambio .baja { color:var(--mal); } /* si subir no es bueno (gastos, errores), invertir o dejar neutro */
+.serie-plano { position:relative; display:grid; grid-template-columns:1fr auto; gap:0 14px; margin-top:16px; padding-left:6px; border-radius:var(--r-sm); font-size:.8rem; line-height:1; color:var(--suave); font-variant-numeric:tabular-nums; cursor:crosshair; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.serie-plano:has(input:focus-visible) { outline:2px solid var(--acento); outline-offset:9px; } .serie-plano input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
+.serie-lienzo { position:relative; height:116px; background:linear-gradient(var(--linea) 0 0) 0 0/100% 1px, linear-gradient(var(--linea) 0 0) 0 50%/100% 1px, linear-gradient(var(--linea) 0 0) 0 100%/100% 1px; background-repeat:no-repeat; }
+.serie-lienzo svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .serie-lienzo path { fill:none; stroke-width:2; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.serie-resto path { stroke:color-mix(in srgb, var(--suave) 72%, var(--hoja)); } .serie-hecho { clip-path:inset(-4px calc(100% - var(--x) * 1%) -4px -4px); } .serie-hecho .linea { stroke:var(--acento); } .serie-hecho .area { fill:var(--acento); opacity:.12; }
+.serie-lienzo i { position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 3px var(--hoja), 0 1px 6px 3px rgb(29 36 34 / .18); }
+.serie-escala { display:flex; flex-direction:column; justify-content:space-between; margin:-.5em 0; }
+.serie-horas { position:relative; display:flex; justify-content:space-between; align-items:center; height:24px; margin-top:12px; } .serie-horas .desde { opacity:calc((var(--x) - 20) / 6); } .serie-horas .hasta { opacity:calc((80 - var(--x)) / 6); } /* se apagan cuando la pastilla les pasa por encima */
+.serie-horas b { position:absolute; left:clamp(0px, calc(var(--x) * 1% - var(--pastilla) / 2), calc(100% - var(--pastilla))); width:var(--pastilla); padding:6px 0; border-radius:6px; background:var(--tinta); color:var(--hoja); font-weight:600; text-align:center; }
+</style>
+<div class="demo"><div class="caja serie"><label for="visitas">Visitas por hora</label>
+<div class="serie-cifra" aria-hidden="true"><span class="serie-valor"></span><span class="serie-cambio"></span></div>
+<div class="serie-plano"><input id="visitas" type="range">
+<div class="serie-lienzo" aria-hidden="true"><svg class="serie-resto" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="linea"/></svg><svg class="serie-hecho" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="area"/><path class="linea"/></svg><i></i></div>
+<div class="serie-escala" aria-hidden="true"><span></span><span></span><span>0</span></div>
+<div class="serie-horas" aria-hidden="true"><span class="desde"></span><span class="hasta"></span><b></b></div></div></div></div>
+<script type="module">const __r = document.getElementById('recorrer-serie');
+
+const num = new Intl.NumberFormat('es-AR'), pct = new Intl.NumberFormat('es-AR', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+// datos: [{ hora, valor }], en orden y sin negativos. Devuelve el range: escuchar su 'input' para enterarse del punto elegido.
+export function serie(el, datos, unidad = '') {
+  const $ = s => el.querySelector(s), v = datos.map(d => d.valor), n = v.length - 1, rango = $('input'), lienzo = $('.serie-lienzo'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  const max = Math.max(...v) || 1, orden = 10 ** Math.floor(Math.log10(max)), tope = [1, 2, 2.5, 5, 10].find(m => m * orden >= max) * orden;
+  // Curva monótona: pasa por todos los datos y no inventa picos entre uno y otro. La misma función dibuja la línea y ubica el punto.
+  const d = v.slice(1).map((b, i) => b - v[i]), m = v.map((_, i) => !i ? d[0] : i === n ? d[n - 1] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]));
+  const alto = x => { const t = x / 100 * n, i = Math.min(Math.floor(t), n - 1), f = t - i, g = 1 - f; return 100 - 100 / tope * (v[i] * (1 + 2 * f) * g * g + m[i] * f * g * g + v[i + 1] * f * f * (3 - 2 * f) - m[i + 1] * f * f * g); };
+  const linea = 'M' + Array.from({ length: 241 }, (_, i) => `${(i / 2.4).toFixed(2)} ${alto(i / 2.4).toFixed(2)}`).join('L');
+  el.querySelectorAll('.linea').forEach(p => p.setAttribute('d', linea)); $('.area').setAttribute('d', linea + 'V100H0Z');
+  const [arriba, medio] = $('.serie-escala').children; arriba.textContent = num.format(tope); medio.textContent = num.format(tope / 2); $('.desde').textContent = datos[0].hora; $('.hasta').textContent = datos[n].hora;
+  let x, raf, antes; const poner = a => { x = a; el.style.setProperty('--x', x); el.style.setProperty('--y', alto(x)); };
+  const cuadro = t => { const meta = rango.value / n * 100, falta = meta - x; if (Math.abs(falta) < .1) { raf = 0; return poner(meta); } poner(x + falta * (1 - Math.exp(-Math.min(t - antes, 32) / 45))); antes = t; raf = requestAnimationFrame(cuadro); }; // persigue al dedo y se puede desviar en cualquier momento
+  const mostrar = () => { const i = +rango.value, { hora, valor } = datos[i], prev = datos[i - 1], dif = prev && valor - prev.valor, cambio = prev && (prev.valor ? pct.format(dif / prev.valor) : (dif > 0 ? '+' : '') + num.format(dif));
+    $('.serie-valor').textContent = num.format(valor); $('.serie-horas b').textContent = hora; rango.setAttribute('aria-valuetext', `${hora}: ${num.format(valor)} ${unidad}${prev ? `, ${cambio} contra ${prev.hora}` : ''}`);
+    const b = document.createElement('b'); b.className = dif > 0 ? 'sube' : dif < 0 ? 'baja' : ''; b.textContent = cambio; $('.serie-cambio').replaceChildren(...prev ? [b, ` vs. ${prev.hora}`] : ['Primer dato']);
+    if (calmo.matches) poner(i / n * 100); else if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  const seguir = e => { const r = lienzo.getBoundingClientRect(), i = Math.round(Math.max(0, Math.min((e.clientX - r.left) / r.width, 1)) * n); if (i !== +rango.value) { rango.value = i; rango.dispatchEvent(new Event('input', { bubbles: true })); } };
+  rango.min = 0; rango.max = n; rango.step = 1; rango.value = n; poner(100); mostrar(); rango.addEventListener('input', mostrar);
+  const plano = $('.serie-plano'); plano.addEventListener('pointerdown', seguir); plano.addEventListener('pointermove', seguir); plano.addEventListener('click', () => rango.focus({ preventScroll: true })); // después del clic, siguen las flechas
+  return rango;
+}
+serie(__r.querySelector('.serie'), [4130, 2820, 3120, 4630, 7320, 5230, 4170, 3280, 6740, 5880, 6410, 8240].map((valor, i) => ({ hora: `${String(i + 8).padStart(2, '0')}:00`, valor })), 'visitas');
+</script></div>
+<div class="mu-pie"><h3>Curva que se recorre</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre recorrer-serie">recorrer-serie</button><p>Una métrica en el tiempo dentro de una tarjeta: visitas, ventas, consumo.</p>
+<details><summary>Detalles</summary><p>El punto viaja por la curva y siempre se detiene en un dato real. La cifra cambia al instante: si rodara, no se podría leer mientras se recorre. Por debajo es un range nativo, con teclado y lector de pantalla.</p><p><strong>Evitar:</strong> comparar varias series o mostrar valores negativos (ahí va un gráfico completo); menos de 5 datos.</p></details></div>
+</article>
+<article id="medidor-cupo" class="mu-ficha " data-busca="Medidor que se abre medidor-cupo Context meter / quota ring breakdown un cupo que se reparte entre pocas cosas: almacenamiento, contexto de un asistente, presupuesto">
+<div class="mu-escena"><style>
+.medidor { width:174px; max-width:100%; overflow:hidden; border-radius:23px; background:var(--hoja); box-shadow:var(--elev-2); font-variant-numeric:tabular-nums; transition: width 200ms var(--ease-out); } .medidor button { border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.medidor-cab { display:flex; align-items:center; gap:10px; width:100%; padding:9px 14px 9px 10px; border-radius:23px; transition: padding 200ms var(--ease-out), gap 200ms var(--ease-out); } .medidor button:focus-visible { outline-offset:-3px; }
+.medidor-aro { position:relative; flex:none; display:grid; place-items:center; width:28px; height:28px; transition: width 200ms var(--ease-out), height 200ms var(--ease-out); } .medidor-aro svg { position:absolute; inset:0; width:100%; height:100%; rotate:-90deg; }
+.medidor-aro circle { fill:none; stroke:var(--c, rgb(29 36 34 / .14)); stroke-width:4.5; transition: opacity var(--t-exit), stroke-dasharray var(--t-surface) var(--ease-out), stroke-dashoffset var(--t-surface) var(--ease-out); } .medidor-aro .fuera { opacity:.2; } .medidor-aro b { font-size:.84rem; line-height:1; }
+.medidor-texto { position:relative; flex:1; min-width:0; align-self:stretch; display:grid; align-items:center; line-height:1.35; white-space:nowrap; } .medidor-texto > * { grid-area:1/1; } .medidor-texto > :first-child { font-weight:600; }
+.medidor-abierto { position:absolute; inset:0 auto; align-content:center; display:grid; } .medidor-abierto small { font-size:.88rem; color:var(--suave); }
+.medidor-aro b, .medidor-abierto { opacity:0; visibility:hidden; transition: opacity var(--t-press), visibility var(--t-press); } .medidor-texto > :first-child { transition: opacity var(--t-enter) 80ms; }
+.medidor-flecha { flex:none; width:16px; height:16px; fill:none; stroke:var(--suave); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition: rotate 200ms var(--ease-out); }
+.medidor-detalle { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; transition: grid-template-rows 200ms var(--ease-out), opacity var(--t-press), visibility 200ms; } .medidor-detalle > div { min-width:0; min-height:0; white-space:nowrap; overflow:hidden; }
+.medidor ul { list-style:none; margin:0 8px; padding:8px 0; border-block:1px solid var(--linea); } .medidor li button { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 10px; border-radius:14px; } .medidor li button::before { content:""; width:10px; height:10px; border-radius:3px; background:var(--c); }
+.medidor li button[aria-pressed=true] { background:rgb(29 36 34 / .08); } @media (hover: hover) { .medidor li button:hover { background:rgb(29 36 34 / .05); } .medidor li button[aria-pressed=true]:hover { background:rgb(29 36 34 / .1); } } .medidor li span, .medidor-resto :last-child { margin-left:auto; }
+.medidor-resto { display:flex; margin:0; padding:12px 18px 16px; font-size:.92rem; color:var(--suave); } .medidor-resto.pasado { color:var(--mal); font-weight:600; }
+.medidor:has(> [aria-expanded=true]) { width:320px; transition-duration:var(--t-surface); & .medidor-cab { gap:14px; padding:16px 18px; transition-duration:var(--t-surface); } & .medidor-aro { width:62px; height:62px; transition-duration:var(--t-surface); } & .medidor-flecha { rotate:180deg; transition-duration:var(--t-surface); }
+  & .medidor-aro b, & .medidor-abierto { opacity:1; visibility:visible; transition: opacity var(--t-enter) 100ms, visibility 0s; } & .medidor-texto > :first-child { opacity:0; transition: opacity var(--t-press); } & .medidor-detalle { grid-template-rows:1fr; opacity:1; visibility:visible; transition: grid-template-rows var(--t-surface) var(--ease-out), opacity var(--t-enter) 80ms, visibility 0s; } }
+@media (prefers-reduced-motion: reduce) { .medidor, .medidor * { transition-property:opacity, visibility !important; } }
+</style>
+<div class="demo" style="min-height:374px;align-items:flex-start"><div class="medidor" data-limite="128" data-unidad="GB">
+<button class="medidor-cab" aria-expanded="false"><span class="medidor-aro"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/></svg><b></b></span><span class="medidor-texto"><span></span><span class="medidor-abierto"><strong>Almacenamiento</strong><small></small></span></span><svg class="medidor-flecha" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+<div class="medidor-detalle"><div><ul><li><button data-valor="43.2" style="--c:#0f6b62">Fotos</button></li><li><button data-valor="24.8" style="--c:#c47a12">Videos</button></li><li><button data-valor="10.8" style="--c:#6a6fd0">Documentos</button></li><li><button data-valor="3.1" style="--c:#a83a72">Mensajes</button></li></ul><p class="medidor-resto"><span></span><span></span></p></div></div></div></div>
+<script type="module">const __r = document.getElementById('medidor-cupo');
+
+const num = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }), pct = new Intl.NumberFormat('es-AR', { style: 'percent' });
+// Los datos salen del HTML: data-limite, data-unidad y un data-valor por fila. Devuelve la función que redibuja: llamarla después de cambiar un valor.
+export function medidor(el) {
+  const $ = s => el.querySelector(s), cab = $('.medidor-cab'), titulo = $('.medidor-abierto strong'), nombre = titulo.textContent, svg = $('.medidor-aro svg'); let fija = null, vista = null, usado, limite;
+  const filas = [...el.querySelectorAll('[data-valor]')].map(b => { const f = { b, nombre: b.textContent, dato: document.createElement('span'), arco: svg.firstElementChild.cloneNode() }; b.append(f.dato); f.arco.setAttribute('pathLength', 100); f.arco.style.setProperty('--c', b.style.getPropertyValue('--c')); svg.append(f.arco); return f; });
+  const con = n => `${num.format(n)} ${el.dataset.unidad}`;
+  const mostrar = () => { const f = vista || fija; // la fila que se mira manda sobre la fija
+    $('.medidor-aro b').textContent = pct.format((f ? f.valor : usado) / limite); titulo.textContent = f ? f.nombre : nombre; $('.medidor-abierto small').textContent = f ? con(f.valor) : `${num.format(usado)} de ${con(limite)}`;
+    for (const x of filas) { x.arco.classList.toggle('fuera', !!f && x !== f); x.b.setAttribute('aria-pressed', x === fija); } };
+  const dibujar = () => { limite = +el.dataset.limite; for (const f of filas) f.valor = +f.b.dataset.valor; usado = filas.reduce((s, f) => s + f.valor, 0); let desde = 0; const vuelta = Math.max(limite, usado); // si se pasa del límite, el anillo se llena y no se superpone
+    for (const f of filas) { const parte = f.valor / vuelta * 100; f.arco.style.strokeDasharray = `${f.valor ? Math.max(parte - 1, .6) : 0} 100`; f.arco.style.strokeDashoffset = -desde; desde += parte; f.dato.textContent = con(f.valor); f.b.ariaLabel = `${f.nombre}: ${con(f.valor)}, ${pct.format(f.valor / limite)} del total`; }
+    const resto = $('.medidor-resto'), sobra = limite - usado; resto.classList.toggle('pasado', sobra < 0); resto.firstChild.textContent = sobra < 0 ? 'Excedido' : 'Libre'; resto.lastChild.textContent = con(Math.abs(sobra));
+    $('.medidor-texto').firstChild.textContent = `${pct.format(usado / limite)} usado`; cab.ariaLabel = `${nombre}: ${pct.format(usado / limite)} usado, ${num.format(usado)} de ${con(limite)}`; mostrar(); };
+  const ver = f => { vista = f; mostrar(); };
+  for (const f of filas) { f.b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && ver(f)); f.b.addEventListener('pointerleave', () => ver(null)); f.b.addEventListener('focus', () => f.b.matches(':focus-visible') && ver(f)); f.b.addEventListener('blur', () => ver(null));
+    f.b.addEventListener('click', () => { fija = fija === f ? null : f; ver(null); }); }
+  cab.addEventListener('click', () => { const abrir = cab.ariaExpanded !== 'true'; cab.ariaExpanded = String(abrir); if (!abrir) { fija = null; ver(null); } });
+  dibujar(); return dibujar;
+}
+medidor(__r.querySelector('.medidor'));
+</script></div>
+<div class="mu-pie"><h3>Medidor que se abre</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre medidor-cupo">medidor-cupo</button><p>Un cupo que se reparte entre pocas cosas: almacenamiento, contexto de un asistente, presupuesto.</p>
+<details><summary>Detalles</summary><p>Cerrado dice cuánto se usó; abierto, en qué. Es la misma pieza que crece, y al recorrer las filas se enciende su parte del anillo. Un clic la deja fija.</p><p><strong>Evitar:</strong> un solo número sin partes (alcanza con una barra); más de 6 partes; totales sin límite.</p></details></div>
 </article>
 </div></section>
 <section class="mu-grupo" id="g-texto" aria-labelledby="t-texto"><h2 id="t-texto">Texto</h2><div class="mu-grilla">
@@ -969,6 +1297,51 @@ __r.querySelector('.avisar').onclick = () => avisar('Mensaje archivado');
 <div class="mu-pie"><h3>Atenuar el resto</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre foco-escena">foco-escena</button><p>Resaltar una fila, plan o dato entre varios.</p>
 <details><summary>Detalles</summary><p>En lugar de agrandar lo importante, baja lo demás. Si todo grita, nada se escucha.</p><p><strong>Evitar:</strong> listas largas que se recorren rápido.</p></details></div>
 </article>
+<article id="racimo" class="mu-ficha " data-busca="Racimo que se abre en abanico racimo Pin cluster / radial fan-out elegir una entre 3 y 7 opciones que se reconocen por su icono o foto, con poco lugar: personas, categorías, reacciones, puntos de un mapa">
+<div class="mu-escena"><style>
+.racimo { position:relative; isolation:isolate; flex:none; width:var(--w); height:46px; } .racimo.abierto { z-index:5; } /* ocupa lo que la píldora; lo demás flota encima */ .racimo > button, .r-pines > * { position:absolute; left:50%; top:50%; border:0; color:var(--tinta); cursor:pointer; } .racimo svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+.racimo > button { width:var(--w); height:46px; padding:0; translate:-50% -50%; border-radius:23px; background:var(--hoja); box-shadow:var(--elev-2); font-family:inherit; font-size:1rem; font-weight:700; line-height:46px; font-variant-numeric:tabular-nums; transition: width var(--t-enter) var(--ease-out), height var(--t-enter) var(--ease-out); }
+.r-n { position:absolute; right:15px; top:0; transition: opacity var(--t-enter) 80ms; } .r-cerrar { position:absolute; left:calc(50% - 10px); top:calc(50% - 10px); opacity:0; rotate:-90deg; transition: opacity var(--t-press), rotate var(--t-enter) var(--ease-out); }
+.r-pines button { overflow:visible; font:700 .95rem/1 "Segoe UI",system-ui,sans-serif; display:grid; place-items:center; width:44px; height:44px; margin:-22px; padding:0; border-radius:50%; background:var(--c); box-shadow:0 0 0 2px var(--hoja); translate:var(--sx) 0; scale:.64; transition: translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), opacity var(--t-exit), box-shadow var(--t-enter); } .r-pines button.detras { opacity:0; }
+.r-pines i { width:var(--radio); height:2px; margin-top:-1px; transform-origin:0 50%; rotate:var(--a); scale:0 1; background:var(--tinta); opacity:.28; z-index:-1; pointer-events:none; transition: scale var(--t-exit) var(--ease-out), opacity var(--t-exit); } .r-pines i.mira { opacity:.85; }
+.r-pines img, .r-ficha img { width:100%; height:100%; border-radius:50%; object-fit:cover; } .r-ok { position:absolute; right:-4px; bottom:-4px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--tinta); color:var(--hoja); scale:0; transition: scale var(--t-exit) var(--ease-out); } .racimo .r-ok svg { width:12px; height:12px; stroke-width:2.6; }
+.racimo.abierto { & > button { width:44px; height:44px; transition-duration:var(--t-surface); } & .r-n { opacity:0; transition: opacity var(--t-press); } & .r-cerrar { opacity:1; rotate:0deg; transition: opacity var(--t-enter) 90ms, rotate var(--t-surface) var(--ease-out) 60ms; }
+  & .r-pines button { translate:var(--x) var(--y); scale:1; opacity:1; box-shadow:0 0 0 2px var(--hoja), 0 4px 10px hsl(var(--sombra) / .22); transition: translate var(--t-emphasis) var(--ease-spring) calc(var(--i) * 24ms), scale var(--t-enter) var(--ease-out), opacity var(--t-press), box-shadow var(--t-enter); } & .r-pines button.mira { scale:1.14; z-index:1; }
+  & .r-pines i { scale:1 1; transition: scale var(--t-surface) var(--ease-out) calc(var(--i) * 24ms + 60ms), opacity var(--t-exit); } & [aria-pressed=true] .r-ok { scale:1; transition: scale var(--t-surface) var(--ease-spring); } }
+.r-ficha { position:absolute; left:50%; top:calc(50% + var(--abajo)); display:flex; align-items:center; gap:12px; width:max-content; max-width:260px; padding:8px 20px 8px 8px; translate:-50% 8px; border-radius:16px; background:var(--hoja); box-shadow:var(--elev-2); line-height:1.3; opacity:0; visibility:hidden; transition: opacity var(--t-exit), translate var(--t-exit) var(--ease-out), visibility var(--t-exit); } .r-ficha.va { opacity:1; visibility:visible; translate:-50% 0; transition: opacity var(--t-enter), translate var(--t-enter) var(--ease-out), visibility 0s; }
+.r-ficha > span:first-child { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--c); font-weight:700; font-size:.88rem; } .r-ficha svg { width:20px; height:20px; fill:none; stroke:var(--tinta); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .r-ficha strong, .r-ficha small { display:block; } .r-ficha small { font-size:.86rem; color:var(--suave); }
+@media (prefers-reduced-motion: reduce) { .racimo, .racimo *, .r-ficha { transition-property:opacity, visibility !important; } .racimo.abierto .r-pines { animation: r-aparece var(--t-enter); } .r-ficha { translate:-50% 0; } } @keyframes r-aparece { from { opacity:0; } }
+</style>
+<div class="demo" style="justify-content:center;gap:60px 104px;padding:80px 0 132px"><div class="racimo" role="group" aria-label="Quién lo revisa" data-que="personas"><button aria-expanded="false"><span class="r-n" aria-hidden="true"></span><svg class="r-cerrar" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9m0-9l-9 9"/></svg></button><div class="r-pines"><button data-nombre="Ana Ruiz" data-detalle="Diseño, libre hoy" style="--c:#f2a56b"><span>AR</span></button><button data-nombre="Bruno Paz" data-detalle="Desarrollo, libre hoy" style="--c:#86d0a2"><span>BP</span></button><button data-nombre="Carla Núñez" data-detalle="Contenido, vuelve mañana" style="--c:#98c0f4"><span>CN</span></button><button data-nombre="Dante Soto" data-detalle="Producto, libre hoy" style="--c:#f2a0b4"><span>DS</span></button><button data-nombre="Elena Vera" data-detalle="Legales, vuelve el lunes" style="--c:#f3cf72"><span>EV</span></button></div><div class="r-ficha" aria-hidden="true"><span></span><span><strong></strong><small></small></span></div></div>
+<div class="racimo" role="group" aria-label="Qué hacemos hoy" data-que="planes"><button aria-expanded="false"><span class="r-n" aria-hidden="true"></span><svg class="r-cerrar" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9m0-9l-9 9"/></svg></button><div class="r-pines"><button data-nombre="Café" data-detalle="Una hora, cerca" style="--c:#f2a56b"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 8h10v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM14 9h1.2a1.8 1.8 0 0 1 0 3.8H14M7.5 3v2M10.5 3v2"/></svg></button><button data-nombre="Parque" data-detalle="Toda la tarde, al aire libre" style="--c:#86d0a2"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 17v-6M10 13.5c-3.5 0-5.5-2-5.5-5 3 0 5.5 1.5 5.5 5zM10 11c0-4 2-6.5 5.5-7.5.6 4-1.5 7.5-5.5 7.5z"/></svg></button><button data-nombre="Fotos" data-detalle="Muestra hasta las 20" style="--c:#98c0f4"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H6l1.2-2h5.6L14 6h1.5A1.5 1.5 0 0 1 17 7.5v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5z"/><circle cx="10" cy="10.8" r="2.6"/></svg></button><button data-nombre="Parrilla" data-detalle="Para ir a la noche" style="--c:#f2a0b4"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M6.5 3v14M4 3v3.5a2.5 2.5 0 0 0 5 0V3M14 17V3c-2 1-3 3.5-3 7.5h3"/></svg></button><button data-nombre="Lectura" data-detalle="En casa, sin apuro" style="--c:#f3cf72"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 5.5C8.5 4 6 3.7 3 4v11c3-.3 5.5 0 7 1.5 1.5-1.5 4-1.8 7-1.5V4c-3-.3-5.5 0-7 1.5zm0 0v11"/></svg></button></div><div class="r-ficha" aria-hidden="true"><span></span><span><strong></strong><small></small></span></div></div></div>
+<script type="module">const __r = document.getElementById('racimo');
+
+// giro: ángulo de la primera ficha, en grados desde arriba. arco: cuánto abarca el abanico. Cerca de un borde no entra el círculo entero: contra el borde izquierdo, { giro: 0, arco: 180 }.
+// Avisa con el evento 'elegir': e.detail es el nombre, o null si se quitó. Dentro de cada botón, un solo elemento: svg, img o span.
+export function racimo(el, { radio = 76, giro = 0, arco = 360 } = {}) {
+  const boton = el.firstElementChild, caja = el.querySelector('.r-pines'), pines = [...caja.children], ficha = el.querySelector('.r-ficha'), n = pines.length, paso = arco < 360 ? arco / (n - 1) : 360 / n; let elegido = null, oculta, abierto = 0, abajo = 0;
+  radio = Math.max(radio, 27 / Math.sin(paso * Math.PI / 360)); // si son muchas, el abanico se agranda para que no se toquen
+  const rayos = pines.map((p, i) => { const g = giro + i * paso, r = g * Math.PI / 180, l = document.createElement('i'); for (const x of [p, l]) x.style.setProperty('--i', i); l.style.setProperty('--a', `${g - 90}deg`); p.style.setProperty('--x', `${Math.sin(r) * radio}px`); p.style.setProperty('--y', `${-Math.cos(r) * radio}px`); abajo = Math.max(abajo, -Math.cos(r) * radio);
+    p.ariaLabel = `${p.dataset.nombre}. ${p.dataset.detalle}`; p.ariaPressed = 'false'; p.insertAdjacentHTML('beforeend', '<span class="r-ok"><svg viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></span>'); return l; }); caja.prepend(...rayos); el.style.setProperty('--radio', radio + 'px'); el.style.setProperty('--abajo', abajo + 34 + 'px');
+  const vistos = Math.min(n, 3), ancho = 9 + 28 + (vistos - 1) * 23 + 10 + String(n).length * 10 + 15; el.style.setProperty('--w', ancho + 'px'); el.querySelector('.r-n').textContent = n;
+  const apilar = () => [...pines].sort((a, b) => (b === elegido) - (a === elegido)).forEach((p, k) => { p.style.setProperty('--sx', `${-ancho / 2 + 23 + Math.min(k, 2) * 23}px`); p.style.zIndex = k < 3 ? k : ''; p.classList.toggle('detras', k > 2); }); // la elegida va primero
+  const mirar = p => { clearTimeout(oculta); pines.forEach((x, i) => { x.classList.toggle('mira', x === p); rayos[i].classList.toggle('mira', x === p); }); if (!p) { oculta = setTimeout(() => ficha.classList.remove('va'), 160); return; } // la espera evita que la tarjeta parpadee al pasar de una a otra
+    const [icono, texto] = ficha.children; icono.replaceChildren(p.firstElementChild.cloneNode(true)); ficha.style.setProperty('--c', p.style.getPropertyValue('--c')); texto.firstChild.textContent = p.dataset.nombre; texto.lastChild.textContent = p.dataset.detalle;
+    ficha.style.marginLeft = 0; const { left, right } = ficha.getBoundingClientRect(); ficha.style.marginLeft = `${Math.max(8 - left, 0) || Math.min(document.documentElement.clientWidth - 8 - right, 0)}px`; ficha.classList.add('va'); }; // cerca de un borde, la tarjeta se corre para no cortarse
+  const poner = si => { el.classList.toggle('abierto', si); abierto = performance.now(); caja.inert = !si; boton.ariaExpanded = String(si); boton.ariaLabel = si ? 'Cerrar' : `Mostrar ${n} ${el.dataset.que}`; apilar(); mirar(si ? elegido : null); if (!si) ficha.classList.remove('va'); };
+  boton.addEventListener('click', () => poner(!el.classList.contains('abierto')));
+  pines.forEach((p, i) => { p.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !p.classList.contains('mira') && performance.now() - abierto > 450) mirar(p); }); /* mientras se abre, las fichas pasan por debajo del mouse: eso no es mirarlas */ p.addEventListener('pointerleave', () => mirar(elegido)); p.addEventListener('focus', () => p.matches(':focus-visible') && mirar(p)); p.addEventListener('blur', () => el.classList.contains('abierto') && mirar(elegido));
+    p.addEventListener('click', () => { elegido = elegido === p ? null : p; pines.forEach(x => { x.ariaPressed = String(x === elegido); }); mirar(elegido); el.dispatchEvent(new CustomEvent('elegir', { detail: elegido?.dataset.nombre ?? null })); });
+    p.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (d) { e.preventDefault(); pines[(i + d + n) % n].focus(); } }); });
+  el.addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('abierto')) { boton.focus(); poner(false); } });
+  document.addEventListener('pointerdown', e => el.classList.contains('abierto') && !el.contains(e.target) && poner(false));
+  poner(false);
+}
+__r.querySelectorAll('.racimo').forEach(el => racimo(el));
+</script></div>
+<div class="mu-pie"><h3>Racimo que se abre en abanico</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre racimo">racimo</button><p>Elegir una entre 3 y 7 opciones que se reconocen por su icono o foto, con poco lugar: personas, categorías, reacciones, puntos de un mapa.</p>
+<details><summary>Detalles</summary><p>Las fichas de la píldora son las mismas que salen a ocupar su lugar, así se entiende de dónde vino cada una. Al recorrerlas aparece el detalle; la elegida queda marcada y pasa primero al cerrar. Adentro va cualquier cosa redonda: icono, iniciales o foto.</p><p><strong>Evitar:</strong> más de 7 opciones; opciones que solo se distinguen leyendo, que van mejor en lista (usar menu).</p></details></div>
+</article>
 </div></section>
 <section class="mu-grupo" id="g-tarjetas" aria-labelledby="t-tarjetas"><h2 id="t-tarjetas">Tarjetas e imágenes</h2><div class="mu-grilla">
 <article id="elemento-compartido" class="mu-ficha mu-doble" data-busca="La tarjeta crece desde su lugar elemento-compartido Shared element / expanding card abrir una tarjeta a su detalle, dentro de la página o entre páginas">
@@ -1084,6 +1457,90 @@ const cerrar = async () => { await mover(false); v.close(); }; v.addEventListene
 </script></div>
 <div class="mu-pie"><h3>Foto que se abre curvándose</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre foto-zoom">foto-zoom</button><p>Galerías y fotos de producto.</p>
 <details><summary>Detalles</summary><p>Viaja desde la miniatura al centro y se dobla un poco a mitad de camino.</p></details></div>
+</article>
+<article id="holo" class="mu-ficha mu-doble" data-busca="Lámina holográfica holo Holographic foil card una pieza que se colecciona o se guarda con orgullo: entrada, credencial, logro, edición limitada, tarjeta de regalo">
+<div class="mu-escena"><style>
+.holo { --marco:0px; position:relative; isolation:isolate; overflow:hidden; border-radius:18px; color:#fff; touch-action:pan-y; transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--zoom,1)); box-shadow:calc(var(--sx,0) * 1px) calc(var(--sy,0) * 1px + 14px) 30px -6px hsl(var(--sombra) / .38), 0 2px 5px hsl(var(--sombra) / .2); }
+.holo > canvas { position:absolute; inset:0; z-index:1; width:100%; height:100%; border-radius:inherit; pointer-events:none; } .holo > .nitido { position:relative; z-index:2; }
+/* De acá para abajo, solo las tres piezas de la demo */
+.h-entrada { --marco:9px; width:236px; height:330px; padding:9px; background:linear-gradient(130deg,#d9dee4,#a9b1ba 45%,#e6eaee); } .h-entrada > svg { position:absolute; inset:9px; width:218px; height:312px; border-radius:10px; background:linear-gradient(#221d55,#46307f 38%,#9a4f95 58%,#e08a7f 76%); } .h-entrada > .nitido { display:flex; flex-direction:column; align-items:flex-start; height:100%; padding:16px; } .h-entrada strong { font-size:1.55rem; line-height:1.05; letter-spacing:-.02em; } .h-entrada span:last-child { margin-top:auto; font-weight:600; line-height:1.4; }
+.h-dibujos { flex:1 0 100%; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; min-width:0; margin:0; padding:0; border:0; } .h-dibujos[hidden] { display:none; } .h-dibujos legend { margin:0 auto 10px; padding:0; color:var(--suave); font-size:.92rem; } .h-dibujos label { position:relative; display:grid; place-items:center; min-height:44px; padding:0 15px; border-radius:22px; background:var(--hoja); box-shadow:inset 0 0 0 1px var(--linea); cursor:pointer; transition:background var(--t-exit), color var(--t-exit); } .h-dibujos input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; } .h-dibujos label:has(:checked) { background:var(--acento); color:#fff; box-shadow:none; } .h-dibujos label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:3px; }
+.h-credencial { width:min(290px,100%); aspect-ratio:1.586; padding:20px; background:linear-gradient(140deg,#16323f,#0b1a24); } .h-credencial > .nitido { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; height:100%; } .h-credencial strong { font-size:1.15rem; } .h-credencial small { display:block; font-size:.86rem; color:#c9d6dc; }
+.h-sello { --marco:7px; display:grid; place-items:center; width:148px; height:148px; border-radius:50%; background:#2b2350 radial-gradient(closest-side,#2b2350 calc(100% - 7px),#b9c0c8 calc(100% - 6px)); } .h-sello > .nitido { text-align:center; line-height:1.15; font-weight:600; } .h-sello strong { display:block; font-size:1.5rem; }
+</style>
+<div class="demo" style="justify-content:center;gap:34px 44px;padding:12px 0 24px">
+<fieldset class="h-dibujos"><legend>Dibujo de la entrada</legend><label><input type="radio" name="h-dibujo" value="destellos" checked>Destellos</label><label><input type="radio" name="h-dibujo" value="estrellas">Estrellas</label><label><input type="radio" name="h-dibujo" value="cristales">Cristales</label><label><input type="radio" name="h-dibujo" value="cosmos">Cosmos</label><label><input type="radio" name="h-dibujo" value="arcoiris">Arcoíris</label><label><input type="radio" name="h-dibujo" value="remolino">Remolino</label><label><input type="radio" name="h-dibujo" value="brillantina">Brillantina</label><label><input type="radio" name="h-dibujo" value="oro">Oro</label></fieldset>
+<div class="holo h-entrada" data-motivo="destellos"><svg viewBox="0 0 218 312" preserveAspectRatio="none" aria-hidden="true"><circle cx="150" cy="158" r="40" fill="#ffe2b0"/><path fill="#3c2b69" d="M0 214l52-46 40 38 34-28 92 62v72H0z"/><path fill="#1d1a45" d="M0 252l70-26 60 22 88-34v98H0z"/></svg><div class="nitido"><strong>Festival<br>Luna Llena</strong><span>Sábado 13 de marzo<br>Fila 7, butaca 22</span></div></div>
+<div class="holo h-credencial" data-motivo="cristales"><div class="nitido"><strong>Club Andino</strong><span><strong>Julia Ferro</strong><small>Socia desde 2019</small></span></div></div>
+<div class="holo h-sello" data-motivo="remolino"><div class="nitido"><strong>120</strong><span>de 500</span></div></div></div>
+<script type="module">const __r = document.getElementById('holo');
+
+const DIBUJO = `precision highp float; uniform vec2 tam, luz; uniform float dpr, alto, radio, marco, motivo, fuerza; uniform vec4 textos[4];
+float az(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+vec2 rumbo(float a) { return vec2(cos(a), sin(a)); }
+vec3 espectro(float h) { return .72 + .4 * cos(6.2832 * (h + vec3(0., .33, .67))); }
+// Un reflejo aparece cuando la luz queda alineada con el grabado: s mide esa alineación.
+float reflejo(float s, float filo) { return pow(.5 + .5 * cos(6.2832 * s), filo); }
+vec4 polvo(vec2 p, float lado, float cuanto) { vec2 c = floor(p / lado); float a = az(c), s = dot(luz, rumbo(a * 6.2832)) * 1.7 + az(c + 9.1); vec2 d = p / lado - c - .5 - (vec2(az(c + 2.6), az(c + 6.8)) - .5) * .5; return vec4(mix(vec3(1.), espectro(s * .7 + a * 3.), .7), step(1. - cuanto, az(c + 4.7)) * reflejo(s, 3.) * smoothstep(.42, .2, length(d))); }
+vec4 mayor(vec4 a, vec4 b) { return b.a > a.a ? b : a; }
+// 0 destellos: anillos de rayitas
+vec4 destellos(vec2 p) { vec4 r = vec4(0.); vec2 g = p / 84.; for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) { vec2 id = floor(g) + vec2(float(i), float(j)), c = id + .5 + (vec2(az(id), az(id + 7.3)) - .5) * .7, d = g - c; float l = length(d); if (l > .4 + .26 * az(id + 3.1)) continue;
+    float vuelta = floor(l / .084), n = 7. + vuelta * 7., corre = .5 * mod(vuelta, 2.), a = atan(d.y, d.x) / 6.2832 * n + corre, ang = (floor(a) + .5 - corre) / n * 6.2832, x = (fract(a) - .5) * 6.2832 * l / n, y = (fract(l / .084) - .5) * .084;
+    float s = dot(luz * 1.15 - c * .28, rumbo(ang)) + az(id) * .5; r = mayor(r, vec4(espectro(s * .7 + az(id + 5.5) + vuelta * .05), smoothstep(1., .5, abs(x) / .019 + abs(y) / .056) * reflejo(s, 1.1))); } return r; }
+// 1 estrellas: de cuatro y cinco puntas, cada una con su tamaño y su giro
+vec4 estrellas(vec2 p) { vec4 r = vec4(0.); for (int i = 0; i < 2; i++) { float lado = i == 0 ? 38. : 21.; vec2 g = (p + float(i) * 53.) / lado, id = floor(g) + float(i) * 31., d = (fract(g) - .5 - (vec2(az(id), az(id + 7.3)) - .5) * .36) * lado; if (az(id + 4.4) > .7) continue;
+    float n = az(id + 2.9) < .6 ? 4. : 5., R = lado * (.17 + .17 * az(id + 1.3)), m = 3.1416 / n, a = abs(mod(atan(d.y, d.x) + az(id + 8.) * 6.2832, 2. * m) - m); a = m - a; vec2 q = length(d) * rumbo(a), punta = vec2(R, 0.), valle = R * (n < 4.5 ? .34 : .46) * rumbo(m), e = valle - punta; float borde = (e.x * (q.y - punta.y) - e.y * (q.x - punta.x)) / length(e);
+    float s = dot(luz * 1.1, rumbo(az(id + 6.) * 6.2832)) + az(id + 9.); r = mayor(r, vec4(mix(vec3(1.), espectro(s + az(id)), .5), smoothstep(-.5, .7, borde) * reflejo(s, 1.1))); } return r; }
+// 2 cristales: hielo partido
+vec4 cristales(vec2 p) { vec2 g = p / 28., cerca; float a = 9., b = 9.; for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) { vec2 id = floor(g) + vec2(float(i), float(j)); float d = length(g - id - .5 - (vec2(az(id), az(id + 7.3)) - .5) * .9); if (d < a) { b = a; a = d; cerca = id; } else b = min(b, d); }
+  vec2 u = rumbo(az(cerca + 2.2) * 6.2832); float s = dot(luz * 1.2 - p / 520., u) + az(cerca + 1.7); return vec4(espectro(s * .8 + az(cerca + 6.1) * .5 + dot(p, u) / 160.), .62 * reflejo(s, 2.6) + .13 * smoothstep(.09, .0, b - a)); }
+// 3 cosmos: burbujas y polvo
+vec4 cosmos(vec2 p) { vec4 r = polvo(p, 5.5, .22); vec2 g = p / 46.; for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) { vec2 id = floor(g) + vec2(float(i), float(j)); if (az(id + 4.4) > .8) continue; float R = 6. + 19. * az(id + 1.3), l = length(g - id - .5 - (vec2(az(id), az(id + 7.3)) - .5) * .9) * 46.;
+    float s = dot(luz, rumbo(az(id + 6.) * 6.2832)) + az(id + 9.); r = mayor(r, vec4(mix(vec3(1.), espectro(s + az(id)), .7), (.8 * smoothstep(2., .5, abs(l - R)) + .24 * smoothstep(R, R - 1., l)) * reflejo(s, 1.1))); } return r; }
+// 4 arcoiris: una franja ancha y lisa
+vec4 arcoiris(vec2 p, float cerca) { return vec4(espectro(dot(p, vec2(.0046, .0030)) + dot(luz, vec2(.6, .45))), .24 + .38 * cerca); }
+// 5 remolino: arcoíris redondo con rayos, como el dorso de un disco
+vec4 remolino(vec2 q) { float l = length(q) / min(tam.x, tam.y), a = atan(q.y, q.x), haz = cos(2. * (a - atan(luz.y, luz.x + .0001))), rayo = mix(1., .6 + .4 * cos(a * 44.), smoothstep(.05, .3, l)); return vec4(espectro(l * 1.1 - length(luz) * .7 + haz * .12), (.3 + .36 * haz * haz) * rayo); }
+// 6 brillantina: granos chicos y tupidos
+vec4 brillantina(vec2 p) { return mayor(polvo(p, 3.8, .62), polvo(p + 40., 5.6, .5)); }
+// 7 oro: grabado fino y cálido
+vec4 oro(vec2 p, float cerca) { float surco = .5 + .5 * sin(dot(p, vec2(1.15, 1.5)) + 2.4 * sin(p.y * .055) + 2.4 * sin(p.x * .047)), s = dot(luz, vec2(.6, .5)) + dot(p, vec2(.0021, .0016)); return mayor(vec4(mix(vec3(.98, .64, .16), vec3(1., .88, .52), reflejo(s, 2.)), (.42 + .46 * cerca) * (.45 + .55 * surco)), polvo(p, 4.4, .1)); }
+vec4 dibujo(vec2 p, vec2 q, float cerca) { if (motivo < .5) return destellos(p); if (motivo < 1.5) return estrellas(p); if (motivo < 2.5) return cristales(p); if (motivo < 3.5) return cosmos(p); if (motivo < 4.5) return arcoiris(p, cerca); if (motivo < 5.5) return remolino(q); if (motivo < 6.5) return brillantina(p); return oro(p, cerca); }
+void main() { vec2 p = vec2(gl_FragCoord.x, alto - gl_FragCoord.y) / dpr, q = p - tam * .5, b = abs(q) - tam * .5 + radio; float dentro = radio - length(max(b, 0.)) - min(max(b.x, b.y), 0.);
+  vec2 d = (q - luz * tam * .5) / min(tam.x, tam.y); float cerca = exp(-dot(d, d) * 2.2); vec4 c = dentro < marco ? mayor(polvo(p, 3.6, .9), polvo(p + 20., 2.8, .6)) : dibujo(p, q, cerca);
+  if (dentro >= marco) { vec4 z = polvo(p, 4., .06); if (z.a > c.a) c = z; c.a *= fuerza * (.7 + .3 * cerca) * mix(.35, 1., smoothstep(.05, .5, length(luz))); } // de frente casi se apaga
+  float brillo = .34 * exp(-dot(d, d) * 5.);
+  float calma = 1.; for (int i = 0; i < 4; i++) { vec2 f = max(max(textos[i].xy - p, p - textos[i].zw), 0.); if (textos[i].z > 0.) calma = min(calma, mix(.14, 1., smoothstep(0., 54., length(f)))); } if (dentro >= marco) { c.a *= calma; brillo *= .1 + .9 * calma; } gl_FragColor = vec4(min(c.rgb, 1.) * c.a * (1. - brillo) + brillo, c.a * (1. - brillo) + brillo); }`;
+// Un solo contexto WebGL para todas las piezas: el navegador admite pocos a la vez.
+let gl, u; const preparar = () => { if (gl !== undefined) return gl; gl = document.createElement('canvas').getContext('webgl') || null; if (!gl) return gl; const prog = gl.createProgram();
+  for (const [tipo, texto] of [[gl.VERTEX_SHADER, 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }'], [gl.FRAGMENT_SHADER, DIBUJO]]) { const s = gl.createShader(tipo); gl.shaderSource(s, texto); gl.compileShader(s); gl.attachShader(prog, s); }
+  gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(prog)); return gl = null; } gl.useProgram(prog); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(prog, 'a'), 2, gl.FLOAT, false, 0, 0);
+  u = new Proxy({}, { get: (_, n) => gl.getUniformLocation(prog, n) }); u = Object.fromEntries(['tam', 'luz', 'dpr', 'alto', 'radio', 'marco', 'motivo', 'fuerza', 'textos'].map(n => [n, u[n]])); return gl; };
+export const MOTIVOS = ['destellos', 'estrellas', 'cristales', 'cosmos', 'arcoiris', 'remolino', 'brillantina', 'oro'];
+// data-motivo: uno de esos ocho; se puede cambiar en vivo y llamar a la función que devuelve. --marco: ancho del borde con purpurina. giro: grados. fuerza: 0 a 1.
+export function holo(el, { giro = 11, fuerza = 1 } = {}) {
+  if (!preparar()) return; // sin WebGL queda la tarjeta común, completa
+  const lienzo = document.createElement('canvas'), ctx = lienzo.getContext('2d'), calmo = matchMedia('(prefers-reduced-motion: reduce)'); lienzo.ariaHidden = 'true'; el.append(lienzo);
+  const azar = Math.random() * 9; let motivo, prende = 1, w, h, dpr, radio, marco, textos = new Float32Array(16), raf = 0, antes = 0, visto = false, encima = false, r, x = -.35, y = -.45, mx = x, my = y, zoom = 1;
+  const pintar = () => { if (!w) return; const m = Math.max(0, MOTIVOS.indexOf(el.dataset.motivo)); if (m !== motivo) { if (motivo !== undefined && !calmo.matches) prende = 0; motivo = m; }
+    gl.canvas.width < w && (gl.canvas.width = w); gl.canvas.height < h && (gl.canvas.height = h); gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(u.tam, w / dpr, h / dpr); gl.uniform2f(u.luz, x, y); gl.uniform4fv(u.textos, textos); for (const [n, v] of Object.entries({ dpr, alto: h, radio, marco, motivo, fuerza: fuerza * prende })) gl.uniform1f(u[n], v); gl.drawArrays(gl.TRIANGLES, 0, 3); ctx.clearRect(0, 0, w, h); ctx.drawImage(gl.canvas, 0, gl.canvas.height - h, w, h, 0, 0, w, h);
+    if (!calmo.matches) for (const [k, v] of Object.entries({ '--ry': `${x * giro}deg`, '--rx': `${-y * giro}deg`, '--sx': -x * 16, '--sy': -y * 10, '--zoom': zoom })) el.style.setProperty(k, v); };
+  const cuadro = t => { const dt = Math.min(t - antes, 50); antes = t; if (!encima) { mx = Math.sin(t / 2300 + azar) * .55; my = Math.cos(t / 3100 + azar) * .5; } // sola, la luz pasea despacio
+    const k = 1 - Math.exp(-dt / (encima ? 90 : 420)); x += (mx - x) * k; y += (my - y) * k; prende += (1 - prende) * (1 - Math.exp(-dt / 140)); zoom += ((encima ? 1.03 : 1) - zoom) * k; pintar(); raf = visto ? requestAnimationFrame(cuadro) : 0; };
+  const andar = () => { if (calmo.matches) return pintar(); if (!raf && visto) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  new ResizeObserver(() => { const e = getComputedStyle(el); dpr = Math.min(devicePixelRatio, 2); w = lienzo.width = Math.round(el.offsetWidth * dpr); h = lienzo.height = Math.round(el.offsetHeight * dpr); if (!w) return; radio = Math.min(e.borderTopLeftRadius.endsWith('%') ? Infinity : parseFloat(e.borderTopLeftRadius), el.offsetWidth / 2, el.offsetHeight / 2); marco = parseFloat(e.getPropertyValue('--marco')) || 0;
+    textos.fill(0); [...el.querySelectorAll('.nitido > *')].slice(0, 4).forEach((t, i) => { const n = t.parentNode, a = n.offsetLeft + t.offsetLeft, b = n.offsetTop + t.offsetTop; textos.set([a, b, a + t.offsetWidth, b + t.offsetHeight], i * 4); }); pintar(); }).observe(el); // hasta cuatro textos
+  new IntersectionObserver(([e]) => { visto = e.isIntersecting; if (visto) andar(); }).observe(el); // fuera de pantalla no gasta
+  el.addEventListener('pointerenter', () => { r = el.getBoundingClientRect(); }); // medir una vez: el rect cambia al inclinarse
+  el.addEventListener('pointermove', e => { r ??= el.getBoundingClientRect(); encima = true; mx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); my = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)); if (calmo.matches) { x = mx; y = my; pintar(); } });
+  for (const s of ['pointerleave', 'pointercancel']) el.addEventListener(s, () => { encima = false; r = null; });
+  return pintar;
+}
+__r.querySelectorAll('.holo').forEach(el => { const pintar = holo(el), menu = __r.querySelector('.h-dibujos'); if (!el.matches('.h-entrada')) return; if (!pintar) return menu.hidden = true; menu.addEventListener('change', e => { el.dataset.motivo = e.target.value; pintar(); }); });
+</script></div>
+<div class="mu-pie"><h3>Lámina holográfica</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre holo">holo</button><p>Una pieza que se colecciona o se guarda con orgullo: entrada, credencial, logro, edición limitada, tarjeta de regalo.</p>
+<details><summary>Detalles</summary><p>Ocho dibujos de lámina. Cada parte del dibujo tiene su propia orientación, así que se enciende y cambia de color en un ángulo distinto, como el metal grabado; de frente casi se apaga. Se apoya sobre cualquier HTML y toma su forma; alrededor de cada texto se apaga sola, para que siempre se lea.</p><p><strong>Evitar:</strong> tarjetas de trabajo, precios y listados; más de tres a la vista: si todo brilla, nada es especial.</p></details></div>
 </article>
 </div></section>
 <section class="mu-grupo" id="g-listas" aria-labelledby="t-listas"><h2 id="t-listas">Listas</h2><div class="mu-grilla">
@@ -1336,6 +1793,96 @@ for (const c of __r.querySelectorAll('.carril')) { const f = () => { c.style.set
 </script></div>
 <div class="mu-pie"><h3>Carrusel nativo con bordes difusos</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre carrusel">carrusel</button><p>Fichas horizontales, sobre todo en celular.</p>
 <details><summary>Detalles</summary><p>El difuminado avisa que hay más y desaparece al llegar al final. Con mouse se arrastra o se usan las flechas.</p><p><strong>Evitar:</strong> contenido imprescindible.</p></details></div>
+</article>
+<article id="rueda" class="mu-ficha " data-busca="Rueda con inercia rueda Wheel picker / time wheel elegir entre opciones con orden, sobre todo en celular: hora, talle, duración, cantidad, frecuencia">
+<div class="mu-escena"><style>
+.rueda { position:relative; display:inline-flex; align-items:center; padding:6px 10px; border-radius:var(--r-lg); background:var(--hoja); box-shadow:var(--elev-2); font-size:1.3rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.rueda::before { content:""; position:absolute; inset:calc(50% - 20px) 8px; border-radius:var(--r-md); background:rgb(29 36 34 / .07); } .rueda > b { position:relative; margin:0 -4px; color:var(--suave); }
+.g-col { position:relative; height:200px; padding:0 18px; overflow:hidden; border-radius:var(--r-md); perspective:600px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; } .g-col:active { cursor:grabbing; } .g-col:focus-visible { outline-offset:-2px; } .g-col[aria-disabled=true] { opacity:.45; pointer-events:none; }
+.g-col > * { height:40px; line-height:40px; white-space:nowrap; text-align:center; } .g-ancho { visibility:hidden; } .g-fila { position:absolute; inset:80px 0 auto; backface-visibility:hidden; }
+</style>
+<div class="demo" style="gap:28px 48px"><div class="rueda" role="group" aria-label="Hora del turno"><select aria-label="Hora" data-gira><option>00<option>01<option>02<option>03<option>04<option>05<option>06<option>07<option>08<option selected>09<option>10<option>11<option>12<option>13<option>14<option>15<option>16<option>17<option>18<option>19<option>20<option>21<option>22<option>23</select><b aria-hidden="true">:</b><select aria-label="Minutos" data-gira><option>00<option>05<option>10<option>15<option>20<option>25<option selected>30<option>35<option>40<option>45<option>50<option>55</select></div>
+<div class="rueda" role="group" aria-label="Aviso"><select aria-label="Repetir"><option>Nunca</option><option>Cada día</option><option selected>Cada semana</option><option>Cada mes</option><option>Cada año</option></select></div></div>
+<script type="module">const __r = document.getElementById('rueda');
+
+const ALTO = 40, GIRO = 24, RADIO = ALTO / Math.sin(GIRO * Math.PI / 180), FILAS = 7; // filas apoyadas en un cilindro; se reciclan siempre las mismas 7, haya 5 opciones o 500
+const calmo = matchMedia('(prefers-reduced-motion: reduce)'); let ajeno = 0, serie = 0;
+addEventListener('wheel', e => { if (!e.target.closest?.('.g-col') || performance.now() - ajeno < 250) ajeno = performance.now(); }, { capture: true, passive: true }); // si la página ya venía scrolleando, pasa de largo sin quedar atrapada
+// Convierte un select en rueda. data-gira: después de la última opción vuelve la primera. El valor y el evento 'change' siguen estando en el select.
+export function rueda(sel) {
+  const ops = [...sel.options].map(o => o.text), n = ops.length, gira = sel.hasAttribute('data-gira') && n >= FILAS, mod = (i, m = n) => ((i % m) + m) % m, tope = i => gira ? i : Math.max(0, Math.min(i, n - 1));
+  const col = document.createElement('div'), id = `rueda-${++serie}`; col.className = 'g-col'; col.role = 'listbox'; col.tabIndex = sel.disabled ? -1 : 0; col.ariaLabel = sel.ariaLabel; col.ariaDisabled = String(sel.disabled);
+  col.innerHTML = '<div class="g-ancho" aria-hidden="true"></div>' + Array.from({ length: FILAS }, (_, j) => `<div class="g-fila" role="option" id="${id}-${j}" aria-setsize="${n}"></div>`).join(''); col.firstChild.textContent = ops.reduce((a, b) => b.length > a.length ? b : a); sel.before(col); sel.hidden = true;
+  const filas = [...col.querySelectorAll('.g-fila')]; let pos = sel.selectedIndex, meta = pos, v = 0, raf = 0, antes, toque = null, dicho, junta = 0, escrito = '', t;
+  const dibujar = () => { const c = Math.round(pos); filas.forEach((f, j) => { const i = c - 3 + mod(j - c + 3, FILAS), d = i - pos, a = d * GIRO, r = a * Math.PI / 180, texto = !gira && (i < 0 || i >= n) ? '' : ops[mod(i)];
+      if (f.textContent !== texto) { f.textContent = texto; f.ariaPosInSet = String(mod(i) + 1); } f.ariaHidden = String(i !== c); f.style.transform = `translate3d(0,${Math.sin(r) * RADIO}px,${(Math.cos(r) - 1) * RADIO}px) rotateX(${-a}deg)`; f.style.opacity = Math.max(0, 1 - Math.abs(d) * .4); });
+    if (!toque && c === meta && dicho !== c) { dicho = c; filas.forEach((f, j) => { f.ariaSelected = String(j === mod(c, FILAS)); }); col.setAttribute('aria-activedescendant', `${id}-${mod(c, FILAS)}`); } };
+  const cuadro = ahora => { let dt = Math.min(ahora - antes, 40) / 1000; antes = ahora; for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += (260 * (meta - pos) - 30 * v) * h; pos += v * h; } // resorte: hereda la velocidad del dedo
+    if (Math.abs(meta - pos) < .004 && Math.abs(v) < .05) { pos = meta; v = 0; raf = 0; } else raf = requestAnimationFrame(cuadro); dibujar(); };
+  const ir = i => { meta = tope(Math.round(i)); if (sel.selectedIndex !== mod(meta)) { sel.selectedIndex = mod(meta); sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (calmo.matches) { pos = meta; v = 0; dibujar(); } else if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  sel.addEventListener('change', () => { let d = sel.selectedIndex - mod(meta); if (!d) return; if (gira && Math.abs(d) > n / 2) d -= Math.sign(d) * n; ir(meta + d); }); // si el valor cambia desde afuera, gira por el camino corto
+  col.addEventListener('pointerdown', e => { if (e.button) return; col.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; toque = { y: e.clientY, pos, girando: Math.abs(v) > 1, movio: false, puntos: [[e.timeStamp, e.clientY]] }; v = 0; }); // tocarla la frena
+  col.addEventListener('pointermove', e => { if (!toque) return; const dy = e.clientY - toque.y; if (Math.abs(dy) > 4) toque.movio = true; if (!toque.movio) return; toque.puntos = [...toque.puntos.filter(p => e.timeStamp - p[0] < 90), [e.timeStamp, e.clientY]];
+    const p = toque.pos - dy / ALTO, borde = tope(p), x = p - borde; pos = borde + x / (1 + Math.abs(x) * .8); dibujar(); }); // pasado el final, resiste cada vez más
+  const soltar = e => { if (!toque) return; const { movio, girando, puntos: [a], puntos } = toque, z = puntos.at(-1), fresco = e.timeStamp - z[0] < 60 && z[0] > a[0]; toque = null; dicho = null;
+    if (movio) { v = fresco ? Math.max(-60, Math.min(60, (a[1] - z[1]) / (z[0] - a[0]) * 1000 / ALTO)) : 0; ir(pos + v * .2); }
+    else if (girando || e.type === 'pointercancel') ir(pos); else { const r = col.getBoundingClientRect(), s = (e.clientY - r.top - r.height / 2) / RADIO; ir(pos + Math.round(Math.asin(Math.max(-1, Math.min(1, s))) * 180 / Math.PI / GIRO)); } }; // toque quieto: va a la fila tocada
+  col.addEventListener('pointerup', soltar); col.addEventListener('pointercancel', soltar);
+  col.addEventListener('wheel', e => { if (e.ctrlKey || performance.now() - ajeno < 250) return; e.preventDefault(); const y = e.deltaY * (e.deltaMode ? 30 : 1); junta = Math.abs(y) >= 60 ? Math.sign(y) * 40 : junta + y; const k = Math.trunc(junta / 40); if (k) { junta = 0; ir(meta + k); } }, { passive: false }); // un paso por muesca; el panel táctil acumula
+  col.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5 }[e.key];
+    if (d) { e.preventDefault(); ir(meta + d); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); ir(meta - mod(meta) + (e.key === 'End' ? n - 1 : 0)); }
+    else if (e.key.length === 1 && e.key !== ' ') { clearTimeout(t); t = setTimeout(() => { escrito = ''; }, 900); const limpio = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(); escrito += limpio(e.key); // "4", "45" o "se"
+      const i = ops.findIndex(o => limpio(o) === escrito.padStart(o.length, '0')), k = i < 0 ? ops.findIndex(o => limpio(o).startsWith(escrito) || limpio(o).split(' ').some(p => p.startsWith(escrito))) : i; if (k >= 0) { let q = k - mod(meta); if (gira && Math.abs(q) > n / 2) q -= Math.sign(q) * n; ir(meta + q); } } });
+  dibujar();
+}
+__r.querySelectorAll('.rueda select').forEach(rueda);
+</script></div>
+<div class="mu-pie"><h3>Rueda con inercia</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre rueda">rueda</button><p>Elegir entre opciones con orden, sobre todo en celular: hora, talle, duración, cantidad, frecuencia.</p>
+<details><summary>Detalles</summary><p>Se arrastra, se le da impulso o se toca una fila, y siempre encaja en una opción. Con el teclado: flechas, o escribir el valor. Por debajo hay un select común, así que el formulario no se entera del cambio.</p><p><strong>Evitar:</strong> datos que se saben de memoria, como la fecha de nacimiento (es más rápido escribirlos); listas largas sin orden, que piden un buscador.</p></details></div>
+</article>
+<article id="elastico" class="mu-ficha mu-doble" data-busca="Interruptor elástico elastico Squish switch / elastic toggle un ajuste protagonista que da gusto tocar: sonido, disponible, modo descanso">
+<div class="mu-escena"><style>
+.elas { --alto:36px; --aire:4px; --bola:calc(var(--alto) - var(--aire) * 2); display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:56px; cursor:pointer; }
+.elas input { --x:0px; appearance:none; position:relative; flex:none; width:calc(var(--alto) * 1.9); height:var(--alto); margin:0; border-radius:999px; background:#6f7a77; cursor:inherit; touch-action:pan-y; transition:background .28s; } .elas input:checked { --x:calc(var(--alto) * .9); }
+.elas input::before { content:""; position:absolute; left:var(--aire); top:var(--aire); width:var(--bola); height:var(--bola); border-radius:50%; background:#fff; box-shadow:0 1px 3px hsl(var(--sombra) / .35); translate:var(--x); scale:var(--sx,1) var(--sy,1); transition:transform .18s var(--ease-out); }
+.elas input:not(.elas-lista)::before { transition:translate .22s var(--ease-out); } /* sin script igual se desliza */
+.elas input:is(:checked:not([data-lado]),[data-lado=si]) { background:var(--acento); } .elas input[data-lado=no] { background:#6f7a77; }
+@media (hover:hover) { .elas:hover input:enabled::before { transform:scale(1.04); } } .elas:active input:enabled::before { transform:scale(1.09); }
+.elas:has(:disabled) { color:var(--suave); cursor:not-allowed; } .elas input:disabled { opacity:.45; }
+@media (prefers-reduced-motion:reduce) { .elas input::before { transition:none !important; } .elas input::before, .elas:hover input:enabled::before { transform:none; } }
+@media (forced-colors:active) { .elas input { appearance:auto; width:22px; height:22px; } .elas input::before { display:none; } }
+.x-caja { width:min(100%,330px); padding:6px 18px; } .x-caja .elas + .elas { border-top:1px solid var(--linea); } .elas.x-grande { --alto:68px; --aire:7px; flex-direction:column-reverse; justify-content:center; gap:14px; font-weight:600; }
+</style>
+<div class="demo" style="justify-content:center;align-items:center;gap:32px 64px;padding:12px 0"><label class="elas x-grande">Sonido<input type="checkbox" role="switch" checked></label><div class="caja x-caja"><label class="elas">Disponible para charlar<input type="checkbox" role="switch" checked></label><label class="elas">Modo descanso<input type="checkbox" role="switch"></label><label class="elas">Compartir ubicación<input type="checkbox" role="switch" disabled></label></div></div>
+<script type="module">const __r = document.getElementById('elastico');
+
+// Avisa con 'change', como cualquier casilla. Si se cambia checked por código, llamar a la función que devuelve.
+export function elastico(input, { rigidez = 430, freno = 27, estira = .024 } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), tope = (v, a, b) => Math.max(a, Math.min(b, v)); let bola, fin, aire, x, v = 0, meta, raf = 0, antes, toma = null, comer = false;
+  const medir = () => { const e = getComputedStyle(input, '::before'); bola = parseFloat(e.width); aire = parseFloat(e.left); fin = input.offsetWidth - bola - aire * 2; };
+  const pintar = () => { const sobra = x < 0 ? -x : Math.max(0, x - fin); let sx = 1; // más allá de la punta no hay lugar: lo que sobra se vuelve aplaste
+    if (!calmo.matches) sx = (1 + Math.min(.4, Math.abs(v) / bola * estira)) * (1 - Math.min(.2, sobra / bola * 1.5)); const sy = Math.min(1 / sx, 1 + aire / bola * .7), medio = bola * (sx - 1) / 2; // el borde se apoya en la punta, no el centro
+    input.style.setProperty('--x', tope(x, medio, fin - medio) + 'px'); input.style.setProperty('--sx', sx); input.style.setProperty('--sy', sy); };
+  const cuadro = t => { let dt = Math.min((t - antes) / 1000, .04); antes = t;
+    if (toma?.mueve) { v *= Math.exp(-dt * 14); } else for (; dt > 0; dt -= .004) { v += ((meta - x) * rigidez - v * freno) * Math.min(dt, .004); x += v * Math.min(dt, .004); } // resorte en pasos chicos: igual a 60 y a 120 Hz
+    const quieto = Math.abs(v) < 2 && (toma?.mueve || Math.abs(meta - x) < .1); if (quieto && !toma?.mueve) { x = meta; v = 0; } pintar(); raf = quieto ? 0 : requestAnimationFrame(cuadro); };
+  const mover = () => { if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  const ir = () => { meta = input.checked ? fin : 0; if (calmo.matches) { x = meta; v = 0; pintar(); } else mover(); };
+  const soltar = () => { delete input.dataset.lado; toma = null; };
+  input.addEventListener('pointerdown', e => { if (e.button || input.disabled) return; medir(); toma = { id: e.pointerId, desde: e.clientX, x0: x, px: e.clientX, t: e.timeStamp, mueve: false }; });
+  input.addEventListener('pointermove', e => { if (toma?.id !== e.pointerId) return; if (!toma.mueve) { if (Math.abs(e.clientX - toma.desde) < 4) return; toma.mueve = true; toma.desde = e.clientX; toma.x0 = x; v = 0; input.setPointerCapture(e.pointerId); }
+    const dt = Math.max(1, e.timeStamp - toma.t); v = v * .5 + (e.clientX - toma.px) / dt * 500; toma.px = e.clientX; toma.t = e.timeStamp; const libre = toma.x0 + e.clientX - toma.desde, dentro = tope(libre, 0, fin); x = dentro + (libre - dentro) * .12; // pasado el borde cede apenas
+    input.dataset.lado = x > fin / 2 ? 'si' : 'no'; if (calmo.matches) pintar(); else mover(); });
+  input.addEventListener('pointerup', e => { if (toma?.id !== e.pointerId || !toma.mueve) { toma = null; return; } if (e.timeStamp - toma.t > 80) v = 0; // frenó antes de soltar: no es un lanzamiento
+    const si = Math.abs(v) > 260 ? v > 0 : x > fin / 2, cambia = si !== input.checked; comer = true; setTimeout(() => comer = false, 60); input.checked = si; soltar(); ir(); if (cambia) for (const n of ['input', 'change']) input.dispatchEvent(new Event(n, { bubbles: true })); });
+  input.addEventListener('pointercancel', () => { soltar(); ir(); }); input.addEventListener('click', e => { if (comer) { comer = false; e.preventDefault(); } }); // el clic que cierra el arrastre no vuelve a cambiarlo
+  input.addEventListener('change', ir); new ResizeObserver(() => { medir(); x = meta = input.checked ? fin : 0; v = 0; pintar(); }).observe(input); medir(); x = meta = input.checked ? fin : 0; pintar(); input.classList.add('elas-lista'); return ir;
+}
+__r.querySelectorAll('.elas input').forEach(i => elastico(i));
+</script></div>
+<div class="mu-pie"><h3>Interruptor elástico</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre elastico">elastico</button><p>Un ajuste protagonista que da gusto tocar: sonido, disponible, modo descanso.</p>
+<details><summary>Detalles</summary><p>El círculo se estira con la velocidad y se aplasta contra la punta, como si tuviera siempre la misma masa. Se toca, se arrastra o se lanza. Debajo hay una casilla nativa: responde al teclado, viaja en los formularios y funciona aunque falle el script.</p><p><strong>Evitar:</strong> pantallas con muchos ajustes seguidos (usar ajuste); modo oscuro (usar interruptor).</p></details></div>
 </article>
 </div></section>
 <section class="mu-grupo" id="g-pulido" aria-labelledby="t-pulido"><h2 id="t-pulido">Pulido visual</h2><div class="mu-grilla">

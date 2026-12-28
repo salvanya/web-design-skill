@@ -77,4 +77,92 @@ function deslizar(c, centrado) {
 for (const c of document.querySelectorAll('.carril')) { const f = () => { c.style.setProperty('--i', Math.min(c.scrollLeft, 36) + 'px'); c.style.setProperty('--d', Math.min(c.scrollWidth - c.clientWidth - c.scrollLeft, 36) + 'px'); }; c.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(c); deslizar(c, false); }
 </script>
 </section><!--fin-->
+
+<section data-receta="rueda" data-nombre="Wheel picker / time wheel" data-usar="elegir entre opciones con orden, sobre todo en celular: hora, talle, duración, cantidad, frecuencia" data-evitar="datos que se saben de memoria, como la fecha de nacimiento (es más rápido escribirlos); listas largas sin orden, que piden un buscador">
+<h2>Rueda con inercia <code>rueda</code></h2><p>Se arrastra, se le da impulso o se toca una fila, y siempre encaja en una opción. Con el teclado: flechas, o escribir el valor. Por debajo hay un select común, así que el formulario no se entera del cambio.</p>
+<style>
+.rueda { position:relative; display:inline-flex; align-items:center; padding:6px 10px; border-radius:var(--r-lg); background:var(--hoja); box-shadow:var(--elev-2); font-size:1.3rem; font-weight:600; font-variant-numeric:tabular-nums; }
+.rueda::before { content:""; position:absolute; inset:calc(50% - 20px) 8px; border-radius:var(--r-md); background:rgb(29 36 34 / .07); } .rueda > b { position:relative; margin:0 -4px; color:var(--suave); }
+.g-col { position:relative; height:200px; padding:0 18px; overflow:hidden; border-radius:var(--r-md); perspective:600px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; } .g-col:active { cursor:grabbing; } .g-col:focus-visible { outline-offset:-2px; } .g-col[aria-disabled=true] { opacity:.45; pointer-events:none; }
+.g-col > * { height:40px; line-height:40px; white-space:nowrap; text-align:center; } .g-ancho { visibility:hidden; } .g-fila { position:absolute; inset:80px 0 auto; backface-visibility:hidden; }
+</style>
+<div class="demo" style="gap:28px 48px"><div class="rueda" role="group" aria-label="Hora del turno"><select aria-label="Hora" data-gira><option>00<option>01<option>02<option>03<option>04<option>05<option>06<option>07<option>08<option selected>09<option>10<option>11<option>12<option>13<option>14<option>15<option>16<option>17<option>18<option>19<option>20<option>21<option>22<option>23</select><b aria-hidden="true">:</b><select aria-label="Minutos" data-gira><option>00<option>05<option>10<option>15<option>20<option>25<option selected>30<option>35<option>40<option>45<option>50<option>55</select></div>
+<div class="rueda" role="group" aria-label="Aviso"><select aria-label="Repetir"><option>Nunca</option><option>Cada día</option><option selected>Cada semana</option><option>Cada mes</option><option>Cada año</option></select></div></div>
+<script type="module">
+const ALTO = 40, GIRO = 24, RADIO = ALTO / Math.sin(GIRO * Math.PI / 180), FILAS = 7; // filas apoyadas en un cilindro; se reciclan siempre las mismas 7, haya 5 opciones o 500
+const calmo = matchMedia('(prefers-reduced-motion: reduce)'); let ajeno = 0, serie = 0;
+addEventListener('wheel', e => { if (!e.target.closest?.('.g-col') || performance.now() - ajeno < 250) ajeno = performance.now(); }, { capture: true, passive: true }); // si la página ya venía scrolleando, pasa de largo sin quedar atrapada
+// Convierte un select en rueda. data-gira: después de la última opción vuelve la primera. El valor y el evento 'change' siguen estando en el select.
+export function rueda(sel) {
+  const ops = [...sel.options].map(o => o.text), n = ops.length, gira = sel.hasAttribute('data-gira') && n >= FILAS, mod = (i, m = n) => ((i % m) + m) % m, tope = i => gira ? i : Math.max(0, Math.min(i, n - 1));
+  const col = document.createElement('div'), id = `rueda-${++serie}`; col.className = 'g-col'; col.role = 'listbox'; col.tabIndex = sel.disabled ? -1 : 0; col.ariaLabel = sel.ariaLabel; col.ariaDisabled = String(sel.disabled);
+  col.innerHTML = '<div class="g-ancho" aria-hidden="true"></div>' + Array.from({ length: FILAS }, (_, j) => `<div class="g-fila" role="option" id="${id}-${j}" aria-setsize="${n}"></div>`).join(''); col.firstChild.textContent = ops.reduce((a, b) => b.length > a.length ? b : a); sel.before(col); sel.hidden = true;
+  const filas = [...col.querySelectorAll('.g-fila')]; let pos = sel.selectedIndex, meta = pos, v = 0, raf = 0, antes, toque = null, dicho, junta = 0, escrito = '', t;
+  const dibujar = () => { const c = Math.round(pos); filas.forEach((f, j) => { const i = c - 3 + mod(j - c + 3, FILAS), d = i - pos, a = d * GIRO, r = a * Math.PI / 180, texto = !gira && (i < 0 || i >= n) ? '' : ops[mod(i)];
+      if (f.textContent !== texto) { f.textContent = texto; f.ariaPosInSet = String(mod(i) + 1); } f.ariaHidden = String(i !== c); f.style.transform = `translate3d(0,${Math.sin(r) * RADIO}px,${(Math.cos(r) - 1) * RADIO}px) rotateX(${-a}deg)`; f.style.opacity = Math.max(0, 1 - Math.abs(d) * .4); });
+    if (!toque && c === meta && dicho !== c) { dicho = c; filas.forEach((f, j) => { f.ariaSelected = String(j === mod(c, FILAS)); }); col.setAttribute('aria-activedescendant', `${id}-${mod(c, FILAS)}`); } };
+  const cuadro = ahora => { let dt = Math.min(ahora - antes, 40) / 1000; antes = ahora; for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += (260 * (meta - pos) - 30 * v) * h; pos += v * h; } // resorte: hereda la velocidad del dedo
+    if (Math.abs(meta - pos) < .004 && Math.abs(v) < .05) { pos = meta; v = 0; raf = 0; } else raf = requestAnimationFrame(cuadro); dibujar(); };
+  const ir = i => { meta = tope(Math.round(i)); if (sel.selectedIndex !== mod(meta)) { sel.selectedIndex = mod(meta); sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (calmo.matches) { pos = meta; v = 0; dibujar(); } else if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  sel.addEventListener('change', () => { let d = sel.selectedIndex - mod(meta); if (!d) return; if (gira && Math.abs(d) > n / 2) d -= Math.sign(d) * n; ir(meta + d); }); // si el valor cambia desde afuera, gira por el camino corto
+  col.addEventListener('pointerdown', e => { if (e.button) return; col.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); raf = 0; toque = { y: e.clientY, pos, girando: Math.abs(v) > 1, movio: false, puntos: [[e.timeStamp, e.clientY]] }; v = 0; }); // tocarla la frena
+  col.addEventListener('pointermove', e => { if (!toque) return; const dy = e.clientY - toque.y; if (Math.abs(dy) > 4) toque.movio = true; if (!toque.movio) return; toque.puntos = [...toque.puntos.filter(p => e.timeStamp - p[0] < 90), [e.timeStamp, e.clientY]];
+    const p = toque.pos - dy / ALTO, borde = tope(p), x = p - borde; pos = borde + x / (1 + Math.abs(x) * .8); dibujar(); }); // pasado el final, resiste cada vez más
+  const soltar = e => { if (!toque) return; const { movio, girando, puntos: [a], puntos } = toque, z = puntos.at(-1), fresco = e.timeStamp - z[0] < 60 && z[0] > a[0]; toque = null; dicho = null;
+    if (movio) { v = fresco ? Math.max(-60, Math.min(60, (a[1] - z[1]) / (z[0] - a[0]) * 1000 / ALTO)) : 0; ir(pos + v * .2); }
+    else if (girando || e.type === 'pointercancel') ir(pos); else { const r = col.getBoundingClientRect(), s = (e.clientY - r.top - r.height / 2) / RADIO; ir(pos + Math.round(Math.asin(Math.max(-1, Math.min(1, s))) * 180 / Math.PI / GIRO)); } }; // toque quieto: va a la fila tocada
+  col.addEventListener('pointerup', soltar); col.addEventListener('pointercancel', soltar);
+  col.addEventListener('wheel', e => { if (e.ctrlKey || performance.now() - ajeno < 250) return; e.preventDefault(); const y = e.deltaY * (e.deltaMode ? 30 : 1); junta = Math.abs(y) >= 60 ? Math.sign(y) * 40 : junta + y; const k = Math.trunc(junta / 40); if (k) { junta = 0; ir(meta + k); } }, { passive: false }); // un paso por muesca; el panel táctil acumula
+  col.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const d = { ArrowDown: 1, ArrowUp: -1, PageDown: 5, PageUp: -5 }[e.key];
+    if (d) { e.preventDefault(); ir(meta + d); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); ir(meta - mod(meta) + (e.key === 'End' ? n - 1 : 0)); }
+    else if (e.key.length === 1 && e.key !== ' ') { clearTimeout(t); t = setTimeout(() => { escrito = ''; }, 900); const limpio = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(); escrito += limpio(e.key); // "4", "45" o "se"
+      const i = ops.findIndex(o => limpio(o) === escrito.padStart(o.length, '0')), k = i < 0 ? ops.findIndex(o => limpio(o).startsWith(escrito) || limpio(o).split(' ').some(p => p.startsWith(escrito))) : i; if (k >= 0) { let q = k - mod(meta); if (gira && Math.abs(q) > n / 2) q -= Math.sign(q) * n; ir(meta + q); } } });
+  dibujar();
+}
+document.querySelectorAll('.rueda select').forEach(rueda);
+</script>
+</section><!--fin-->
+
+<section data-receta="elastico" data-nombre="Squish switch / elastic toggle" data-usar="un ajuste protagonista que da gusto tocar: sonido, disponible, modo descanso" data-evitar="pantallas con muchos ajustes seguidos (usar ajuste); modo oscuro (usar interruptor)">
+<h2>Interruptor elástico <code>elastico</code></h2><p>El círculo se estira con la velocidad y se aplasta contra la punta, como si tuviera siempre la misma masa. Se toca, se arrastra o se lanza. Debajo hay una casilla nativa: responde al teclado, viaja en los formularios y funciona aunque falle el script.</p>
+<style>
+.elas { --alto:36px; --aire:4px; --bola:calc(var(--alto) - var(--aire) * 2); display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:56px; cursor:pointer; }
+.elas input { --x:0px; appearance:none; position:relative; flex:none; width:calc(var(--alto) * 1.9); height:var(--alto); margin:0; border-radius:999px; background:#6f7a77; cursor:inherit; touch-action:pan-y; transition:background .28s; } .elas input:checked { --x:calc(var(--alto) * .9); }
+.elas input::before { content:""; position:absolute; left:var(--aire); top:var(--aire); width:var(--bola); height:var(--bola); border-radius:50%; background:#fff; box-shadow:0 1px 3px hsl(var(--sombra) / .35); translate:var(--x); scale:var(--sx,1) var(--sy,1); transition:transform .18s var(--ease-out); }
+.elas input:not(.elas-lista)::before { transition:translate .22s var(--ease-out); } /* sin script igual se desliza */
+.elas input:is(:checked:not([data-lado]),[data-lado=si]) { background:var(--acento); } .elas input[data-lado=no] { background:#6f7a77; }
+@media (hover:hover) { .elas:hover input:enabled::before { transform:scale(1.04); } } .elas:active input:enabled::before { transform:scale(1.09); }
+.elas:has(:disabled) { color:var(--suave); cursor:not-allowed; } .elas input:disabled { opacity:.45; }
+@media (prefers-reduced-motion:reduce) { .elas input::before { transition:none !important; } .elas input::before, .elas:hover input:enabled::before { transform:none; } }
+@media (forced-colors:active) { .elas input { appearance:auto; width:22px; height:22px; } .elas input::before { display:none; } }
+.x-caja { width:min(100%,330px); padding:6px 18px; } .x-caja .elas + .elas { border-top:1px solid var(--linea); } .elas.x-grande { --alto:68px; --aire:7px; flex-direction:column-reverse; justify-content:center; gap:14px; font-weight:600; }
+</style>
+<div class="demo" style="justify-content:center;align-items:center;gap:32px 64px;padding:12px 0"><label class="elas x-grande">Sonido<input type="checkbox" role="switch" checked></label><div class="caja x-caja"><label class="elas">Disponible para charlar<input type="checkbox" role="switch" checked></label><label class="elas">Modo descanso<input type="checkbox" role="switch"></label><label class="elas">Compartir ubicación<input type="checkbox" role="switch" disabled></label></div></div>
+<script type="module">
+// Avisa con 'change', como cualquier casilla. Si se cambia checked por código, llamar a la función que devuelve.
+export function elastico(input, { rigidez = 430, freno = 27, estira = .024 } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), tope = (v, a, b) => Math.max(a, Math.min(b, v)); let bola, fin, aire, x, v = 0, meta, raf = 0, antes, toma = null, comer = false;
+  const medir = () => { const e = getComputedStyle(input, '::before'); bola = parseFloat(e.width); aire = parseFloat(e.left); fin = input.offsetWidth - bola - aire * 2; };
+  const pintar = () => { const sobra = x < 0 ? -x : Math.max(0, x - fin); let sx = 1; // más allá de la punta no hay lugar: lo que sobra se vuelve aplaste
+    if (!calmo.matches) sx = (1 + Math.min(.4, Math.abs(v) / bola * estira)) * (1 - Math.min(.2, sobra / bola * 1.5)); const sy = Math.min(1 / sx, 1 + aire / bola * .7), medio = bola * (sx - 1) / 2; // el borde se apoya en la punta, no el centro
+    input.style.setProperty('--x', tope(x, medio, fin - medio) + 'px'); input.style.setProperty('--sx', sx); input.style.setProperty('--sy', sy); };
+  const cuadro = t => { let dt = Math.min((t - antes) / 1000, .04); antes = t;
+    if (toma?.mueve) { v *= Math.exp(-dt * 14); } else for (; dt > 0; dt -= .004) { v += ((meta - x) * rigidez - v * freno) * Math.min(dt, .004); x += v * Math.min(dt, .004); } // resorte en pasos chicos: igual a 60 y a 120 Hz
+    const quieto = Math.abs(v) < 2 && (toma?.mueve || Math.abs(meta - x) < .1); if (quieto && !toma?.mueve) { x = meta; v = 0; } pintar(); raf = quieto ? 0 : requestAnimationFrame(cuadro); };
+  const mover = () => { if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  const ir = () => { meta = input.checked ? fin : 0; if (calmo.matches) { x = meta; v = 0; pintar(); } else mover(); };
+  const soltar = () => { delete input.dataset.lado; toma = null; };
+  input.addEventListener('pointerdown', e => { if (e.button || input.disabled) return; medir(); toma = { id: e.pointerId, desde: e.clientX, x0: x, px: e.clientX, t: e.timeStamp, mueve: false }; });
+  input.addEventListener('pointermove', e => { if (toma?.id !== e.pointerId) return; if (!toma.mueve) { if (Math.abs(e.clientX - toma.desde) < 4) return; toma.mueve = true; toma.desde = e.clientX; toma.x0 = x; v = 0; input.setPointerCapture(e.pointerId); }
+    const dt = Math.max(1, e.timeStamp - toma.t); v = v * .5 + (e.clientX - toma.px) / dt * 500; toma.px = e.clientX; toma.t = e.timeStamp; const libre = toma.x0 + e.clientX - toma.desde, dentro = tope(libre, 0, fin); x = dentro + (libre - dentro) * .12; // pasado el borde cede apenas
+    input.dataset.lado = x > fin / 2 ? 'si' : 'no'; if (calmo.matches) pintar(); else mover(); });
+  input.addEventListener('pointerup', e => { if (toma?.id !== e.pointerId || !toma.mueve) { toma = null; return; } if (e.timeStamp - toma.t > 80) v = 0; // frenó antes de soltar: no es un lanzamiento
+    const si = Math.abs(v) > 260 ? v > 0 : x > fin / 2, cambia = si !== input.checked; comer = true; setTimeout(() => comer = false, 60); input.checked = si; soltar(); ir(); if (cambia) for (const n of ['input', 'change']) input.dispatchEvent(new Event(n, { bubbles: true })); });
+  input.addEventListener('pointercancel', () => { soltar(); ir(); }); input.addEventListener('click', e => { if (comer) { comer = false; e.preventDefault(); } }); // el clic que cierra el arrastre no vuelve a cambiarlo
+  input.addEventListener('change', ir); new ResizeObserver(() => { medir(); x = meta = input.checked ? fin : 0; v = 0; pintar(); }).observe(input); medir(); x = meta = input.checked ? fin : 0; pintar(); input.classList.add('elas-lista'); return ir;
+}
+document.querySelectorAll('.elas input').forEach(i => elastico(i));
+</script>
+</section><!--fin-->
 </main>

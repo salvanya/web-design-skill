@@ -217,4 +217,129 @@ export function confeti(origen, colores = ['#0f6b62', '#e08a3c', '#e9c46a', '#7f
 const b = document.querySelector('.tirar'); b.onclick = () => confeti(b);
 </script>
 </section><!--fin-->
+
+<section data-receta="revelar-clave" data-nombre="Key reveal / masked secret with copy" data-usar="claves de API, tokens, números de cuenta o tarjeta que alguien ya puede ver" data-evitar="escribir una contraseña (ahí va un campo password); datos que la persona no debería recibir: taparlos en pantalla no los protege">
+<h2>Clave que se destapa <code>revelar-clave</code></h2><p>Con un toque queda visible hasta que se consume el borde del botón; manteniendo apretado, se ve solo mientras tanto. Se copia sin destaparla. El principio y el final siempre a la vista alcanzan para saber cuál es.</p>
+<style>
+.clave { position:relative; display:flex; align-items:center; gap:6px; width:min(372px,100%); padding:7px 7px 7px 16px; border-radius:18px; background:var(--hoja); box-shadow:var(--elev-2); } .clave svg { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.k-llave { flex:none; width:20px; height:20px; color:var(--suave); transition: rotate var(--t-enter) var(--ease-out), color var(--t-enter); } .clave.visible .k-llave { rotate:-28deg; color:var(--acento); transition: rotate var(--t-emphasis) var(--ease-spring), color var(--t-enter); }
+.k-texto { flex:1; min-width:0; margin-left:6px; font:600 .95rem/1.5 Consolas,ui-monospace,monospace; } .k-lectura { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden; }
+.k-texto i { position:relative; display:inline-block; width:1ch; font-style:normal; } .k-texto i::before { content:""; position:absolute; left:calc(50% - 2.5px); top:calc(50% - 2.5px); width:5px; height:5px; border-radius:50%; background:var(--suave); transition: scale var(--t-enter) var(--ease-out), opacity var(--t-enter); }
+.k-texto b { display:inline-block; min-width:1ch; font-weight:inherit; opacity:0; translate:0 7px; filter:blur(3px); transition: opacity var(--t-press), translate 0s var(--t-press), filter var(--t-press); }
+.clave.visible i::before { opacity:0; scale:.2; transition-duration:var(--t-press); } .clave.visible .k-texto b { opacity:1; translate:0; filter:none; transition: opacity var(--t-enter), translate var(--t-surface) var(--ease-out), filter var(--t-enter); transition-delay:calc(var(--i) * var(--paso)); }
+.clave button { position:relative; flex:none; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:11px; background:rgb(29 36 34 / .06); color:inherit; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition: background var(--t-exit), scale var(--t-press); } .clave button:active { scale:.95; } @media (hover: hover) { .clave button:hover { background:rgb(29 36 34 / .11); } }
+.clave button svg { grid-area:1/1; width:20px; height:20px; } .k-ojo path { vector-effect:non-scaling-stroke; } .k-parpado { transform-origin:10px 10px; transition: transform var(--t-enter) var(--ease-out); } .k-pupila { transform-origin:10px 10px; transition: transform var(--t-exit), opacity var(--t-exit); } .k-pestanas { opacity:0; transition: opacity var(--t-press); }
+.clave.visible .k-parpado { transform:scaleY(-1); } .clave.visible .k-pupila { transform:scale(.3); opacity:0; } .clave.visible .k-pestanas { opacity:1; transition: opacity var(--t-enter) 90ms; } /* el párpado de arriba baja hasta calzar con el de abajo */
+.clave button .k-borde { position:absolute; inset:0; width:100%; height:100%; stroke:var(--acento); stroke-width:2; opacity:0; transition: opacity var(--t-enter); } .k-borde rect { x:1px; y:1px; width:calc(100% - 2px); height:calc(100% - 2px); rx:10px; stroke-dasharray:1; stroke-linecap:butt; transition: stroke-dashoffset 0s var(--t-enter); } .clave.visible .k-borde { opacity:1; } .clave.visible .k-borde rect { stroke-dashoffset:-1; transition: stroke-dashoffset var(--dura) linear; }
+.k-copiar svg { transition: opacity var(--t-enter), scale var(--t-enter) var(--ease-out), filter var(--t-enter); } .k-copiar .k-ok, .k-copiar.hecho .k-hojas { opacity:0; scale:.6; filter:blur(3px); } .k-copiar.hecho .k-ok { opacity:1; scale:1; filter:none; color:var(--bien); }
+.k-globo { position:absolute; right:0; bottom:calc(100% + 8px); padding:6px 12px; border-radius:9px; background:var(--tinta); color:var(--hoja); font-size:.86rem; font-weight:600; line-height:1.4; white-space:nowrap; pointer-events:none; opacity:0; translate:0 5px; transition: opacity var(--t-exit), translate var(--t-exit) var(--ease-out); } .k-globo.va { opacity:1; translate:0; transition-duration:var(--t-enter); }
+@media (prefers-reduced-motion: reduce) { .clave.visible .k-llave { rotate:none; } .clave.visible .k-texto b { transition: opacity var(--t-enter); } .k-texto b, .k-globo { translate:0; filter:none; } .clave button, .k-parpado { transition:none; } .clave button:active { scale:1; } }
+</style>
+<div class="demo"><div class="clave"><svg class="k-llave" viewBox="0 0 20 20" aria-hidden="true"><circle cx="13" cy="7" r="4"/><path d="M10.2 9.8L3 17m2.6-2.6l2.2 2.2M8 12l1.6 1.6"/></svg><span class="k-texto" aria-hidden="true"></span><span class="k-lectura"></span>
+<button class="k-ver" aria-pressed="false" aria-label="Mostrar la clave de API"><svg class="k-borde" aria-hidden="true"><rect pathLength="1"/></svg><svg class="k-ojo" viewBox="0 0 20 20" aria-hidden="true"><path class="k-parpado" d="M2.5 10Q10 1.5 17.5 10"/><path d="M2.5 10Q10 18.5 17.5 10"/><circle class="k-pupila" cx="10" cy="10" r="2.3"/><path class="k-pestanas" d="M5.4 13l-1.2 1.9M10 14.4v2.3M14.6 13l1.2 1.9"/></svg></button>
+<button class="k-copiar" aria-label="Copiar la clave de API"><svg class="k-hojas" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M4 12V5a1 1 0 0 1 1-1h7"/></svg><svg class="k-ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button><span class="k-globo" role="status"></span></div></div>
+<script type="module">
+// valor: solo algo que esta persona ya puede ver. Lo tapado se agrega a la página recién al destaparlo y se saca al tapar, pero sigue estando en el navegador.
+export function clave(el, valor, { nombre = 'Clave', inicio = 3, final = 4, dura = 5000 } = {}) {
+  const $ = s => el.querySelector(s), texto = $('.k-texto'), ver = $('.k-ver'), copiar = $('.k-copiar'), globo = $('.k-globo'), hasta = Math.max(inicio + 1, valor.length - final); let vence, limpia, avisa, desde = 0;
+  const letras = [...valor.slice(inicio, hasta)].map((_, i) => { const c = document.createElement('i'), b = document.createElement('b'); b.textContent = '\u00a0'; b.style.setProperty('--i', i); c.append(b); return c; }); texto.replaceChildren(valor.slice(0, inicio), ...letras, valor.slice(hasta));
+  el.style.setProperty('--dura', dura + 'ms'); el.style.setProperty('--paso', Math.min(18, 300 / letras.length) + 'ms'); // la cascada nunca pasa de 300ms
+  const visible = () => el.classList.contains('visible'), leer = () => { $('.k-lectura').textContent = `${nombre}: ${visible() ? valor : `oculta, termina en ${valor.slice(hasta)}`}`; };
+  const poner = si => { clearTimeout(vence); clearTimeout(limpia); if (si) { letras.forEach((c, i) => { c.firstChild.textContent = valor[inicio + i]; }); void el.offsetWidth; vence = setTimeout(poner, dura, false); } else { desde = 0; limpia = setTimeout(() => letras.forEach(c => { c.firstChild.textContent = '\u00a0'; }), 120); }
+    el.classList.toggle('visible', si); ver.ariaPressed = String(si); leer(); };
+  const apretar = () => { if (visible()) poner(false); else { poner(true); desde = performance.now(); } }, soltar = () => { if (desde && performance.now() - desde > 350) poner(false); desde = 0; }; // toque corto: queda visible hasta que vence
+  ver.addEventListener('pointerdown', e => { if (e.button) return; ver.setPointerCapture(e.pointerId); apretar(); }); ver.addEventListener('pointerup', soltar);
+  ver.addEventListener('pointercancel', () => desde && poner(false)); ver.addEventListener('blur', () => desde && poner(false)); ver.addEventListener('contextmenu', e => e.preventDefault());
+  const tecla = e => e.key === 'Enter' || e.key === ' '; ver.addEventListener('keydown', e => { if (tecla(e)) { e.preventDefault(); if (!e.repeat) apretar(); } }); ver.addEventListener('keyup', e => { if (tecla(e)) { e.preventDefault(); soltar(); } });
+  ver.addEventListener('click', e => { if (!e.detail) poner(!visible()); }); // clic sin mouse ni teclado: lector de pantalla o control por voz
+  document.addEventListener('visibilitychange', () => { if (document.hidden && visible()) poner(false); }); // al cambiar de pestaña no queda expuesta
+  copiar.addEventListener('click', async () => { let bien = true; try { await navigator.clipboard.writeText(valor); } catch { bien = false; }
+    copiar.classList.toggle('hecho', bien); globo.textContent = bien ? 'Copiada' : 'No se pudo copiar'; globo.classList.add('va'); clearTimeout(avisa); avisa = setTimeout(() => { copiar.classList.remove('hecho'); globo.classList.remove('va'); avisa = setTimeout(() => { globo.textContent = ''; }, 200); }, 1600); });
+  leer();
+}
+clave(document.querySelector('.clave'), 'sk_demo_4Tq8vR2mWx71', { nombre: 'Clave de API' });
+</script>
+</section><!--fin-->
+
+<section data-receta="marca-estado" data-nombre="Status mark / task state glyph" data-usar="listas de tareas que corren solas: lo que hace un asistente, una importación, una publicación por pasos" data-evitar="tareas que tilda la persona, ahí va checkbox; una sola espera sin pasos">
+<h2>Marca de estado <code>marca-estado</code></h2><p>Un solo anillo cuenta toda la vida de una tarea. Las ocho rayitas de la espera se funden en el arco que avanza, el arco se cierra y recién ahí se dibuja la tilde o la cruz. Nada se reemplaza, así que se sigue con la vista.</p>
+<style>
+@property --tramo { syntax:"<number>"; inherits:false; initial-value:5; } @property --hueco { syntax:"<number>"; inherits:false; initial-value:7.5; } @property --resto { syntax:"<number>"; inherits:false; initial-value:7.5; }
+.marca { --lado:22px; --tono:var(--suave); position:relative; display:inline-flex; align-items:flex-start; gap:calc(var(--lado) * .5); color:var(--tinta); line-height:1.4; } .marca svg { flex:none; width:var(--lado); height:var(--lado); margin-block:calc((1.4em - var(--lado)) / 2); overflow:visible; fill:none; stroke:var(--tono); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:stroke .2s; }
+.marca .m-riel { stroke-opacity:0; transition:stroke-opacity .25s; }
+/* Ocho tramos y ocho huecos que siempre suman 100: con hueco 0 se ven como un arco solo */
+.marca .m-anillo { --t:calc(var(--tramo) * 1px); --h:calc(var(--hueco) * 1px); transform-origin:12px 12px; fill:var(--tono); fill-opacity:0; stroke-dasharray:var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) var(--h) var(--t) calc(var(--resto) * 1px); transition:--tramo .26s var(--ease-out), --hueco .26s var(--ease-out), --resto .26s var(--ease-out), fill-opacity .08s; }
+.marca .m-signo { stroke-dasharray:1; stroke-dashoffset:1; opacity:0; transition:stroke-dashoffset .1s, opacity .1s; }
+.marca .m-rotulo { background:linear-gradient(currentColor,currentColor) 0 56% / 0 1.5px no-repeat; transition:color .25s, background-size .16s var(--ease-out); } /* fondo y no un elemento: tacha también los textos de dos renglones */
+.m-leer { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.marca[data-estado=pendiente] .m-rotulo, .marca[data-estado=cancelada] .m-rotulo, .marca[data-estado=lista] .m-rotulo { color:var(--suave); }
+.marca[data-estado=curso] { --tono:var(--tinta); } .marca[data-estado=curso] .m-riel { stroke-opacity:.16; } .marca[data-estado=curso] .m-anillo { --tramo:calc(var(--avance,.64) * 12.5); --hueco:0; --resto:calc(100 - var(--avance,.64) * 100); transition-duration:.42s,.42s,.42s,.08s; transition-timing-function:var(--ease-in-out); }
+.marca[data-estado=lista] { --tono:var(--bien); } .marca[data-estado=fallida] { --tono:var(--mal); } .marca:is([data-estado=lista],[data-estado=fallida]) .m-anillo { --tramo:12.5; --hueco:0; --resto:0; fill-opacity:.09; }
+.marca[data-estado=lista] .m-tilde, .marca:is([data-estado=fallida],[data-estado=cancelada]) .m-cruz { stroke-dashoffset:0; opacity:1; transition:stroke-dashoffset .24s .14s var(--ease-out), opacity .01s .14s; }
+.marca[data-estado=lista] .m-rotulo { background-size:100% 1.5px; transition:color .3s .2s, background-size .34s .2s var(--ease-in-out); }
+@media (prefers-reduced-motion:reduce) { .marca :is(.m-anillo,.m-signo,.m-rotulo) { transition-duration:.01s !important; transition-delay:0s !important; } }
+/* De acá para abajo, solo la demo */
+.me-panel { width:min(400px,100%); } .me-lista { list-style:none; margin:0 0 16px; padding:0; } .me-lista li { display:flex; justify-content:space-between; gap:16px; padding:11px 0; } .me-lista li + li { border-top:1px solid var(--linea); } .me-dato { flex:none; line-height:1.4; color:var(--suave); font-variant-numeric:tabular-nums; } .me-panel button { min-width:178px; min-height:44px; }
+.me-todos { display:grid; gap:14px; margin:0; padding:0; list-style:none; } .me-todos .marca { --lado:28px; }
+</style>
+<div class="demo" style="justify-content:center;align-items:center;gap:36px 72px">
+<div class="me-panel"><ul class="me-lista"><li><span class="marca" data-estado="pendiente">Subir las fotos</span><span class="me-dato"></span></li><li><span class="marca" data-estado="pendiente">Revisar los textos</span><span class="me-dato"></span></li><li><span class="marca" data-estado="pendiente">Publicar la página</span><span class="me-dato"></span></li><li><span class="marca" data-estado="pendiente">Avisar a los suscriptores</span><span class="me-dato"></span></li></ul><button type="button" class="btn">Empezar</button><p class="m-leer" role="status"></p></div>
+<ul class="me-todos"><li><span class="marca" data-estado="pendiente">En espera</span></li><li><span class="marca" data-estado="curso">En curso</span></li><li><span class="marca" data-estado="lista">Terminada</span></li><li><span class="marca" data-estado="fallida">Con error</span></li><li><span class="marca" data-estado="cancelada">Cancelada</span></li></ul></div>
+<script type="module">
+const NOMBRES = { pendiente: 'En espera', curso: 'En curso', lista: 'Terminada', fallida: 'Con error', cancelada: 'Cancelada' };
+// Devuelve poner(estado, avance). Sin avance, el arco gira; con avance de 0 a 1, crece desde arriba.
+export function marca(el) {
+  const rotulo = document.createElement('span'); rotulo.className = 'm-rotulo'; rotulo.append(...el.childNodes); const cuerpo = document.createElement('span'); cuerpo.append(rotulo);
+  el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="m-riel" cx="12" cy="12" r="9.5"/><circle class="m-anillo" cx="12" cy="12" r="9.5" pathLength="100"/><path class="m-signo m-tilde" pathLength="1" d="M7.9 12.4l2.8 2.8 5.5-5.9"/><path class="m-signo m-cruz" pathLength="1" d="M9 9l6 6M15 9l-6 6"/></svg><span class="m-leer"></span>'; el.append(cuerpo);
+  const anillo = el.querySelector('.m-anillo'), leer = el.querySelector('.m-leer'), calmo = matchMedia('(prefers-reduced-motion: reduce)'); let giro, frena, base = -90, visto = true;
+  const angulo = () => { const m = new DOMMatrix(getComputedStyle(anillo).transform); return Math.atan2(m.b, m.a) * 180 / Math.PI; };
+  const girar = si => { if (si === !!giro) return; const de = angulo(); frena?.cancel();
+    if (si) { giro = calmo.matches ? anillo.animate({ opacity: [1, .35, 1] }, { duration: 1800, iterations: Infinity }) : anillo.animate({ transform: [`rotate(${de}deg)`, `rotate(${de + 360}deg)`] }, { duration: 1100, iterations: Infinity }); if (!visto) giro.pause(); return; }
+    giro.cancel(); giro = null; if (calmo.matches) return; // no se corta en seco: sigue de largo hasta quedar derecho
+    let a = base; while (a < de + 60) a += el.dataset.estado === 'curso' ? 360 : 45; frena = anillo.animate({ transform: [`rotate(${de}deg)`, `rotate(${a}deg)`] }, { duration: 420, easing: 'cubic-bezier(.2,.7,.3,1)' }); };
+  const poner = (estado, avance) => { const antes = el.dataset.estado; el.dataset.estado = estado; if (avance == null) el.style.removeProperty('--avance'); else el.style.setProperty('--avance', Math.max(0, Math.min(1, avance)));
+    leer.textContent = NOMBRES[estado] + ': '; girar(estado === 'curso' && avance == null); if (estado !== antes && estado === 'lista' && !calmo.matches) anillo.parentNode.animate({ transform: ['scale(1)', 'scale(1.12)', 'scale(1)'] }, { duration: 320, delay: 120, easing: 'ease-out' }); };
+  anillo.style.transform = `rotate(${base}deg)`; new IntersectionObserver(([e]) => { visto = e.isIntersecting; giro?.[visto ? 'play' : 'pause'](); }).observe(el); poner(el.dataset.estado); return poner;
+}
+document.querySelectorAll('.me-todos .marca').forEach(marca);
+const panel = document.querySelector('.me-panel'), boton = panel.querySelector('button'), aviso = panel.querySelector('[role=status]'), espera = ms => new Promise(r => setTimeout(r, ms));
+const filas = [...panel.querySelectorAll('li')].map(li => ({ poner: marca(li.firstElementChild), dato: li.querySelector('.me-dato'), nombre: li.querySelector('.m-rotulo').textContent })); let turno = 0, van = 0, fallo = false, corre = false;
+const cerrar = (texto, dicho) => { corre = false; boton.textContent = texto; aviso.textContent = dicho; };
+const correr = async () => { const mio = ++turno, sigo = () => mio === turno; corre = true; boton.textContent = 'Cancelar'; aviso.textContent = '';
+  for (; van < filas.length; van++) { const f = filas[van]; f.dato.textContent = '';
+    if (van === 0) for (let p = 0; p < 1; p += .04 + Math.random() * .08) { f.poner('curso', p); f.dato.textContent = Math.round(p * 100) + ' %'; await espera(130); if (!sigo()) return; } else { f.poner('curso'); await espera(1500); if (!sigo()) return; }
+    if (van === 2 && !fallo) { fallo = true; f.poner('fallida'); f.dato.textContent = 'Sin conexión'; return cerrar('Reintentar', f.nombre + ': sin conexión'); } f.dato.textContent = ''; f.poner('lista'); await espera(420); if (!sigo()) return; } cerrar('Empezar de nuevo', 'Todo terminado'); };
+boton.addEventListener('click', () => { if (corre) { turno++; filas.slice(van).forEach(f => { f.poner('cancelada'); f.dato.textContent = ''; }); van = filas.length; return cerrar('Empezar de nuevo', 'Cancelado'); }
+  if (van >= filas.length) { van = 0; fallo = false; filas.forEach(f => f.poner('pendiente')); } correr(); });
+</script>
+</section><!--fin-->
+
+<section data-receta="tacha" data-nombre="Spring check / strike-through to-do" data-usar="listas de pendientes que marca la persona: tareas, compras, pasos de una receta, equipaje" data-evitar="permisos y condiciones (usar checkbox): un Acepto tachado dice lo contrario; tareas que corren solas (usar marca-estado)">
+<h2>Pendiente que se tacha <code>tacha</code></h2><p>Un solo resorte mueve todo: el relleno crece desde el centro y se pasa apenas, la tilde se dibuja encima y el texto se tacha a la par. Es CSS puro sobre casillas nativas, así que marcar y arrepentirse a mitad de camino no da saltos.</p>
+<style>
+@property --pulso { syntax:"<number>"; inherits:true; initial-value:0; }
+.tacha { --lado:24px; --pulso:0; display:flex; gap:12px; padding:11px 0; line-height:1.45; cursor:pointer; transition:--pulso .2s var(--ease-out); } /* al desmarcar no rebota: no hay nada contra qué */
+.tacha:has(:checked,:indeterminate) { --pulso:1; transition:--pulso .56s linear(0,.043 4%,.158 8%,.318 12%,.497 16%,.672 20%,.825 24%,.944 28%,1.026 32%,1.073 36%,1.091 40%,1.088 44%,1.072 48%,1.029 56%,1 64%,.991 72%,.992 80%,1); }
+.tacha input { appearance:none; position:relative; font-size:inherit; flex:none; width:var(--lado); height:var(--lado); margin:calc((1.45em - var(--lado)) / 2) 0; border-radius:32%; background:var(--hoja); box-shadow:inset 0 0 0 1.5px #7c8784; cursor:inherit; transition:transform .16s var(--ease-out), box-shadow .16s; }
+.tacha input::before { content:""; position:absolute; inset:0; border-radius:inherit; background:var(--acento); scale:max(0,var(--pulso)); }
+.tacha input::after { content:""; position:absolute; left:24%; top:28%; width:52%; height:27%; border:solid #fff; border-width:0 0 2.2px 2.2px; rotate:-45deg; clip-path:inset(-3px calc(100% - 106% * clamp(0,(var(--pulso) - .4) / .6,1)) -3px -3px); }
+.tacha input:indeterminate::after { top:14%; height:36%; border-left-width:0; rotate:none; }
+/* Fondo y no text-decoration: se puede dibujar de a poco y sigue cada renglón */
+.tacha .t-texto { color:color-mix(in oklab,var(--suave) calc(100% * clamp(0,var(--pulso),1)),var(--tinta)); background:linear-gradient(currentColor,currentColor) 0 56% / calc(100% * clamp(0,(var(--pulso) - .12) / .88,1)) 1.5px no-repeat; } .tacha.t-todas .t-texto { background:none; color:inherit; }
+@media (hover:hover) { .tacha:hover input:enabled { box-shadow:inset 0 0 0 2px var(--acento); } } .tacha:active input:enabled { transform:scale(.88); }
+.tacha:has(:disabled) { cursor:not-allowed; opacity:.5; }
+@media (prefers-reduced-motion:reduce) { .tacha, .tacha:has(:checked,:indeterminate) { transition:none; } .tacha:active input:enabled { transform:none; } }
+@media (forced-colors:active) { .tacha input { appearance:auto; } .tacha input::before, .tacha input::after { display:none; } }
+/* De acá para abajo, solo la demo */
+.t-caja { width:min(100%,380px); padding:8px 20px 12px; } .t-cab { display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--linea); font-weight:600; } .t-cab output { color:var(--suave); font-weight:400; font-variant-numeric:tabular-nums; } .t-caja ul { list-style:none; margin:4px 0 0; padding:0; } .t-caja.en-fila li .tacha { transition-delay:calc(var(--i) * 45ms); }
+</style>
+<div class="demo" style="justify-content:center"><div class="caja t-caja"><div class="t-cab"><label class="tacha t-todas"><input type="checkbox"><span><span class="t-texto">Para el viaje</span></span></label><output></output></div>
+<ul><li style="--i:0"><label class="tacha"><input type="checkbox" checked><span><span class="t-texto">Sacar los pasajes</span></span></label></li><li style="--i:1"><label class="tacha"><input type="checkbox"><span><span class="t-texto">Cargar el teléfono</span></span></label></li><li style="--i:2"><label class="tacha"><input type="checkbox"><span><span class="t-texto">Dejarle las llaves a la vecina y explicarle cómo regar las plantas</span></span></label></li><li style="--i:3"><label class="tacha"><input type="checkbox"><span><span class="t-texto">Cerrar el gas</span></span></label></li></ul></div></div>
+<script type="module">
+// El efecto no necesita script: esto solo cuenta y une la casilla general con las demás.
+const caja = document.querySelector('.t-caja'), todas = caja.querySelector('.t-todas input'), una = [...caja.querySelectorAll('li input')], cuenta = caja.querySelector('output');
+const contar = () => { const n = una.filter(i => i.checked).length; todas.checked = n === una.length; todas.indeterminate = n > 0 && n < una.length; cuenta.textContent = `${n} de ${una.length}`; };
+caja.addEventListener('change', e => { caja.classList.toggle('en-fila', e.target === todas); if (e.target === todas) una.forEach(i => i.checked = todas.checked); contar(); }); contar();
+</script>
+</section><!--fin-->
 </main>

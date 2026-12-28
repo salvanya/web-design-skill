@@ -59,4 +59,99 @@ document.querySelector('.menos-uno').onclick = () => rodar(el, n = Math.max(0, n
 <div class="demo"><button class="btn sec agregar">Agregar al carrito</button><span role="status">Carrito <span class="pop-n">2</span></span></div>
 <script type="module">const n = document.querySelector('.pop-n'); document.querySelector('.agregar').onclick = () => { n.textContent = +n.textContent + 1; n.classList.remove('va'); void n.offsetWidth; n.classList.add('va'); };</script>
 </section><!--fin-->
+
+<section data-receta="recorrer-serie" data-nombre="Chart scrubber / sparkline scrub" data-usar="una métrica en el tiempo dentro de una tarjeta: visitas, ventas, consumo" data-evitar="comparar varias series o mostrar valores negativos (ahí va un gráfico completo); menos de 5 datos">
+<h2>Curva que se recorre <code>recorrer-serie</code></h2><p>El punto viaja por la curva y siempre se detiene en un dato real. La cifra cambia al instante: si rodara, no se podría leer mientras se recorre. Por debajo es un range nativo, con teclado y lector de pantalla.</p>
+<style>
+.serie { --x:100; --y:50; --pastilla:54px; width:min(420px,100%); } .serie label { font-weight:600; }
+.serie-cifra { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0 12px; font-variant-numeric:tabular-nums; } .serie-valor { font-size:2rem; line-height:1.25; font-weight:700; letter-spacing:-.02em; }
+.serie-cambio { font-size:.88rem; color:var(--suave); } .serie-cambio b { font-weight:600; } .serie-cambio .sube { color:var(--bien); } .serie-cambio .baja { color:var(--mal); } /* si subir no es bueno (gastos, errores), invertir o dejar neutro */
+.serie-plano { position:relative; display:grid; grid-template-columns:1fr auto; gap:0 14px; margin-top:16px; padding-left:6px; border-radius:var(--r-sm); font-size:.8rem; line-height:1; color:var(--suave); font-variant-numeric:tabular-nums; cursor:crosshair; touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.serie-plano:has(input:focus-visible) { outline:2px solid var(--acento); outline-offset:9px; } .serie-plano input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; pointer-events:none; }
+.serie-lienzo { position:relative; height:116px; background:linear-gradient(var(--linea) 0 0) 0 0/100% 1px, linear-gradient(var(--linea) 0 0) 0 50%/100% 1px, linear-gradient(var(--linea) 0 0) 0 100%/100% 1px; background-repeat:no-repeat; }
+.serie-lienzo svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .serie-lienzo path { fill:none; stroke-width:2; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
+.serie-resto path { stroke:color-mix(in srgb, var(--suave) 72%, var(--hoja)); } .serie-hecho { clip-path:inset(-4px calc(100% - var(--x) * 1%) -4px -4px); } .serie-hecho .linea { stroke:var(--acento); } .serie-hecho .area { fill:var(--acento); opacity:.12; }
+.serie-lienzo i { position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 3px var(--hoja), 0 1px 6px 3px rgb(29 36 34 / .18); }
+.serie-escala { display:flex; flex-direction:column; justify-content:space-between; margin:-.5em 0; }
+.serie-horas { position:relative; display:flex; justify-content:space-between; align-items:center; height:24px; margin-top:12px; } .serie-horas .desde { opacity:calc((var(--x) - 20) / 6); } .serie-horas .hasta { opacity:calc((80 - var(--x)) / 6); } /* se apagan cuando la pastilla les pasa por encima */
+.serie-horas b { position:absolute; left:clamp(0px, calc(var(--x) * 1% - var(--pastilla) / 2), calc(100% - var(--pastilla))); width:var(--pastilla); padding:6px 0; border-radius:6px; background:var(--tinta); color:var(--hoja); font-weight:600; text-align:center; }
+</style>
+<div class="demo"><div class="caja serie"><label for="visitas">Visitas por hora</label>
+<div class="serie-cifra" aria-hidden="true"><span class="serie-valor"></span><span class="serie-cambio"></span></div>
+<div class="serie-plano"><input id="visitas" type="range">
+<div class="serie-lienzo" aria-hidden="true"><svg class="serie-resto" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="linea"/></svg><svg class="serie-hecho" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="area"/><path class="linea"/></svg><i></i></div>
+<div class="serie-escala" aria-hidden="true"><span></span><span></span><span>0</span></div>
+<div class="serie-horas" aria-hidden="true"><span class="desde"></span><span class="hasta"></span><b></b></div></div></div></div>
+<script type="module">
+const num = new Intl.NumberFormat('es-AR'), pct = new Intl.NumberFormat('es-AR', { style: 'percent', maximumFractionDigits: 1, signDisplay: 'exceptZero' });
+// datos: [{ hora, valor }], en orden y sin negativos. Devuelve el range: escuchar su 'input' para enterarse del punto elegido.
+export function serie(el, datos, unidad = '') {
+  const $ = s => el.querySelector(s), v = datos.map(d => d.valor), n = v.length - 1, rango = $('input'), lienzo = $('.serie-lienzo'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  const max = Math.max(...v) || 1, orden = 10 ** Math.floor(Math.log10(max)), tope = [1, 2, 2.5, 5, 10].find(m => m * orden >= max) * orden;
+  // Curva monótona: pasa por todos los datos y no inventa picos entre uno y otro. La misma función dibuja la línea y ubica el punto.
+  const d = v.slice(1).map((b, i) => b - v[i]), m = v.map((_, i) => !i ? d[0] : i === n ? d[n - 1] : d[i - 1] * d[i] <= 0 ? 0 : 2 * d[i - 1] * d[i] / (d[i - 1] + d[i]));
+  const alto = x => { const t = x / 100 * n, i = Math.min(Math.floor(t), n - 1), f = t - i, g = 1 - f; return 100 - 100 / tope * (v[i] * (1 + 2 * f) * g * g + m[i] * f * g * g + v[i + 1] * f * f * (3 - 2 * f) - m[i + 1] * f * f * g); };
+  const linea = 'M' + Array.from({ length: 241 }, (_, i) => `${(i / 2.4).toFixed(2)} ${alto(i / 2.4).toFixed(2)}`).join('L');
+  el.querySelectorAll('.linea').forEach(p => p.setAttribute('d', linea)); $('.area').setAttribute('d', linea + 'V100H0Z');
+  const [arriba, medio] = $('.serie-escala').children; arriba.textContent = num.format(tope); medio.textContent = num.format(tope / 2); $('.desde').textContent = datos[0].hora; $('.hasta').textContent = datos[n].hora;
+  let x, raf, antes; const poner = a => { x = a; el.style.setProperty('--x', x); el.style.setProperty('--y', alto(x)); };
+  const cuadro = t => { const meta = rango.value / n * 100, falta = meta - x; if (Math.abs(falta) < .1) { raf = 0; return poner(meta); } poner(x + falta * (1 - Math.exp(-Math.min(t - antes, 32) / 45))); antes = t; raf = requestAnimationFrame(cuadro); }; // persigue al dedo y se puede desviar en cualquier momento
+  const mostrar = () => { const i = +rango.value, { hora, valor } = datos[i], prev = datos[i - 1], dif = prev && valor - prev.valor, cambio = prev && (prev.valor ? pct.format(dif / prev.valor) : (dif > 0 ? '+' : '') + num.format(dif));
+    $('.serie-valor').textContent = num.format(valor); $('.serie-horas b').textContent = hora; rango.setAttribute('aria-valuetext', `${hora}: ${num.format(valor)} ${unidad}${prev ? `, ${cambio} contra ${prev.hora}` : ''}`);
+    const b = document.createElement('b'); b.className = dif > 0 ? 'sube' : dif < 0 ? 'baja' : ''; b.textContent = cambio; $('.serie-cambio').replaceChildren(...prev ? [b, ` vs. ${prev.hora}`] : ['Primer dato']);
+    if (calmo.matches) poner(i / n * 100); else if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  const seguir = e => { const r = lienzo.getBoundingClientRect(), i = Math.round(Math.max(0, Math.min((e.clientX - r.left) / r.width, 1)) * n); if (i !== +rango.value) { rango.value = i; rango.dispatchEvent(new Event('input', { bubbles: true })); } };
+  rango.min = 0; rango.max = n; rango.step = 1; rango.value = n; poner(100); mostrar(); rango.addEventListener('input', mostrar);
+  const plano = $('.serie-plano'); plano.addEventListener('pointerdown', seguir); plano.addEventListener('pointermove', seguir); plano.addEventListener('click', () => rango.focus({ preventScroll: true })); // después del clic, siguen las flechas
+  return rango;
+}
+serie(document.querySelector('.serie'), [4130, 2820, 3120, 4630, 7320, 5230, 4170, 3280, 6740, 5880, 6410, 8240].map((valor, i) => ({ hora: `${String(i + 8).padStart(2, '0')}:00`, valor })), 'visitas');
+</script>
+</section><!--fin-->
+
+<section data-receta="medidor-cupo" data-nombre="Context meter / quota ring breakdown" data-usar="un cupo que se reparte entre pocas cosas: almacenamiento, contexto de un asistente, presupuesto" data-evitar="un solo número sin partes (alcanza con una barra); más de 6 partes; totales sin límite">
+<h2>Medidor que se abre <code>medidor-cupo</code></h2><p>Cerrado dice cuánto se usó; abierto, en qué. Es la misma pieza que crece, y al recorrer las filas se enciende su parte del anillo. Un clic la deja fija.</p>
+<style>
+.medidor { width:174px; max-width:100%; overflow:hidden; border-radius:23px; background:var(--hoja); box-shadow:var(--elev-2); font-variant-numeric:tabular-nums; transition: width 200ms var(--ease-out); } .medidor button { border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.medidor-cab { display:flex; align-items:center; gap:10px; width:100%; padding:9px 14px 9px 10px; border-radius:23px; transition: padding 200ms var(--ease-out), gap 200ms var(--ease-out); } .medidor button:focus-visible { outline-offset:-3px; }
+.medidor-aro { position:relative; flex:none; display:grid; place-items:center; width:28px; height:28px; transition: width 200ms var(--ease-out), height 200ms var(--ease-out); } .medidor-aro svg { position:absolute; inset:0; width:100%; height:100%; rotate:-90deg; }
+.medidor-aro circle { fill:none; stroke:var(--c, rgb(29 36 34 / .14)); stroke-width:4.5; transition: opacity var(--t-exit), stroke-dasharray var(--t-surface) var(--ease-out), stroke-dashoffset var(--t-surface) var(--ease-out); } .medidor-aro .fuera { opacity:.2; } .medidor-aro b { font-size:.84rem; line-height:1; }
+.medidor-texto { position:relative; flex:1; min-width:0; align-self:stretch; display:grid; align-items:center; line-height:1.35; white-space:nowrap; } .medidor-texto > * { grid-area:1/1; } .medidor-texto > :first-child { font-weight:600; }
+.medidor-abierto { position:absolute; inset:0 auto; align-content:center; display:grid; } .medidor-abierto small { font-size:.88rem; color:var(--suave); }
+.medidor-aro b, .medidor-abierto { opacity:0; visibility:hidden; transition: opacity var(--t-press), visibility var(--t-press); } .medidor-texto > :first-child { transition: opacity var(--t-enter) 80ms; }
+.medidor-flecha { flex:none; width:16px; height:16px; fill:none; stroke:var(--suave); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition: rotate 200ms var(--ease-out); }
+.medidor-detalle { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; transition: grid-template-rows 200ms var(--ease-out), opacity var(--t-press), visibility 200ms; } .medidor-detalle > div { min-width:0; min-height:0; white-space:nowrap; overflow:hidden; }
+.medidor ul { list-style:none; margin:0 8px; padding:8px 0; border-block:1px solid var(--linea); } .medidor li button { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 10px; border-radius:14px; } .medidor li button::before { content:""; width:10px; height:10px; border-radius:3px; background:var(--c); }
+.medidor li button[aria-pressed=true] { background:rgb(29 36 34 / .08); } @media (hover: hover) { .medidor li button:hover { background:rgb(29 36 34 / .05); } .medidor li button[aria-pressed=true]:hover { background:rgb(29 36 34 / .1); } } .medidor li span, .medidor-resto :last-child { margin-left:auto; }
+.medidor-resto { display:flex; margin:0; padding:12px 18px 16px; font-size:.92rem; color:var(--suave); } .medidor-resto.pasado { color:var(--mal); font-weight:600; }
+.medidor:has(> [aria-expanded=true]) { width:320px; transition-duration:var(--t-surface); & .medidor-cab { gap:14px; padding:16px 18px; transition-duration:var(--t-surface); } & .medidor-aro { width:62px; height:62px; transition-duration:var(--t-surface); } & .medidor-flecha { rotate:180deg; transition-duration:var(--t-surface); }
+  & .medidor-aro b, & .medidor-abierto { opacity:1; visibility:visible; transition: opacity var(--t-enter) 100ms, visibility 0s; } & .medidor-texto > :first-child { opacity:0; transition: opacity var(--t-press); } & .medidor-detalle { grid-template-rows:1fr; opacity:1; visibility:visible; transition: grid-template-rows var(--t-surface) var(--ease-out), opacity var(--t-enter) 80ms, visibility 0s; } }
+@media (prefers-reduced-motion: reduce) { .medidor, .medidor * { transition-property:opacity, visibility !important; } }
+</style>
+<div class="demo" style="min-height:374px;align-items:flex-start"><div class="medidor" data-limite="128" data-unidad="GB">
+<button class="medidor-cab" aria-expanded="false"><span class="medidor-aro"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/></svg><b></b></span><span class="medidor-texto"><span></span><span class="medidor-abierto"><strong>Almacenamiento</strong><small></small></span></span><svg class="medidor-flecha" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+<div class="medidor-detalle"><div><ul><li><button data-valor="43.2" style="--c:#0f6b62">Fotos</button></li><li><button data-valor="24.8" style="--c:#c47a12">Videos</button></li><li><button data-valor="10.8" style="--c:#6a6fd0">Documentos</button></li><li><button data-valor="3.1" style="--c:#a83a72">Mensajes</button></li></ul><p class="medidor-resto"><span></span><span></span></p></div></div></div></div>
+<script type="module">
+const num = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }), pct = new Intl.NumberFormat('es-AR', { style: 'percent' });
+// Los datos salen del HTML: data-limite, data-unidad y un data-valor por fila. Devuelve la función que redibuja: llamarla después de cambiar un valor.
+export function medidor(el) {
+  const $ = s => el.querySelector(s), cab = $('.medidor-cab'), titulo = $('.medidor-abierto strong'), nombre = titulo.textContent, svg = $('.medidor-aro svg'); let fija = null, vista = null, usado, limite;
+  const filas = [...el.querySelectorAll('[data-valor]')].map(b => { const f = { b, nombre: b.textContent, dato: document.createElement('span'), arco: svg.firstElementChild.cloneNode() }; b.append(f.dato); f.arco.setAttribute('pathLength', 100); f.arco.style.setProperty('--c', b.style.getPropertyValue('--c')); svg.append(f.arco); return f; });
+  const con = n => `${num.format(n)} ${el.dataset.unidad}`;
+  const mostrar = () => { const f = vista || fija; // la fila que se mira manda sobre la fija
+    $('.medidor-aro b').textContent = pct.format((f ? f.valor : usado) / limite); titulo.textContent = f ? f.nombre : nombre; $('.medidor-abierto small').textContent = f ? con(f.valor) : `${num.format(usado)} de ${con(limite)}`;
+    for (const x of filas) { x.arco.classList.toggle('fuera', !!f && x !== f); x.b.setAttribute('aria-pressed', x === fija); } };
+  const dibujar = () => { limite = +el.dataset.limite; for (const f of filas) f.valor = +f.b.dataset.valor; usado = filas.reduce((s, f) => s + f.valor, 0); let desde = 0; const vuelta = Math.max(limite, usado); // si se pasa del límite, el anillo se llena y no se superpone
+    for (const f of filas) { const parte = f.valor / vuelta * 100; f.arco.style.strokeDasharray = `${f.valor ? Math.max(parte - 1, .6) : 0} 100`; f.arco.style.strokeDashoffset = -desde; desde += parte; f.dato.textContent = con(f.valor); f.b.ariaLabel = `${f.nombre}: ${con(f.valor)}, ${pct.format(f.valor / limite)} del total`; }
+    const resto = $('.medidor-resto'), sobra = limite - usado; resto.classList.toggle('pasado', sobra < 0); resto.firstChild.textContent = sobra < 0 ? 'Excedido' : 'Libre'; resto.lastChild.textContent = con(Math.abs(sobra));
+    $('.medidor-texto').firstChild.textContent = `${pct.format(usado / limite)} usado`; cab.ariaLabel = `${nombre}: ${pct.format(usado / limite)} usado, ${num.format(usado)} de ${con(limite)}`; mostrar(); };
+  const ver = f => { vista = f; mostrar(); };
+  for (const f of filas) { f.b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && ver(f)); f.b.addEventListener('pointerleave', () => ver(null)); f.b.addEventListener('focus', () => f.b.matches(':focus-visible') && ver(f)); f.b.addEventListener('blur', () => ver(null));
+    f.b.addEventListener('click', () => { fija = fija === f ? null : f; ver(null); }); }
+  cab.addEventListener('click', () => { const abrir = cab.ariaExpanded !== 'true'; cab.ariaExpanded = String(abrir); if (!abrir) { fija = null; ver(null); } });
+  dibujar(); return dibujar;
+}
+medidor(document.querySelector('.medidor'));
+</script>
+</section><!--fin-->
 </main>
