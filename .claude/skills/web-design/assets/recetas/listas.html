@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Listas y orden</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Listas y orden</h1>
+<section data-receta="ordenar" data-nombre="Animated sorting (FLIP)" data-usar="ordenar o filtrar filas y tarjetas" data-evitar="más de unas 60 filas visibles">
+<h2>Filas que se reacomodan <code>ordenar</code></h2><p>Cada fila viaja a su lugar nuevo. La función <code>flip</code> sirve para cualquier cambio de layout.</p>
+<style>.filas { display:grid; gap:6px; width:min(420px,100%); margin:0; padding:0; list-style:none; } .filas li { display:flex; justify-content:space-between; padding:12px 16px; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); font-variant-numeric:tabular-nums; }</style>
+<div class="demo"><ul class="filas a-ordenar"><li data-v="320"><span>Córdoba</span>320</li><li data-v="875"><span>Rosario</span>875</li><li data-v="140"><span>Salta</span>140</li><li data-v="610"><span>Mendoza</span>610</li></ul><button class="btn sec orden">Ordenar por ventas</button></div>
+<script type="module">
+export function flip(items, cambiar, ms = 340) {
+  const antes = new Map([...items].map(e => [e, e.getBoundingClientRect()])); // incluye animaciones en curso: por eso se puede interrumpir
+  cambiar(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const [e, a] of antes) { e.getAnimations().filter(x => x.id === 'flip').forEach(x => x.cancel()); const b = e.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    if (dx || dy) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { id: 'flip', duration: ms, easing: 'cubic-bezier(.22,1,.36,1)' }); }
+}
+const ul = document.querySelector('.a-ordenar'); let s = -1;
+document.querySelector('.orden').onclick = () => { flip(ul.children, () => ul.append(...[...ul.children].sort((a, b) => s * (a.dataset.v - b.dataset.v)))); s = -s; };
+</script>
+</section><!--fin-->
+
+<section data-receta="reordenar" data-nombre="Drag and drop / gap-opening reorder" data-usar="tareas, prioridades, listas de reproducción" data-evitar="orden que se puede calcular solo">
+<h2>Arrastrar abre el hueco <code>reordenar</code></h2><p>Los demás se corren mientras arrastrás. También funciona con flechas del teclado sobre la manija.</p>
+<style>
+.tareas { display:grid; gap:8px; width:min(420px,100%); margin:0; padding:0; list-style:none; } .tareas li { display:flex; align-items:center; gap:8px; padding:8px 14px 8px 6px; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); user-select:none; }
+.tareas.activa li { transition: transform var(--t-enter) var(--ease-out); } .tareas li.lleva { transition:none !important; z-index:2; position:relative; box-shadow:var(--elev-3); }
+.manija { width:36px; height:36px; border:0; background:none; color:var(--suave); font-size:1.1rem; cursor:grab; touch-action:none; } .lleva .manija { cursor:grabbing; }
+</style>
+<div class="demo"><ul class="tareas"><li><button class="manija" aria-label="Mover Definir tono">⠿</button>Definir tono</li><li><button class="manija" aria-label="Mover Elegir tipografía">⠿</button>Elegir tipografía</li><li><button class="manija" aria-label="Mover Armar grilla">⠿</button>Armar grilla</li><li><button class="manija" aria-label="Mover Revisar textos">⠿</button>Revisar textos</li></ul><span class="r-aviso" role="status" style="position:absolute;clip-path:inset(50%)"></span></div>
+<script type="module">
+const ul = document.querySelector('.tareas'), aviso = document.querySelector('.r-aviso');
+ul.addEventListener('pointerdown', e => {
+  const m = e.target.closest('.manija'); if (!m || e.button) return; e.preventDefault(); m.focus(); m.setPointerCapture(e.pointerId);
+  const li = m.closest('li'), items = [...ul.children], de = items.indexOf(li), cajas = items.map(x => x.getBoundingClientRect()), paso = cajas[de].height + 8, y0 = e.clientY; let a = de;
+  ul.classList.add('activa'); li.classList.add('lleva');
+  const mover = ev => { const dy = ev.clientY - y0, c = cajas[de].top + cajas[de].height / 2 + dy; li.style.transform = `translateY(${dy}px) scale(1.02)`;
+    a = cajas.filter((r, i) => i !== de && r.top + r.height / 2 < c).length;
+    items.forEach((x, i) => { if (x !== li) x.style.transform = i > de && i <= a ? `translateY(${-paso}px)` : i < de && i >= a ? `translateY(${paso}px)` : ''; }); };
+  const soltar = ev => { m.removeEventListener('pointermove', mover); m.removeEventListener('pointerup', soltar); m.removeEventListener('pointercancel', soltar);
+    if (ev.type === 'pointercancel') a = de; const antes = li.getBoundingClientRect().top; ul.classList.remove('activa'); items.forEach(x => x.style.transform = ''); li.classList.remove('lleva');
+    const resto = items.filter(x => x !== li); if (a !== de) { ul.insertBefore(li, resto[a] || null); aviso.textContent = `Ahora está en la posición ${a + 1}`; m.focus(); }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) li.animate([{ transform: `translateY(${antes - li.getBoundingClientRect().top}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' }); };
+  m.addEventListener('pointermove', mover); m.addEventListener('pointerup', soltar); m.addEventListener('pointercancel', soltar);
+});
+ul.addEventListener('keydown', e => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key], m = e.target.closest('.manija'); if (!d || !m) return; e.preventDefault();
+  const li = m.closest('li'), otro = d < 0 ? li.previousElementSibling : li.nextElementSibling; if (!otro) return; d < 0 ? otro.before(li) : otro.after(li); m.focus(); aviso.textContent = `Ahora está en la posición ${[...ul.children].indexOf(li) + 1}`; });
+</script>
+</section><!--fin-->
+
+<section data-receta="deshacer" data-nombre="Animated undo" data-usar="borrar o archivar de una lista" data-evitar="borrados que no se pueden revertir (ahí va una confirmación)">
+<h2>Borrar y deshacer <code>deshacer</code></h2><p>Se va, el hueco se cierra y, si te arrepentís, vuelve al mismo lugar.</p>
+<style>
+.correo { width:min(420px,100%); margin:0; padding:0; list-style:none; } .correo li { overflow:hidden; } .correo li > div { display:flex; justify-content:space-between; align-items:center; padding:10px 10px 10px 16px; margin-bottom:6px; border-radius:10px; background:var(--hoja); border:1px solid var(--linea); }
+.correo button, .deshacer { border:0; background:none; color:var(--acento); font-family:inherit; font-weight:600; font-size:.9rem; line-height:1; padding:9px; cursor:pointer; } .franja { min-height:40px; }
+</style>
+<div class="demo"><ul class="correo"><li><div>Factura de octubre<button>Borrar</button></div></li><li><div>Reunión del jueves<button>Borrar</button></div></li><li><div>Fotos del local<button>Borrar</button></div></li></ul><div class="franja" role="status"></div></div>
+<script type="module">
+const ul = document.querySelector('.correo'), franja = document.querySelector('.franja'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
+// Una sola animación por fila: deshacer a mitad de camino la da vuelta en el acto.
+ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li');
+  const an = li._an ??= li.animate([{ height: li.offsetHeight + 'px', opacity: 1, transform: 'none' }, { height: li.offsetHeight + 'px', opacity: 0, transform: 'translateX(-24px)', offset: .45 }, { height: '0px', opacity: 0, transform: 'translateX(-24px)' }], { duration: calmo.matches ? 1 : 300, easing: 'ease-out', fill: 'both' });
+  an.playbackRate = 1; an.play(); li.inert = true; franja.innerHTML = 'Borrado. <button class="deshacer">Deshacer</button>';
+  franja.querySelector('button').onclick = () => { an.reverse(); li.inert = false; franja.textContent = 'Recuperado'; b.focus({ preventScroll: true }); an.finished.then(() => { if (an.playbackRate < 0) { an.cancel(); li._an = null; } }); }; });
+</script>
+</section><!--fin-->
+
+<section data-receta="disolver" data-nombre="Gravity dissolve" data-usar="borrar una foto o vaciar la papelera en apps con personalidad" data-evitar="borrados frecuentes">
+<h2>Se deshace y cae <code>disolver</code></h2><p>Los pedazos aceleran al caer, porque así se comporta la gravedad.</p>
+<style>.polvo { position:relative; width:220px; aspect-ratio:4/3; } .polvo .img { position:absolute; inset:0; border-radius:10px; background:linear-gradient(150deg,#e6cf8c,#a4500f 55%,#38545f); } .polvo i { position:absolute; background:linear-gradient(150deg,#e6cf8c,#a4500f 55%,#38545f); }</style>
+<div class="demo"><div class="polvo"><span class="img"></span></div><button class="btn sec borrar-foto">Borrar foto</button></div>
+<script type="module">
+const p = document.querySelector('.polvo'), img = p.querySelector('.img'), b = document.querySelector('.borrar-foto'); let ido = false;
+b.onclick = async () => { b.disabled = true;
+  if (ido) { img.style.opacity = 1; img.animate({ opacity: [0, 1] }, 200); }
+  else if (matchMedia('(prefers-reduced-motion: reduce)').matches) img.style.opacity = 0;
+  else { const W = p.clientWidth, H = p.clientHeight, C = 16, F = 12, w = W / C, h = H / F, an = []; img.style.opacity = 0;
+    for (let y = 0; y < F; y++) for (let x = 0; x < C; x++) { const t = document.createElement('i'); t.style.cssText = `left:${x * w}px;top:${y * h}px;width:${w + .5}px;height:${h + .5}px;background-size:${W}px ${H}px;background-position:${-x * w}px ${-y * h}px`; p.append(t);
+      an.push(t.animate({ transform: ['none', `translate(${(Math.random() - .5) * 70}px, ${160 + Math.random() * 120}px) rotate(${(Math.random() - .5) * 200}deg) scale(.4)`], opacity: [1, 1, 0] }, { duration: 620, delay: (F - y) * 22 + Math.random() * 90, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards' }).finished.then(() => t.remove())); }
+    await Promise.all(an); }
+  ido = !ido; b.textContent = ido ? 'Recuperar' : 'Borrar foto'; b.disabled = false; };
+</script>
+</section><!--fin-->
+
+<section data-receta="resaltar-cambio" data-nombre="Change blindness highlight" data-usar="datos que cambian solos: precios, stock, tableros" data-evitar="muchas celdas a la vez">
+<h2>Marcar lo que cambió <code>resaltar-cambio</code></h2><p>Si algo cambia sin aviso, no se ve. Un destello que se apaga alcanza. La flecha evita depender del color.</p>
+<style>.dato { padding:4px 10px; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums; }</style>
+<div class="demo"><span>Dólar oficial</span><span class="dato">1.482,50</span><button class="btn sec cotizar">Simular cambio</button></div>
+<script type="module">
+const d = document.querySelector('.dato'); let v = 1482.5; export const resaltar = el => el.animate([{ backgroundColor: 'rgb(224 138 60 / .45)' }, { backgroundColor: 'rgb(224 138 60 / 0)' }], { duration: 1400, easing: 'ease-out' });
+document.querySelector('.cotizar').onclick = () => { const dif = (Math.random() - .5) * 20; v += dif; d.textContent = (dif > 0 ? '▲ ' : '▼ ') + v.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); resaltar(d); };
+</script>
+</section><!--fin-->
+</main>

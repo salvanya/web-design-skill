@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efectos en canvas</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Efectos en canvas</h1>
+<section data-receta="particulas" data-nombre="Particle figures" data-usar="explicar cómo muchos datos, personas o dispositivos forman un sistema" data-evitar="fondo decorativo sin significado">
+<h2>Figuras de partículas <code>particulas</code></h2><p>Cada punto representa algo. Dispersos, agrupados y conectados cuentan la historia.</p>
+<style>.part { position:relative; width:100%; } .part canvas { display:block; width:100%; height:320px; border-radius:16px; background:#0e1514; }</style>
+<div class="demo"><div class="part"><canvas role="img" aria-label="600 sensores dispersos que se ordenan en una red"></canvas></div><button class="btn sec" data-forma="nube">Dispersos</button><button class="btn sec" data-forma="grupos">Por sucursal</button><button class="btn sec" data-forma="anillo">Un sistema</button></div>
+<script type="module">
+const cv = document.querySelector('.part canvas'), x = cv.getContext('2d'), N = 600, calmo = matchMedia('(prefers-reduced-motion: reduce)'), azar = Array.from({ length: N }, () => [Math.random(), Math.random()]);
+const formas = { nube: i => [azar[i][0], azar[i][1]], anillo: i => { const a = i / N * Math.PI * 2, r = .3 + (i % 3) * .05; return [.5 + Math.cos(a) * r * H / W, .5 + Math.sin(a) * r]; },
+  grupos: i => { const g = i % 5, a = azar[i][0] * Math.PI * 2, r = Math.sqrt(azar[i][1]) * .15; return [.14 + g * .18 + Math.cos(a) * r * H / W, .5 + (g % 2 ? .16 : -.16) + Math.sin(a) * r]; } };
+let W = 1, H = 1, forma = 'nube', visible = false, raf = 0; const p = azar.map(([a, b]) => ({ x: a, y: b, vx: 0, vy: 0 }));
+function cuadro(t) { raf = 0; x.clearRect(0, 0, W, H); let quieto = true;
+  p.forEach((q, i) => { let [tx, ty] = formas[forma](i); if (!calmo.matches) { tx += Math.sin(t / 1400 + i) * .004; ty += Math.cos(t / 1700 + i * 2) * .008; const k = .012 + (i % 7) * .002; q.vx = (q.vx + (tx - q.x) * k) * .86; q.vy = (q.vy + (ty - q.y) * k) * .86; q.x += q.vx; q.y += q.vy; quieto = false; } else { q.x = tx; q.y = ty; }
+    x.fillStyle = i % 5 ? '#7fd0c4' : '#ffb066'; x.fillRect(q.x * W - 1, q.y * H - 1, 2.4, 2.4); }); if (visible && !quieto) raf = requestAnimationFrame(cuadro); }
+const seguir = () => raf ||= requestAnimationFrame(cuadro);
+new ResizeObserver(() => { const d = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); seguir(); }).observe(cv);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) seguir(); }).observe(cv); // fuera de pantalla no gasta batería
+document.querySelectorAll('[data-forma]').forEach(b => b.onclick = () => { forma = b.dataset.forma; seguir(); });
+</script>
+</section><!--fin-->
+
+<section data-receta="agua" data-nombre="Interactive water ripples" data-usar="spas, hoteles, bienestar: transmitir calma" data-evitar="sitios donde la gente viene a resolver algo">
+<h2>Agua que responde <code>agua</code></h2><p>Simulación de ondas en baja resolución, estirada por CSS. Se detiene sola cuando el agua se calma.</p>
+<style>.agua { position:relative; width:100%; height:320px; border-radius:16px; overflow:hidden; background:#2d6f73; } .agua canvas { width:100%; height:100%; display:block; } .agua h3 { position:absolute; inset:auto 24px 20px; margin:0; color:#fff; font:400 2rem/1.1 Georgia,serif; pointer-events:none; }</style>
+<div class="demo"><div class="agua"><canvas aria-hidden="true"></canvas><h3>Termas del Arroyo</h3></div></div>
+<script type="module">
+const caja = document.querySelector('.agua'), cv = caja.querySelector('canvas'), x = cv.getContext('2d'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; const w = cv.width = 240, h = cv.height = 90;
+let a = new Float32Array(w * h), b = new Float32Array(w * h), raf = 0, visible = false; const im = x.createImageData(w, h);
+const gota = (px, py, f = 260) => { for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const X = px + i | 0, Y = py + j | 0; if (X > 0 && X < w - 1 && Y > 0 && Y < h - 1 && i * i + j * j < 6) a[Y * w + X] += f / 5; } if (visible) raf ||= requestAnimationFrame(cuadro); };
+function dibujar() { for (let y = 0, k = 0; y < h; y++) for (let X = 0; X < w; X++, k++) { const n = X && X < w - 1 && y && y < h - 1, lx = n ? a[k - 1] - a[k + 1] : 0, ly = n ? a[k - w] - a[k + w] : 0, l = (lx + ly) * 1.5, f = y / h, o = k * 4; im.data[o] = 70 - f * 42 + l; im.data[o + 1] = 142 - f * 52 + l; im.data[o + 2] = 143 - f * 44 + l; im.data[o + 3] = 255; } x.putImageData(im, 0, 0); }
+function cuadro() { raf = 0; let e = 0; for (let y = 1; y < h - 1; y++) for (let X = 1; X < w - 1; X++) { const k = y * w + X, v = ((a[k - 1] + a[k + 1] + a[k - w] + a[k + w]) / 2 - b[k]) * .982; b[k] = v; e += Math.abs(v); } [a, b] = [b, a]; dibujar(); if (visible && e > 40) raf = requestAnimationFrame(cuadro); }
+dibujar();
+if (!calmo) { let ux = 0, uy = 0; caja.addEventListener('pointermove', e => { const r = caja.getBoundingClientRect(), X = (e.clientX - r.left) / r.width * w, Y = (e.clientY - r.top) / r.height * h; if (Math.hypot(X - ux, Y - uy) > 5) { gota(X, Y, 90); ux = X; uy = Y; } });
+  caja.addEventListener('pointerdown', e => { const r = caja.getBoundingClientRect(); gota((e.clientX - r.left) / r.width * w, (e.clientY - r.top) / r.height * h, 420); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) gota(w * .62, h * .4, 420); }).observe(caja); }
+</script>
+</section><!--fin-->
+
+<section data-receta="navegacion-jugable" data-nombre="Playable navigation" data-usar="campañas de entretenimiento, portfolios creativos" data-evitar="cualquier sitio donde alguien llega con apuro">
+<h2>Navegación jugable <code>navegacion-jugable</code></h2><p>Se camina con las flechas o tocando el suelo. Las puertas son links comunes, así que también se puede ir directo.</p>
+<style>
+.mundo { position:relative; width:100%; height:260px; overflow:hidden; border-radius:16px; background:linear-gradient(#cfe3dc 70%,#77896f 70%); touch-action:manipulation; } .mundo a { position:absolute; bottom:30%; left:var(--l); translate:-50% 0; width:84px; height:112px; display:grid; place-items:center; border-radius:42px 42px 0 0; background:#38545f; color:#fff; font-weight:700; font-size:.88rem; text-decoration:none; transition: background var(--t-enter), scale var(--t-enter) var(--ease-out); transform-origin:50% 100%; } .mundo a.cerca { background:#a4500f; scale:1.08; }
+.heroe { position:absolute; bottom:calc(30% - 12px); left:0; width:30px; height:44px; margin-left:-15px; border-radius:15px 15px 8px 8px; background:#1d2422; pointer-events:none; } .heroe::before { content:""; position:absolute; top:11px; left:calc(50% + var(--m,1) * 5px - 5px); width:10px; height:5px; background:radial-gradient(circle,#fff 2px,transparent 2.5px) 0 0/5px 5px; } .mundo p { position:absolute; left:16px; top:12px; margin:0; font-size:.88rem; color:#24413a; }
+</style>
+<div class="demo"><nav class="mundo" tabindex="0" aria-label="Secciones"><p>Flechas para caminar, Enter para entrar</p><a href="#trabajos" style="--l:22%">Trabajos</a><a href="#estudio" style="--l:52%">Estudio</a><a href="#contacto" style="--l:82%">Contacto</a><span class="heroe" aria-hidden="true"></span></nav></div>
+<script type="module">
+const m = document.querySelector('.mundo'), y = m.querySelector('.heroe'), puertas = [...m.querySelectorAll('a')], calmo = matchMedia('(prefers-reduced-motion: reduce)'); let x = 40, v = 0, dir = 0, meta = null, raf = 0, ant = 0;
+const cerca = () => puertas.find(p => Math.abs(p.offsetLeft - x) < 52); // offsetLeft es el centro: el corrimiento va con translate
+const pintar = t => { y.style.transform = `translateX(${x}px) translateY(${!calmo.matches && Math.abs(v) > 20 ? -Math.abs(Math.sin(t / 85)) * 5 : 0}px)`; const c = cerca(); puertas.forEach(p => p.classList.toggle('cerca', p === c)); };
+function cuadro(t) { const dt = Math.min((t - ant) / 1000, .03); ant = t; const d = meta !== null ? (Math.abs(meta - x) < 6 ? (meta = null, 0) : Math.sign(meta - x)) : dir; v += (d * 260 - v) * Math.min(1, dt * 12); x = Math.max(20, Math.min(m.clientWidth - 20, x + v * dt)); if (d) y.style.setProperty('--m', d); pintar(t); raf = d || Math.abs(v) > 2 ? requestAnimationFrame(cuadro) : 0; }
+const andar = () => { if (!raf) { ant = performance.now(); raf = requestAnimationFrame(cuadro); } };
+m.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); dir = d; meta = null; andar(); } else if (e.key === 'Enter' && e.target === m) cerca()?.click(); });
+m.addEventListener('keyup', e => e.key.startsWith('Arrow') && (dir = 0)); m.addEventListener('blur', () => dir = 0); m.addEventListener('pointerdown', e => { if (!e.target.closest('a')) { meta = e.clientX - m.getBoundingClientRect().left; andar(); } }); pintar(0);
+</script>
+</section><!--fin-->
+</main>

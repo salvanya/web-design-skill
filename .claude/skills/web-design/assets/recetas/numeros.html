@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Números</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Números</h1>
+<section data-receta="contador" data-nombre="Number counter" data-usar="una cifra que cambia por una acción, o un logro al entrar en pantalla" data-evitar="precios en un checkout; tableros que se miran todo el día">
+<h2>Contar hasta el valor <code>contador</code></h2><p>Los dígitos tabulares evitan que el ancho baile. El HTML ya trae el valor final, por si no corre el JS.</p>
+<style>.contador { font-size:2.6rem; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }</style>
+<div class="demo"><span class="contador">12.480</span><button class="btn sec sumar">Sumar ventas</button></div>
+<script type="module">
+const fmt = new Intl.NumberFormat('es-AR');
+export function contar(el, hasta, ms = 700) {
+  const desde = el._valor ?? 0; cancelAnimationFrame(el._raf); el.ariaLabel = fmt.format(hasta);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el._valor = hasta; el.textContent = fmt.format(hasta); return; }
+  const t0 = performance.now();
+  el._raf = requestAnimationFrame(function f(t) {
+    const p = Math.max(0, Math.min((t - t0) / ms, 1)); el._valor = Math.round(desde + (hasta - desde) * (1 - (1 - p) ** 4)); // si se interrumpe, sigue desde acá
+    el.textContent = fmt.format(el._valor); if (p < 1) el._raf = requestAnimationFrame(f);
+  });
+}
+const el = document.querySelector('.contador'); let meta = el._valor = 12480; el.role = 'img';
+document.querySelector('.sumar').onclick = () => contar(el, meta += 735);
+</script>
+</section><!--fin-->
+
+<section data-receta="rodillo" data-nombre="Rolling numbers" data-usar="contadores que suben de a poco, temporizadores, puntajes" data-evitar="tablas enteras">
+<h2>Dígitos que ruedan <code>rodillo</code></h2><p>Solo se mueve el dígito que cambió, y con eso se entiende la magnitud del cambio.</p>
+<style>
+.rodillo { display:inline-flex; font-size:2.6rem; line-height:1.2; font-weight:700; font-variant-numeric:tabular-nums; }
+.rodillo .d { height:1.2em; overflow:hidden; } .rodillo .d > span { display:block; transition: transform 560ms var(--ease-out); transform: translateY(calc(var(--n) * -1.2em)); }
+.rodillo b { display:block; height:1.2em; font-weight:inherit; }
+@media (prefers-reduced-motion: reduce) { .rodillo .d > span { transition:none; } }
+</style>
+<div class="demo"><span class="rodillo" role="img"></span><button class="btn sec menos-uno">−</button><button class="btn sec mas-uno">+</button></div>
+<script type="module">
+export function rodar(el, n, cifras = 3) {
+  el.ariaLabel = String(n);
+  while (el.children.length < cifras) el.insertAdjacentHTML('afterbegin', `<span class="d" aria-hidden="true"><span style="--n:0">${[...'0123456789'].map(x => `<b>${x}</b>`).join('')}</span></span>`);
+  String(n).padStart(cifras, '0').split('').forEach((x, i) => el.children[i].firstChild.style.setProperty('--n', x));
+}
+const el = document.querySelector('.rodillo'); let n = 98; rodar(el, n);
+document.querySelector('.menos-uno').ariaLabel = 'Restar'; document.querySelector('.mas-uno').ariaLabel = 'Sumar';
+document.querySelector('.menos-uno').onclick = () => rodar(el, n = Math.max(0, n - 1)); document.querySelector('.mas-uno').onclick = () => rodar(el, n = Math.min(999, n + 1));
+</script>
+</section><!--fin-->
+
+<section data-receta="numero-pop" data-nombre="Number pop-in" data-usar="insignias de notificación, cantidad del carrito" data-evitar="">
+<h2>Número que aparece <code>numero-pop</code></h2><p>Un salto chico avisa que algo cambió lejos de donde estabas mirando.</p>
+<style>
+.pop-n { display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 7px; border-radius:12px; background:var(--acento-2); color:#fff; font-family:inherit; font-weight:700; font-size:.82rem; line-height:1; font-variant-numeric:tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .pop-n.va { animation: pop-n 380ms var(--ease-spring); } }
+@keyframes pop-n { from { transform:scale(.5); opacity:.3; } }
+</style>
+<div class="demo"><button class="btn sec agregar">Agregar al carrito</button><span role="status">Carrito <span class="pop-n">2</span></span></div>
+<script type="module">const n = document.querySelector('.pop-n'); document.querySelector('.agregar').onclick = () => { n.textContent = +n.textContent + 1; n.classList.remove('va'); void n.offsetWidth; n.classList.add('va'); };</script>
+</section><!--fin-->
+</main>

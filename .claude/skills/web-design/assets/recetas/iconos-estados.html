@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iconos, estados y confirmaciones</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Iconos, estados y confirmaciones</h1>
+<section data-receta="icon-swap" data-nombre="Icon swap / crossfade con blur" data-usar="copiar, silenciar, play/pausa: dos iconos en el mismo lugar" data-evitar="">
+<h2>Cambio de icono <code>icon-swap</code></h2><p>Un corte seco parece un error. El desenfoque hace que se lea como una transformación.</p>
+<style>
+.swap { display:inline-grid; place-items:center; width:44px; height:44px; border:0; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); color:inherit; cursor:pointer; }
+.swap svg { grid-area:1/1; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition: opacity var(--t-enter), transform var(--t-enter) var(--ease-out), filter var(--t-enter); }
+.swap .b, .swap.activo .a { opacity:0; transform:scale(.6); filter:blur(3px); }
+.swap.activo .b { opacity:1; transform:none; filter:none; }
+@media (prefers-reduced-motion: reduce) { .swap svg { transform:none !important; filter:none !important; } }
+</style>
+<div class="demo"><button class="swap press" aria-label="Copiar enlace"><svg class="a" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M4 12V5a1 1 0 0 1 1-1h7"/></svg><svg class="b" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button><span role="status" class="swap-aviso" style="color:var(--suave)"></span></div>
+<script type="module">
+const b = document.querySelector('.swap'), aviso = document.querySelector('.swap-aviso'); let t;
+b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href); } catch { aviso.textContent = 'No se pudo copiar'; return; }
+  b.classList.add('activo'); aviso.textContent = 'Enlace copiado';
+  clearTimeout(t); t = setTimeout(() => { b.classList.remove('activo'); aviso.textContent = ''; }, 1600);
+});
+</script>
+</section><!--fin-->
+
+<section data-receta="icon-morph" data-nombre="Icon morphing" data-usar="menú a cerrar, más a menos: iconos hechos de líneas" data-evitar="iconos con formas muy distintas (usar icon-swap)">
+<h2>Icono que se transforma <code>icon-morph</code></h2><p>Las mismas líneas cambian de lugar, y por eso se entiende que es el mismo control.</p>
+<style>
+.morph { width:44px; height:44px; padding:10px; border:0; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); color:inherit; cursor:pointer; }
+.morph svg { display:block; width:24px; height:24px; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.morph line { transform-origin:12px 12px; transition: transform var(--t-surface) var(--ease-out), opacity var(--t-press); }
+.morph[aria-expanded=true] .l1 { transform: translateY(5px) rotate(45deg); }
+.morph[aria-expanded=true] .l2 { opacity:0; }
+.morph[aria-expanded=true] .l3 { transform: translateY(-5px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .morph line { transition:none; } }
+</style>
+<div class="demo"><button class="morph" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><line class="l1" x1="5" y1="7" x2="19" y2="7"/><line class="l2" x1="5" y1="12" x2="19" y2="12"/><line class="l3" x1="5" y1="17" x2="19" y2="17"/></svg></button></div>
+<script type="module">const b = document.querySelector('.morph'); b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')));</script>
+</section><!--fin-->
+
+<section data-receta="success-check" data-nombre="Success check + pulse (peak-end)" data-usar="cierre de un proceso: pago, alta, envío" data-evitar="cada autoguardado">
+<h2>Confirmación que se siente <code>success-check</code></h2><p>La gente recuerda el final del proceso. Acá se justifica medio segundo de animación.</p>
+<style>
+.ok { position:relative; display:inline-grid; place-items:center; width:64px; height:64px; }
+.ok svg { width:64px; height:64px; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.ok circle { fill:var(--bien); } .ok path { stroke:#fff; stroke-width:4; stroke-dasharray:1; }
+.ok::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--bien); opacity:0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ok.va svg { animation: ok-pop 420ms var(--ease-spring) both; }
+  .ok.va path { animation: ok-trazo 300ms 140ms var(--ease-out) both; }
+  .ok.va::after { animation: ok-onda 620ms 160ms var(--ease-out); }
+}
+@keyframes ok-pop { from { transform:scale(.6); opacity:0; } }
+@keyframes ok-trazo { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes ok-onda { from { opacity:.6; } to { transform:scale(1.6); opacity:0; } }
+</style>
+<div class="demo"><span class="ok va"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path pathLength="1" d="M20 33l8 8 16-17"/></svg></span><div><strong>Pago recibido</strong><br><span style="color:var(--suave)">Te mandamos el comprobante por correo.</span></div><button class="btn sec repetir-ok">Repetir</button></div>
+<script type="module">const o = document.querySelector('.ok'); document.querySelector('.repetir-ok').onclick = () => { o.classList.remove('va'); void o.offsetWidth; o.classList.add('va'); };</script>
+</section><!--fin-->
+
+<section data-receta="like" data-nombre="Like button" data-usar="favoritos, me gusta" data-evitar="">
+<h2>Me gusta <code>like</code></h2><p>Se comprime antes de saltar: esa anticipación es lo que le da peso.</p>
+<style>
+.like { position:relative; width:48px; height:48px; border:0; background:none; cursor:pointer; color:var(--suave); }
+.like svg { width:26px; height:26px; fill:transparent; stroke:currentColor; stroke-width:1.8; transition: fill var(--t-press), stroke var(--t-press); }
+.like[aria-pressed=true] svg { fill:#d13b3b; stroke:#d13b3b; }
+.like i { position:absolute; left:calc(50% - 2.5px); top:calc(50% - 2.5px); width:5px; height:5px; border-radius:50%; background:#d13b3b; opacity:0; rotate:calc(var(--i) * 60deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .like.salta svg { animation: like-pop 460ms var(--ease-out); }
+  .like.salta i { animation: like-chispa 520ms 90ms var(--ease-out); }
+}
+@keyframes like-pop { 20% { transform:scale(.72); } 55% { transform:scale(1.18); } }
+@keyframes like-chispa { from { opacity:1; transform:translateY(-10px); } to { opacity:0; transform:translateY(-26px) scale(.3); } }
+</style>
+<div class="demo"><button class="like" aria-pressed="false" aria-label="Me gusta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></button></div>
+<script type="module">const b = document.querySelector('.like'); b.addEventListener('click', () => { const si = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(si)); b.classList.remove('salta'); if (si) { void b.offsetWidth; b.classList.add('salta'); } });</script>
+</section><!--fin-->
+
+<section data-receta="checkbox" data-nombre="Checkbox check" data-usar="casillas y listas de tareas" data-evitar="">
+<h2>Casilla <code>checkbox</code></h2><p>Primero se llena, después se dibuja la tilde. Sigue siendo un input nativo.</p>
+<style>
+.casilla { display:inline-flex; gap:10px; align-items:center; cursor:pointer; padding:6px 0; }
+.casilla input { appearance:none; display:grid; place-items:center; width:22px; height:22px; margin:0; border:1.5px solid #7c8784; border-radius:6px; background:var(--hoja); transition: background var(--t-exit), border-color var(--t-exit); }
+.casilla input::before { content:""; width:11px; height:6px; margin-top:-3px; border:solid #fff; border-width:0 0 2px 2px; rotate:-45deg; clip-path:inset(-2px 100% -2px -2px); transition: clip-path var(--t-exit); }
+.casilla input:checked { background:var(--acento); border-color:var(--acento); }
+.casilla input:checked::before { clip-path:inset(-2px); transition: clip-path var(--t-enter) 70ms var(--ease-out); }
+@media (forced-colors: active) { .casilla input { appearance:auto; } }
+</style>
+<div class="demo"><label class="casilla"><input type="checkbox"> Recibir novedades</label><label class="casilla"><input type="checkbox" checked> Aceptar condiciones</label></div>
+</section><!--fin-->
+
+<section data-receta="text-swap" data-nombre="Text state swap" data-usar="etiquetas que cambian de estado en el lugar" data-evitar="texto que cambia varias veces por segundo">
+<h2>Texto que cambia de estado <code>text-swap</code></h2><p>Sale hacia arriba y entra desde abajo, 4px, con algo de blur.</p>
+<style>.texto-estado { display:inline-block; font-weight:600; }</style>
+<div class="demo"><span role="status"><span class="texto-estado">Sin guardar</span></span><button class="btn sec cambiar-texto">Avanzar</button></div>
+<script type="module">
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+export async function cambiarTexto(el, texto) {
+  const y = calmo.matches ? 0 : 4, f = calmo.matches ? 'none' : 'blur(3px)', turno = el._turno = {};
+  await el.animate({ opacity: 0, filter: f, transform: `translateY(${-y}px)` }, { duration: 110, easing: 'ease-in', fill: 'forwards' }).finished;
+  if (el._turno !== turno) return; // llegó otro cambio mientras salía
+  el.textContent = texto; el.getAnimations().forEach(a => a.cancel());
+  el.animate([{ opacity: 0, filter: f, transform: `translateY(${y}px)` }, { opacity: 1, filter: 'none', transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.22,1,.36,1)' });
+}
+const pasos = ['Sin guardar', 'Guardando', 'Guardado']; let i = 0;
+document.querySelector('.cambiar-texto').onclick = () => cambiarTexto(document.querySelector('.texto-estado'), pasos[++i % 3]);
+</script>
+</section><!--fin-->
+
+<section data-receta="error-shake" data-nombre="Error state shake" data-usar="un campo rechazado al enviar" data-evitar="validar mientras escribe">
+<h2>Error que se nota y se explica <code>error-shake</code></h2><p>La sacudida llama la atención y el texto dice qué hacer. El rojo solo no alcanza.</p>
+<style>
+.campo { display:grid; gap:6px; } .campo label { font-weight:600; font-size:.92rem; }
+.campo input { font:inherit; padding:11px 13px; border:1.5px solid #7c8784; border-radius:8px; background:var(--hoja); color:inherit; width:min(280px,100%); }
+.campo input[aria-invalid=true] { border-color:var(--mal); }
+.campo p { margin:0; min-height:1.5em; color:var(--mal); font-size:.9rem; }
+@media (prefers-reduced-motion: no-preference) { .campo input.sacude { animation: sacude 320ms ease-out; } }
+@keyframes sacude { 20% { transform:translateX(-7px); } 45% { transform:translateX(6px); } 70% { transform:translateX(-3px); } }
+</style>
+<form class="demo form-error" novalidate><div class="campo"><label for="mail">Correo</label><input id="mail" type="email" aria-describedby="mail-e" value="ana@"><p id="mail-e"></p></div><button class="btn">Continuar</button></form>
+<script type="module">
+const f = document.querySelector('.form-error'), i = f.querySelector('input'), e = f.querySelector('p');
+f.addEventListener('submit', ev => {
+  ev.preventDefault(); const mal = !i.value || !i.checkValidity();
+  i.setAttribute('aria-invalid', String(mal)); e.textContent = mal ? 'Falta el dominio. Por ejemplo: ana@correo.com' : '';
+  if (mal) { i.classList.remove('sacude'); void i.offsetWidth; i.classList.add('sacude'); i.focus(); }
+});
+i.addEventListener('input', () => { if (i.checkValidity()) { i.removeAttribute('aria-invalid'); e.textContent = ''; } });
+</script>
+</section><!--fin-->
+
+<section data-receta="confetti" data-nombre="Confetti burst" data-usar="un hito real y poco frecuente" data-evitar="acciones repetidas; temas serios (salud, deudas, bajas)">
+<h2>Confeti <code>confetti</code></h2><p>Sin librerías: un canvas que se crea, cae y se borra solo.</p>
+<div class="demo"><button class="btn press tirar">Completar curso</button></div>
+<script type="module">
+export function confeti(origen, colores = ['#0f6b62', '#e08a3c', '#e9c46a', '#7fb8ad']) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'), x = c.getContext('2d'), d = Math.min(devicePixelRatio, 2), r = origen.getBoundingClientRect();
+  Object.assign(c.style, { position: 'fixed', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 9999 });
+  c.width = innerWidth * d; c.height = innerHeight * d; x.scale(d, d); document.body.append(c);
+  const p = Array.from({ length: 70 }, (_, i) => { const a = -Math.PI / 2 + (Math.random() - .5) * 1.7, v = 380 + Math.random() * 420;
+    return { x: r.left + r.width / 2, y: r.top, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: Math.random() * 6, w: 5 + Math.random() * 5, c: colores[i % colores.length] }; });
+  const t0 = performance.now(); let ant = t0;
+  requestAnimationFrame(function cuadro(t) {
+    const dt = Math.min((t - ant) / 1000, .032), vida = (t - t0) / 1800; ant = t;
+    if (vida >= 1) return c.remove();
+    x.clearRect(0, 0, innerWidth, innerHeight); x.globalAlpha = Math.min(1, (1 - vida) * 3);
+    for (const q of p) { q.vy += 1250 * dt; q.vx *= 1 - 1.2 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.g += 7 * dt;
+      x.save(); x.translate(q.x, q.y); x.rotate(q.g); x.scale(1, Math.cos(q.g * 1.7)); x.fillStyle = q.c; x.fillRect(-q.w / 2, -3, q.w, 6); x.restore(); }
+    requestAnimationFrame(cuadro);
+  });
+}
+const b = document.querySelector('.tirar'); b.onclick = () => confeti(b);
+</script>
+</section><!--fin-->
+</main>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tarjetas e imágenes</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Tarjetas e imágenes</h1>
+<section data-receta="elemento-compartido" data-nombre="Shared element / expanding card" data-usar="abrir una tarjeta a su detalle, dentro de la página o entre páginas" data-evitar="">
+<h2>La tarjeta crece desde su lugar <code>elemento-compartido</code></h2><p>La foto y el título viajan a la vista nueva. Usa View Transitions; si no existe, el cambio es directo.</p>
+<style>
+.grilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; width:100%; }
+.grilla button { padding:0; border:0; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; } .foto { display:block; aspect-ratio:4/3; border-radius:12px; background:var(--f); margin-bottom:8px; }
+.detalle { display:grid; grid-template-columns:minmax(0,1.3fr) 1fr; gap:22px; width:100%; align-items:center; } .detalle h3 { font-size:1.6rem; margin:0 0 6px; line-height:1.15; } @media (max-width:560px) { .detalle { grid-template-columns:1fr; } }
+::view-transition-group(*) { animation-duration:380ms; animation-timing-function:cubic-bezier(.32,.72,0,1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation-duration:1ms; } }
+</style>
+<div class="demo vista"></div>
+<script type="module">
+const datos = [['Silla Tero', 'linear-gradient(145deg,#d9b48a,#8a5a34)'], ['Mesa Ombú', 'linear-gradient(145deg,#8fb0a5,#2f5a50)'], ['Lámpara Junco', 'linear-gradient(145deg,#e6cf8c,#a87d22)']];
+const vista = document.querySelector('.vista');
+const lista = () => vista.innerHTML = `<div class="grilla">${datos.map(([n, f], i) => `<button data-i="${i}"><span class="foto" style="--f:${f}"></span><strong>${n}</strong></button>`).join('')}</div>`;
+const detalle = i => vista.innerHTML = `<div class="detalle"><span class="foto" style="--f:${datos[i][1]}"></span><div><h3>${datos[i][0]}</h3><p style="color:var(--suave);margin:0 0 16px">Madera maciza, hecha a pedido en 20 días.</p><button class="btn sec volver" data-i="${i}">Volver</button></div></div>`;
+async function transicion(i, cambiar) {
+  if (!document.startViewTransition) return cambiar();
+  const nombrar = si => { const b = vista.querySelector(`[data-i="${i}"]`), base = b.closest('.detalle') || b; base.querySelector('.foto').style.viewTransitionName = si ? 'foto' : ''; base.querySelector('h3,strong').style.viewTransitionName = si ? 'titulo' : ''; };
+  nombrar(true); await document.startViewTransition(() => { cambiar(); nombrar(true); }).finished; nombrar(false); // solo el elegido lleva nombre: repetirlo rompe la transición
+}
+vista.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, abre = !b.classList.contains('volver');
+  await transicion(i, () => abre ? detalle(i) : lista()); (abre ? vista.querySelector('.volver') : vista.querySelector(`[data-i="${i}"]`))?.focus({ preventScroll: true }); });
+lista();
+</script>
+</section><!--fin-->
+
+<section data-receta="tilt" data-nombre="3D tilt" data-usar="una tapa, tarjeta o producto protagonista" data-evitar="grillas de tarjetas con texto">
+<h2>Inclinación 3D <code>tilt</code></h2><p>Hasta 8 grados, con un reflejo que sigue al mouse.</p>
+<style>
+.tilt { position:relative; width:260px; aspect-ratio:1.586; border-radius:16px; padding:18px; color:#fff; background:linear-gradient(140deg,#14514a,#0b2f2b); box-shadow:var(--elev-3); overflow:hidden; transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform 420ms var(--ease-out); }
+.tilt.sigue { transition: transform 80ms linear; } .tilt::after { content:""; position:absolute; inset:0; background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%), rgb(255 255 255 / .28), transparent 65%); opacity:0; transition: opacity var(--t-enter); } .tilt.sigue::after { opacity:1; }
+</style>
+<div class="demo"><div class="tilt"><strong>Socio</strong></div></div>
+<script type="module">
+const puede = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+for (const t of document.querySelectorAll('.tilt')) {
+  let r; t.addEventListener('pointerenter', () => r = t.getBoundingClientRect()); // medir una vez: el rect cambia al inclinarse
+  t.addEventListener('pointermove', e => { if (!puede.matches || !r) return; const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    t.classList.add('sigue'); for (const [k, v] of [['--ry', (x - .5) * 16 + 'deg'], ['--rx', (.5 - y) * 16 + 'deg'], ['--mx', x * 100 + '%'], ['--my', y * 100 + '%']]) t.style.setProperty(k, v); });
+  t.addEventListener('pointerleave', () => { t.classList.remove('sigue'); t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="spotlight" data-nombre="Mouse spotlight" data-usar="grillas de funciones en fondo oscuro" data-evitar="fondos claros, donde casi no se percibe">
+<h2>Luz que sigue al mouse <code>spotlight</code></h2><p>La luz toca también los bordes de las tarjetas vecinas, como si fuera una sola lámpara.</p>
+<style>
+.luces { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; width:100%; padding:16px; border-radius:18px; background:#0e1514; color:#e4ebe9; }
+.luces > div { position:relative; padding:22px; border-radius:12px; background:rgb(255 255 255 / .08); } .luces > div > * { position:relative; }
+.luces > div::before { content:""; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px), rgb(120 225 210 / .5), transparent); opacity:var(--ver,0); transition: opacity var(--t-surface); }
+.luces > div::after { content:""; position:absolute; inset:1px; border-radius:11px; background:radial-gradient(240px circle at calc(var(--mx,-300px) - 1px) calc(var(--my,-300px) - 1px), #1c2927, #141d1b); }
+.luces > div > * { z-index:1; }
+</style>
+<div class="demo"><div class="luces"><div><strong>Stock al día</strong><br><span>Se actualiza con cada venta.</span></div><div><strong>Varios depósitos</strong><br><span>Mové mercadería entre sedes.</span></div><div><strong>Alertas</strong><br><span>Avisa antes del quiebre.</span></div></div></div>
+<script type="module">
+for (const g of document.querySelectorAll('.luces')) {
+  g.addEventListener('pointermove', e => { g.style.setProperty('--ver', 1); for (const c of g.children) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); } });
+  g.addEventListener('pointerleave', () => g.style.setProperty('--ver', 0));
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="mazo" data-nombre="Card stack hover" data-usar="insinuar que hay más elementos: carpetas, colecciones" data-evitar="">
+<h2>Mazo que se abre <code>mazo</code></h2><p>Al pasar, las cartas se despliegan y muestran que atrás hay contenido.</p>
+<style>
+.mazo { position:relative; display:block; width:150px; height:190px; margin:14px 70px; } .mazo i { position:absolute; inset:0; border-radius:12px; background:var(--f); border:4px solid #fffefb; box-shadow:var(--elev-2); transform-origin:50% 100%; transform:rotate(calc(var(--n) * 3deg)); transition: transform 420ms var(--ease-spring); }
+.mazo:is(:hover,:focus-visible) i { transform:translateX(calc(var(--n) * 38px)) rotate(calc(var(--n) * 9deg)); }
+@media (prefers-reduced-motion: reduce) { .mazo i { transition:none; } }
+</style>
+<div class="demo"><a class="mazo" href="#mazo" aria-label="Ver la colección, 3 fotos"><i style="--n:-1;--f:#8fb0a5"></i><i style="--n:1;--f:#e0b98c"></i><i style="--n:0;--f:#2f5a50"></i></a></div>
+</section><!--fin-->
+
+<section data-receta="avatares" data-nombre="Avatar group hover" data-usar="equipos, participantes" data-evitar="">
+<h2>Grupo de avatares <code>avatares</code></h2><p>El elegido sube y los vecinos acompañan un poco menos. Solo CSS.</p>
+<style>
+.gente { display:flex; padding-top:10px; } .gente a { display:grid; place-items:center; width:44px; height:44px; margin-left:-10px; border-radius:50%; border:3px solid var(--papel); background:var(--c); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; transition: transform 380ms var(--ease-spring); }
+.gente a:first-child { margin-left:0; } .gente a:is(:hover,:focus-visible) { transform:translateY(-8px); } .gente a:is(:hover,:focus-visible) + a, .gente a:has(+ a:is(:hover,:focus-visible)) { transform:translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .gente a { transition:none; } }
+</style>
+<div class="demo"><div class="gente"><a href="#avatares" style="--c:#0f6b62" aria-label="Marta Ruiz">MR</a><a href="#avatares" style="--c:#9a4a10" aria-label="Iván Paz">IP</a><a href="#avatares" style="--c:#38545f" aria-label="Lucía Soto">LS</a><a href="#avatares" style="--c:#6a5a1c" aria-label="Dario Gil">DG</a></div></div>
+</section><!--fin-->
+
+<section data-receta="foto-zoom" data-nombre="Bending photo zoom" data-usar="galerías y fotos de producto" data-evitar="">
+<h2>Foto que se abre curvándose <code>foto-zoom</code></h2><p>Viaja desde la miniatura al centro y se dobla un poco a mitad de camino.</p>
+<style>
+.mini { padding:0; border:0; background:none; cursor:zoom-in; border-radius:10px; } .mini .img, .visor .img { display:block; background:radial-gradient(circle at 30% 30%,#f3d9a8,transparent 45%),linear-gradient(160deg,#c98a4b,#40594f 70%); border-radius:10px; } .mini .img { width:150px; aspect-ratio:3/2; }
+.visor { padding:0; border:0; background:none; max-width:none; max-height:none; overflow:visible; } .visor .img { width:min(720px,88vw); aspect-ratio:3/2; cursor:zoom-out; } .visor::backdrop { background:rgb(14 21 20 / .75); }
+</style>
+<div class="demo"><button class="mini" aria-label="Ampliar foto del taller"><span class="img"></span></button></div><dialog class="visor" aria-label="Foto del taller"><span class="img"></span></dialog>
+<script type="module">
+const mini = document.querySelector('.mini'), v = document.querySelector('.visor'), grande = v.querySelector('.img'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
+const desde = () => { const a = mini.getBoundingClientRect(), b = v.getBoundingClientRect(); return `perspective(1200px) translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})`; };
+function mover(abre) {
+  if (calmo.matches) return grande.animate({ opacity: abre ? [0, 1] : [1, 0] }, 150).finished;
+  const m = desde(), fin = 'perspective(1200px) translate(0px, 0px) scale(1)', medio = m.replace(/translate\(([-\d.e]+)px, ([-\d.e]+)px\) scale\(([-\d.e]+)\)/, (_, x, y, s) => `translate(${x * .35}px, ${y * .35}px) scale(${(+s + 2) / 3}) rotateX(${abre ? 14 : -10}deg) skewX(${x > 0 ? -4 : 4}deg)`);
+  return grande.animate({ transform: abre ? [m, medio, fin] : [fin, medio, m] }, { duration: abre ? 460 : 280, easing: 'cubic-bezier(.32,.72,0,1)' }).finished;
+}
+mini.onclick = () => { v.showModal(); mover(true); };
+const cerrar = async () => { await mover(false); v.close(); }; v.addEventListener('click', cerrar); v.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
+</script>
+</section><!--fin-->
+</main>

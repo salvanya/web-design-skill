@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efectos 3D e imágenes</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Efectos 3D e imágenes</h1>
+<section data-receta="escena-3d" data-nombre="Interactive 3D scene" data-usar="productos cuya forma decide la compra" data-evitar="productos planos o intangibles; si dos fotos alcanzan">
+<h2>Producto que se gira <code>escena-3d</code></h2><p>Esta versión usa CSS 3D y sirve para cajas y libros. Para un modelo GLB real, ver references/efectos.md.</p>
+<style>
+.giro3d { display:grid; place-items:center; width:100%; height:320px; perspective:1000px; touch-action:pan-y; cursor:grab; border-radius:16px; background:radial-gradient(circle at 50% 40%,#fffefb,#dcdcd2); } .cubo { position:relative; width:170px; height:210px; transform-style:preserve-3d; transform:rotateX(var(--x,-14deg)) rotateY(var(--y,-32deg)); }
+.cubo > * { position:absolute; left:50%; top:50%; display:grid; place-items:center; color:#fff; font:700 1.3rem/1.2 Georgia,serif; text-align:center; backface-visibility:hidden; } .cubo .f { width:170px; height:210px; margin:-105px -85px; background:#14514a; } .cubo .l { width:60px; height:210px; margin:-105px -30px; background:#0c3a35; } .cubo .t { width:170px; height:60px; margin:-30px -85px; background:#2b7a70; }
+</style>
+<div class="demo"><div class="giro3d" tabindex="0" role="img" aria-label="Caja de yerba, se puede girar con el mouse o con las flechas"><div class="cubo"><div class="f" style="transform:translateZ(30px)">Yerba<br>del Monte</div><div class="f" style="transform:rotateY(180deg) translateZ(30px)">500 g</div><div class="l" style="transform:rotateY(90deg) translateZ(85px)"></div><div class="l" style="transform:rotateY(-90deg) translateZ(85px)"></div><div class="t" style="transform:rotateX(90deg) translateZ(105px)"></div><div class="t" style="transform:rotateX(-90deg) translateZ(105px)"></div></div></div></div>
+<script type="module">
+for (const e of document.querySelectorAll('.giro3d')) { const c = e.firstElementChild; let x = -14, y = -32, v = 0, raf; const pintar = () => { x = Math.max(-50, Math.min(50, x)); c.style.setProperty('--x', x + 'deg'); c.style.setProperty('--y', y + 'deg'); };
+  e.addEventListener('pointerdown', ev => { cancelAnimationFrame(raf); e.setPointerCapture(ev.pointerId); let px = ev.clientX, py = ev.clientY; v = 0;
+    const m = q => { v = (q.clientX - px) * .5; y += v; x -= (q.clientY - py) * .35; px = q.clientX; py = q.clientY; pintar(); };
+    const f = () => { e.removeEventListener('pointermove', m); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(function i() { v *= .95; y += v; pintar(); if (Math.abs(v) > .05) raf = requestAnimationFrame(i); }); };
+    e.addEventListener('pointermove', m); e.addEventListener('pointerup', f, { once: true }); e.addEventListener('pointercancel', f, { once: true }); });
+  e.addEventListener('keydown', ev => { const d = { ArrowLeft: [0, -15], ArrowRight: [0, 15], ArrowUp: [-10, 0], ArrowDown: [10, 0] }[ev.key]; if (d) { ev.preventDefault(); x += d[0]; y += d[1]; pintar(); } }); }
+</script>
+</section><!--fin-->
+
+<section data-receta="acordeon-imagenes" data-nombre="Image accordion" data-usar="comparar 3 a 6 estilos o ambientes" data-evitar="colecciones grandes">
+<h2>Acordeón de imágenes <code>acordeon-imagenes</code></h2><p>Con hover, foco o toque se abre una. En celular se apila en vertical.</p>
+<style>
+.acor { display:flex; gap:8px; width:100%; height:320px; } .acor button { position:relative; flex:1 1 0; min-width:0; padding:0; border:0; border-radius:14px; overflow:hidden; background:var(--f); color:#fff; text-align:left; font:inherit; cursor:pointer; transition: flex-grow 520ms var(--ease-ios); } .acor button.abierta { flex-grow:5; }
+.acor span { position:absolute; left:16px; right:16px; bottom:14px; white-space:nowrap; overflow:hidden; opacity:0; transition: opacity var(--t-exit); } .acor .abierta span { opacity:1; transition: opacity var(--t-surface) 160ms; } .acor strong { font-size:1.2rem; }
+@media (max-width:600px) { .acor { flex-direction:column; height:460px; } } @media (prefers-reduced-motion: reduce) { .acor button { transition:none; } }
+</style>
+<div class="demo"><div class="acor"><button class="abierta" aria-expanded="true" style="--f:linear-gradient(#a97a4c,#4c3018)"><span><strong>Rústico</strong><br>Algarrobo y hierro</span></button><button aria-expanded="false" style="--f:linear-gradient(#7d9b90,#1f4a41)"><span><strong>Nórdico</strong><br>Guatambú claro</span></button><button aria-expanded="false" style="--f:linear-gradient(#8f9ca3,#2a3d46)"><span><strong>Industrial</strong><br>Acero y vidrio</span></button><button aria-expanded="false" style="--f:linear-gradient(#cdb06b,#6a4c10)"><span><strong>Clásico</strong><br>Roble y cuero</span></button></div></div>
+<script type="module">
+for (const a of document.querySelectorAll('.acor')) { const abrir = b => { for (const x of a.children) { x.classList.toggle('abierta', x === b); x.ariaExpanded = String(x === b); } };
+  for (const b of a.children) { b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && abrir(b)); b.addEventListener('focus', () => abrir(b)); b.addEventListener('click', () => abrir(b)); } }
+</script>
+</section><!--fin-->
+
+<section data-receta="galeria-curva" data-nombre="Curved 3D gallery" data-usar="estudios de diseño o desarrollo: mostrar oficio" data-evitar="tiendas y sitios donde se busca algo puntual">
+<h2>Galería curva <code>galeria-curva</code></h2><p>Es una lista con scroll nativo. La curva se calcula según la posición de cada pieza, y funciona con rueda, dedo y teclado.</p>
+<style>
+.curva { display:flex; gap:18px; width:100%; margin:0; list-style:none; overflow-x:auto; scrollbar-width:none; padding:40px calc(50% - 100px); perspective:900px; } .curva li { flex:0 0 200px; transform-style:preserve-3d; } .curva a { display:flex; align-items:flex-end; height:260px; padding:16px; border-radius:14px; background:var(--f); color:#fff; font-weight:700; text-decoration:none; transform:translateZ(calc(var(--d,0) * var(--d,0) * 90px - 60px)) rotateY(calc(var(--d,0) * -26deg)); }
+@media (prefers-reduced-motion: reduce) { .curva a { transform:none; } }
+</style>
+<div class="demo" style="overflow:hidden"><ul class="curva"><li><a href="#galeria-curva" style="--f:#2f5a50">Marca</a></li><li><a href="#galeria-curva" style="--f:#9a5a24">Editorial</a></li><li><a href="#galeria-curva" style="--f:#38545f">Producto</a></li><li><a href="#galeria-curva" style="--f:#7a6420">Espacios</a></li><li><a href="#galeria-curva" style="--f:#7b3b34">Motion</a></li><li><a href="#galeria-curva" style="--f:#41512e">Web</a></li></ul></div>
+<script type="module">
+for (const c of document.querySelectorAll('.curva')) { let raf = 0; const f = () => { raf = 0; const m = c.scrollLeft + c.clientWidth / 2; for (const li of c.children) li.style.setProperty('--d', Math.max(-1.6, Math.min(1.6, (li.offsetLeft - c.offsetLeft + li.offsetWidth / 2 - m) / 320)).toFixed(3)); };
+  c.addEventListener('scroll', () => raf ||= requestAnimationFrame(f), { passive: true }); new ResizeObserver(f).observe(c); c.scrollLeft = 436; f(); }
+</script>
+</section><!--fin-->
+</main>

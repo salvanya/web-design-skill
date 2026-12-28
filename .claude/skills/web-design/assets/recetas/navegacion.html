@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Navegación y orientación</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Navegación y orientación</h1>
+<section data-receta="tabs" data-nombre="Tab indicator + crossfade" data-usar="pestañas y controles segmentados" data-evitar="">
+<h2>Pestañas con indicador <code>tabs</code></h2><p>El resaltado viaja a la pestaña nueva y el contenido cruza su opacidad en el mismo lugar.</p>
+<style>
+.tabs { position:relative; display:inline-flex; padding:4px; border-radius:12px; background:rgb(29 36 34 / .07); }
+.tabs [role=tab] { position:relative; z-index:1; padding:9px 16px; border:0; border-radius:8px; background:none; color:var(--suave); font-family:inherit; font-weight:600; font-size:.92rem; line-height:1.2; cursor:pointer; transition: color var(--t-enter); }
+.tabs [aria-selected=true] { color:var(--tinta); }
+.tabs .indicador { position:absolute; inset:4px auto 4px 0; width:var(--w); transform:translateX(var(--x)); border-radius:8px; background:var(--hoja); box-shadow:var(--elev-1); }
+.tabs.lista .indicador { transition: transform 260ms var(--ease-out), width 260ms var(--ease-out); }
+.paneles { display:grid; width:100%; } .paneles > div { grid-area:1/1; transition: opacity var(--t-enter), visibility var(--t-enter); }
+.paneles > div:not(.activo) { opacity:0; visibility:hidden; }
+@media (prefers-reduced-motion: reduce) { .tabs.lista .indicador { transition:none; } }
+</style>
+<div class="demo"><div class="tabs" role="tablist" aria-label="Período"><span class="indicador"></span><button role="tab" id="t1" aria-controls="p1" aria-selected="true">Día</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Semana</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Todo el mes</button></div>
+<div class="paneles"><div role="tabpanel" id="p1" aria-labelledby="t1" class="activo">Hoy entraron 14 pedidos.</div><div role="tabpanel" id="p2" aria-labelledby="t2">En la semana van 96 pedidos.</div><div role="tabpanel" id="p3" aria-labelledby="t3">El mes acumula 402 pedidos.</div></div></div>
+<script type="module">
+for (const lista of document.querySelectorAll('.tabs')) {
+  const tabs = [...lista.querySelectorAll('[role=tab]')];
+  const ubicar = () => { const a = tabs.find(t => t.ariaSelected === 'true'); lista.style.setProperty('--x', a.offsetLeft + 'px'); lista.style.setProperty('--w', a.offsetWidth + 'px'); };
+  const elegir = t => { for (const x of tabs) { const si = x === t; x.ariaSelected = String(si); x.tabIndex = si ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).classList.toggle('activo', si); } ubicar(); };
+  lista.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) elegir(t); });
+  lista.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const t = tabs[(tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length]; elegir(t); t.focus(); });
+  ubicar(); new ResizeObserver(ubicar).observe(lista); requestAnimationFrame(() => lista.classList.add('lista')); // sin animar la primera posición
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="direccion" data-nombre="Slide direction + blurred page slide" data-usar="pasos, asistentes, lista a detalle" data-evitar="secciones sin orden entre sí">
+<h2>Dirección con sentido <code>direccion</code></h2><p>Adelante entra desde la derecha y atrás desde la izquierda. El movimiento dice dónde estás.</p>
+<style>
+.pasos { position:relative; overflow:clip; width:min(420px,100%); height:120px; } .pasos > div { position:absolute; inset:0; padding:20px; }
+</style>
+<div class="demo"><div class="pasos caja" style="padding:0" aria-live="polite"><div><strong>Paso 1 de 3</strong><br>Elegí el plan</div></div><button class="btn sec atras">Atrás</button><button class="btn adelante">Seguir</button></div>
+<script type="module">
+const c = document.querySelector('.pasos'), txt = ['Elegí el plan', 'Cargá tus datos', 'Confirmá el pago']; let i = 0;
+const curva = 'cubic-bezier(.22,1,.36,1)';
+function ir(dir) {
+  const j = i + dir; if (j < 0 || j >= txt.length) return; i = j;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, dx = calmo ? 0 : 36, bl = calmo ? 'none' : 'blur(4px)';
+  for (const v of c.children) { v.inert = true; v.animate({ opacity: 0, transform: `translateX(${-dir * dx}px)`, filter: bl }, { duration: 160, easing: 'ease-out', fill: 'forwards' }).finished.then(() => v.remove()); }
+  const n = document.createElement('div'); n.innerHTML = `<strong>Paso ${i + 1} de 3</strong><br>${txt[i]}`; c.append(n);
+  n.animate([{ opacity: 0, transform: `translateX(${dir * dx}px)`, filter: bl }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 280, easing: curva });
+}
+document.querySelector('.atras').onclick = () => ir(-1); document.querySelector('.adelante').onclick = () => ir(1);
+</script>
+</section><!--fin-->
+
+<section data-receta="tooltip" data-nombre="Traveling tooltip" data-usar="barras de herramientas con iconos" data-evitar="información imprescindible (en táctil no se ve)">
+<h2>Un solo tooltip que viaja <code>tooltip</code></h2><p>Espera un instante la primera vez. Después se desliza de un botón a otro en lugar de parpadear.</p>
+<style>
+.barra { position:relative; display:inline-flex; gap:4px; padding:5px; border-radius:12px; background:var(--hoja); box-shadow:var(--elev-1); margin-top:36px; }
+.barra button { width:40px; height:40px; border:0; border-radius:7px; background:none; font:600 1rem/1 Georgia,serif; color:inherit; cursor:pointer; } .barra button:hover { background:rgb(29 36 34 / .06); }
+.tip { position:absolute; left:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:7px; background:var(--tinta); color:#fff; font-size:.82rem; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-press); }
+.tip.ver { opacity:1; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-exit); }
+.tip.ver.viaja { transition: transform var(--t-enter) var(--ease-out), opacity var(--t-press); }
+@media (prefers-reduced-motion: reduce) { .tip.ver.viaja { transition:none; } }
+</style>
+<div class="demo"><div class="barra" role="toolbar" aria-label="Formato"><button aria-label="Negrita"><b>N</b></button><button aria-label="Cursiva"><i>K</i></button><button aria-label="Subrayado"><u>S</u></button><span class="tip" aria-hidden="true"></span></div></div>
+<script type="module">
+for (const barra of document.querySelectorAll('.barra')) {
+  const tip = barra.querySelector('.tip'); let t;
+  const ver = b => { const abierto = tip.classList.contains('ver'); clearTimeout(t);
+    t = setTimeout(() => { tip.textContent = b.ariaLabel; tip.classList.toggle('viaja', abierto); tip.style.setProperty('--x', b.offsetLeft + b.offsetWidth / 2 + 'px'); tip.classList.add('ver'); }, abierto ? 0 : 250); };
+  const ocultar = () => { clearTimeout(t); t = setTimeout(() => tip.classList.remove('ver', 'viaja'), 60); };
+  for (const b of barra.querySelectorAll('button')) { b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && ver(b)); b.addEventListener('focus', () => b.matches(':focus-visible') && ver(b)); b.addEventListener('blur', ocultar); }
+  barra.addEventListener('pointerleave', ocultar); barra.addEventListener('keydown', e => e.key === 'Escape' && ocultar());
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="dock" data-nombre="Magnification (dock)" data-usar="menú corto de iconos en portfolios o apps con personalidad" data-evitar="navegación principal de un sitio informativo">
+<h2>Dock con magnificación <code>dock</code></h2><p>El ícono cercano crece según la distancia al cursor. Usa transform, así que no empuja el layout.</p>
+<style>
+.dock { display:inline-flex; gap:10px; padding:10px; border-radius:18px; background:var(--hoja); box-shadow:var(--elev-2); margin-top:24px; }
+.dock a { display:grid; place-items:center; width:46px; height:46px; border-radius:10px; background:var(--c); color:#fff; font-weight:700; text-decoration:none; transform-origin:50% 100%; transform:scale(var(--s,1)); transition: transform 90ms ease-out; }
+.dock:not(:hover) a { transition: transform 300ms var(--ease-out); }
+</style>
+<div class="demo"><nav class="dock" aria-label="Accesos"><a href="#dock" style="--c:#0f6b62" aria-label="Inicio">I</a><a href="#dock" style="--c:#a4500f" aria-label="Trabajos">T</a><a href="#dock" style="--c:#38545f" aria-label="Notas">N</a><a href="#dock" style="--c:#6a5a1c" aria-label="Contacto">C</a></nav></div>
+<script type="module">
+const puede = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+for (const dock of document.querySelectorAll('.dock')) {
+  const items = [...dock.children];
+  dock.addEventListener('pointermove', e => { if (!puede.matches) return; const x0 = dock.getBoundingClientRect().left;
+    for (const a of items) { const d = Math.abs(e.clientX - x0 - a.offsetLeft + dock.offsetLeft - a.offsetWidth / 2); a.style.setProperty('--s', 1 + .38 * Math.max(0, Math.cos(Math.min(d / 110, 1) * Math.PI / 2))); } });
+  dock.addEventListener('pointerleave', () => items.forEach(a => a.style.removeProperty('--s')));
+}
+</script>
+</section><!--fin-->
+</main>

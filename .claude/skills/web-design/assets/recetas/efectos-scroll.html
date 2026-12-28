@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efectos con scroll</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Efectos con scroll</h1>
+<section data-receta="parallax" data-nombre="Parallax" data-usar="viajes, hoteles, arquitectura: ayudar a imaginar un lugar" data-evitar="sitios de trabajo o con mucho texto">
+<h2>Parallax <code>parallax</code></h2><p>Capas a distinta velocidad. El progreso del scroll se escribe en <code>--p</code> y el CSS decide qué hacer con él.</p>
+<style>
+.paisaje { position:relative; height:420px; border-radius:18px; overflow:hidden; background:linear-gradient(#f0c79a,#e8dcc3 60%); --p:.5; } .paisaje svg { position:absolute; left:-4%; bottom:-70px; width:108%; height:78%; } .paisaje h3 { position:absolute; inset:64px 0 auto; margin:0; text-align:center; font:700 clamp(2rem,6vw,3.6rem)/1 Georgia,serif; color:#3d3423; }
+@media (prefers-reduced-motion: no-preference) { .paisaje [data-v] { transform:translateY(calc((var(--p) - .5) * var(--v) * -1px)); will-change:transform; } }
+</style>
+<div class="paisaje"><h3 data-v style="--v:-150">Valle del Uco</h3><svg data-v style="--v:40" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#b9b39a" d="M0 170L180 60l130 90L480 20l190 140 120-70 210 110v200H0z"/></svg><svg data-v style="--v:110" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#77896f" d="M0 230q160-90 330-20t360-20 310 30v180H0z"/></svg><svg data-v style="--v:210" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#33513f" d="M0 310q240-80 500-20t500-10v120H0z"/></svg></div>
+<script type="module">
+// Escribe --p (0 al entrar por abajo, 1 al salir por arriba). Solo trabaja mientras el elemento se ve.
+export function progreso(el, modo = 'cruza') { let raf = 0, activo = false;
+  const medir = () => { raf = 0; const r = el.getBoundingClientRect(), p = modo === 'fijo' ? -r.top / (r.height - innerHeight) : (innerHeight - r.top) / (innerHeight + r.height); el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4)); };
+  new IntersectionObserver(([e]) => { activo = e.isIntersecting; medir(); }).observe(el); const pedir = () => activo && (raf ||= requestAnimationFrame(medir)); addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); }
+document.querySelectorAll('.paisaje').forEach(e => progreso(e));
+</script>
+</section><!--fin-->
+
+<section data-receta="tipografia-cinetica" data-nombre="Kinetic typography" data-usar="landing de lanzamiento: una sola ventaja, muy grande" data-evitar="más de una frase; textos que hay que leer rápido">
+<h2>Tipografía cinética <code>tipografia-cinetica</code></h2><p>Cada palabra se llena a medida que bajás. El texto es texto real y se puede seleccionar.</p>
+<style>
+.cinetica { min-height:120vh; } .cinetica p { position:sticky; top:32vh; margin:0; font-size:clamp(2.2rem,7vw,4.8rem); font-weight:800; line-height:1.05; letter-spacing:-.035em; text-wrap:balance; }
+@media (prefers-reduced-motion: no-preference) { .cinetica span { opacity:clamp(.14, calc((var(--p,0) * 1.5 - var(--i) * .11 - .1) * 7), 1); } }
+</style>
+<div class="cinetica"><p><span style="--i:0">Del</span> <span style="--i:1">boceto</span> <span style="--i:2">a</span> <span style="--i:3">tu</span> <span style="--i:4">casa</span> <span style="--i:5">en</span> <span style="--i:6">veinte</span> <span style="--i:7">días</span></p></div>
+<script type="module">
+const el = document.querySelector('.cinetica'); let raf = 0;
+const medir = () => { raf = 0; const r = el.getBoundingClientRect(); el.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height))); };
+addEventListener('scroll', () => raf ||= requestAnimationFrame(medir), { passive: true }); medir();
+</script>
+</section><!--fin-->
+
+<section data-receta="despiece" data-nombre="Exploded view" data-usar="productos cuya ingeniería o materiales son el argumento" data-evitar="servicios y software">
+<h2>Vista de despiece <code>despiece</code></h2><p>Las piezas se separan con el scroll y aparece el nombre de cada una.</p>
+<style>
+.despiece { height:220vh; --p:0; } .despiece > div { position:sticky; top:8vh; height:84vh; display:grid; place-items:center; } .piezas { position:relative; width:min(300px,70vw); height:70px; --sep:clamp(0, calc(var(--p) * 1.4 - .15), 1); }
+.pieza { position:absolute; inset:0; transform:translateY(calc(var(--n) * (14px + var(--sep) * 96px))); z-index:calc(10 - var(--k)); } .pieza i { position:absolute; inset:0; border-radius:50%; background:var(--c); box-shadow:0 12px 0 -1px color-mix(in srgb,var(--c),#000 28%); }
+.pieza b { position:absolute; left:50%; top:100%; margin-top:14px; translate:-50% 0; font-size:.88rem; white-space:nowrap; opacity:clamp(0, calc((var(--sep) - .6) * 3), 1); background:var(--papel); padding:0 8px; border-radius:4px; }
+@media (prefers-reduced-motion: reduce) { .despiece { height:auto; --p:1 !important; } .despiece > div { position:static; height:600px; } }
+</style>
+<div class="despiece"><div><div class="piezas"><div class="pieza" style="--n:-2;--k:1;--c:#c98a4b"><i></i><b>Asiento de guatambú</b></div><div class="pieza" style="--n:-1;--k:2;--c:#d9c7a0"><i></i><b>Fieltro de lana</b></div><div class="pieza" style="--n:0;--k:3;--c:#77896f"><i></i><b>Base de acero</b></div><div class="pieza" style="--n:1;--k:4;--c:#38545f"><i></i><b>Regatón de goma</b></div></div></div></div>
+<script type="module">
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const el = document.querySelector('.despiece'); let raf = 0;
+  const medir = () => { raf = 0; const r = el.getBoundingClientRect(); el.style.setProperty('--p', Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))); }; addEventListener('scroll', () => raf ||= requestAnimationFrame(medir), { passive: true }); medir(); }
+</script>
+</section><!--fin-->
+
+<section data-receta="storytelling" data-nombre="Scroll storytelling" data-usar="explicar paso a paso un producto complejo" data-evitar="mensajes que entran en una frase">
+<h2>Relato con scroll <code>storytelling</code></h2><p>El texto avanza y la imagen fija cambia con cada paso. No secuestra el scroll.</p>
+<style>
+.relato { display:grid; grid-template-columns:1fr 1fr; gap:40px; } .relato ol { margin:0; padding:0; list-style:none; } .relato li { min-height:70vh; display:grid; align-content:center; opacity:.65; transition: opacity var(--t-surface); } .relato li.activo { opacity:1; } .relato h3 { margin:0 0 6px; font-size:1.4rem; }
+.relato .escenario { position:sticky; top:15vh; height:70vh; border-radius:18px; overflow:hidden; } .relato .escenario > * { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font:700 5rem/1 Georgia,serif; background:var(--c); opacity:0; transform:scale(1.03); transition: opacity 420ms, transform 700ms var(--ease-out); } .relato .escenario > .activo { opacity:1; transform:none; }
+@media (max-width:640px) { .relato { grid-template-columns:1fr; gap:0; } .relato .escenario { order:-1; top:0; height:38vh; z-index:1; } }
+@media (prefers-reduced-motion: reduce) { .relato .escenario > * { transform:none; } }
+</style>
+<div class="relato"><ol><li class="activo"><div><h3>Medís el espacio</h3>Sacás una foto y la app calcula las medidas.</div></li><li><div><h3>Elegís la madera</h3>Ves cada veta con la luz de tu living.</div></li><li><div><h3>Lo armamos</h3>Te mandamos una foto por semana desde el taller.</div></li></ol><div class="escenario" aria-hidden="true"><div class="activo" style="--c:#38545f">1</div><div style="--c:#9a5a24">2</div><div style="--c:#2f5a50">3</div></div></div>
+<script type="module">
+for (const r of document.querySelectorAll('.relato')) { const pasos = [...r.querySelectorAll('li')], vistas = [...r.querySelector('.escenario').children];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const n = pasos.indexOf(e.target); [pasos, vistas].forEach(g => g.forEach((x, i) => x.classList.toggle('activo', i === n))); } }), { rootMargin: '-50% 0px -50% 0px' }); pasos.forEach(p => io.observe(p)); }
+</script>
+</section><!--fin-->
+<div style="height:30vh"></div>
+</main>

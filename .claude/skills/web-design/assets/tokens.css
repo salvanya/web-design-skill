@@ -1,0 +1,32 @@
+/* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
+   o fusionar con los tokens que ya existan (los del proyecto mandan). */
+:root {
+  /* Duración: cuanto más frecuente o más chico, más corto. Salir es más rápido que entrar. */
+  --t-press: 90ms;      /* respuesta al dedo */
+  --t-exit: 140ms;      /* cierres y salidas */
+  --t-enter: 220ms;     /* menús, tooltips, iconos */
+  --t-surface: 320ms;   /* modales, paneles, cambios de tamaño */
+  --t-emphasis: 520ms;  /* momentos únicos: éxito, hero */
+  --t-stagger: 40ms;    /* entre hermanos; el total no debería pasar de 300ms */
+
+  /* Curvas */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* default: arranca rápido, aterriza suave */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);      /* paneles y hojas grandes */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);   /* algo que ya está en pantalla y se traslada */
+  --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);       /* solo caídas y salidas definitivas */
+  --ease-spring: linear(0, 0.054, 0.184, 0.349, 0.522, 0.681, 0.815, 0.92, 0.996, 1.046, 1.073, 1.083, 1.081, 1.072, 1.059, 1.044, 1.031, 1.019, 1.009, 1.002, 0.997, 0.994, 0.993, 0.993, 1);                        /* rebote leve, solo en entradas */
+
+  /* Radios: el interior es el exterior menos el relleno */
+  --r-lg: 20px;
+  --r-md: 12px;
+  --r-sm: 8px;
+
+  /* Profundidad: varias capas chicas. --sombra es el matiz del fondo donde cae. */
+  --sombra: 210 30% 20%;
+  --elev-1: 0 0 0 1px hsl(var(--sombra) / .06), 0 1px 2px hsl(var(--sombra) / .08);
+  --elev-2: 0 0 0 1px hsl(var(--sombra) / .05), 0 1px 1px hsl(var(--sombra) / .05),
+            0 3px 6px hsl(var(--sombra) / .06), 0 10px 20px hsl(var(--sombra) / .07);
+  --elev-3: 0 0 0 1px hsl(var(--sombra) / .05), 0 2px 3px hsl(var(--sombra) / .05),
+            0 8px 14px hsl(var(--sombra) / .07), 0 22px 36px hsl(var(--sombra) / .09),
+            0 44px 64px hsl(var(--sombra) / .08);
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestos y física</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Gestos y física</h1>
+<section data-receta="slider-magnetico" data-nombre="Magnetic slider" data-usar="ajustes con pocas opciones buenas: tamaños, planes, propina" data-evitar="valores continuos y precisos">
+<h2>Control que se imanta <code>slider-magnetico</code></h2><p>Se puede soltar en cualquier lado y va solo a la parada más cercana. Es un range nativo.</p>
+<style>
+.iman { width:min(340px,100%); } .iman input { width:100%; height:32px; margin:0; accent-color:var(--acento); cursor:grab; } .iman .marcas { display:flex; justify-content:space-between; font-size:.86rem; color:var(--suave); font-variant-numeric:tabular-nums; }
+</style>
+<div class="demo"><div class="iman"><label for="prop"><strong>Propina</strong> <output>10%</output></label><input id="prop" type="range" min="0" max="20" step="0.1" value="10"><div class="marcas" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div></div>
+<script type="module">
+for (const c of document.querySelectorAll('.iman')) { const i = c.querySelector('input'), o = c.querySelector('output'), PASO = 5; let raf;
+  const cerca = () => Math.round(i.value / PASO) * PASO, decir = () => { o.textContent = cerca() + '%'; i.setAttribute('aria-valuetext', cerca() + ' por ciento'); };
+  i.addEventListener('input', decir); i.addEventListener('pointerdown', () => cancelAnimationFrame(raf)); // agarrarlo interrumpe
+  i.addEventListener('change', () => { let v = 0, x = +i.value, ant = performance.now(); const m = cerca(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void (i.value = m);
+    raf = requestAnimationFrame(function f(t) { const dt = Math.min((t - ant) / 1000, .03); ant = t; v += (420 * (m - x) - 26 * v) * dt; x += v * dt; i.value = x; if (Math.abs(m - x) + Math.abs(v) > .05) raf = requestAnimationFrame(f); else i.value = m; }); });
+  i.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); cancelAnimationFrame(raf); i.value = cerca() + d * PASO; decir(); } }); decir(); }
+</script>
+</section><!--fin-->
+
+<section data-receta="hoja" data-nombre="Rubber banding + fling + interruptible" data-usar="hojas inferiores y cajones en celular" data-evitar="escritorio (usar modal o panel)">
+<h2>Hoja con resistencia e inercia <code>hoja</code></h2><p>Pasado el límite ofrece resistencia. Un gesto rápido la cierra aunque el recorrido sea corto, y se puede agarrar mientras se mueve.</p>
+<style>
+.tel { position:relative; width:280px; height:340px; overflow:hidden; border-radius:26px; background:#dfe4e1; box-shadow:var(--elev-1); padding:20px; } .hoja { position:absolute; inset:auto 0 -120px; height:320px; padding:10px 20px; border-radius:20px 20px 0 0; background:var(--hoja); box-shadow:var(--elev-3); touch-action:none; cursor:grab; user-select:none; }
+.hoja::before { content:""; display:block; width:38px; height:5px; margin:0 auto 14px; border-radius:3px; background:#b4bdba; }
+</style>
+<div class="demo"><div class="tel"><button class="btn sec abrir-hoja">Ver opciones</button><div class="hoja" role="group" aria-label="Opciones"><strong>Compartir lista</strong><p style="color:var(--suave)">Arrastrá hacia abajo para cerrar o tirá para arriba.</p><button class="btn sec cerrar-hoja">Cerrar</button></div></div></div>
+<script type="module">
+const h = document.querySelector('.hoja'), ALTO = 210, calmo = matchMedia('(prefers-reduced-motion: reduce)'); let y = 0, v = 0, raf, abierta = true;
+const pintar = () => h.style.transform = `translateY(${y}px)`;
+function ir(si, vel = 0) { abierta = si; h.inert = !si; const m = si ? 0 : ALTO; cancelAnimationFrame(raf); if (calmo.matches) { y = m; return pintar(); } v = vel; let ant = performance.now();
+  raf = requestAnimationFrame(function f(t) { const dt = Math.min((t - ant) / 1000, .03); ant = t; v += (380 * (m - y) - 36 * v) * dt; y += v * dt; pintar(); if (Math.abs(m - y) + Math.abs(v) > .4) raf = requestAnimationFrame(f); else { y = m; pintar(); } }); }
+const goma = d => -(1 - 1 / (-d * .55 / ALTO + 1)) * ALTO; // d negativo: cuanto más se tira, menos cede
+h.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; cancelAnimationFrame(raf); h.setPointerCapture(e.pointerId); const y0 = e.clientY - y; let uy = e.clientY, ut = e.timeStamp; v = 0;
+  const mov = ev => { const d = ev.clientY - y0; y = d < 0 ? goma(d) : d; const dt = ev.timeStamp - ut; if (dt > 0) { v = .7 * (ev.clientY - uy) / dt * 1000 + .3 * v; uy = ev.clientY; ut = ev.timeStamp; } pintar(); };
+  const fin = ev => { h.removeEventListener('pointermove', mov); if (ev.timeStamp - ut > 80) v = 0; ir(y + v * .15 < ALTO / 2, v); }; // proyecta dónde terminaría con esa velocidad
+  h.addEventListener('pointermove', mov); h.addEventListener('pointerup', fin, { once: true }); h.addEventListener('pointercancel', fin, { once: true }); });
+document.querySelector('.abrir-hoja').onclick = () => ir(true); document.querySelector('.cerrar-hoja').onclick = () => { ir(false); document.querySelector('.abrir-hoja').focus(); };
+</script>
+</section><!--fin-->
+
+<section data-receta="carrusel" data-nombre="Scroll snap + faded edges" data-usar="fichas horizontales, sobre todo en celular" data-evitar="contenido imprescindible">
+<h2>Carrusel nativo con bordes difusos <code>carrusel</code></h2><p>El difuminado avisa que hay más y desaparece al llegar al final.</p>
+<style>
+.carril { display:flex; gap:14px; width:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:6px 2px 14px; --i:0px; --d:36px; mask-image:linear-gradient(to right, transparent, #000 var(--i), #000 calc(100% - var(--d)), transparent); }
+.carril > * { flex:0 0 min(230px,72%); scroll-snap-align:start; min-height:110px; } .carril:focus-visible { outline-offset:-2px; }
+</style>
+<div class="demo"><div class="carril" tabindex="0" role="region" aria-label="Opiniones"><div class="caja">“Llegó antes de lo prometido.”</div><div class="caja">“La madera es preciosa.”</div><div class="caja">“Me ayudaron a elegir.”</div><div class="caja">“Quedó perfecta en el living.”</div><div class="caja">“Volvería a comprar.”</div><div class="caja">“Muy buen embalaje.”</div></div></div>
+<script type="module">
+for (const c of document.querySelectorAll('.carril')) { const f = () => { c.style.setProperty('--i', Math.min(c.scrollLeft, 36) + 'px'); c.style.setProperty('--d', Math.min(c.scrollWidth - c.clientWidth - c.scrollLeft, 36) + 'px'); }; c.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(c); }
+</script>
+</section><!--fin-->
+</main>

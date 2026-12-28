@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botones</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Botones</h1>
+<section data-receta="press" data-nombre="Button press / squash" data-usar="todo botón: que se hunda un poco al pulsar" data-evitar="links dentro de un párrafo">
+<h2>Pulsación <code>press</code></h2><p>Baja rápido con el dedo y vuelve con un rebote mínimo. Un cambio de color solo no se siente como un clic.</p>
+<style>
+.press { transition: transform 260ms var(--ease-spring); }
+.press:active { transform: scale(.97); transition: transform var(--t-press) ease-out; }
+@media (prefers-reduced-motion: reduce) { .press:active { transform: none; filter: brightness(.92); } }
+</style>
+<div class="demo"><button class="btn press">Guardar cambios</button><button class="btn sec press">Cancelar</button></div>
+</section><!--fin-->
+
+<section data-receta="learn-more" data-nombre="Learn more hover" data-usar="links de avance: la flecha se estira al pasar" data-evitar="más de uno por bloque">
+<h2>Flecha que avanza <code>learn-more</code></h2><p>La punta se corre y aparece el cuerpo de la flecha. Indica dirección sin mover el texto.</p>
+<style>
+.learn { display:inline-flex; align-items:center; gap:6px; color:var(--acento); font-weight:600; text-decoration:none; }
+.learn svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
+.learn .punta { transition: transform var(--t-enter) var(--ease-out); }
+.learn .cuerpo { stroke-dasharray:10; stroke-dashoffset:10; opacity:0; transition: stroke-dashoffset var(--t-enter) var(--ease-out), opacity var(--t-press); }
+.learn:is(:hover,:focus-visible) .punta { transform: translateX(4px); }
+.learn:is(:hover,:focus-visible) .cuerpo { stroke-dashoffset:0; opacity:1; }
+</style>
+<div class="demo"><a class="learn" href="#learn-more">Ver cómo funciona <svg viewBox="0 0 18 18" aria-hidden="true"><path class="cuerpo" d="M4 9h11"/><path class="punta" d="M7 5l4 4-4 4"/></svg></a></div>
+</section><!--fin-->
+
+<section data-receta="boton-expandible" data-nombre="Expanding button" data-usar="barras de iconos: la etiqueta aparece cuando hace falta" data-evitar="la acción principal, que siempre lleva texto">
+<h2>Botón que se expande <code>boton-expandible</code></h2><p>En pantallas táctiles no hay hover, así que ahí la etiqueta queda visible.</p>
+<style>
+.expande { display:inline-grid; grid-template-columns:auto 0fr; align-items:center; padding:12px; border:0; border-radius:999px; background:var(--hoja); color:inherit; box-shadow:var(--elev-1); font-family:inherit; font-weight:600; font-size:.92rem; line-height:1; cursor:pointer; transition: grid-template-columns var(--t-surface) var(--ease-out); }
+.expande svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.expande span { min-width:0; overflow:hidden; white-space:nowrap; opacity:0; transition: opacity var(--t-exit); }
+.expande span::before { content:""; display:inline-block; width:8px; }
+.expande:is(:hover,:focus-visible) { grid-template-columns:auto 1fr; }
+.expande:is(:hover,:focus-visible) span { opacity:1; transition: opacity var(--t-enter) 80ms; }
+@media (hover: none) { .expande { grid-template-columns:auto 1fr; } .expande span { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .expande { transition:none; } }
+</style>
+<div class="demo">
+<button class="expande"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg><span>Descargar</span></button>
+<button class="expande"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4L14 3l3 3-9 9-4 1z"/></svg><span>Editar</span></button>
+</div>
+</section><!--fin-->
+
+<section data-receta="magnetico" data-nombre="Magnetic button" data-usar="un único CTA aislado en una landing" data-evitar="interfaces de trabajo, botones contiguos, más de uno por pantalla">
+<h2>Botón magnético <code>magnetico</code></h2><p>Se inclina apenas hacia el mouse. Con más de 8px deja de parecer cuidado y pasa a ser difícil de acertar.</p>
+<style>.magnetico { transition: transform 420ms var(--ease-spring); } .magnetico.sigue { transition: transform 120ms ease-out; }</style>
+<div class="demo"><div class="zona-iman" style="padding:28px;margin:-28px"><button class="btn magnetico">Empezar gratis</button></div></div>
+<script type="module">
+const puede = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+for (const zona of document.querySelectorAll('.zona-iman')) {
+  const b = zona.querySelector('.magnetico'), MAX = 7;
+  zona.addEventListener('pointermove', e => {
+    if (!puede.matches) return;
+    const r = zona.getBoundingClientRect(); // la zona no se mueve; medir el botón haría vibrar el efecto
+    const x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+    b.classList.add('sigue'); b.style.transform = `translate(${x * MAX}px, ${y * MAX}px)`;
+  });
+  zona.addEventListener('pointerleave', () => { b.classList.remove('sigue'); b.style.transform = ''; });
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="rim-glow" data-nombre="Rim glow button" data-usar="destacar una acción especial en fondos oscuros" data-evitar="más de uno por página; sitios sobrios">
+<h2>Borde que brilla <code>rim-glow</code></h2><p>Un reflejo recorre el borde despacio. Usá dos tonos de la marca, no un arcoíris.</p>
+<style>
+@property --giro { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+.rim { position:relative; isolation:isolate; padding:14px 22px; border:0; border-radius:12px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; }
+.rim::before, .rim::after { content:""; position:absolute; inset:-1.5px; border-radius:13.5px; z-index:-2; background:conic-gradient(from var(--giro), #2c3f3b 0 45%, #4fd1c2 62%, #ffb066 74%, #2c3f3b 90%); animation: rim 6s linear infinite; }
+.rim::after { filter:blur(9px); opacity:.55; z-index:-3; }
+.rim > span { position:relative; }
+.rim > span::before { content:""; position:absolute; inset:-14px -22px; border-radius:12px; background:#17211f; z-index:-1; }
+@keyframes rim { to { --giro:360deg; } }
+@media (prefers-reduced-motion: reduce) { .rim::before, .rim::after { animation:none; } }
+</style>
+<div class="demo" style="background:#0e1514;padding:32px;border-radius:12px"><button class="rim"><span>Generar propuesta</span></button></div>
+</section><!--fin-->
+
+<section data-receta="boton-estado" data-nombre="Button loading / success" data-usar="acciones que esperan al servidor" data-evitar="acciones instantáneas">
+<h2>Botón con espera y confirmación <code>boton-estado</code></h2><p>El ancho no cambia porque los tres estados ocupan la misma celda. El resultado se anuncia a lectores de pantalla.</p>
+<style>
+.estado { display:inline-grid; place-items:center; }
+.estado > span { grid-area:1/1; display:inline-flex; gap:8px; align-items:center; opacity:0; filter:blur(3px); transform:translateY(6px); transition: opacity var(--t-enter), filter var(--t-enter), transform var(--t-enter) var(--ease-out); }
+.estado[data-e=listo] > .e-listo, .estado[data-e=espera] > .e-espera, .estado[data-e=hecho] > .e-hecho { opacity:1; filter:none; transform:none; }
+.estado .giro { width:14px; height:14px; border:2px solid rgb(255 255 255 / .35); border-top-color:#fff; border-radius:50%; animation: girar 700ms linear infinite; }
+@keyframes girar { to { transform:rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .estado > span { transform:none; filter:none; } .estado .giro { animation-duration:2.4s; } }
+</style>
+<div class="demo"><button class="btn press estado" data-e="listo"><span class="e-listo">Enviar pedido</span><span class="e-espera" aria-hidden="true"><i class="giro"></i>Enviando</span><span class="e-hecho" aria-hidden="true">Pedido enviado</span></button><span role="status" class="aviso-estado" style="position:absolute;clip-path:inset(50%)"></span></div>
+<script type="module">
+const b = document.querySelector('.estado'), aviso = document.querySelector('.aviso-estado');
+const enviar = () => new Promise(r => setTimeout(r, 1100)); // reemplazar por el pedido real
+const pasar = e => { b.dataset.e = e; for (const s of b.children) s.ariaHidden = String(!s.classList.contains('e-' + e)); };
+b.addEventListener('click', async () => {
+  if (b.dataset.e !== 'listo') return;
+  b.setAttribute('aria-busy', 'true');
+  const t = setTimeout(() => pasar('espera'), 150); // si responde antes de 150ms, el spinner solo molestaría
+  try { await enviar(); pasar('hecho'); aviso.textContent = 'Pedido enviado'; setTimeout(() => pasar('listo'), 1800); }
+  catch { pasar('listo'); aviso.textContent = 'No se pudo enviar. Probá de nuevo.'; }
+  finally { clearTimeout(t); b.removeAttribute('aria-busy'); }
+});
+</script>
+</section><!--fin-->
+</main>

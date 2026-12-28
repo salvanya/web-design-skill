@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Texto</title>
+<link rel="stylesheet" href="_demo.css">
+<body>
+<main>
+<h1>Texto</h1>
+<section data-receta="palabras" data-nombre="Staggered word fade-in" data-usar="respuestas de IA que llegan por partes; una frase de hero" data-evitar="párrafos largos ya disponibles">
+<h2>Palabra por palabra <code>palabras</code></h2><p>El lector de pantalla recibe la frase entera. El retraso total tiene tope para que nadie espere.</p>
+<style>
+.palabras span { display:inline-block; } @media (prefers-reduced-motion: no-preference) { .palabras.va span { animation: palabra 420ms calc(min(var(--i) * 40ms, 700ms)) var(--ease-out) both; } }
+@keyframes palabra { from { opacity:0; filter:blur(4px); transform:translateY(5px); } }
+</style>
+<div class="demo"><p class="palabras" style="font-size:1.25rem;max-width:34ch;margin:0">Tu envío sale mañana a la mañana y llega el jueves antes del mediodía.</p><button class="btn sec repetir-p">Repetir</button></div>
+<script type="module">
+export function porPalabra(el) { const t = el._t ??= el.textContent; const v = document.createElement('span'); v.ariaHidden = 'true'; v.style.display = 'inline';
+  t.trim().split(/\s+/).forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; s.style.setProperty('--i', i); v.append(s, ' '); });
+  const lector = document.createElement('span'); lector.textContent = t; lector.style.cssText = 'position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap';
+  el.replaceChildren(lector, v); el.classList.remove('va'); void el.offsetWidth; el.classList.add('va'); }
+const p = document.querySelector('.palabras'); porPalabra(p); document.querySelector('.repetir-p').onclick = () => porPalabra(p);
+</script>
+</section><!--fin-->
+
+<section data-receta="mascara" data-nombre="Mask reveal / text reveal" data-usar="un título o una imagen al entrar en pantalla" data-evitar="todas las secciones de la página">
+<h2>Revelar con máscara <code>mascara</code></h2><p>Un barrido se siente como una entrada. Sin JS el contenido queda visible.</p>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .js .revela { clip-path:inset(0 0 100% 0); translate:0 16px; transition: clip-path 800ms var(--ease-out), translate 800ms var(--ease-out); transition-delay:calc(var(--i,0) * 80ms); }
+  .js .revela.visto { clip-path:inset(-0.15em); translate:0; }
+}
+</style>
+<div class="demo mascaras" style="display:block"><div class="revela" style="font-size:2.2rem;font-weight:700;line-height:1.1;letter-spacing:-.02em">Muebles que</div><div class="revela" style="--i:1;font-size:2.2rem;font-weight:700;line-height:1.1;letter-spacing:-.02em">se heredan</div><button class="btn sec repetir-m" style="margin-top:18px">Repetir</button></div>
+<script type="module">
+document.documentElement.classList.add('js'); // la clase va con JS para no esconder contenido si falla
+const caja = document.querySelector('.mascaras'), els = [...caja.querySelectorAll('.revela')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { els.forEach(x => x.classList.add('visto')); io.disconnect(); } }), { threshold: .2 }); io.observe(caja); // observar el contenedor: lo recortado mide cero
+document.querySelector('.repetir-m').onclick = () => { els.forEach(x => { x.style.transition = 'none'; x.classList.remove('visto'); }); void caja.offsetWidth; els.forEach(x => { x.style.transition = ''; x.classList.add('visto'); }); };
+</script>
+</section><!--fin-->
+
+<section data-receta="limpiar-campo" data-nombre="Input clear with dissolve" data-usar="buscadores y filtros" data-evitar="">
+<h2>Limpiar un campo <code>limpiar-campo</code></h2><p>El texto se disuelve hacia arriba. El campo queda vacío y con foco desde el primer instante.</p>
+<style>
+.busca { position:relative; display:flex; width:min(320px,100%); } .busca input { width:100%; font:inherit; padding:12px 46px 12px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; } .busca button { position:absolute; right:4px; top:4px; bottom:4px; width:40px; border:0; border-radius:7px; background:none; font-size:1.2rem; color:var(--suave); cursor:pointer; }
+.busca input:placeholder-shown + button { visibility:hidden; } .busca .fantasma { position:absolute; left:15.5px; top:13.5px; pointer-events:none; white-space:pre; } .busca .fantasma i { display:inline-block; font-style:normal; white-space:pre; }
+</style>
+<div class="demo"><div class="busca"><input aria-label="Buscar" placeholder="Buscar productos" value="lámpara de pie"><button aria-label="Limpiar búsqueda">×</button></div></div>
+<script type="module">
+for (const c of document.querySelectorAll('.busca')) { const i = c.querySelector('input'); c.querySelector('button').onclick = () => { const t = i.value; i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const g = document.createElement('span'); g.className = 'fantasma'; g.ariaHidden = 'true'; for (const w of t.split(/(?<=\s)/)) { const s = document.createElement('i'); s.textContent = w; g.append(s); } c.append(g);
+  Promise.all([...g.children].map((s, n) => s.animate({ opacity: [1, 0], transform: ['none', 'translateY(-12px)'], filter: ['none', 'blur(5px)'] }, { duration: 260, delay: n * 35, easing: 'ease-out', fill: 'forwards' }).finished)).then(() => g.remove()); }; }
+</script>
+</section><!--fin-->
+</main>
