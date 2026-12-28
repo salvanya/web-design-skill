@@ -5,6 +5,7 @@ Un efecto por sitio, elegido por lo que ayuda a entender o a sentir. Se propone 
 | Efecto (receta) | Sirve para | Negocios | No usarlo si |
 |---|---|---|---|
 | `parallax` | Imaginar cómo es estar en un lugar | Viajes, hoteles, arquitectura | La página es para trabajar o leer |
+| `video-expandible` | Entrar en una escena: de tarjeta a pantalla completa | Hoteles, inmobiliarias, producto, moda | No hay un video o una foto que lo merezca |
 | `tipografia-cinetica` | Clavar una sola ventaja | Lanzamientos | Hay más de una frase para decir |
 | `escena-3d` | Mirar desde todos lados algo cuya forma decide la compra | Muebles, calzado, tecnología | Dos fotos alcanzan |
 | `despiece` | Mostrar que lo de adentro vale | Relojes, audio, herramientas | El producto es un servicio |
@@ -15,7 +16,7 @@ Un efecto por sitio, elegido por lo que ayuda a entender o a sentir. Se propone 
 | `particulas` | Mostrar cómo muchos forman un sistema | Datos, redes, logística | Los puntos no representan nada |
 | `agua` | Transmitir calma o frescura | Spas, termas, bienestar | El sitio es para hacer trámites |
 
-Efectos medianos que también definen carácter, uno por pantalla: `tilt`, `spotlight`, `rim-glow`, `magnetico`, `dock`, `gooey`, `disolver`, `confetti`.
+Efectos medianos que también definen carácter, uno por pantalla: `tilt`, `spotlight`, `rim-glow`, `borde-degradado`, `fondo-vivo`, `magnetico`, `dock`, `gooey`, `disolver`, `confetti`.
 
 ## Condiciones para todos
 

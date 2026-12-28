@@ -43,6 +43,30 @@ for (const m of document.querySelectorAll('.matriz')) m.innerHTML = Array.from({
 </script>
 </section><!--fin-->
 
+<section data-receta="fondo-vivo" data-nombre="Moving gradient blobs background" data-usar="chats y asistentes: el fondo se acelera mientras se prepara la respuesta" data-evitar="fondo decorativo que no responde a nada; detrás de texto largo; pantallas de trabajo">
+<h2>Fondo que acompaña <code>fondo-vivo</code></h2><p>Dos manchas suaves derivan despacio y se apuran mientras hay algo en curso. La velocidad cambia con <code>updatePlaybackRate()</code>: acortar <code>animation-duration</code> en marcha las hace saltar de lugar. El estado también se dice con texto. Si se ven franjas, sumar <code>grano</code>.</p>
+<style>
+.vivo { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; gap:10px; width:100%; min-height:320px; padding:18px; border-radius:18px; background:#0e1514; color:#fff; }
+/* El degradado ya es suave: no necesita filter:blur(). Solo se animan translate, rotate y scale. Con estos tonos el blanco se lee aun en el centro de la mancha */
+.vivo .mancha { position:absolute; z-index:-1; left:-15%; top:-35%; width:90%; aspect-ratio:1; border-radius:50%; background:radial-gradient(closest-side, var(--c), color-mix(in srgb, var(--c), transparent 45%) 45%, transparent); }
+.vivo .mancha + .mancha { left:auto; top:auto; right:-20%; bottom:-45%; }
+@media (prefers-reduced-motion: no-preference) { .vivo .mancha { animation: deriva 16s ease-in-out infinite alternate; } .vivo .mancha + .mancha { animation-duration:21s; animation-direction:alternate-reverse; } .vivo.fuera .mancha { animation-play-state:paused; } }
+@keyframes deriva { from { translate:-6% -4%; rotate:0deg; scale:1; } to { translate:34% 22%; rotate:25deg; scale:1.2; } }
+.vivo ol { flex:1; display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; font-size:.94rem; line-height:1.45; } .vivo li { align-self:flex-start; max-width:85%; padding:8px 13px; border-radius:14px; background:rgb(14 21 20 / .55); } .vivo li.mia { align-self:flex-end; background:rgb(255 255 255 / .1); }
+.vivo form { display:flex; gap:8px; } .vivo input { flex:1; min-width:0; height:44px; padding:0 14px; border:1px solid rgb(255 255 255 / .5); border-radius:999px; background:rgb(14 21 20 / .6); color:#fff; font:inherit; } .vivo form button { flex:none; height:44px; padding:0 18px; border:0; border-radius:999px; background:#fff; color:#17211f; font:inherit; font-weight:600; cursor:pointer; } .vivo :focus-visible { outline-color:#fff; }
+</style>
+<div class="demo"><div class="vivo"><i class="mancha" style="--c:#116e65" aria-hidden="true"></i><i class="mancha" style="--c:#a4500f" aria-hidden="true"></i><ol role="log" aria-label="Conversación"><li>¿Qué querés planear?</li></ol><form><input name="m" aria-label="Mensaje" autocomplete="off" value="Un fin de semana en las sierras"><button>Enviar</button></form></div></div>
+<script type="module">
+const panel = document.querySelector('.vivo'), lista = panel.querySelector('ol'), form = panel.querySelector('form'); let ocupado = false;
+const ritmo = n => panel.querySelectorAll('.mancha').forEach(m => m.getAnimations().forEach(a => a.updatePlaybackRate(n))); // con movimiento reducido no hay animaciones y no hace nada
+const decir = (texto, clase = '') => { const li = document.createElement('li'); li.className = clase; li.textContent = texto; lista.append(li); while (lista.children.length > 4) lista.firstElementChild.remove(); return li; };
+const responder = texto => new Promise(ok => setTimeout(ok, 2600, `Listo: armé un plan para «${texto}».`)); // reemplazar por el pedido real
+form.addEventListener('submit', async e => { e.preventDefault(); const texto = form.m.value.trim(); if (!texto || ocupado) return; ocupado = true; form.m.value = ''; decir(texto, 'mia'); const li = decir('Pensando…'); ritmo(7);
+  try { li.textContent = await responder(texto); } catch { li.textContent = 'No pude responder. Probá de nuevo.'; form.m.value ||= texto; } finally { ritmo(1); ocupado = false; } });
+new IntersectionObserver(([e]) => panel.classList.toggle('fuera', !e.isIntersecting)).observe(panel); // fuera de pantalla no gasta batería
+</script>
+</section><!--fin-->
+
 <section data-receta="pasos-honestos" data-nombre="Labor illusion" data-usar="procesos que de verdad tardan: mostrar qué se está haciendo" data-evitar="inventar demoras o pasos falsos">
 <h2>Mostrar el trabajo <code>pasos-honestos</code></h2><p>La espera pesa menos si se ve qué pasa. Cada paso tiene que salir de un evento real.</p>
 <style>

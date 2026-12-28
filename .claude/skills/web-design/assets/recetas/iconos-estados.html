@@ -110,7 +110,27 @@ b.addEventListener('click', async () => {
 <div class="demo"><label class="casilla"><input type="checkbox"> Recibir novedades</label><label class="casilla"><input type="checkbox" checked> Aceptar condiciones</label></div>
 </section><!--fin-->
 
-<section data-receta="interruptor" data-nombre="Toggle switch / day-night" data-usar="modo oscuro; sin el dibujo, cualquier ajuste que se aplica al instante" data-evitar="opciones que se confirman con un botón Guardar (usar checkbox)">
+<section data-receta="ajuste" data-nombre="Toggle switch / settings switch (Material)" data-usar="ajustes de sí o no que se aplican al instante: avisos, privacidad, permisos" data-evitar="opciones que se confirman con un botón Guardar (usar checkbox); modo oscuro (usar interruptor)">
+<h2>Interruptor de ajuste <code>ajuste</code></h2><p>El círculo cambia de tamaño: chico apagado, grande prendido y más grande bajo el dedo. Se distingue por tamaño, tilde y relleno, no solo por color. Es un input nativo y toda la fila se puede tocar. Si el servidor rechaza el cambio, vuelve atrás y se avisa en la misma fila.</p>
+<style>
+.ajustes { width:min(100%,340px); padding:6px 18px; } .ajustes .ajuste + .ajuste { border-top:1px solid var(--linea); }
+.ajuste { display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:56px; cursor:pointer; }
+.ajuste input { appearance:none; position:relative; flex:none; width:52px; height:32px; margin:0; border:2px solid #7c8784; border-radius:999px; background:transparent; cursor:inherit; transition: background var(--t-enter), border-color var(--t-enter); }
+/* El círculo mide siempre 28px y se achica con scale: 16 apagado, 24 prendido, 28 apretado. Animar width y left recalcula la página */
+.ajuste input::before { content:""; position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%; background:#7c8784; scale:.571; transition: translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), background var(--t-enter); }
+.ajuste input::after { content:""; position:absolute; left:28px; top:9px; width:12px; height:6px; border:solid var(--acento); border-width:0 0 2.5px 2.5px; rotate:-45deg; opacity:0; clip-path:inset(-3px 100% -3px -3px); transition: opacity var(--t-press), clip-path var(--t-press); }
+.ajuste input:checked { background:var(--acento); border-color:var(--acento); }
+.ajuste input:checked::before { translate:20px 0; scale:.857; background:var(--hoja); transition: translate var(--t-surface) var(--ease-spring), scale var(--t-surface) var(--ease-spring), background var(--t-enter); }
+.ajuste input:checked::after { opacity:1; clip-path:inset(-3px); transition: opacity var(--t-press) 90ms, clip-path var(--t-enter) 90ms var(--ease-out); }
+.ajuste:active input:not(:disabled)::before { scale:1; transition-duration:var(--t-press); transition-timing-function:ease-out; }
+.ajuste:has(:disabled) { cursor:not-allowed; } .ajuste input:disabled { opacity:.45; }
+@media (prefers-reduced-motion: reduce) { .ajuste input::before, .ajuste input:checked::before { transition: background var(--t-enter); } .ajuste input::after, .ajuste input:checked::after { transition: opacity var(--t-enter); } .ajuste:active input:not(:disabled):not(:checked)::before { scale:.571; } .ajuste:active input:checked:not(:disabled)::before { scale:.857; } }
+@media (forced-colors: active) { .ajuste input { appearance:auto; width:22px; height:22px; } .ajuste input::before, .ajuste input::after { display:none; } }
+</style>
+<div class="demo"><div class="caja ajustes"><label class="ajuste">Avisarme cuando salga el pedido<input type="checkbox" role="switch" checked></label><label class="ajuste">Recibir ofertas por correo<input type="checkbox" role="switch"></label><label class="ajuste">Mostrar mi perfil<input type="checkbox" role="switch"></label></div></div>
+</section><!--fin-->
+
+<section data-receta="interruptor" data-nombre="Toggle switch / day-night" data-usar="modo oscuro" data-evitar="cualquier otro ajuste de sí o no (usar ajuste)">
 <h2>Interruptor de día y noche <code>interruptor</code></h2><p>El sol viaja y se vuelve luna: el dibujo muestra el estado sin leer nada. Arranca según el sistema de cada persona.</p>
 <style>
 .tema { position:relative; width:64px; height:34px; padding:0; border:1.5px solid #7c8784; border-radius:999px; background:#d5e6ef; cursor:pointer; transition: background var(--t-surface), border-color var(--t-surface); }

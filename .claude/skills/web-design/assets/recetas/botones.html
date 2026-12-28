@@ -82,6 +82,25 @@ for (const zona of document.querySelectorAll('.zona-iman')) {
 <div class="demo" style="background:#0e1514;padding:32px;border-radius:12px"><button class="rim"><span>Generar propuesta</span></button></div>
 </section><!--fin-->
 
+<section data-receta="borde-degradado" data-nombre="Gradient border (border-area)" data-usar="un botón con borde sobre una foto o un degradado: el centro deja ver el fondo" data-evitar="más de uno por pantalla; fondos oscuros y lisos (usar rim-glow); interfaces de trabajo">
+<h2>Borde con degradado <code>borde-degradado</code></h2><p>El degradado pinta solo el borde, sin una capa que tape el centro. Quieto en reposo: gira al pasar el mouse, con el foco o mientras algo se procesa (clase <code>girando</code>). Dos o tres tonos de la marca, todos con contraste 3:1 contra el fondo.</p>
+<style>
+@property --vuelta { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+.borde-g { padding:14px 24px; border:2px solid var(--acento); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
+/* Firefox todavía no conoce border-area (diciembre de 2026): ahí queda el borde liso de arriba */
+@supports (background-clip: border-area) {
+  .borde-g { border-color:transparent; background:conic-gradient(from var(--vuelta), var(--acento), var(--acento-2), #38545f, var(--acento)) border-box; background-clip:border-area; }
+  @media (prefers-reduced-motion: no-preference) {
+    .borde-g { animation: vuelta 3s linear infinite paused; } /* en pausa conserva el ángulo: frena y sigue sin saltos */
+    .borde-g:is(:focus-visible, .girando) { animation-play-state:running; }
+    @media (hover: hover) { .borde-g:hover { animation-play-state:running; } }
+  }
+}
+@keyframes vuelta { to { --vuelta:360deg; } }
+</style>
+<div class="demo" style="justify-content:center;width:100%;padding:44px 20px;border-radius:12px;background:radial-gradient(circle at 20% 20%,#fbeecb,transparent 55%),linear-gradient(120deg,#f3dcb4,#dfe9e4 70%)"><button class="borde-g">Ver la colección</button></div>
+</section><!--fin-->
+
 <section data-receta="boton-estado" data-nombre="Button loading / success" data-usar="acciones que esperan al servidor" data-evitar="acciones instantáneas">
 <h2>Botón con espera y confirmación <code>boton-estado</code></h2><p>El ancho no cambia porque los tres estados ocupan la misma celda. Al terminar bien, la tilde se dibuja y sale un solo pulso; si la acción se repite muchas veces por día, sacar el pulso. El resultado se anuncia a lectores de pantalla.</p>
 <style>

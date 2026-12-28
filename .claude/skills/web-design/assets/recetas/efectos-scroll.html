@@ -26,6 +26,40 @@ document.querySelectorAll('.paisaje').forEach(e => progreso(e));
 </script>
 </section><!--fin-->
 
+<section data-receta="video-expandible" data-nombre="Expanding video on scroll" data-usar="un video o una foto protagonista que pasa de tarjeta a pantalla completa: producto, lugar, obra" data-evitar="más de uno por página; videos que se miran con sonido o que explican algo (ahí van controles completos)">
+<h2>Video que se abre <code>video-expandible</code></h2><p>El video mide siempre lo mismo. Lo que crece es el recorte, así que el texto de abajo no se mueve y la imagen no pierde nitidez, como pasaría con <code>width</code> o <code>scale</code>. Se pausa fuera de pantalla y tiene botón de pausa.</p>
+<style>
+.expandible { position:relative; container-type:size; aspect-ratio:16/9; max-height:88svh; --cierre:calc(1 - var(--p,1)); } /* sin JS queda abierto. De borde a borde: width:100vw; margin-inline:calc(50% - 50vw) */
+.expandible video { display:block; width:100%; height:100%; object-fit:cover; background:#26422f; }
+.expandible button { position:absolute; right:16px; bottom:16px; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:rgb(14 21 20 / .72); color:#fff; cursor:pointer; } .expandible button:focus-visible { outline-color:#fff; outline-offset:-5px; }
+.expandible svg { width:18px; height:18px; fill:currentColor; } .expandible button[data-e=pausado] .v-pausa, .expandible button:not([data-e=pausado]) .v-play { display:none; }
+@media (prefers-reduced-motion: no-preference) {
+  .expandible video { clip-path:inset(calc(var(--cierre) * 10%) calc(var(--cierre) * 16%) round calc(var(--cierre) * 36px)); }
+  .expandible button { translate:calc(var(--cierre) * -16cqw) calc(var(--cierre) * -10cqh); } /* acompaña la esquina del recorte */
+}
+</style>
+<div class="expandible"><!-- en un sitio real: src="toma.mp4" poster="toma.webp" --><video muted loop playsinline preload="metadata" aria-label="El sol baja detrás de las sierras"></video><button aria-label="Pausar video"><svg class="v-pausa" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg><svg class="v-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13L15.5 9z"/></svg></button></div>
+<h3 style="margin:28px 0 0;font-size:1.5rem;line-height:1.2">Este título no se mueve</h3>
+<script type="module">
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+for (const caja of document.querySelectorAll('.expandible')) {
+  const v = caja.querySelector('video'), b = caja.querySelector('button'); let raf = 0, visible = false, frenado = calmo.matches; // frenado: lo decidió la persona, o pidió menos movimiento
+  demo(v); // solo para la muestra: borrar
+  const medir = () => { raf = 0; const r = caja.getBoundingClientRect(), desde = innerHeight * .9, hasta = Math.max(0, (innerHeight - r.height) / 2); caja.style.setProperty('--p', Math.min(1, Math.max(0, (desde - r.top) / (desde - hasta))).toFixed(4)); }; // 1 cuando queda centrado
+  const pedir = () => visible && (raf ||= requestAnimationFrame(medir));
+  const pintar = () => { b.dataset.e = v.paused ? 'pausado' : 'andando'; b.ariaLabel = v.paused ? 'Reproducir video' : 'Pausar video'; };
+  const seguir = () => visible && !frenado ? v.play().catch(pintar) : v.pause(); // el navegador puede negarse, por ejemplo con ahorro de batería
+  b.addEventListener('click', () => { frenado = !v.paused; seguir(); }); v.addEventListener('play', pintar); v.addEventListener('pause', pintar); pintar();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; medir(); seguir(); }).observe(caja);
+  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir);
+}
+function demo(v) { const c = Object.assign(document.createElement('canvas'), { width: 960, height: 540 }), x = c.getContext('2d'); let t = 0; // un atardecer dibujado, para no depender de un archivo
+  const cuadro = () => { t += .01; const y = 215 + Math.sin(t) * 70, g = x.createLinearGradient(0, 0, 0, 540); g.addColorStop(0, '#d98b5c'); g.addColorStop(1, '#f3dcb4'); x.fillStyle = g; x.fillRect(0, 0, 960, 540); x.fillStyle = '#fbeecb'; x.beginPath(); x.arc(650, y, 58, 0, 7); x.fill();
+    ['#94977a', '#5f7a5d', '#26422f'].forEach((k, i) => { x.fillStyle = k; x.beginPath(); x.moveTo(0, 540); for (let a = 0; a <= 960; a += 16) x.lineTo(a, 330 + i * 62 + Math.sin(a / (150 - i * 22) + i * 2 + t * (i + 1) * .25) * (34 - i * 7)); x.lineTo(960, 540); x.fill(); }); };
+  cuadro(); v.poster = c.toDataURL('image/jpeg', .8); v.srcObject = c.captureStream(30); setInterval(() => v.paused || cuadro(), 33); }
+</script>
+</section><!--fin-->
+
 <section data-receta="tipografia-cinetica" data-nombre="Kinetic typography" data-usar="landing de lanzamiento: una sola ventaja, muy grande" data-evitar="más de una frase; textos que hay que leer rápido">
 <h2>Tipografía cinética <code>tipografia-cinetica</code></h2><p>Cada palabra se llena a medida que bajás. El texto es texto real y se puede seleccionar.</p>
 <style>

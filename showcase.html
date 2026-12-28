@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="75 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="79 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>13</span></a><a href="#g-iconos-estados">Iconos y estados <span>9</span></a><a href="#g-numeros">Números <span>3</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>5</span></a><a href="#g-superficies">Menús y modales <span>6</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>6</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>4</span></a><a href="#g-gestos">Gestos <span>3</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>4</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>14</span></a><a href="#g-iconos-estados">Iconos y estados <span>10</span></a><a href="#g-numeros">Números <span>3</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>5</span></a><a href="#g-superficies">Menús y modales <span>6</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>6</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>3</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>75 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>79 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -166,6 +166,25 @@ for (const zona of __r.querySelectorAll('.zona-iman')) {
 <div class="demo" style="background:#0e1514;padding:32px;border-radius:12px"><button class="rim"><span>Generar propuesta</span></button></div></div>
 <div class="mu-pie"><h3>Borde que brilla</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre rim-glow">rim-glow</button><p>Destacar una acción especial en fondos oscuros.</p>
 <details><summary>Detalles</summary><p>Un reflejo recorre el borde despacio. Usá dos tonos de la marca, no un arcoíris.</p><p><strong>Evitar:</strong> más de uno por página; sitios sobrios.</p></details></div>
+</article>
+<article id="borde-degradado" class="mu-ficha " data-busca="Borde con degradado borde-degradado Gradient border (border-area) un botón con borde sobre una foto o un degradado: el centro deja ver el fondo">
+<div class="mu-escena"><style>
+@property --vuelta { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+.borde-g { padding:14px 24px; border:2px solid var(--acento); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
+/* Firefox todavía no conoce border-area (diciembre de 2026): ahí queda el borde liso de arriba */
+@supports (background-clip: border-area) {
+  .borde-g { border-color:transparent; background:conic-gradient(from var(--vuelta), var(--acento), var(--acento-2), #38545f, var(--acento)) border-box; background-clip:border-area; }
+  @media (prefers-reduced-motion: no-preference) {
+    .borde-g { animation: vuelta 3s linear infinite paused; } /* en pausa conserva el ángulo: frena y sigue sin saltos */
+    .borde-g:is(:focus-visible, .girando) { animation-play-state:running; }
+    @media (hover: hover) { .borde-g:hover { animation-play-state:running; } }
+  }
+}
+@keyframes vuelta { to { --vuelta:360deg; } }
+</style>
+<div class="demo" style="justify-content:center;width:100%;padding:44px 20px;border-radius:12px;background:radial-gradient(circle at 20% 20%,#fbeecb,transparent 55%),linear-gradient(120deg,#f3dcb4,#dfe9e4 70%)"><button class="borde-g">Ver la colección</button></div></div>
+<div class="mu-pie"><h3>Borde con degradado</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre borde-degradado">borde-degradado</button><p>Un botón con borde sobre una foto o un degradado: el centro deja ver el fondo.</p>
+<details><summary>Detalles</summary><p>El degradado pinta solo el borde, sin una capa que tape el centro. Quieto en reposo: gira al pasar el mouse, con el foco o mientras algo se procesa (clase <code>girando</code>). Dos o tres tonos de la marca, todos con contraste 3:1 contra el fondo.</p><p><strong>Evitar:</strong> más de uno por pantalla; fondos oscuros y lisos (usar rim-glow); interfaces de trabajo.</p></details></div>
 </article>
 <article id="boton-estado" class="mu-ficha " data-busca="Botón con espera y confirmación boton-estado Button loading / success acciones que esperan al servidor">
 <div class="mu-escena"><style>
@@ -489,7 +508,27 @@ b.addEventListener('click', async () => {
 <div class="mu-pie"><h3>Casilla</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre checkbox">checkbox</button><p>Casillas y listas de tareas.</p>
 <details><summary>Detalles</summary><p>Primero se llena, después se dibuja la tilde. Sigue siendo un input nativo.</p></details></div>
 </article>
-<article id="interruptor" class="mu-ficha " data-busca="Interruptor de día y noche interruptor Toggle switch / day-night modo oscuro; sin el dibujo, cualquier ajuste que se aplica al instante">
+<article id="ajuste" class="mu-ficha " data-busca="Interruptor de ajuste ajuste Toggle switch / settings switch (Material) ajustes de sí o no que se aplican al instante: avisos, privacidad, permisos">
+<div class="mu-escena"><style>
+.ajustes { width:min(100%,340px); padding:6px 18px; } .ajustes .ajuste + .ajuste { border-top:1px solid var(--linea); }
+.ajuste { display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:56px; cursor:pointer; }
+.ajuste input { appearance:none; position:relative; flex:none; width:52px; height:32px; margin:0; border:2px solid #7c8784; border-radius:999px; background:transparent; cursor:inherit; transition: background var(--t-enter), border-color var(--t-enter); }
+/* El círculo mide siempre 28px y se achica con scale: 16 apagado, 24 prendido, 28 apretado. Animar width y left recalcula la página */
+.ajuste input::before { content:""; position:absolute; left:0; top:0; width:28px; height:28px; border-radius:50%; background:#7c8784; scale:.571; transition: translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), background var(--t-enter); }
+.ajuste input::after { content:""; position:absolute; left:28px; top:9px; width:12px; height:6px; border:solid var(--acento); border-width:0 0 2.5px 2.5px; rotate:-45deg; opacity:0; clip-path:inset(-3px 100% -3px -3px); transition: opacity var(--t-press), clip-path var(--t-press); }
+.ajuste input:checked { background:var(--acento); border-color:var(--acento); }
+.ajuste input:checked::before { translate:20px 0; scale:.857; background:var(--hoja); transition: translate var(--t-surface) var(--ease-spring), scale var(--t-surface) var(--ease-spring), background var(--t-enter); }
+.ajuste input:checked::after { opacity:1; clip-path:inset(-3px); transition: opacity var(--t-press) 90ms, clip-path var(--t-enter) 90ms var(--ease-out); }
+.ajuste:active input:not(:disabled)::before { scale:1; transition-duration:var(--t-press); transition-timing-function:ease-out; }
+.ajuste:has(:disabled) { cursor:not-allowed; } .ajuste input:disabled { opacity:.45; }
+@media (prefers-reduced-motion: reduce) { .ajuste input::before, .ajuste input:checked::before { transition: background var(--t-enter); } .ajuste input::after, .ajuste input:checked::after { transition: opacity var(--t-enter); } .ajuste:active input:not(:disabled):not(:checked)::before { scale:.571; } .ajuste:active input:checked:not(:disabled)::before { scale:.857; } }
+@media (forced-colors: active) { .ajuste input { appearance:auto; width:22px; height:22px; } .ajuste input::before, .ajuste input::after { display:none; } }
+</style>
+<div class="demo"><div class="caja ajustes"><label class="ajuste">Avisarme cuando salga el pedido<input type="checkbox" role="switch" checked></label><label class="ajuste">Recibir ofertas por correo<input type="checkbox" role="switch"></label><label class="ajuste">Mostrar mi perfil<input type="checkbox" role="switch"></label></div></div></div>
+<div class="mu-pie"><h3>Interruptor de ajuste</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre ajuste">ajuste</button><p>Ajustes de sí o no que se aplican al instante: avisos, privacidad, permisos.</p>
+<details><summary>Detalles</summary><p>El círculo cambia de tamaño: chico apagado, grande prendido y más grande bajo el dedo. Se distingue por tamaño, tilde y relleno, no solo por color. Es un input nativo y toda la fila se puede tocar. Si el servidor rechaza el cambio, vuelve atrás y se avisa en la misma fila.</p><p><strong>Evitar:</strong> opciones que se confirman con un botón Guardar (usar checkbox); modo oscuro (usar interruptor).</p></details></div>
+</article>
+<article id="interruptor" class="mu-ficha " data-busca="Interruptor de día y noche interruptor Toggle switch / day-night modo oscuro">
 <div class="mu-escena"><style>
 .tema { position:relative; width:64px; height:34px; padding:0; border:1.5px solid #7c8784; border-radius:999px; background:#d5e6ef; cursor:pointer; transition: background var(--t-surface), border-color var(--t-surface); }
 .tema::before { content:""; position:absolute; inset:-7px; } /* zona de toque de 44px o más */
@@ -510,8 +549,8 @@ const pintar = () => { const oscuro = elegido ? elegido === 'oscuro' : sistema.m
 b.addEventListener('click', () => { elegido = b.ariaChecked === 'true' ? 'claro' : 'oscuro'; pintar(); });
 sistema.addEventListener('change', pintar); pintar();
 </script></div>
-<div class="mu-pie"><h3>Interruptor de día y noche</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre interruptor">interruptor</button><p>Modo oscuro; sin el dibujo, cualquier ajuste que se aplica al instante.</p>
-<details><summary>Detalles</summary><p>El sol viaja y se vuelve luna: el dibujo muestra el estado sin leer nada. Arranca según el sistema de cada persona.</p><p><strong>Evitar:</strong> opciones que se confirman con un botón Guardar (usar checkbox).</p></details></div>
+<div class="mu-pie"><h3>Interruptor de día y noche</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre interruptor">interruptor</button><p>Modo oscuro.</p>
+<details><summary>Detalles</summary><p>El sol viaja y se vuelve luna: el dibujo muestra el estado sin leer nada. Arranca según el sistema de cada persona.</p><p><strong>Evitar:</strong> cualquier otro ajuste de sí o no (usar ajuste).</p></details></div>
 </article>
 <article id="text-swap" class="mu-ficha " data-busca="Texto que cambia de estado text-swap Text state swap etiquetas que cambian de estado en el lugar">
 <div class="mu-escena"><style>.texto-estado { display:inline-block; min-width:6.2em; font-weight:600; } /* ancho del texto más largo: lo de al lado no se corre */</style>
@@ -1181,6 +1220,31 @@ for (const m of __r.querySelectorAll('.matriz')) m.innerHTML = Array.from({ leng
 <div class="mu-pie"><h3>Matriz de puntos</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre matriz">matriz</button><p>Espera corta con carácter propio.</p>
 <details><summary>Detalles</summary><p>Una sola grilla. Cambia el patrón cambiando el retraso de cada punto.</p><p><strong>Evitar:</strong> progreso medible (usar una barra).</p></details></div>
 </article>
+<article id="fondo-vivo" class="mu-ficha mu-doble" data-busca="Fondo que acompaña fondo-vivo Moving gradient blobs background chats y asistentes: el fondo se acelera mientras se prepara la respuesta">
+<div class="mu-escena"><style>
+.vivo { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; gap:10px; width:100%; min-height:320px; padding:18px; border-radius:18px; background:#0e1514; color:#fff; }
+/* El degradado ya es suave: no necesita filter:blur(). Solo se animan translate, rotate y scale. Con estos tonos el blanco se lee aun en el centro de la mancha */
+.vivo .mancha { position:absolute; z-index:-1; left:-15%; top:-35%; width:90%; aspect-ratio:1; border-radius:50%; background:radial-gradient(closest-side, var(--c), color-mix(in srgb, var(--c), transparent 45%) 45%, transparent); }
+.vivo .mancha + .mancha { left:auto; top:auto; right:-20%; bottom:-45%; }
+@media (prefers-reduced-motion: no-preference) { .vivo .mancha { animation: deriva 16s ease-in-out infinite alternate; } .vivo .mancha + .mancha { animation-duration:21s; animation-direction:alternate-reverse; } .vivo.fuera .mancha { animation-play-state:paused; } }
+@keyframes deriva { from { translate:-6% -4%; rotate:0deg; scale:1; } to { translate:34% 22%; rotate:25deg; scale:1.2; } }
+.vivo ol { flex:1; display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; font-size:.94rem; line-height:1.45; } .vivo li { align-self:flex-start; max-width:85%; padding:8px 13px; border-radius:14px; background:rgb(14 21 20 / .55); } .vivo li.mia { align-self:flex-end; background:rgb(255 255 255 / .1); }
+.vivo form { display:flex; gap:8px; } .vivo input { flex:1; min-width:0; height:44px; padding:0 14px; border:1px solid rgb(255 255 255 / .5); border-radius:999px; background:rgb(14 21 20 / .6); color:#fff; font:inherit; } .vivo form button { flex:none; height:44px; padding:0 18px; border:0; border-radius:999px; background:#fff; color:#17211f; font:inherit; font-weight:600; cursor:pointer; } .vivo :focus-visible { outline-color:#fff; }
+</style>
+<div class="demo"><div class="vivo"><i class="mancha" style="--c:#116e65" aria-hidden="true"></i><i class="mancha" style="--c:#a4500f" aria-hidden="true"></i><ol role="log" aria-label="Conversación"><li>¿Qué querés planear?</li></ol><form><input name="m" aria-label="Mensaje" autocomplete="off" value="Un fin de semana en las sierras"><button>Enviar</button></form></div></div>
+<script type="module">const __r = document.getElementById('fondo-vivo');
+
+const panel = __r.querySelector('.vivo'), lista = panel.querySelector('ol'), form = panel.querySelector('form'); let ocupado = false;
+const ritmo = n => panel.querySelectorAll('.mancha').forEach(m => m.getAnimations().forEach(a => a.updatePlaybackRate(n))); // con movimiento reducido no hay animaciones y no hace nada
+const decir = (texto, clase = '') => { const li = document.createElement('li'); li.className = clase; li.textContent = texto; lista.append(li); while (lista.children.length > 4) lista.firstElementChild.remove(); return li; };
+const responder = texto => new Promise(ok => setTimeout(ok, 2600, `Listo: armé un plan para «${texto}».`)); // reemplazar por el pedido real
+form.addEventListener('submit', async e => { e.preventDefault(); const texto = form.m.value.trim(); if (!texto || ocupado) return; ocupado = true; form.m.value = ''; decir(texto, 'mia'); const li = decir('Pensando…'); ritmo(7);
+  try { li.textContent = await responder(texto); } catch { li.textContent = 'No pude responder. Probá de nuevo.'; form.m.value ||= texto; } finally { ritmo(1); ocupado = false; } });
+new IntersectionObserver(([e]) => panel.classList.toggle('fuera', !e.isIntersecting)).observe(panel); // fuera de pantalla no gasta batería
+</script></div>
+<div class="mu-pie"><h3>Fondo que acompaña</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre fondo-vivo">fondo-vivo</button><p>Chats y asistentes: el fondo se acelera mientras se prepara la respuesta.</p>
+<details><summary>Detalles</summary><p>Dos manchas suaves derivan despacio y se apuran mientras hay algo en curso. La velocidad cambia con <code>updatePlaybackRate()</code>: acortar <code>animation-duration</code> en marcha las hace saltar de lugar. El estado también se dice con texto. Si se ven franjas, sumar <code>grano</code>.</p><p><strong>Evitar:</strong> fondo decorativo que no responde a nada; detrás de texto largo; pantallas de trabajo.</p></details></div>
+</article>
 <article id="pasos-honestos" class="mu-ficha " data-busca="Mostrar el trabajo pasos-honestos Labor illusion procesos que de verdad tardan: mostrar qué se está haciendo">
 <div class="mu-escena"><style>
 .labor { display:grid; gap:8px; margin:0; padding:0; list-style:none; } .labor li { display:flex; gap:10px; align-items:center; color:var(--suave); transition: color var(--t-enter); } .labor li::before { content:""; width:16px; height:16px; border-radius:50%; border:2px solid #a9b3b0; transition: background var(--t-enter), border-color var(--t-enter); }
@@ -1488,6 +1552,41 @@ __r.querySelectorAll('.paisaje').forEach(e => progreso(e));
 </script></div>
 <div class="mu-pie"><h3>Parallax</h3><span class="mu-gesto">Bajá por la página</span><button class="mu-copiar" aria-label="Copiar el nombre parallax">parallax</button><p>Viajes, hoteles, arquitectura: ayudar a imaginar un lugar.</p>
 <details><summary>Detalles</summary><p>Capas a distinta velocidad. El progreso del scroll se escribe en <code>--p</code> y el CSS decide qué hacer con él.</p><p><strong>Evitar:</strong> sitios de trabajo o con mucho texto.</p></details></div>
+</article>
+<article id="video-expandible" class="mu-ficha mu-libre" data-busca="Video que se abre video-expandible Expanding video on scroll un video o una foto protagonista que pasa de tarjeta a pantalla completa: producto, lugar, obra">
+<div class="mu-escena"><style>
+.expandible { position:relative; container-type:size; aspect-ratio:16/9; max-height:88svh; --cierre:calc(1 - var(--p,1)); } /* sin JS queda abierto. De borde a borde: width:100vw; margin-inline:calc(50% - 50vw) */
+.expandible video { display:block; width:100%; height:100%; object-fit:cover; background:#26422f; }
+.expandible button { position:absolute; right:16px; bottom:16px; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:rgb(14 21 20 / .72); color:#fff; cursor:pointer; } .expandible button:focus-visible { outline-color:#fff; outline-offset:-5px; }
+.expandible svg { width:18px; height:18px; fill:currentColor; } .expandible button[data-e=pausado] .v-pausa, .expandible button:not([data-e=pausado]) .v-play { display:none; }
+@media (prefers-reduced-motion: no-preference) {
+  .expandible video { clip-path:inset(calc(var(--cierre) * 10%) calc(var(--cierre) * 16%) round calc(var(--cierre) * 36px)); }
+  .expandible button { translate:calc(var(--cierre) * -16cqw) calc(var(--cierre) * -10cqh); } /* acompaña la esquina del recorte */
+}
+</style>
+<div class="expandible"><!-- en un sitio real: src="toma.mp4" poster="toma.webp" --><video muted loop playsinline preload="metadata" aria-label="El sol baja detrás de las sierras"></video><button aria-label="Pausar video"><svg class="v-pausa" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/></svg><svg class="v-play" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 2.5v13L15.5 9z"/></svg></button></div>
+<h3 style="margin:28px 0 0;font-size:1.5rem;line-height:1.2">Este título no se mueve</h3>
+<script type="module">const __r = document.getElementById('video-expandible');
+
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+for (const caja of __r.querySelectorAll('.expandible')) {
+  const v = caja.querySelector('video'), b = caja.querySelector('button'); let raf = 0, visible = false, frenado = calmo.matches; // frenado: lo decidió la persona, o pidió menos movimiento
+  demo(v); // solo para la muestra: borrar
+  const medir = () => { raf = 0; const r = caja.getBoundingClientRect(), desde = innerHeight * .9, hasta = Math.max(0, (innerHeight - r.height) / 2); caja.style.setProperty('--p', Math.min(1, Math.max(0, (desde - r.top) / (desde - hasta))).toFixed(4)); }; // 1 cuando queda centrado
+  const pedir = () => visible && (raf ||= requestAnimationFrame(medir));
+  const pintar = () => { b.dataset.e = v.paused ? 'pausado' : 'andando'; b.ariaLabel = v.paused ? 'Reproducir video' : 'Pausar video'; };
+  const seguir = () => visible && !frenado ? v.play().catch(pintar) : v.pause(); // el navegador puede negarse, por ejemplo con ahorro de batería
+  b.addEventListener('click', () => { frenado = !v.paused; seguir(); }); v.addEventListener('play', pintar); v.addEventListener('pause', pintar); pintar();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; medir(); seguir(); }).observe(caja);
+  addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir);
+}
+function demo(v) { const c = Object.assign(document.createElement('canvas'), { width: 960, height: 540 }), x = c.getContext('2d'); let t = 0; // un atardecer dibujado, para no depender de un archivo
+  const cuadro = () => { t += .01; const y = 215 + Math.sin(t) * 70, g = x.createLinearGradient(0, 0, 0, 540); g.addColorStop(0, '#d98b5c'); g.addColorStop(1, '#f3dcb4'); x.fillStyle = g; x.fillRect(0, 0, 960, 540); x.fillStyle = '#fbeecb'; x.beginPath(); x.arc(650, y, 58, 0, 7); x.fill();
+    ['#94977a', '#5f7a5d', '#26422f'].forEach((k, i) => { x.fillStyle = k; x.beginPath(); x.moveTo(0, 540); for (let a = 0; a <= 960; a += 16) x.lineTo(a, 330 + i * 62 + Math.sin(a / (150 - i * 22) + i * 2 + t * (i + 1) * .25) * (34 - i * 7)); x.lineTo(960, 540); x.fill(); }); };
+  cuadro(); v.poster = c.toDataURL('image/jpeg', .8); v.srcObject = c.captureStream(30); setInterval(() => v.paused || cuadro(), 33); }
+</script></div>
+<div class="mu-pie"><h3>Video que se abre</h3><span class="mu-gesto">Bajá por la página</span><button class="mu-copiar" aria-label="Copiar el nombre video-expandible">video-expandible</button><p>Un video o una foto protagonista que pasa de tarjeta a pantalla completa: producto, lugar, obra.</p>
+<details><summary>Detalles</summary><p>El video mide siempre lo mismo. Lo que crece es el recorte, así que el texto de abajo no se mueve y la imagen no pierde nitidez, como pasaría con <code>width</code> o <code>scale</code>. Se pausa fuera de pantalla y tiene botón de pausa.</p><p><strong>Evitar:</strong> más de uno por página; videos que se miran con sonido o que explican algo (ahí van controles completos).</p></details></div>
 </article>
 <article id="tipografia-cinetica" class="mu-ficha mu-libre" data-busca="Tipografía cinética tipografia-cinetica Kinetic typography landing de lanzamiento: una sola ventaja, muy grande">
 <div class="mu-escena"><style>

@@ -26,6 +26,7 @@ Evitar también el reemplazo de moda, porque termina igual de genérico: fondo c
 - Entre secciones, `clamp(48px, 8vw, 112px)`. No todas iguales: el ritmo parejo aburre.
 - Texto corrido entre 45 y 75 caracteres (`max-width: 65ch`), alineado a la izquierda. Centrar solo bloques de hasta tres líneas.
 - Usar `gap` en el contenedor en lugar de márgenes en cada hijo.
+- **Icono junto a texto:** mide lo mismo que el interlineado (`width: 1lh; height: 1lh`) y va a 8px. Con texto de 14/20, un icono de 20. Así queda centrado con el primer renglón aunque el texto ocupe dos. Si el interlineado es 1, como en muchos botones, fijar el tamaño a mano.
 - **Centrado óptico:** triángulos, flechas y mayúsculas en insignias se corrigen a ojo (receta `centrado-optico`).
 
 ## Tipografía
