@@ -24,10 +24,10 @@ Animar se justifica si responde a una de estas preguntas: ¿de dónde salió est
 
 | Curva | Para |
 |---|---|
-| `--ease-out` `cubic-bezier(.22,1,.36,1)` | Casi todo |
+| `--ease-out` `cubic-bezier(.22,1,.36,1)` | Casi todo, también cerrar menús, modales y paneles |
 | `--ease-ios` `cubic-bezier(.32,.72,0,1)` | Paneles y hojas que recorren mucha distancia |
 | `--ease-in-out` | Algo que ya está en pantalla y se traslada |
-| `--ease-in` | Caídas y salidas definitivas |
+| `--ease-in` | Caídas y lo que se va sin volver: un aviso descartado, un elemento eliminado |
 | `--ease-spring` | Entradas y respuesta al dedo. Nunca al cerrar |
 | `linear` | Solo giros continuos, brillos en bucle y lo que sigue al mouse o al scroll |
 
@@ -35,10 +35,11 @@ Escala de partida: .95 a .98. Desplazamiento: 4 a 12px, salvo paneles completos.
 
 ## Patrones
 
-- **Entrar y salir no son simétricos.** La salida es más corta y recorre menos. Un cierre nunca lleva retraso.
+- **Entrar y salir no son simétricos.** La salida es más corta y recorre menos. Un cierre nunca lleva retraso. Tampoco lleva `--ease-in` si se puede reabrir a mitad de camino: arranca lento y se siente como demora. `auditar.mjs` marca lo que abre y cierra con la misma duración (`cierre-lento`).
 - **Hover:** condicionarlo a `@media (hover: hover)` cuando mueve cosas. En pantallas táctiles queda pegado después del toque.
 - **Interrumpir:** las transiciones CSS se redirigen solas desde donde están; los `@keyframes` arrancan de cero. Para estados que van y vienen usar transiciones, `Animation.reverse()` o resortes, no keyframes.
 - **Gestos:** al soltar cuenta la velocidad, no solo la distancia. Pasado un límite se ofrece resistencia (receta `hoja`).
+- **El control no se mueve bajo el dedo.** El aviso que aparece al usarlo (error, "Copiado", ayuda) tiene su lugar reservado con `min-height` o un ancho fijo. Si no, empuja al botón justo cuando se lo aprieta (receta `mantener-confirmar`).
 - **Tooltips:** 250ms de espera para el primero, cero para los siguientes.
 - **Scroll:** cada elemento aparece una sola vez, y no todas las secciones. El contenido tiene que verse aunque falle el JS. No secuestrar el scroll.
 
@@ -76,6 +77,6 @@ La meta es la frecuencia de la pantalla: 60 cuadros por segundo o más. Si no se
 | Menos de 150ms | Nada |
 | 150ms a 1s | Señal en el propio control (receta `boton-estado`) |
 | 1 a 10s | Esqueleto con la forma final (receta `skeleton`) o los pasos (`pasos-honestos`) |
-| Más de 10s | Progreso medible, y poder irse y volver |
+| Más de 10s | Progreso medible (receta `boton-progreso`), y poder irse y volver |
 
-Cuando el servidor casi siempre acepta, actualizar al instante y revertir con un aviso si falla.
+Cuando el servidor casi siempre acepta, actualizar al instante y revertir con un aviso si falla (receta `like`).

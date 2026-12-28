@@ -1,6 +1,6 @@
 ---
 name: web-design
-description: Toolbox de diseño web con recetas de código probadas, auditoría y criterios para que una web deje de verse genérica o "vibecodeada". Cubre layout, tipografía, color, espaciado, textos, animaciones, microinteracciones, transiciones y efectos grandes (parallax, 3D, partículas, scroll storytelling). Usala siempre que haya que crear, rediseñar, mejorar, pulir o revisar una landing, sitio, dashboard, app o componente de interfaz, aunque no se nombre la skill. También ante frases como "se ve barata", "parece hecha con IA", "dale onda", "animá esto", "mejorá el diseño", "make it look better", "polish the UI", "add micro-interactions", o cuando se pide por nombre un efecto (tabs, modal, skeleton, tilt, shared element, tooltip, confetti, shimmer, grain, stagger). No es para gráficos de datos, presentaciones ni lógica de backend.
+description: Toolbox de diseño web con recetas de código probadas, auditoría y criterios para que una web deje de verse genérica o "vibecodeada". Cubre layout, tipografía, color, espaciado, textos, animaciones, microinteracciones, transiciones y efectos grandes (parallax, 3D, partículas, scroll storytelling). Usala siempre que haya que crear, rediseñar, mejorar, pulir o revisar una landing, sitio, dashboard, app o componente de interfaz, aunque no se nombre la skill. También ante frases como "se ve barata", "parece hecha con IA", "dale onda", "animá esto", "mejorá el diseño", "make it look better", "polish the UI", "add micro-interactions", o cuando se pide por nombre un efecto (tabs, modal, skeleton, tilt, shared element, tooltip, confetti, shimmer, grain, stagger, ripple, stepper, switch, hold to confirm). No es para gráficos de datos, presentaciones ni lógica de backend.
 argument-hint: "[auditar <url o carpeta> | recetas | qué querés mejorar]"
 ---
 
@@ -17,7 +17,7 @@ Los comandos de abajo usan `${CLAUDE_SKILL_DIR}`, la carpeta de esta skill. Los 
 | Ya existe la web y piden mejorarla | **Auditar y proponer**. No editar hasta que elijan |
 | Piden un cambio puntual ("animá las pestañas") | Hacerlo directo: el pedido ya es la aprobación. No ampliar el alcance |
 | Hay que crear algo nuevo | **Construir** |
-| Quieren ver opciones | Pasarles la ruta de `assets/recetas/index.html` para que la abran en el navegador: es una galería interactiva y el nombre en verde de cada receta es el que te tienen que decir |
+| Quieren ver opciones | Pasarles la ruta de `assets/recetas/index.html` para que la abran en el navegador: es una galería interactiva y el nombre en verde de cada receta es el que te tienen que decir. Para verlas todas en una sola página: `node "${CLAUDE_SKILL_DIR}/scripts/showcase.mjs" <salida.html>` |
 
 ## Auditar y proponer
 

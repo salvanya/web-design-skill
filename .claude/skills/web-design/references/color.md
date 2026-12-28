@@ -39,4 +39,4 @@ Es un buen punto de partida, no una garantía: el brillo HSB no mide cuánto se 
 - No es invertir. Fondo gris muy oscuro con matiz, texto cerca del 90% de blanco y acentos menos saturados.
 - La altura se muestra aclarando la superficie: sobre negro las sombras casi no se ven.
 - Declarar `color-scheme: light dark` para que campos y barras acompañen.
-- Con variables por función, cambia solo un bloque. No agregar modo oscuro si no lo pidieron: proponerlo.
+- Con variables por función, cambia solo un bloque. No agregar modo oscuro si no lo pidieron: proponerlo. Para el control, receta `interruptor`.

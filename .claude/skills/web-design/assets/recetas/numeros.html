@@ -33,9 +33,10 @@ document.querySelector('.sumar').onclick = () => contar(el, meta += 735);
 .rodillo { display:inline-flex; font-size:2.6rem; line-height:1.2; font-weight:700; font-variant-numeric:tabular-nums; }
 .rodillo .d { height:1.2em; overflow:hidden; } .rodillo .d > span { display:block; transition: transform 560ms var(--ease-out); transform: translateY(calc(var(--n) * -1.2em)); }
 .rodillo b { display:block; height:1.2em; font-weight:inherit; }
+.signo { display:block; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
 @media (prefers-reduced-motion: reduce) { .rodillo .d > span { transition:none; } }
 </style>
-<div class="demo"><span class="rodillo" role="img"></span><button class="btn sec menos-uno">−</button><button class="btn sec mas-uno">+</button></div>
+<div class="demo"><span class="rodillo" role="img"></span><button class="btn sec menos-uno"><svg class="signo" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button><button class="btn sec mas-uno"><svg class="signo" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
 <script type="module">
 export function rodar(el, n, cifras = 3) {
   el.ariaLabel = String(n);

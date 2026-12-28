@@ -11,7 +11,7 @@
 <h2>Menú con origen <code>menu</code></h2><p>Abre desde el botón, no desde el centro, y cierra más rápido de lo que abre.</p>
 <style>
 .menu { position:relative; display:inline-block; }
-.menu ul { position:absolute; z-index:10; top:calc(100% + 8px); left:0; min-width:200px; margin:0; padding:6px; list-style:none; border-radius:14px; background:var(--hoja); box-shadow:var(--elev-3); transform-origin:24px 0; opacity:0; visibility:hidden; transform:scale(.95) translateY(-4px); transition: opacity var(--t-exit), transform var(--t-exit), visibility var(--t-exit); }
+.menu ul { position:absolute; z-index:10; top:calc(100% + 8px); left:0; min-width:200px; margin:0; padding:6px; list-style:none; border-radius:14px; background:var(--hoja); box-shadow:var(--elev-3); transform-origin:24px 0; opacity:0; visibility:hidden; transform:scale(.95) translateY(-4px); transition: opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), visibility var(--t-exit); }
 .menu.abierto ul { opacity:1; visibility:visible; transform:none; transition: opacity var(--t-enter), transform var(--t-enter) var(--ease-out), visibility 0s; }
 .menu li button { width:100%; padding:10px 12px; border:0; border-radius:8px; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; } .menu li button:is(:hover,:focus-visible) { background:rgb(29 36 34 / .07); }
 @media (prefers-reduced-motion: reduce) { .menu ul { transform:none; } }
@@ -34,7 +34,7 @@ for (const m of document.querySelectorAll('.menu')) {
 <section data-receta="modal" data-nombre="Fast-exit modal + stage focus" data-usar="todo modal: entra suave, sale rápido, atenúa el resto" data-evitar="contenido que podría vivir en la página">
 <h2>Modal de salida rápida <code>modal</code></h2><p>Usa <code>dialog</code> nativo: foco atrapado, Escape y capa superior vienen gratis.</p>
 <style>
-.modal { width:min(420px,calc(100vw - 32px)); padding:24px; border:0; border-radius:20px; background:var(--hoja); color:inherit; box-shadow:var(--elev-3); opacity:0; transform:scale(.96) translateY(8px); transition: opacity var(--t-exit), transform var(--t-exit), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
+.modal { width:min(420px,calc(100vw - 32px)); padding:24px; border:0; border-radius:20px; background:var(--hoja); color:inherit; box-shadow:var(--elev-3); opacity:0; transform:scale(.96) translateY(8px); transition: opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
 .modal[open] { opacity:1; transform:none; transition-duration:260ms; transition-timing-function:var(--ease-out); }
 @starting-style { .modal[open] { opacity:0; transform:scale(.96) translateY(8px); } }
 .modal::backdrop { background:rgb(20 28 26 / .45); backdrop-filter:blur(3px); opacity:0; transition: opacity var(--t-exit), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
@@ -71,16 +71,18 @@ b.onclick = () => poner(!c.classList.contains('abierto')); c.addEventListener('k
 </section><!--fin-->
 
 <section data-receta="gooey" data-nombre="Gooey plus reveal" data-usar="2 a 4 acciones de crear en apps con tono lúdico" data-evitar="sitios sobrios; más de cuatro acciones">
-<h2>Acciones líquidas <code>gooey</code></h2><p>Un filtro SVG une las gotas mientras se separan. Los iconos van en otra capa para que no se deformen.</p>
+<h2>Acciones líquidas <code>gooey</code></h2><p>Un filtro SVG une las gotas mientras se separan. Los iconos van en otra capa para que no se deformen. El botón queda fijo en el centro y las acciones salen alrededor.</p>
 <style>
-.goo { position:relative; width:264px; height:56px; } .goo .capa { position:absolute; inset:0; filter:url(#goo); } .goo .capa i, .goo button { position:absolute; left:0; top:0; width:52px; height:52px; border-radius:50%; transition: transform 380ms var(--ease-ios); }
+.goo { position:relative; width:192px; height:192px; } /* --x y --y: adónde sale cada acción. En una barra, todas en fila: --x:70px, 140px... con --y:0px */
+ .goo .capa { position:absolute; inset:0; filter:url(#goo); } .goo .capa i, .goo button { position:absolute; left:70px; top:70px; width:52px; height:52px; border-radius:50%; transition: transform 380ms var(--ease-ios); }
 .goo .capa i { background:var(--acento-2); } .goo button { border:0; background:none; color:#fff; font-family:inherit; font-weight:700; font-size:1.1rem; line-height:1; cursor:pointer; }
 .goo button:not(.mas) { opacity:0; visibility:hidden; transition: transform 380ms var(--ease-ios), opacity var(--t-exit), visibility var(--t-exit); }
-.goo.abierto [style*="--n"] { transform:translateX(calc(var(--n) * 70px)); opacity:1; visibility:visible; } .goo.abierto .mas { rotate:45deg; } .goo .mas { font-size:1.6rem; font-weight:400; transition: rotate 300ms var(--ease-out); z-index:1; }
+.goo.abierto [style*="--x"] { transform:translate(var(--x), var(--y)); opacity:1; visibility:visible; } .goo.abierto .mas { rotate:45deg; } .goo .mas { font-size:0; transition: rotate 300ms var(--ease-out); z-index:1; }
+.goo .mas::before, .goo .mas::after { content:""; position:absolute; left:17px; top:25px; width:18px; height:2px; border-radius:1px; background:currentColor; } .goo .mas::after { rotate:90deg; } /* dibujado: el "+" de la tipografía no queda centrado y se corre al girar */
 @media (prefers-reduced-motion: reduce) { .goo * { transition-duration:1ms !important; } }
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></svg>
-<div class="demo"><div class="goo"><div class="capa" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i></i></div><button style="--n:1" aria-label="Foto">F</button><button style="--n:2" aria-label="Video">V</button><button style="--n:3" aria-label="Audio">A</button><button class="mas" aria-expanded="false" aria-label="Agregar">+</button></div></div>
+<div class="demo"><div class="goo"><div class="capa" aria-hidden="true"><i style="--x:0px;--y:-70px"></i><i style="--x:61px;--y:35px"></i><i style="--x:-61px;--y:35px"></i><i></i></div><button style="--x:0px;--y:-70px" aria-label="Foto">F</button><button style="--x:61px;--y:35px" aria-label="Video">V</button><button style="--x:-61px;--y:35px" aria-label="Audio">A</button><button class="mas" aria-expanded="false" aria-label="Agregar">+</button></div></div>
 <script type="module">const g = document.querySelector('.goo'), b = g.querySelector('.mas'); b.onclick = () => { b.ariaExpanded = String(g.classList.toggle('abierto')); };</script>
 </section><!--fin-->
 

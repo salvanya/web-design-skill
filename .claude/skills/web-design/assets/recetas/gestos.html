@@ -45,14 +45,36 @@ document.querySelector('.abrir-hoja').onclick = () => ir(true); document.querySe
 </section><!--fin-->
 
 <section data-receta="carrusel" data-nombre="Scroll snap + faded edges" data-usar="fichas horizontales, sobre todo en celular" data-evitar="contenido imprescindible">
-<h2>Carrusel nativo con bordes difusos <code>carrusel</code></h2><p>El difuminado avisa que hay más y desaparece al llegar al final.</p>
+<h2>Carrusel nativo con bordes difusos <code>carrusel</code></h2><p>El difuminado avisa que hay más y desaparece al llegar al final. Con mouse se arrastra o se usan las flechas.</p>
 <style>
-.carril { display:flex; gap:14px; width:100%; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; padding:6px 2px 14px; --i:0px; --d:36px; mask-image:linear-gradient(to right, transparent, #000 var(--i), #000 calc(100% - var(--d)), transparent); }
+.carril { display:flex; gap:14px; width:100%; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:2px; scrollbar-width:none; padding:6px 2px 14px; --i:0px; --d:36px; mask-image:linear-gradient(to right, transparent, #000 var(--i), #000 calc(100% - var(--d)), transparent); }
 .carril > * { flex:0 0 min(230px,72%); scroll-snap-align:start; min-height:110px; } .carril:focus-visible { outline-offset:-2px; }
+.carril { cursor:grab; user-select:none; -webkit-user-select:none; } .carril.arrastra { cursor:grabbing; scroll-snap-type:none; }
+.flechas { display:flex; gap:8px; justify-content:center; width:100%; } .flechas button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); cursor:pointer; transition: opacity var(--t-enter); } .flechas [aria-disabled=true] { opacity:.4; cursor:default; } .flechas svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 </style>
-<div class="demo"><div class="carril" tabindex="0" role="region" aria-label="Opiniones"><div class="caja">“Llegó antes de lo prometido.”</div><div class="caja">“La madera es preciosa.”</div><div class="caja">“Me ayudaron a elegir.”</div><div class="caja">“Quedó perfecta en el living.”</div><div class="caja">“Volvería a comprar.”</div><div class="caja">“Muy buen embalaje.”</div></div></div>
+<div class="demo"><div class="carril" tabindex="0" role="region" aria-label="Opiniones"><div class="caja">“Llegó antes de lo prometido.”</div><div class="caja">“La madera es preciosa.”</div><div class="caja">“Me ayudaron a elegir.”</div><div class="caja">“Quedó perfecta en el living.”</div><div class="caja">“Volvería a comprar.”</div><div class="caja">“Muy buen embalaje.”</div></div><div class="flechas"><button aria-label="Anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button><button aria-label="Siguiente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button></div></div>
 <script type="module">
-for (const c of document.querySelectorAll('.carril')) { const f = () => { c.style.setProperty('--i', Math.min(c.scrollLeft, 36) + 'px'); c.style.setProperty('--d', Math.min(c.scrollWidth - c.clientWidth - c.scrollLeft, 36) + 'px'); }; c.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(c); }
+// El dedo y el trackpad usan el scroll nativo. Con mouse no alcanza: se arrastra o se usan las flechas
+function deslizar(c, centrado) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), [antes, despues] = c.parentElement.querySelectorAll('.flechas button');
+  let id = null, x0, s0, xa, ta, v, movio = false, meta = null, t;
+  const tope = () => c.scrollWidth - c.clientWidth;
+  const paradas = () => [...c.children].map(h => { const r = h.getBoundingClientRect(); return Math.max(0, Math.min(tope(), c.scrollLeft + r.left - c.getBoundingClientRect().left - (centrado ? (c.clientWidth - r.width) / 2 : parseFloat(getComputedStyle(c).scrollPaddingLeft) || 0))); });
+  const fin = () => { if (id !== null) return; clearTimeout(t); meta = null; c.classList.remove('arrastra'); };
+  const ir = x => { if (x === undefined) return; meta = x; clearTimeout(t); t = setTimeout(fin, 1000); if (Math.abs(x - c.scrollLeft) < 1) fin(); else c.scrollTo({ left: x, behavior: calmo.matches ? 'instant' : 'smooth' }); };
+  const estado = () => { antes.ariaDisabled = String(c.scrollLeft < 1); despues.ariaDisabled = String(c.scrollLeft > tope() - 1); };
+  antes.onclick = () => ir(paradas().findLast(p => p < (meta ?? c.scrollLeft) - 1)); despues.onclick = () => ir(paradas().find(p => p > (meta ?? c.scrollLeft) + 1));
+  c.addEventListener('scrollend', fin); c.addEventListener('scroll', estado, { passive: true }); new ResizeObserver(estado).observe(c);
+  c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; id = e.pointerId; x0 = xa = e.clientX; s0 = c.scrollLeft; ta = e.timeStamp; v = 0; movio = false; });
+  c.addEventListener('pointermove', e => { if (e.pointerId !== id) return;
+    if (!movio) { if (Math.abs(e.clientX - x0) < 5) return; movio = true; c.setPointerCapture(id); c.classList.add('arrastra'); }
+    c.scrollLeft = s0 + x0 - e.clientX; v = .7 * (e.clientX - xa) / Math.max(1, e.timeStamp - ta) + .3 * v; xa = e.clientX; ta = e.timeStamp; });
+  const soltar = e => { if (e.pointerId !== id) return; id = null; if (!movio) return; setTimeout(() => movio = false);
+    const x = c.scrollLeft - (e.timeStamp - ta > 80 ? 0 : v * 180); ir(paradas().reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a)); }; // la velocidad cuenta
+  c.addEventListener('pointerup', soltar); c.addEventListener('pointercancel', soltar);
+  c.addEventListener('dragstart', e => e.preventDefault()); c.addEventListener('click', e => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true); // arrastrar no abre el link
+}
+for (const c of document.querySelectorAll('.carril')) { const f = () => { c.style.setProperty('--i', Math.min(c.scrollLeft, 36) + 'px'); c.style.setProperty('--d', Math.min(c.scrollWidth - c.clientWidth - c.scrollLeft, 36) + 'px'); }; c.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(c); deslizar(c, false); }
 </script>
 </section><!--fin-->
 </main>

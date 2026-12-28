@@ -83,16 +83,24 @@ for (const zona of document.querySelectorAll('.zona-iman')) {
 </section><!--fin-->
 
 <section data-receta="boton-estado" data-nombre="Button loading / success" data-usar="acciones que esperan al servidor" data-evitar="acciones instantáneas">
-<h2>Botón con espera y confirmación <code>boton-estado</code></h2><p>El ancho no cambia porque los tres estados ocupan la misma celda. El resultado se anuncia a lectores de pantalla.</p>
+<h2>Botón con espera y confirmación <code>boton-estado</code></h2><p>El ancho no cambia porque los tres estados ocupan la misma celda. Al terminar bien, la tilde se dibuja y sale un solo pulso; si la acción se repite muchas veces por día, sacar el pulso. El resultado se anuncia a lectores de pantalla.</p>
 <style>
-.estado { display:inline-grid; place-items:center; }
+.estado { position:relative; display:inline-grid; place-items:center; }
 .estado > span { grid-area:1/1; display:inline-flex; gap:8px; align-items:center; opacity:0; filter:blur(3px); transform:translateY(6px); transition: opacity var(--t-enter), filter var(--t-enter), transform var(--t-enter) var(--ease-out); }
 .estado[data-e=listo] > .e-listo, .estado[data-e=espera] > .e-espera, .estado[data-e=hecho] > .e-hecho { opacity:1; filter:none; transform:none; }
 .estado .giro { width:14px; height:14px; border:2px solid rgb(255 255 255 / .35); border-top-color:#fff; border-radius:50%; animation: girar 700ms linear infinite; }
+.estado .tilde { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; }
+.estado::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; }
+@media (prefers-reduced-motion: no-preference) {
+  .estado[data-e=hecho] .tilde { animation: estado-trazo 300ms 100ms var(--ease-out) backwards; }
+  .estado[data-e=hecho]::after { animation: estado-pulso 620ms 120ms var(--ease-out); }
+}
+@keyframes estado-trazo { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes estado-pulso { from { box-shadow:0 0 0 0 var(--bien); opacity:.6; } to { box-shadow:0 0 0 10px var(--bien); opacity:0; } }
 @keyframes girar { to { transform:rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) { .estado > span { transform:none; filter:none; } .estado .giro { animation-duration:2.4s; } }
 </style>
-<div class="demo"><button class="btn press estado" data-e="listo"><span class="e-listo">Enviar pedido</span><span class="e-espera" aria-hidden="true"><i class="giro"></i>Enviando</span><span class="e-hecho" aria-hidden="true">Pedido enviado</span></button><span role="status" class="aviso-estado" style="position:absolute;clip-path:inset(50%)"></span></div>
+<div class="demo"><button class="btn press estado" data-e="listo"><span class="e-listo">Enviar pedido</span><span class="e-espera" aria-hidden="true"><i class="giro"></i>Enviando</span><span class="e-hecho" aria-hidden="true"><svg class="tilde" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.5 3.5 6.5-7.5"/></svg>Pedido enviado</span></button><span role="status" class="aviso-estado" style="position:absolute;clip-path:inset(50%)"></span></div>
 <script type="module">
 const b = document.querySelector('.estado'), aviso = document.querySelector('.aviso-estado');
 const enviar = () => new Promise(r => setTimeout(r, 1100)); // reemplazar por el pedido real
@@ -105,6 +113,179 @@ b.addEventListener('click', async () => {
   catch { pasar('listo'); aviso.textContent = 'No se pudo enviar. Probá de nuevo.'; }
   finally { clearTimeout(t); b.removeAttribute('aria-busy'); }
 });
+</script>
+</section><!--fin-->
+
+<section data-receta="tecla" data-nombre="3D push button / press down" data-usar="una acción principal en marcas lúdicas, juegos, educación" data-evitar="sitios sobrios; varias seguidas en una barra">
+<h2>Botón con canto <code>tecla</code></h2><p>La cara baja sobre su propio canto, como una tecla. La zona que se toca queda quieta, así el dedo no la pierde al hundirse.</p>
+<style>
+.tecla { margin-top:5px; padding:0; border:0; border-radius:12px; background:color-mix(in srgb, var(--acento), #000 42%); color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; touch-action:manipulation; }
+.tecla > span { display:block; padding:15px 22px; border-radius:inherit; background:var(--acento); transform:translateY(-5px); transition: transform 260ms var(--ease-spring); }
+.tecla:active > span { transform:translateY(-1px); transition: transform var(--t-press) ease-out; }
+@media (prefers-reduced-motion: reduce) { .tecla:active > span { transform:translateY(-5px); filter:brightness(.88); } }
+</style>
+<div class="demo"><button class="tecla"><span>Jugar ahora</span></button></div>
+</section><!--fin-->
+
+<section data-receta="ripple" data-nombre="Ripple" data-usar="botones y filas táctiles: confirmar dónde se tocó" data-evitar="sumarlo a otro efecto de pulsado en el mismo botón">
+<h2>Onda desde el toque <code>ripple</code></h2><p>Nace en el punto exacto del dedo; con teclado, en el centro. Oscurece en lugar de aclarar para que el texto blanco no pierda contraste.</p>
+<style>
+.onda { position:relative; isolation:isolate; overflow:hidden; touch-action:manipulation; }
+.onda > i { position:absolute; z-index:-1; border-radius:50%; background:#000; opacity:.24; pointer-events:none; }
+</style>
+<div class="demo"><button class="btn onda">Reservar mesa</button><button class="btn sec onda">Ver la carta</button></div>
+<script type="module">
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+for (const b of document.querySelectorAll('.onda')) {
+  const nacer = (x, y) => {
+    const i = document.createElement('i'), w = b.clientWidth, h = b.clientHeight, r = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)); // llega justo a la esquina más lejana
+    i.style.cssText = `left:${x - r}px;top:${y - r}px;width:${r * 2}px;height:${r * 2}px`; b.append(i);
+    const crece = i.animate(calmo.matches ? { opacity: [0, .24] } : { transform: ['scale(0)', 'none'] }, { duration: calmo.matches ? 120 : 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+    return () => crece.finished.then(() => i.animate({ opacity: 0 }, { duration: 220, fill: 'forwards' }).finished).then(() => i.remove());
+  };
+  b.addEventListener('pointerdown', e => { if (e.button) return;
+    const r = b.getBoundingClientRect(), irse = nacer(e.clientX - r.left, e.clientY - r.top), fin = new AbortController();
+    for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, () => { fin.abort(); irse(); }, { signal: fin.signal }); });
+  b.addEventListener('click', e => { if (e.detail === 0) nacer(b.clientWidth / 2, b.clientHeight / 2)(); }); // teclado o lector de pantalla
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="relleno" data-nombre="Fill sweep hover" data-usar="botones secundarios con borde en landings y portfolios" data-evitar="interfaces de trabajo; la acción principal, que ya va llena">
+<h2>Relleno que cruza <code>relleno</code></h2><p>Entra en diagonal y vuelve por donde vino, más rápido. Al ser una transición, se puede cortar a mitad de camino sin saltos.</p>
+<style>
+.relleno { position:relative; isolation:isolate; overflow:hidden; padding:13px 20px; border:1.5px solid var(--tinta); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; transition: color var(--t-exit); }
+.relleno::before { content:""; position:absolute; z-index:-1; inset:-2px -14px; background:var(--tinta); transform:translateX(-102%) skewX(-18deg); transition: transform var(--t-exit) var(--ease-out); }
+.relleno:is(:focus-visible,:active) { color:var(--hoja); transition: color var(--t-enter); } .relleno:is(:focus-visible,:active)::before { transform:skewX(-18deg); transition-duration:var(--t-surface); }
+@media (hover: hover) { .relleno:hover { color:var(--hoja); transition: color var(--t-enter); } .relleno:hover::before { transform:skewX(-18deg); transition-duration:var(--t-surface); } }
+@media (prefers-reduced-motion: reduce) { .relleno::before { transition:none; } }
+</style>
+<div class="demo"><button class="relleno">Ver proyectos</button></div>
+</section><!--fin-->
+
+<section data-receta="letras" data-nombre="Text roll hover" data-usar="un llamado corto en sitios con personalidad" data-evitar="textos de más de 16 letras; más de uno por pantalla">
+<h2>Letras que giran <code>letras</code></h2><p>Cada letra sube y deja ver su copia en otro color. El lector de pantalla recibe la palabra entera, no letra por letra.</p>
+<style>
+.letras { padding:13px 22px; border:0; border-radius:999px; background:var(--tinta); color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1.3; cursor:pointer; }
+.letras .fila { display:inline-flex; overflow:hidden; white-space:pre; }
+.letras .fila i { position:relative; font-style:normal; transition: transform var(--t-exit) var(--ease-out), color var(--t-exit); }
+.letras .fila i::after { content:attr(data-l); position:absolute; left:0; top:100%; color:#8fe0d4; }
+.letras:focus-visible .fila i { transform:translateY(-100%); transition: transform var(--t-surface) calc(var(--i) * var(--paso)) var(--ease-out); }
+@media (hover: hover) { .letras:hover .fila i { transform:translateY(-100%); transition: transform var(--t-surface) calc(var(--i) * var(--paso)) var(--ease-out); } }
+@media (prefers-reduced-motion: reduce) { .letras:is(:hover,:focus-visible) .fila i { transform:none; color:#8fe0d4; transition: color var(--t-enter); } }
+</style>
+<div class="demo"><button class="letras">Empecemos</button></div>
+<script type="module">
+for (const b of document.querySelectorAll('.letras')) {
+  const texto = b.textContent.trim(), ls = [...texto], fila = document.createElement('span'), leido = document.createElement('span');
+  leido.textContent = texto; leido.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+  fila.className = 'fila'; fila.ariaHidden = 'true'; fila.style.setProperty('--paso', Math.min(24, 240 / ls.length) + 'ms'); // el total no pasa de 240ms
+  ls.forEach((l, n) => { const i = document.createElement('i'); i.textContent = i.dataset.l = l; i.style.setProperty('--i', n); fila.append(i); });
+  b.replaceChildren(leido, fila);
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="mantener-confirmar" data-nombre="Hold to confirm" data-usar="acciones sin vuelta atrás que se hacen seguido: borrar, pagar, finalizar" data-evitar="lo que se puede deshacer (usar deshacer); pérdidas graves, que piden un modal que las nombre">
+<h2>Mantener para confirmar <code>mantener-confirmar</code></h2><p>El anillo avanza mientras se aprieta y retrocede al soltar. Funciona también con Enter o Espacio. Quien usa lector de pantalla no puede mantener: activa el botón dos veces. El aviso tiene su lugar reservado abajo: si empujara al botón, se movería justo cuando hay que mantenerlo.</p>
+<style>
+.mantener-caja { display:grid; justify-items:center; gap:10px; width:17rem; max-width:100%; }
+.m-aviso { min-height:1.5em; font-size:.875rem; line-height:1.5; text-align:center; color:var(--suave); }
+.mantener { position:relative; display:inline-grid; place-items:center; margin:8px; border-radius:999px; background:var(--mal); touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition: transform var(--t-enter) var(--ease-out); }
+.mantener > span { grid-area:1/1; display:inline-flex; gap:8px; align-items:center; opacity:0; transition: opacity var(--t-exit); }
+.mantener:not([data-e=hecho]) > .m-listo, .mantener[data-e=hecho] > .m-hecho { opacity:1; }
+.mantener > svg { position:absolute; inset:-8px; width:calc(100% + 16px); height:calc(100% + 16px); overflow:visible; fill:none; stroke-width:3; pointer-events:none; opacity:0; transition: opacity var(--t-enter); }
+.mantener rect { x:1.5px; y:1.5px; width:calc(100% - 3px); height:calc(100% - 3px); rx:28px; stroke:var(--linea); }
+.mantener rect + rect { stroke:var(--mal); stroke-dasharray:1; stroke-dashoffset:1; transition: stroke-dashoffset var(--t-surface) var(--ease-out); }
+.mantener:is([data-e=apretado],[data-e=hecho]) > svg { opacity:1; } .mantener[data-e=apretado] { transform:scale(.97); }
+.mantener[data-e=apretado] rect + rect { stroke-dashoffset:0; transition: stroke-dashoffset var(--dura) linear; } .mantener[data-e=hecho] rect + rect { stroke-dashoffset:0; }
+.mantener .m-hecho svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+@media (prefers-reduced-motion: reduce) { .mantener[data-e=apretado] { transform:none; } }
+</style>
+<div class="demo"><div class="mantener-caja"><button class="btn mantener" data-e="listo"><span class="m-listo">Mantené para borrar</span><span class="m-hecho" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7.5"/></svg>Borrado</span><svg aria-hidden="true"><rect pathLength="1"/><rect pathLength="1"/></svg></button><span class="m-aviso" role="status"></span></div></div>
+<script type="module">
+const DURA = 1200, accion = () => {}; // reemplazar por el borrado real
+for (const b of document.querySelectorAll('.mantener')) {
+  const aviso = b.parentElement.querySelector('.m-aviso'); let t, armado = 0; b.style.setProperty('--dura', DURA + 'ms');
+  const cumplir = () => { b.dataset.e = 'hecho'; armado = 0; aviso.textContent = 'Borrado.'; accion(); setTimeout(() => { b.dataset.e = 'listo'; aviso.textContent = ''; }, 1800); }; // en un caso real, la fila desaparece
+  const apretar = () => { if (b.dataset.e !== 'listo') return; b.dataset.e = 'apretado'; aviso.textContent = ''; t = setTimeout(cumplir, DURA); };
+  const soltar = () => { if (b.dataset.e !== 'apretado') return; clearTimeout(t); b.dataset.e = 'listo'; aviso.textContent = 'Mantené hasta completar el anillo.'; };
+  b.addEventListener('pointerdown', e => { if (e.button) return; b.setPointerCapture(e.pointerId); apretar(); });
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(), m = 24; // el pulso tiembla y el botón se achica: solo cancela si se aleja de verdad
+    if (e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) soltar(); });
+  for (const s of ['pointerup', 'pointercancel', 'blur']) b.addEventListener(s, soltar);
+  const tecla = e => e.key === 'Enter' || e.key === ' ';
+  b.addEventListener('keydown', e => { if (tecla(e)) { e.preventDefault(); if (!e.repeat) apretar(); } }); b.addEventListener('keyup', e => { if (tecla(e)) { e.preventDefault(); soltar(); } });
+  b.addEventListener('contextmenu', e => e.preventDefault()); // el toque largo abre el menú del sistema
+  b.addEventListener('click', e => { if (e.detail || b.dataset.e !== 'listo') return; // clic sin mouse ni teclado: lector de pantalla o control por voz
+    if (Date.now() - armado < 6000) cumplir(); else { armado = Date.now(); aviso.textContent = 'Activá el botón otra vez para borrar.'; } });
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="boton-progreso" data-nombre="Download / upload progress button" data-usar="descargas, subidas y exportaciones con avance medible" data-evitar="esperas sin porcentaje real (usar boton-estado): no inventarlo">
+<h2>Botón que se llena <code>boton-progreso</code></h2><p>El porcentaje sale del avance real. El ancho no cambia y los números no bailan porque los dígitos son tabulares.</p>
+<style>
+.progreso { position:relative; isolation:isolate; overflow:hidden; display:inline-grid; place-items:center; background:var(--tinta); }
+.progreso::before { content:""; position:absolute; z-index:-1; inset:0; background:var(--acento); transform:scaleX(var(--p,0)); transform-origin:left; transition: transform 160ms linear, opacity var(--t-enter); } .progreso[data-e=listo]::before { opacity:0; }
+.progreso > span { grid-area:1/1; display:inline-flex; gap:8px; align-items:center; opacity:0; transition: opacity var(--t-exit); font-variant-numeric:tabular-nums; }
+.progreso[data-e=listo] > .p-listo, .progreso[data-e=baja] > .p-baja, .progreso[data-e=hecho] > .p-hecho { opacity:1; transition-duration:var(--t-enter); }
+.progreso svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.progreso .p-hecho path { stroke-dasharray:1; } @media (prefers-reduced-motion: no-preference) { .progreso[data-e=hecho] .p-hecho path { animation: p-trazo 300ms 80ms var(--ease-out) backwards; } }
+@keyframes p-trazo { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+</style>
+<div class="demo"><button class="btn progreso" data-e="listo"><span class="p-listo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M2.5 13.5h11"/></svg>Descargar informe</span><span class="p-baja" aria-hidden="true">0 %</span><span class="p-hecho" aria-hidden="true"><svg viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3.5 3.5 6.5-7.5"/></svg>Descargado</span></button><progress max="1" value="0" aria-label="Avance de la descarga" hidden style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></progress><span class="p-aviso" role="status" style="position:absolute;clip-path:inset(50%)"></span></div>
+<script type="module">
+// Reemplazar por la descarga real: leer response.body por partes y dividir lo recibido por Content-Length. Para subidas, xhr.upload.onprogress.
+const bajar = avance => new Promise(ok => { let p = 0; const t = setInterval(() => { p = Math.min(1, p + .04 + Math.random() * .08); avance(p); if (p === 1) { clearInterval(t); ok(); } }, 140); });
+for (const b of document.querySelectorAll('.progreso')) {
+  const barra = b.parentElement.querySelector('progress'), aviso = b.parentElement.querySelector('.p-aviso'), cifra = b.querySelector('.p-baja');
+  const pasar = e => { b.dataset.e = e; barra.hidden = e !== 'baja'; b.setAttribute('aria-busy', String(e === 'baja')); for (const s of b.children) s.ariaHidden = String(!s.classList.contains('p-' + e)); };
+  const avance = p => { b.style.setProperty('--p', p); barra.value = p; cifra.textContent = Math.floor(p * 100) + ' %'; };
+  b.addEventListener('click', async () => {
+    if (b.dataset.e !== 'listo') return;
+    avance(0); pasar('baja'); aviso.textContent = 'Descarga iniciada';
+    try { await bajar(avance); pasar('hecho'); aviso.textContent = 'Descarga completa'; setTimeout(() => pasar('listo'), 2000); }
+    catch { pasar('listo'); aviso.textContent = 'La descarga se cortó. Probá de nuevo.'; } // en un caso real, mostrar este aviso también en pantalla
+  });
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="stepper" data-nombre="Quantity stepper" data-usar="agregar al carrito y ajustar cantidades chicas" data-evitar="cantidades grandes: ahí va un campo numérico">
+<h2>De agregar a cantidad <code>stepper</code></h2><p>El botón se convierte en el control, en el mismo lugar. El número sube o baja según el sentido y, al llegar a cero, vuelve el botón.</p>
+<style>
+.cantidad { position:relative; width:144px; height:44px; border-radius:999px; background:var(--tinta); color:#fff; font-weight:600; font-size:.95rem; line-height:1; }
+.cantidad button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; border-radius:999px; touch-action:manipulation; }
+.cantidad .sumar { position:absolute; inset:0; width:100%; transition: opacity var(--t-enter); } .cantidad .control { position:absolute; inset:0; display:grid; grid-template-columns:44px 1fr 44px; opacity:0; visibility:hidden; transition: opacity var(--t-exit), visibility var(--t-exit); }
+.cantidad.con .sumar { opacity:0; visibility:hidden; transition: opacity var(--t-press), visibility var(--t-press); } .cantidad.con .control { opacity:1; visibility:visible; transition: opacity var(--t-enter), visibility 0s; }
+.cantidad .control button { display:grid; place-items:center; transition: transform var(--t-exit) var(--ease-out); } .cantidad .menos { transform:translateX(26px); } .cantidad .mas { transform:translateX(-26px); }
+.cantidad.con .control button { transform:none; transition: transform var(--t-surface) var(--ease-out); }
+.cantidad .control button::before { content:""; grid-area:1/1; width:32px; height:32px; border-radius:50%; background:rgb(255 255 255 / .16); } .cantidad .control .mas::before { background:var(--acento); } .cantidad .mas[aria-disabled=true] { opacity:.4; cursor:default; }
+.cantidad svg { grid-area:1/1; z-index:1; width:14px; height:14px; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.cantidad .cifra { position:relative; display:grid; place-items:center; overflow:hidden; font-variant-numeric:tabular-nums; } .cantidad .cifra > span { grid-area:1/1; }
+.cantidad :focus-visible { outline-offset:2px; }
+@media (prefers-reduced-motion: reduce) { .cantidad .control button { transform:none; transition:none; } }
+</style>
+<div class="demo"><div class="cantidad" data-max="9" data-nombre="Empanada de carne"><button class="sumar">Agregar</button><div class="control" role="group" inert><button class="menos"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button><span class="cifra" aria-hidden="true"><span>1</span></span><button class="mas" aria-label="Sumar uno"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div><span class="c-aviso" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></div></div>
+<script type="module">
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+for (const c of document.querySelectorAll('.cantidad')) {
+  const [sumar, control, menos, mas, cifra, aviso] = ['.sumar', '.control', '.menos', '.mas', '.cifra', '.c-aviso'].map(s => c.querySelector(s)), MAX = +c.dataset.max; let n = 0;
+  control.ariaLabel = 'Cantidad de ' + c.dataset.nombre;
+  const poner = nuevo => {
+    if (nuevo > MAX) { aviso.textContent = `El máximo es ${MAX}`; return; }
+    const sube = nuevo > n, antes = n; n = nuevo; c.classList.toggle('con', n > 0); control.inert = !n; sumar.inert = n > 0;
+    menos.ariaLabel = n === 1 ? 'Quitar del carrito' : 'Restar uno'; mas.ariaDisabled = String(n === MAX); // aria-disabled y no disabled: el foco no se pierde
+    aviso.textContent = n ? `Cantidad: ${n}` : 'Quitado del carrito';
+    if (!antes) mas.focus({ preventScroll: true }); if (!n) { sumar.focus({ preventScroll: true }); return; } // al salir, la cifra queda como estaba mientras se apaga
+    const nueva = document.createElement('span'); nueva.textContent = n; const vieja = cifra.lastElementChild; cifra.replaceChildren(vieja, nueva);
+    if (!antes || calmo.matches) { vieja.remove(); return; }
+    const y = sube ? 100 : -100, o = { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' };
+    nueva.animate({ transform: [`translateY(${y}%)`, 'none'], opacity: [0, 1] }, o); vieja.animate({ transform: ['none', `translateY(${-y}%)`], opacity: [1, 0] }, { ...o, fill: 'forwards' }).finished.then(() => vieja.remove());
+  };
+  sumar.onclick = () => poner(1); mas.onclick = () => poner(n + 1); menos.onclick = () => poner(n - 1);
+}
 </script>
 </section><!--fin-->
 </main>

@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muestrario de la skill web-design</title>
+<meta name="description" content="75 animaciones y efectos para interfaces, funcionando en una sola página.">
+<!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
+<style>
+/* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
+   o fusionar con los tokens que ya existan (los del proyecto mandan). */
+:root {
+  /* Duración: cuanto más frecuente o más chico, más corto. Salir es más rápido que entrar. */
+  --t-press: 90ms;      /* respuesta al dedo */
+  --t-exit: 140ms;      /* cierres y salidas */
+  --t-enter: 220ms;     /* menús, tooltips, iconos */
+  --t-surface: 320ms;   /* modales, paneles, cambios de tamaño */
+  --t-emphasis: 520ms;  /* momentos únicos: éxito, hero */
+  --t-stagger: 40ms;    /* entre hermanos; el total no debería pasar de 300ms */
+
+  /* Curvas */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);      /* default: arranca rápido, aterriza suave */
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);      /* paneles y hojas grandes */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);   /* algo que ya está en pantalla y se traslada */
+  --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);       /* solo caídas y lo que se va sin volver; los cierres comunes van con --ease-out */
+  --ease-spring: linear(0, 0.054, 0.184, 0.349, 0.522, 0.681, 0.815, 0.92, 0.996, 1.046, 1.073, 1.083, 1.081, 1.072, 1.059, 1.044, 1.031, 1.019, 1.009, 1.002, 0.997, 0.994, 0.993, 0.993, 1);                        /* rebote leve, solo en entradas */
+
+  /* Radios: el interior es el exterior menos el relleno */
+  --r-lg: 20px;
+  --r-md: 12px;
+  --r-sm: 8px;
+
+  /* Profundidad: varias capas chicas. --sombra es el matiz del fondo donde cae. */
+  --sombra: 210 30% 20%;
+  --elev-1: 0 0 0 1px hsl(var(--sombra) / .06), 0 1px 2px hsl(var(--sombra) / .08);
+  --elev-2: 0 0 0 1px hsl(var(--sombra) / .05), 0 1px 1px hsl(var(--sombra) / .05),
+            0 3px 6px hsl(var(--sombra) / .06), 0 10px 20px hsl(var(--sombra) / .07);
+  --elev-3: 0 0 0 1px hsl(var(--sombra) / .05), 0 2px 3px hsl(var(--sombra) / .05),
+            0 8px 14px hsl(var(--sombra) / .07), 0 22px 36px hsl(var(--sombra) / .09),
+            0 44px 64px hsl(var(--sombra) / .08);
+}
+
+/* Solo para la galería. No copiar a los proyectos. */
+
+:root { --papel:#f6f5f1; --hoja:#fffefb; --tinta:#1d2422; --suave:#5b6562; --linea:rgb(29 36 34 / .12);
+  --acento:#0f6b62; --acento-2:#b4540a; --mal:#a92a1f; --bien:#1c7040; color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--papel); color:var(--tinta); font:16px/1.55 "Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+main { max-width:1040px; margin:auto; padding:32px 24px 96px; }
+h1 { font-size:1.9rem; line-height:1.15; letter-spacing:-.02em; margin:0 0 28px; text-wrap:balance; }
+[data-receta] { padding:26px 0 34px; border-top:1px solid var(--linea); }
+[data-receta] > h2 { font-size:1.06rem; margin:0; letter-spacing:-.005em; }
+[data-receta] > h2 code { font:500 .8rem/1 Consolas,monospace; color:var(--acento); margin-left:8px; }
+[data-receta] > p { margin:4px 0 18px; color:var(--suave); max-width:62ch; text-wrap:pretty; }
+.demo { display:flex; flex-wrap:wrap; gap:18px; align-items:center; min-height:88px; }
+.btn { font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; padding:13px 18px; border:0; border-radius:var(--r-sm); background:var(--acento); color:#fff; cursor:pointer; white-space:nowrap; }
+.btn.sec { background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); }
+.caja { background:var(--hoja); border-radius:var(--r-md); box-shadow:var(--elev-2); padding:20px; }
+:focus-visible { outline:2px solid var(--acento); outline-offset:3px; }
+
+.ad { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; width:100%; } .ad > figure { margin:0; min-width:0; } .ad figcaption { font-size:.86rem; color:var(--suave); margin-top:10px; }
+/* Página del muestrario */
+:root { --pagina:#fbfcfc; --papel:#edf1ef; --hoja:#fff; }
+html { scroll-behavior:smooth; scroll-padding-top:24px; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+body { background:var(--pagina); }
+.mu-marco { display:grid; grid-template-columns:216px minmax(0,1fr); gap:48px; max-width:1480px; margin:auto; padding:0 40px; }
+.mu-lado { position:sticky; top:0; height:100svh; overflow:auto; margin:0 -6px 0 -12px; padding:40px 6px 24px 12px; font-size:.94rem; }
+.mu-lado a { display:flex; justify-content:space-between; padding:7px 12px; margin-left:-12px; border-radius:8px; color:var(--suave); text-decoration:none; white-space:nowrap; }
+.mu-lado a span { font-variant-numeric:tabular-nums; } .mu-lado a[aria-current] { color:var(--tinta); font-weight:600; background:var(--papel); } @media (hover: hover) { .mu-lado a:hover { color:var(--tinta); } }
+.mu-buscar { width:100%; margin-bottom:20px; padding:10px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; font:inherit; font-size:16px; }
+.mu-cuerpo { max-width:none; margin:0; padding:40px 0 120px; min-width:0; }
+.mu-cuerpo > header { margin-bottom:56px; } .mu-cuerpo > header h1 { margin:0 0 14px; font-size:clamp(2.2rem,5vw,4rem); font-weight:700; line-height:1.02; letter-spacing:-.035em; max-width:16ch; } .mu-cuerpo > header p { margin:0; max-width:56ch; font-size:1.12rem; color:var(--suave); text-wrap:pretty; }
+.mu-grupo { margin-bottom:48px; } .mu-grupo > h2 { margin:0 0 20px; font-size:1.6rem; line-height:1.15; letter-spacing:-.02em; }
+.mu-grilla { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); gap:0 24px; }
+.mu-ficha { display:grid; grid-row:span 2; grid-template:subgrid/minmax(0,1fr); min-width:0; /* escena y pie se alinean con los de su fila */ scroll-margin-top:24px; } .mu-ficha.mu-entero, .mu-ficha.mu-libre { grid-column:1/-1; } @media (min-width:1020px) { .mu-ficha.mu-doble { grid-column:span 2; } #g-pulido .mu-grilla { grid-template-columns:repeat(2,minmax(0,1fr)); } #g-pulido .mu-ficha { grid-column:auto; } }
+.mu-escena { position:relative; display:grid; grid-template-columns:minmax(0,1fr); align-content:center; min-height:220px; padding:24px; border-radius:16px; background:var(--papel); } .mu-escena:is(:hover,:focus-within) { z-index:2; } /* lo que se abre pasa por encima de la ficha vecina */
+.mu-ficha:not(.mu-doble,.mu-entero,.mu-libre) .demo { justify-content:center; } .mu-ficha .like-aviso { text-align:center; } .mu-libre .mu-escena { display:block; padding:0; background:none; --papel:var(--pagina); } .mu-libre { margin-bottom:56px; } .mu-libre .mu-pie { order:-1; padding:0 0 24px; }
+.mu-pie { display:grid; grid-template-columns:1fr auto; gap:0 12px; align-items:baseline; align-content:start; padding:14px 0 40px; } .mu-pie h3 { margin:0; font-size:1rem; line-height:1.35; }
+.mu-copiar { grid-column:1/-1; justify-self:start; min-height:26px; margin:0 0 2px -7px; padding:2px 7px; white-space:nowrap; border:0; border-radius:6px; background:none; color:var(--acento); font:500 .82rem/1.4 Consolas,ui-monospace,monospace; cursor:copy; text-align:left; } @media (hover: hover) { .mu-copiar:hover { background:var(--papel); } }
+.mu-gesto { font-size:.86rem; color:var(--suave); white-space:nowrap; } .mu-pie > p, .mu-pie > details { grid-column:1/-1; font-size:.92rem; color:var(--suave); line-height:1.5; } .mu-pie p { margin:0; max-width:62ch; text-wrap:pretty; }
+.mu-pie summary { width:max-content; padding:3px 0; cursor:pointer; color:var(--tinta); } .mu-pie details p { padding-bottom:6px; }
+.mu-nada { padding:48px 0; color:var(--suave); } [hidden] { display:none !important; }
+@media (max-width:860px) {
+  .mu-marco { display:block; padding:0 16px; } .mu-cuerpo { padding-top:20px; } .mu-cuerpo > header { margin-bottom:36px; } html { scroll-padding-top:64px; } .mu-ficha { scroll-margin-top:64px; }
+  .mu-lado { z-index:20; height:auto; margin:0 -16px; padding:8px 16px; display:flex; gap:4px; background:var(--pagina); border-bottom:1px solid var(--linea); scrollbar-width:none; } .mu-lado a { margin:0; padding:10px 12px; gap:6px; } .mu-buscar { flex:0 0 150px; margin:0 6px 0 0; } .mu-lado nav { display:flex; }
+  .mu-escena { padding:24px 8px; } .relato .escenario { top:62px; }
+}
+</style>
+<body>
+<div class="mu-marco">
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>13</span></a><a href="#g-iconos-estados">Iconos y estados <span>9</span></a><a href="#g-numeros">Números <span>3</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>5</span></a><a href="#g-superficies">Menús y modales <span>6</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>6</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>4</span></a><a href="#g-gestos">Gestos <span>3</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>4</span></a></nav></aside>
+<main class="mu-cuerpo">
+<header><h1>75 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
+<article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
+<div class="mu-escena"><style>
+.press { transition: transform 260ms var(--ease-spring); }
+.press:active { transform: scale(.97); transition: transform var(--t-press) ease-out; }
+@media (prefers-reduced-motion: reduce) { .press:active { transform: none; filter: brightness(.92); } }
+</style>
+<div class="demo"><button class="btn press">Guardar cambios</button><button class="btn sec press">Cancelar</button></div></div>
+<div class="mu-pie"><h3>Pulsación</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre press">press</button><p>Todo botón: que se hunda un poco al pulsar.</p>
+<details><summary>Detalles</summary><p>Baja rápido con el dedo y vuelve con un rebote mínimo. Un cambio de color solo no se siente como un clic.</p><p><strong>Evitar:</strong> links dentro de un párrafo.</p></details></div>
+</article>
+<article id="learn-more" class="mu-ficha " data-busca="Flecha que avanza learn-more Learn more hover links de avance: la flecha se estira al pasar">
+<div class="mu-escena"><style>
+.learn { display:inline-flex; align-items:center; gap:6px; color:var(--acento); font-weight:600; text-decoration:none; }
+.learn svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
+.learn .punta { transition: transform var(--t-enter) var(--ease-out); }
+.learn .cuerpo { stroke-dasharray:10; stroke-dashoffset:10; opacity:0; transition: stroke-dashoffset var(--t-enter) var(--ease-out), opacity var(--t-press); }
+.learn:is(:hover,:focus-visible) .punta { transform: translateX(4px); }
+.learn:is(:hover,:focus-visible) .cuerpo { stroke-dashoffset:0; opacity:1; }
+</style>
+<div class="demo"><a class="learn" href="#learn-more">Ver cómo funciona <svg viewBox="0 0 18 18" aria-hidden="true"><path class="cuerpo" d="M4 9h11"/><path class="punta" d="M7 5l4 4-4 4"/></svg></a></div></div>
+<div class="mu-pie"><h3>Flecha que avanza</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre learn-more">learn-more</button><p>Links de avance: la flecha se estira al pasar.</p>
+<details><summary>Detalles</summary><p>La punta se corre y aparece el cuerpo de la flecha. Indica dirección sin mover el texto.</p><p><strong>Evitar:</strong> más de uno por bloque.</p></details></div>
+</article>
+<article id="boton-expandible" class="mu-ficha " data-busca="Botón que se expande boton-expandible Expanding button barras de iconos: la etiqueta aparece cuando hace falta">
+<div class="mu-escena"><style>
+.expande { display:inline-grid; grid-template-columns:auto 0fr; align-items:center; padding:12px; border:0; border-radius:999px; background:var(--hoja); color:inherit; box-shadow:var(--elev-1); font-family:inherit; font-weight:600; font-size:.92rem; line-height:1; cursor:pointer; transition: grid-template-columns var(--t-surface) var(--ease-out); }
+.expande svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.expande span { min-width:0; overflow:hidden; white-space:nowrap; opacity:0; transition: opacity var(--t-exit); }
+.expande span::before { content:""; display:inline-block; width:8px; }
+.expande:is(:hover,:focus-visible) { grid-template-columns:auto 1fr; }
+.expande:is(:hover,:focus-visible) span { opacity:1; transition: opacity var(--t-enter) 80ms; }
+@media (hover: none) { .expande { grid-template-columns:auto 1fr; } .expande span { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .expande { transition:none; } }
+</style>
+<div class="demo">
+<button class="expande"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg><span>Descargar</span></button>
+<button class="expande"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4L14 3l3 3-9 9-4 1z"/></svg><span>Editar</span></button>
+</div></div>
+<div class="mu-pie"><h3>Botón que se expande</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre boton-expandible">boton-expandible</button><p>Barras de iconos: la etiqueta aparece cuando hace falta.</p>
+<details><summary>Detalles</summary><p>En pantallas táctiles no hay hover, así que ahí la etiqueta queda visible.</p><p><strong>Evitar:</strong> la acción principal, que siempre lleva texto.</p></details></div>
+</article>
+<article id="magnetico" class="mu-ficha " data-busca="Botón magnético magnetico Magnetic button un único CTA aislado en una landing">
+<div class="mu-escena"><style>.magnetico { transition: transform 420ms var(--ease-spring); } .magnetico.sigue { transition: transform 120ms ease-out; }</style>
+<div class="demo"><div class="zona-iman" style="padding:28px;margin:-28px"><button class="btn magnetico">Empezar gratis</button></div></div>
+<script type="module">const __r = document.getElementById('magnetico');
+
+const puede = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+for (const zona of __r.querySelectorAll('.zona-iman')) {
+  const b = zona.querySelector('.magnetico'), MAX = 7;
+  zona.addEventListener('pointermove', e => {
+    if (!puede.matches) return;
+    const r = zona.getBoundingClientRect(); // la zona no se mueve; medir el botón haría vibrar el efecto
+    const x = (e.clientX - r.left) / r.width * 2 - 1, y = (e.clientY - r.top) / r.height * 2 - 1;
+    b.classList.add('sigue'); b.style.transform = `translate(${x * MAX}px, ${y * MAX}px)`;
+  });
+  zona.addEventListener('pointerleave', () => { b.classList.remove('sigue'); b.style.transform = ''; });
+}
+</script></div>
+<div class="mu-pie"><h3>Botón magnético</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre magnetico">magnetico</button><p>Un único CTA aislado en una landing.</p>
+<details><summary>Detalles</summary><p>Se inclina apenas hacia el mouse. Con más de 8px deja de parecer cuidado y pasa a ser difícil de acertar.</p><p><strong>Evitar:</strong> interfaces de trabajo, botones contiguos, más de uno por pantalla.</p></details></div>
+</article>
+<article id="rim-glow" class="mu-ficha " data-busca="Borde que brilla rim-glow Rim glow button destacar una acción especial en fondos oscuros">
+<div class="mu-escena"><style>
+@property --giro { syntax:"<angle>"; inherits:false; initial-value:0deg; }
+.rim { position:relative; isolation:isolate; padding:14px 22px; border:0; border-radius:12px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; }
+.rim::before, .rim::after { content:""; position:absolute; inset:-1.5px; border-radius:13.5px; z-index:-2; background:conic-gradient(from var(--giro), #2c3f3b 0 45%, #4fd1c2 62%, #ffb066 74%, #2c3f3b 90%); animation: rim 6s linear infinite; }
+.rim::after { filter:blur(9px); opacity:.55; z-index:-3; }
+.rim > span { position:relative; }
+.rim > span::before { content:""; position:absolute; inset:-14px -22px; border-radius:12px; background:#17211f; z-index:-1; }
+@keyframes rim { to { --giro:360deg; } }
+@media (prefers-reduced-motion: reduce) { .rim::before, .rim::after { animation:none; } }
+</style>
+<div class="demo" style="background:#0e1514;padding:32px;border-radius:12px"><button class="rim"><span>Generar propuesta</span></button></div></div>
+<div class="mu-pie"><h3>Borde que brilla</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre rim-glow">rim-glow</button><p>Destacar una acción especial en fondos oscuros.</p>
+<details><summary>Detalles</summary><p>Un reflejo recorre el borde despacio. Usá dos tonos de la marca, no un arcoíris.</p><p><strong>Evitar:</strong> más de uno por página; sitios sobrios.</p></details></div>
+</article>
+<article id="boton-estado" class="mu-ficha " data-busca="Botón con espera y confirmación boton-estado Button loading / success acciones que esperan al servidor">
+<div class="mu-escena"><style>
+.estado { position:relative; display:inline-grid; place-items:center; }
+.estado > span { grid-area:1/1; display:inline-flex; gap:8px; align-items:center; opacity:0; filter:blur(3px); transform:translateY(6px); transition: opacity var(--t-enter), filter var(--t-enter), transform var(--t-enter) var(--ease-out); }
+.estado[data-e=listo] > .e-listo, .estado[data-e=espera] > .e-espera, .estado[data-e=hecho] > .e-hecho { opacity:1; filter:none; transform:none; }
+.estado .giro { width:14px; height:14px; border:2px solid rgb(255 255 255 / .35); border-top-color:#fff; border-radius:50%; animation: girar 700ms linear infinite; }
+.estado .tilde { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; }
+.estado::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; }
+@media (prefers-reduced-motion: no-preference) {
+  .estado[data-e=hecho] .tilde { animation: estado-trazo 300ms 100ms var(--ease-out) backwards; }
+  .estado[data-e=hecho]::after { animation: estado-pulso 620ms 120ms var(--ease-out); }
+}
+@keyframes estado-trazo { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes estado-pulso { from { box-shadow:0 0 0 0 var(--bien); opacity:.6; } to { box-shadow:0 0 0 10px var(--bien); opacity:0; } }
+@keyframes girar { to { transform:rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .estado > span { transform:none; filter:none; } .estado .giro { animation-duration:2.4s; } }
+</style>
+<div class="demo"><button class="btn press estado" data-e="listo"><span class="e-listo">Enviar pedido</span><span class="e-espera" aria-hidden="true"><i class="giro"></i>Enviando</span><span class="e-hecho" aria-hidden="true"><svg class="tilde" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.5 3.5 6.5-7.5"/></svg>Pedido enviado</span></button><span role="status" class="aviso-estado" style="position:absolute;clip-path:inset(50%)"></span></div>
+<script type="module">const __r = document.getElementById('boton-estado');
+
+const b = __r.querySelector('.estado'), aviso = __r.querySelector('.aviso-estado');
+const enviar = () => new Promise(r => setTimeout(r, 1100)); // reemplazar por el pedido real
+const pasar = e => { b.dataset.e = e; for (const s of b.children) s.ariaHidden = String(!s.classList.contains('e-' + e)); };
+b.addEventListener('click', async () => {
+  if (b.dataset.e !== 'listo') return;
+  b.setAttribute('aria-busy', 'true');
+  const t = setTimeout(() => pasar('espera'), 150); // si responde antes de 150ms, el spinner solo molestaría
+  try { await enviar(); pasar('hecho'); aviso.textContent = 'Pedido enviado'; setTimeout(() => pasar('listo'), 1800); }
+  catch { pasar('listo'); aviso.textContent = 'No se pudo enviar. Probá de nuevo.'; }
+  finally { clearTimeout(t); b.removeAttribute('aria-busy'); }
+});
+</script></div>
+<div class="mu-pie"><h3>Botón con espera y confirmación</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre boton-estado">boton-estado</button><p>Acciones que esperan al servidor.</p>
+<details><summary>Detalles</summary><p>El ancho no cambia porque los tres estados ocupan la misma celda. Al terminar bien, la tilde se dibuja y sale un solo pulso; si la acción se repite muchas veces por día, sacar el pulso. El resultado se anuncia a lectores de pantalla.</p><p><strong>Evitar:</strong> acciones instantáneas.</p></details></div>
+</article>
+<article id="tecla" class="mu-ficha " data-busca="Botón con canto tecla 3D push button / press down una acción principal en marcas lúdicas, juegos, educación">
+<div class="mu-escena"><style>
+.tecla { margin-top:5px; padding:0; border:0; border-radius:12px; background:color-mix(in srgb, var(--acento), #000 42%); color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; touch-action:manipulation; }
+.tecla > span { display:block; padding:15px 22px; border-radius:inherit; background:var(--acento); transform:translateY(-5px); transition: transform 260ms var(--ease-spring); }
+.tecla:active > span { transform:translateY(-1px); transition: transform var(--t-press) ease-out; }
+@media (prefers-reduced-motion: reduce) { .tecla:active > span { transform:translateY(-5px); filter:brightness(.88); } }
+</style>
+<div class="demo"><button class="tecla"><span>Jugar ahora</span></button></div></div>
+<div class="mu-pie"><h3>Botón con canto</h3><span class="mu-gesto">Mantené apretado</span><button class="mu-copiar" aria-label="Copiar el nombre tecla">tecla</button><p>Una acción principal en marcas lúdicas, juegos, educación.</p>
+<details><summary>Detalles</summary><p>La cara baja sobre su propio canto, como una tecla. La zona que se toca queda quieta, así el dedo no la pierde al hundirse.</p><p><strong>Evitar:</strong> sitios sobrios; varias seguidas en una barra.</p></details></div>
+</article>
+<article id="ripple" class="mu-ficha " data-busca="Onda desde el toque ripple Ripple botones y filas táctiles: confirmar dónde se tocó">
+<div class="mu-escena"><style>
+.onda { position:relative; isolation:isolate; overflow:hidden; touch-action:manipulation; }
+.onda > i { position:absolute; z-index:-1; border-radius:50%; background:#000; opacity:.24; pointer-events:none; }
+</style>
+<div class="demo"><button class="btn onda">Reservar mesa</button><button class="btn sec onda">Ver la carta</button></div>
+<script type="module">const __r = document.getElementById('ripple');
+
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+for (const b of __r.querySelectorAll('.onda')) {
+  const nacer = (x, y) => {
+    const i = document.createElement('i'), w = b.clientWidth, h = b.clientHeight, r = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)); // llega justo a la esquina más lejana
+    i.style.cssText = `left:${x - r}px;top:${y - r}px;width:${r * 2}px;height:${r * 2}px`; b.append(i);
+    const crece = i.animate(calmo.matches ? { opacity: [0, .24] } : { transform: ['scale(0)', 'none'] }, { duration: calmo.matches ? 120 : 420, easing: 'cubic-bezier(.22,1,.36,1)' });
+    return () => crece.finished.then(() => i.animate({ opacity: 0 }, { duration: 220, fill: 'forwards' }).finished).then(() => i.remove());
+  };
+  b.addEventListener('pointerdown', e => { if (e.button) return;
+    const r = b.getBoundingClientRect(), irse = nacer(e.clientX - r.left, e.clientY - r.top), fin = new AbortController();
+    for (const t of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(t, () => { fin.abort(); irse(); }, { signal: fin.signal }); });
+  b.addEventListener('click', e => { if (e.detail === 0) nacer(b.clientWidth / 2, b.clientHeight / 2)(); }); // teclado o lector de pantalla
+}
+</script></div>
+<div class="mu-pie"><h3>Onda desde el toque</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre ripple">ripple</button><p>Botones y filas táctiles: confirmar dónde se tocó.</p>
+<details><summary>Detalles</summary><p>Nace en el punto exacto del dedo; con teclado, en el centro. Oscurece en lugar de aclarar para que el texto blanco no pierda contraste.</p><p><strong>Evitar:</strong> sumarlo a otro efecto de pulsado en el mismo botón.</p></details></div>
+</article>
+<article id="relleno" class="mu-ficha " data-busca="Relleno que cruza relleno Fill sweep hover botones secundarios con borde en landings y portfolios">
+<div class="mu-escena"><style>
+.relleno { position:relative; isolation:isolate; overflow:hidden; padding:13px 20px; border:1.5px solid var(--tinta); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; transition: color var(--t-exit); }
+.relleno::before { content:""; position:absolute; z-index:-1; inset:-2px -14px; background:var(--tinta); transform:translateX(-102%) skewX(-18deg); transition: transform var(--t-exit) var(--ease-out); }
+.relleno:is(:focus-visible,:active) { color:var(--hoja); transition: color var(--t-enter); } .relleno:is(:focus-visible,:active)::before { transform:skewX(-18deg); transition-duration:var(--t-surface); }
+@media (hover: hover) { .relleno:hover { color:var(--hoja); transition: color var(--t-enter); } .relleno:hover::before { transform:skewX(-18deg); transition-duration:var(--t-surface); } }
+@media (prefers-reduced-motion: reduce) { .relleno::before { transition:none; } }
+</style>
+<div class="demo"><button class="relleno">Ver proyectos</button></div></div>
+<div class="mu-pie"><h3>Relleno que cruza</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre relleno">relleno</button><p>Botones secundarios con borde en landings y portfolios.</p>
+<details><summary>Detalles</summary><p>Entra en diagonal y vuelve por donde vino, más rápido. Al ser una transición, se puede cortar a mitad de camino sin saltos.</p><p><strong>Evitar:</strong> interfaces de trabajo; la acción principal, que ya va llena.</p></details></div>
+</article>
+<article id="letras" class="mu-ficha " data-busca="Letras que giran letras Text roll hover un llamado corto en sitios con personalidad">
+<div class="mu-escena"><style>
+.letras { padding:13px 22px; border:0; border-radius:999px; background:var(--tinta); color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1.3; cursor:pointer; }
+.letras .fila { display:inline-flex; overflow:hidden; white-space:pre; }
+.letras .fila i { position:relative; font-style:normal; transition: transform var(--t-exit) var(--ease-out), color var(--t-exit); }
+.letras .fila i::after { content:attr(data-l); position:absolute; left:0; top:100%; color:#8fe0d4; }
+.letras:focus-visible .fila i { transform:translateY(-100%); transition: transform var(--t-surface) calc(var(--i) * var(--paso)) var(--ease-out); }
+@media (hover: hover) { .letras:hover .fila i { transform:translateY(-100%); transition: transform var(--t-surface) calc(var(--i) * var(--paso)) var(--ease-out); } }
+@media (prefers-reduced-motion: reduce) { .letras:is(:hover,:focus-visible) .fila i { transform:none; color:#8fe0d4; transition: color var(--t-enter); } }
+</style>
+<div class="demo"><button class="letras">Empecemos</button></div>
+<script type="module">const __r = document.getElementById('letras');
+
+for (const b of __r.querySelectorAll('.letras')) {
+  const texto = b.textContent.trim(), ls = [...texto], fila = document.createElement('span'), leido = document.createElement('span');
+  leido.textContent = texto; leido.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap';
+  fila.className = 'fila'; fila.ariaHidden = 'true'; fila.style.setProperty('--paso', Math.min(24, 240 / ls.length) + 'ms'); // el total no pasa de 240ms
+  ls.forEach((l, n) => { const i = document.createElement('i'); i.textContent = i.dataset.l = l; i.style.setProperty('--i', n); fila.append(i); });
+  b.replaceChildren(leido, fila);
+}
+</script></div>
+<div class="mu-pie"><h3>Letras que giran</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre letras">letras</button><p>Un llamado corto en sitios con personalidad.</p>
+<details><summary>Detalles</summary><p>Cada letra sube y deja ver su copia en otro color. El lector de pantalla recibe la palabra entera, no letra por letra.</p><p><strong>Evitar:</strong> textos de más de 16 letras; más de uno por pantalla.</p></details></div>
+</article>
+<article id="mantener-confirmar" class="mu-ficha " data-busca="Mantener para confirmar mantener-confirmar Hold to confirm acciones sin vuelta atrás que se hacen seguido: borrar, pagar, finalizar">
+<div class="mu-escena"><style>
+.mantener-caja { display:grid; justify-items:center; gap:10px; width:17rem; max-width:100%; }
+.m-aviso { min-height:1.5em; font-size:.875rem; line-height:1.5; text-align:center; color:var(--suave); }
+.mantener { position:relative; display:inline-grid; place-items:center; margin:8px; border-radius:999px; background:var(--mal); touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition: transform var(--t-enter) var(--ease-out); }
+.mantener > span { grid-area:1/1; display:inline-flex; gap:8px; align-items:center; opacity:0; transition: opacity var(--t-exit); }
+.mantener:not([data-e=hecho]) > .m-listo, .mantener[data-e=hecho] > .m-hecho { opacity:1; }
+.mantener > svg { position:absolute; inset:-8px; width:calc(100% + 16px); height:calc(100% + 16px); overflow:visible; fill:none; stroke-width:3; pointer-events:none; opacity:0; transition: opacity var(--t-enter); }
+.mantener rect { x:1.5px; y:1.5px; width:calc(100% - 3px); height:calc(100% - 3px); rx:28px; stroke:var(--linea); }
+.mantener rect + rect { stroke:var(--mal); stroke-dasharray:1; stroke-dashoffset:1; transition: stroke-dashoffset var(--t-surface) var(--ease-out); }
+.mantener:is([data-e=apretado],[data-e=hecho]) > svg { opacity:1; } .mantener[data-e=apretado] { transform:scale(.97); }
+.mantener[data-e=apretado] rect + rect { stroke-dashoffset:0; transition: stroke-dashoffset var(--dura) linear; } .mantener[data-e=hecho] rect + rect { stroke-dashoffset:0; }
+.mantener .m-hecho svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+@media (prefers-reduced-motion: reduce) { .mantener[data-e=apretado] { transform:none; } }
+</style>
+<div class="demo"><div class="mantener-caja"><button class="btn mantener" data-e="listo"><span class="m-listo">Mantené para borrar</span><span class="m-hecho" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.5 3.5 6.5-7.5"/></svg>Borrado</span><svg aria-hidden="true"><rect pathLength="1"/><rect pathLength="1"/></svg></button><span class="m-aviso" role="status"></span></div></div>
+<script type="module">const __r = document.getElementById('mantener-confirmar');
+
+const DURA = 1200, accion = () => {}; // reemplazar por el borrado real
+for (const b of __r.querySelectorAll('.mantener')) {
+  const aviso = b.parentElement.querySelector('.m-aviso'); let t, armado = 0; b.style.setProperty('--dura', DURA + 'ms');
+  const cumplir = () => { b.dataset.e = 'hecho'; armado = 0; aviso.textContent = 'Borrado.'; accion(); setTimeout(() => { b.dataset.e = 'listo'; aviso.textContent = ''; }, 1800); }; // en un caso real, la fila desaparece
+  const apretar = () => { if (b.dataset.e !== 'listo') return; b.dataset.e = 'apretado'; aviso.textContent = ''; t = setTimeout(cumplir, DURA); };
+  const soltar = () => { if (b.dataset.e !== 'apretado') return; clearTimeout(t); b.dataset.e = 'listo'; aviso.textContent = 'Mantené hasta completar el anillo.'; };
+  b.addEventListener('pointerdown', e => { if (e.button) return; b.setPointerCapture(e.pointerId); apretar(); });
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(), m = 24; // el pulso tiembla y el botón se achica: solo cancela si se aleja de verdad
+    if (e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) soltar(); });
+  for (const s of ['pointerup', 'pointercancel', 'blur']) b.addEventListener(s, soltar);
+  const tecla = e => e.key === 'Enter' || e.key === ' ';
+  b.addEventListener('keydown', e => { if (tecla(e)) { e.preventDefault(); if (!e.repeat) apretar(); } }); b.addEventListener('keyup', e => { if (tecla(e)) { e.preventDefault(); soltar(); } });
+  b.addEventListener('contextmenu', e => e.preventDefault()); // el toque largo abre el menú del sistema
+  b.addEventListener('click', e => { if (e.detail || b.dataset.e !== 'listo') return; // clic sin mouse ni teclado: lector de pantalla o control por voz
+    if (Date.now() - armado < 6000) cumplir(); else { armado = Date.now(); aviso.textContent = 'Activá el botón otra vez para borrar.'; } });
+}
+</script></div>
+<div class="mu-pie"><h3>Mantener para confirmar</h3><span class="mu-gesto">Mantené apretado</span><button class="mu-copiar" aria-label="Copiar el nombre mantener-confirmar">mantener-confirmar</button><p>Acciones sin vuelta atrás que se hacen seguido: borrar, pagar, finalizar.</p>
+<details><summary>Detalles</summary><p>El anillo avanza mientras se aprieta y retrocede al soltar. Funciona también con Enter o Espacio. Quien usa lector de pantalla no puede mantener: activa el botón dos veces. El aviso tiene su lugar reservado abajo: si empujara al botón, se movería justo cuando hay que mantenerlo.</p><p><strong>Evitar:</strong> lo que se puede deshacer (usar deshacer); pérdidas graves, que piden un modal que las nombre.</p></details></div>
+</article>
+<article id="boton-progreso" class="mu-ficha " data-busca="Botón que se llena boton-progreso Download / upload progress button descargas, subidas y exportaciones con avance medible">
+<div class="mu-escena"><style>
+.progreso { position:relative; isolation:isolate; overflow:hidden; display:inline-grid; place-items:center; background:var(--tinta); }
+.progreso::before { content:""; position:absolute; z-index:-1; inset:0; background:var(--acento); transform:scaleX(var(--p,0)); transform-origin:left; transition: transform 160ms linear, opacity var(--t-enter); } .progreso[data-e=listo]::before { opacity:0; }
+.progreso > span { grid-area:1/1; display:inline-flex; gap:8px; align-items:center; opacity:0; transition: opacity var(--t-exit); font-variant-numeric:tabular-nums; }
+.progreso[data-e=listo] > .p-listo, .progreso[data-e=baja] > .p-baja, .progreso[data-e=hecho] > .p-hecho { opacity:1; transition-duration:var(--t-enter); }
+.progreso svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.progreso .p-hecho path { stroke-dasharray:1; } @media (prefers-reduced-motion: no-preference) { .progreso[data-e=hecho] .p-hecho path { animation: p-trazo 300ms 80ms var(--ease-out) backwards; } }
+@keyframes p-trazo { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+</style>
+<div class="demo"><button class="btn progreso" data-e="listo"><span class="p-listo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8M4.5 7L8 10.5 11.5 7M2.5 13.5h11"/></svg>Descargar informe</span><span class="p-baja" aria-hidden="true">0 %</span><span class="p-hecho" aria-hidden="true"><svg viewBox="0 0 16 16"><path pathLength="1" d="M3 8.5l3.5 3.5 6.5-7.5"/></svg>Descargado</span></button><progress max="1" value="0" aria-label="Avance de la descarga" hidden style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></progress><span class="p-aviso" role="status" style="position:absolute;clip-path:inset(50%)"></span></div>
+<script type="module">const __r = document.getElementById('boton-progreso');
+
+// Reemplazar por la descarga real: leer response.body por partes y dividir lo recibido por Content-Length. Para subidas, xhr.upload.onprogress.
+const bajar = avance => new Promise(ok => { let p = 0; const t = setInterval(() => { p = Math.min(1, p + .04 + Math.random() * .08); avance(p); if (p === 1) { clearInterval(t); ok(); } }, 140); });
+for (const b of __r.querySelectorAll('.progreso')) {
+  const barra = b.parentElement.querySelector('progress'), aviso = b.parentElement.querySelector('.p-aviso'), cifra = b.querySelector('.p-baja');
+  const pasar = e => { b.dataset.e = e; barra.hidden = e !== 'baja'; b.setAttribute('aria-busy', String(e === 'baja')); for (const s of b.children) s.ariaHidden = String(!s.classList.contains('p-' + e)); };
+  const avance = p => { b.style.setProperty('--p', p); barra.value = p; cifra.textContent = Math.floor(p * 100) + ' %'; };
+  b.addEventListener('click', async () => {
+    if (b.dataset.e !== 'listo') return;
+    avance(0); pasar('baja'); aviso.textContent = 'Descarga iniciada';
+    try { await bajar(avance); pasar('hecho'); aviso.textContent = 'Descarga completa'; setTimeout(() => pasar('listo'), 2000); }
+    catch { pasar('listo'); aviso.textContent = 'La descarga se cortó. Probá de nuevo.'; } // en un caso real, mostrar este aviso también en pantalla
+  });
+}
+</script></div>
+<div class="mu-pie"><h3>Botón que se llena</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre boton-progreso">boton-progreso</button><p>Descargas, subidas y exportaciones con avance medible.</p>
+<details><summary>Detalles</summary><p>El porcentaje sale del avance real. El ancho no cambia y los números no bailan porque los dígitos son tabulares.</p><p><strong>Evitar:</strong> esperas sin porcentaje real (usar boton-estado): no inventarlo.</p></details></div>
+</article>
+<article id="stepper" class="mu-ficha " data-busca="De agregar a cantidad stepper Quantity stepper agregar al carrito y ajustar cantidades chicas">
+<div class="mu-escena"><style>
+.cantidad { position:relative; width:144px; height:44px; border-radius:999px; background:var(--tinta); color:#fff; font-weight:600; font-size:.95rem; line-height:1; }
+.cantidad button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; border-radius:999px; touch-action:manipulation; }
+.cantidad .sumar { position:absolute; inset:0; width:100%; transition: opacity var(--t-enter); } .cantidad .control { position:absolute; inset:0; display:grid; grid-template-columns:44px 1fr 44px; opacity:0; visibility:hidden; transition: opacity var(--t-exit), visibility var(--t-exit); }
+.cantidad.con .sumar { opacity:0; visibility:hidden; transition: opacity var(--t-press), visibility var(--t-press); } .cantidad.con .control { opacity:1; visibility:visible; transition: opacity var(--t-enter), visibility 0s; }
+.cantidad .control button { display:grid; place-items:center; transition: transform var(--t-exit) var(--ease-out); } .cantidad .menos { transform:translateX(26px); } .cantidad .mas { transform:translateX(-26px); }
+.cantidad.con .control button { transform:none; transition: transform var(--t-surface) var(--ease-out); }
+.cantidad .control button::before { content:""; grid-area:1/1; width:32px; height:32px; border-radius:50%; background:rgb(255 255 255 / .16); } .cantidad .control .mas::before { background:var(--acento); } .cantidad .mas[aria-disabled=true] { opacity:.4; cursor:default; }
+.cantidad svg { grid-area:1/1; z-index:1; width:14px; height:14px; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.cantidad .cifra { position:relative; display:grid; place-items:center; overflow:hidden; font-variant-numeric:tabular-nums; } .cantidad .cifra > span { grid-area:1/1; }
+.cantidad :focus-visible { outline-offset:2px; }
+@media (prefers-reduced-motion: reduce) { .cantidad .control button { transform:none; transition:none; } }
+</style>
+<div class="demo"><div class="cantidad" data-max="9" data-nombre="Empanada de carne"><button class="sumar">Agregar</button><div class="control" role="group" inert><button class="menos"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button><span class="cifra" aria-hidden="true"><span>1</span></span><button class="mas" aria-label="Sumar uno"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div><span class="c-aviso" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span></div></div>
+<script type="module">const __r = document.getElementById('stepper');
+
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+for (const c of __r.querySelectorAll('.cantidad')) {
+  const [sumar, control, menos, mas, cifra, aviso] = ['.sumar', '.control', '.menos', '.mas', '.cifra', '.c-aviso'].map(s => c.querySelector(s)), MAX = +c.dataset.max; let n = 0;
+  control.ariaLabel = 'Cantidad de ' + c.dataset.nombre;
+  const poner = nuevo => {
+    if (nuevo > MAX) { aviso.textContent = `El máximo es ${MAX}`; return; }
+    const sube = nuevo > n, antes = n; n = nuevo; c.classList.toggle('con', n > 0); control.inert = !n; sumar.inert = n > 0;
+    menos.ariaLabel = n === 1 ? 'Quitar del carrito' : 'Restar uno'; mas.ariaDisabled = String(n === MAX); // aria-disabled y no disabled: el foco no se pierde
+    aviso.textContent = n ? `Cantidad: ${n}` : 'Quitado del carrito';
+    if (!antes) mas.focus({ preventScroll: true }); if (!n) { sumar.focus({ preventScroll: true }); return; } // al salir, la cifra queda como estaba mientras se apaga
+    const nueva = document.createElement('span'); nueva.textContent = n; const vieja = cifra.lastElementChild; cifra.replaceChildren(vieja, nueva);
+    if (!antes || calmo.matches) { vieja.remove(); return; }
+    const y = sube ? 100 : -100, o = { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' };
+    nueva.animate({ transform: [`translateY(${y}%)`, 'none'], opacity: [0, 1] }, o); vieja.animate({ transform: ['none', `translateY(${-y}%)`], opacity: [1, 0] }, { ...o, fill: 'forwards' }).finished.then(() => vieja.remove());
+  };
+  sumar.onclick = () => poner(1); mas.onclick = () => poner(n + 1); menos.onclick = () => poner(n - 1);
+}
+</script></div>
+<div class="mu-pie"><h3>De agregar a cantidad</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre stepper">stepper</button><p>Agregar al carrito y ajustar cantidades chicas.</p>
+<details><summary>Detalles</summary><p>El botón se convierte en el control, en el mismo lugar. El número sube o baja según el sentido y, al llegar a cero, vuelve el botón.</p><p><strong>Evitar:</strong> cantidades grandes: ahí va un campo numérico.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-iconos-estados" aria-labelledby="t-iconos-estados"><h2 id="t-iconos-estados">Iconos y estados</h2><div class="mu-grilla">
+<article id="icon-swap" class="mu-ficha " data-busca="Cambio de icono icon-swap Icon swap / crossfade con blur copiar, silenciar, play/pausa: dos iconos en el mismo lugar">
+<div class="mu-escena"><style>
+.swap-caja { display:grid; justify-items:center; gap:8px; width:10rem; } .swap-aviso { min-height:1.5em; font-size:.875rem; line-height:1.5; color:var(--suave); } /* lugar reservado: el aviso no corre al botón */
+.swap { display:inline-grid; place-items:center; width:44px; height:44px; border:0; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); color:inherit; cursor:pointer; }
+.swap svg { grid-area:1/1; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition: opacity var(--t-enter), transform var(--t-enter) var(--ease-out), filter var(--t-enter); }
+.swap .b, .swap.activo .a { opacity:0; transform:scale(.6); filter:blur(3px); }
+.swap.activo .b { opacity:1; transform:none; filter:none; }
+@media (prefers-reduced-motion: reduce) { .swap svg { transform:none !important; filter:none !important; } }
+</style>
+<div class="demo"><div class="swap-caja"><button class="swap press" aria-label="Copiar enlace"><svg class="a" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M4 12V5a1 1 0 0 1 1-1h7"/></svg><svg class="b" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button><span role="status" class="swap-aviso"></span></div></div>
+<script type="module">const __r = document.getElementById('icon-swap');
+
+const b = __r.querySelector('.swap'), aviso = __r.querySelector('.swap-aviso'); let t;
+b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href); } catch { aviso.textContent = 'No se pudo copiar'; return; }
+  b.classList.add('activo'); aviso.textContent = 'Enlace copiado';
+  clearTimeout(t); t = setTimeout(() => { b.classList.remove('activo'); aviso.textContent = ''; }, 1600);
+});
+</script></div>
+<div class="mu-pie"><h3>Cambio de icono</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre icon-swap">icon-swap</button><p>Copiar, silenciar, play/pausa: dos iconos en el mismo lugar.</p>
+<details><summary>Detalles</summary><p>Un corte seco parece un error. El desenfoque hace que se lea como una transformación.</p></details></div>
+</article>
+<article id="icon-morph" class="mu-ficha " data-busca="Icono que se transforma icon-morph Icon morphing menú a cerrar, más a menos: iconos hechos de líneas">
+<div class="mu-escena"><style>
+.morph { width:44px; height:44px; padding:10px; border:0; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); color:inherit; cursor:pointer; }
+.morph svg { display:block; width:24px; height:24px; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.morph .l1 { transform-origin:12px 7px; } .morph .l3 { transform-origin:12px 17px; } /* cada línea gira sobre su propio centro: si no, la X sale corrida */
+.morph line { transition: transform var(--t-surface) var(--ease-out), opacity var(--t-press); }
+.morph[aria-expanded=true] .l1 { transform: translateY(5px) rotate(45deg); }
+.morph[aria-expanded=true] .l2 { opacity:0; }
+.morph[aria-expanded=true] .l3 { transform: translateY(-5px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .morph line { transition:none; } }
+</style>
+<div class="demo"><button class="morph" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><line class="l1" x1="5" y1="7" x2="19" y2="7"/><line class="l2" x1="5" y1="12" x2="19" y2="12"/><line class="l3" x1="5" y1="17" x2="19" y2="17"/></svg></button></div>
+<script type="module">const __r = document.getElementById('icon-morph');
+const b = __r.querySelector('.morph'); b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')));</script></div>
+<div class="mu-pie"><h3>Icono que se transforma</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre icon-morph">icon-morph</button><p>Menú a cerrar, más a menos: iconos hechos de líneas.</p>
+<details><summary>Detalles</summary><p>Las mismas líneas cambian de lugar, y por eso se entiende que es el mismo control.</p><p><strong>Evitar:</strong> iconos con formas muy distintas (usar icon-swap).</p></details></div>
+</article>
+<article id="success-check" class="mu-ficha " data-busca="Confirmación que se siente success-check Success check + pulse (peak-end) cierre de un proceso: pago, alta, envío" data-repetir=".repetir-ok">
+<div class="mu-escena"><style>
+.ok { position:relative; display:inline-grid; place-items:center; width:64px; height:64px; }
+.ok svg { width:64px; height:64px; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.ok circle { fill:var(--bien); } .ok path { stroke:#fff; stroke-width:4; stroke-dasharray:1; }
+.ok::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--bien); opacity:0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ok.va svg { animation: ok-pop 420ms var(--ease-spring) both; }
+  .ok.va path { animation: ok-trazo 300ms 140ms var(--ease-out) both; }
+  .ok.va::after { animation: ok-onda 620ms 160ms var(--ease-out); }
+}
+@keyframes ok-pop { from { transform:scale(.6); opacity:0; } }
+@keyframes ok-trazo { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes ok-onda { from { opacity:.6; } to { transform:scale(1.6); opacity:0; } }
+</style>
+<div class="demo"><span class="ok va"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path pathLength="1" d="M20 33l8 8 16-17"/></svg></span><div><strong>Pago recibido</strong><br><span style="color:var(--suave)">Te mandamos el comprobante por correo.</span></div><button class="btn sec repetir-ok">Repetir</button></div>
+<script type="module">const __r = document.getElementById('success-check');
+const o = __r.querySelector('.ok'); __r.querySelector('.repetir-ok').onclick = () => { o.classList.remove('va'); void o.offsetWidth; o.classList.add('va'); };</script></div>
+<div class="mu-pie"><h3>Confirmación que se siente</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre success-check">success-check</button><p>Cierre de un proceso: pago, alta, envío.</p>
+<details><summary>Detalles</summary><p>La gente recuerda el final del proceso. Acá se justifica medio segundo de animación.</p><p><strong>Evitar:</strong> cada autoguardado.</p></details></div>
+</article>
+<article id="like" class="mu-ficha " data-busca="Me gusta like Like button favoritos, me gusta">
+<div class="mu-escena"><style>
+.like-aviso { flex:0 0 100%; min-height:1.5em; font-size:.875rem; line-height:1.5; color:var(--mal); } /* renglón propio y reservado: el error no corre al corazón */
+.like { position:relative; width:48px; height:48px; border:0; background:none; cursor:pointer; color:var(--suave); }
+.like svg { width:26px; height:26px; fill:transparent; stroke:currentColor; stroke-width:1.8; transition: fill var(--t-press), stroke var(--t-press); }
+.like[aria-pressed=true] svg { fill:#d13b3b; stroke:#d13b3b; }
+.like i { position:absolute; left:calc(50% - 2.5px); top:calc(50% - 2.5px); width:5px; height:5px; border-radius:50%; background:#d13b3b; opacity:0; rotate:calc(var(--i) * 60deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .like.salta svg { animation: like-pop 460ms var(--ease-out); }
+  .like.salta i { animation: like-chispa 520ms 90ms var(--ease-out); }
+}
+@keyframes like-pop { 20% { transform:scale(.72); } 55% { transform:scale(1.18); } }
+@keyframes like-chispa { from { opacity:1; transform:translateY(-10px); } to { opacity:0; transform:translateY(-26px) scale(.3); } }
+</style>
+<div class="demo"><button class="like" aria-pressed="false" aria-label="Me gusta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></button><label><input type="checkbox" class="like-falla"> Simular un error del servidor</label><span class="like-aviso" role="status"></span></div>
+<script type="module">const __r = document.getElementById('like');
+
+const b = __r.querySelector('.like'), aviso = __r.querySelector('.like-aviso'), falla = __r.querySelector('.like-falla');
+const guardar = si => new Promise((ok, mal) => setTimeout(() => falla.checked ? mal(new Error('sin guardar')) : ok(), 700)); // reemplazar por el pedido real; tiene que rechazar si falla
+const marcado = () => b.getAttribute('aria-pressed') === 'true';
+const pintar = si => { b.setAttribute('aria-pressed', String(si)); b.classList.remove('salta'); if (si) { void b.offsetWidth; b.classList.add('salta'); } };
+let guardado = marcado(), enviando = false; // guardado: lo último que aceptó el servidor
+b.addEventListener('click', async () => {
+  pintar(!marcado()); aviso.textContent = '';
+  if (enviando) return; // de a un pedido por vez: el que está en curso manda después el último estado
+  enviando = true;
+  try { while (marcado() !== guardado) { const si = marcado(); await guardar(si); guardado = si; } }
+  catch { if (marcado() !== guardado) { b.classList.remove('salta'); b.setAttribute('aria-pressed', String(guardado)); aviso.textContent = 'No se pudo guardar. Probá de nuevo.'; } } // vuelve sin festejar
+  finally { enviando = false; }
+});
+</script></div>
+<div class="mu-pie"><h3>Me gusta</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre like">like</button><p>Favoritos, me gusta.</p>
+<details><summary>Detalles</summary><p>Se comprime antes de saltar: esa anticipación es lo que le da peso. Se marca al instante, sin esperar al servidor; si el guardado falla, vuelve atrás y avisa.</p></details></div>
+</article>
+<article id="checkbox" class="mu-ficha " data-busca="Casilla checkbox Checkbox check casillas y listas de tareas">
+<div class="mu-escena"><style>
+.casilla { display:inline-flex; gap:10px; align-items:center; cursor:pointer; padding:6px 0; }
+.casilla input { appearance:none; display:grid; place-items:center; width:22px; height:22px; margin:0; border:1.5px solid #7c8784; border-radius:6px; background:var(--hoja); transition: background var(--t-exit), border-color var(--t-exit); }
+.casilla input::before { content:""; width:11px; height:6px; margin-top:-3px; border:solid #fff; border-width:0 0 2px 2px; rotate:-45deg; clip-path:inset(-2px 100% -2px -2px); transition: clip-path var(--t-exit); }
+.casilla input:checked { background:var(--acento); border-color:var(--acento); }
+.casilla input:checked::before { clip-path:inset(-2px); transition: clip-path var(--t-enter) 70ms var(--ease-out); }
+@media (forced-colors: active) { .casilla input { appearance:auto; } }
+</style>
+<div class="demo"><label class="casilla"><input type="checkbox"> Recibir novedades</label><label class="casilla"><input type="checkbox" checked> Aceptar condiciones</label></div></div>
+<div class="mu-pie"><h3>Casilla</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre checkbox">checkbox</button><p>Casillas y listas de tareas.</p>
+<details><summary>Detalles</summary><p>Primero se llena, después se dibuja la tilde. Sigue siendo un input nativo.</p></details></div>
+</article>
+<article id="interruptor" class="mu-ficha " data-busca="Interruptor de día y noche interruptor Toggle switch / day-night modo oscuro; sin el dibujo, cualquier ajuste que se aplica al instante">
+<div class="mu-escena"><style>
+.tema { position:relative; width:64px; height:34px; padding:0; border:1.5px solid #7c8784; border-radius:999px; background:#d5e6ef; cursor:pointer; transition: background var(--t-surface), border-color var(--t-surface); }
+.tema::before { content:""; position:absolute; inset:-7px; } /* zona de toque de 44px o más */
+.tema .astro { position:absolute; left:3.5px; top:3.5px; width:24px; height:24px; border-radius:50%; overflow:hidden; background:#e08a1e; transition: transform var(--t-surface) var(--ease-ios), background var(--t-surface); }
+.tema .astro::after { content:""; position:absolute; inset:0; border-radius:50%; background:#1b2740; transform:translate(26px,-14px); transition: transform var(--t-surface) var(--ease-ios); } /* la sombra que recorta la luna */
+.tema svg { position:absolute; left:9px; top:7px; width:20px; height:18px; fill:#fff; opacity:0; transform:translateY(5px); transition: opacity var(--t-exit), transform var(--t-exit) var(--ease-out); }
+.tema[aria-checked=true] { background:#1b2740; border-color:#7f8db0; } .tema[aria-checked=true] .astro { transform:translateX(30px); background:#f3ecd2; } .tema[aria-checked=true] .astro::after { transform:translate(8px,-5px); }
+.tema[aria-checked=true] svg { opacity:1; transform:none; transition: opacity var(--t-enter) 100ms, transform var(--t-surface) 100ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .tema .astro, .tema .astro::after { transition: background var(--t-surface); } .tema svg { transform:none; } }
+.muestra-tema { color-scheme:light; padding:16px 20px; border-radius:12px; background:#fffefb; color:#1d2422; box-shadow:var(--elev-1); transition: background var(--t-surface), color var(--t-surface); } .muestra-tema[data-tema=oscuro] { color-scheme:dark; background:#161c1b; color:#e4ebe9; }
+</style>
+<div class="demo"><button class="tema" role="switch" aria-checked="false" aria-label="Modo oscuro"><svg viewBox="0 0 20 18" aria-hidden="true"><circle cx="4" cy="4" r="1.3"/><circle cx="12" cy="7" r="1"/><circle cx="6" cy="13" r="1.1"/><circle cx="16" cy="14" r=".8"/></svg><span class="astro"></span></button><div class="muestra-tema">Así se ve la página.</div></div>
+<script type="module">const __r = document.getElementById('interruptor');
+
+const b = __r.querySelector('.tema'), raiz = __r.querySelector('.muestra-tema'); // en un sitio real: document.documentElement
+const sistema = matchMedia('(prefers-color-scheme: dark)'); let elegido = null; // en un sitio real: localStorage.getItem('tema'), aplicado en el <head> para que no parpadee
+const pintar = () => { const oscuro = elegido ? elegido === 'oscuro' : sistema.matches; b.ariaChecked = String(oscuro); raiz.dataset.tema = oscuro ? 'oscuro' : 'claro'; };
+b.addEventListener('click', () => { elegido = b.ariaChecked === 'true' ? 'claro' : 'oscuro'; pintar(); });
+sistema.addEventListener('change', pintar); pintar();
+</script></div>
+<div class="mu-pie"><h3>Interruptor de día y noche</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre interruptor">interruptor</button><p>Modo oscuro; sin el dibujo, cualquier ajuste que se aplica al instante.</p>
+<details><summary>Detalles</summary><p>El sol viaja y se vuelve luna: el dibujo muestra el estado sin leer nada. Arranca según el sistema de cada persona.</p><p><strong>Evitar:</strong> opciones que se confirman con un botón Guardar (usar checkbox).</p></details></div>
+</article>
+<article id="text-swap" class="mu-ficha " data-busca="Texto que cambia de estado text-swap Text state swap etiquetas que cambian de estado en el lugar">
+<div class="mu-escena"><style>.texto-estado { display:inline-block; min-width:6.2em; font-weight:600; } /* ancho del texto más largo: lo de al lado no se corre */</style>
+<div class="demo"><span role="status"><span class="texto-estado">Sin guardar</span></span><button class="btn sec cambiar-texto">Avanzar</button></div>
+<script type="module">const __r = document.getElementById('text-swap');
+
+const calmo = matchMedia('(prefers-reduced-motion: reduce)');
+export async function cambiarTexto(el, texto) {
+  const y = calmo.matches ? 0 : 4, f = calmo.matches ? 'none' : 'blur(3px)', turno = el._turno = {};
+  await el.animate({ opacity: 0, filter: f, transform: `translateY(${-y}px)` }, { duration: 110, easing: 'ease-in', fill: 'forwards' }).finished;
+  if (el._turno !== turno) return; // llegó otro cambio mientras salía
+  el.textContent = texto; el.getAnimations().forEach(a => a.cancel());
+  el.animate([{ opacity: 0, filter: f, transform: `translateY(${y}px)` }, { opacity: 1, filter: 'none', transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.22,1,.36,1)' });
+}
+const pasos = ['Sin guardar', 'Guardando', 'Guardado']; let i = 0;
+__r.querySelector('.cambiar-texto').onclick = () => cambiarTexto(__r.querySelector('.texto-estado'), pasos[++i % 3]);
+</script></div>
+<div class="mu-pie"><h3>Texto que cambia de estado</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre text-swap">text-swap</button><p>Etiquetas que cambian de estado en el lugar.</p>
+<details><summary>Detalles</summary><p>Sale hacia arriba y entra desde abajo, 4px, con algo de blur.</p><p><strong>Evitar:</strong> texto que cambia varias veces por segundo.</p></details></div>
+</article>
+<article id="error-shake" class="mu-ficha " data-busca="Error que se nota y se explica error-shake Error state shake un campo rechazado al enviar">
+<div class="mu-escena"><style>
+.campo { display:grid; gap:6px; } .campo label { font-weight:600; font-size:.92rem; }
+.campo input { font:inherit; padding:11px 13px; border:1.5px solid #7c8784; border-radius:8px; background:var(--hoja); color:inherit; width:min(280px,100%); }
+.campo input[aria-invalid=true] { border-color:var(--mal); }
+.campo p { margin:0; min-height:1.5em; color:var(--mal); font-size:.9rem; }
+@media (prefers-reduced-motion: no-preference) { .campo input.sacude { animation: sacude 320ms ease-out; } }
+@keyframes sacude { 20% { transform:translateX(-7px); } 45% { transform:translateX(6px); } 70% { transform:translateX(-3px); } }
+</style>
+<form class="demo form-error" novalidate><div class="campo"><label for="mail">Correo</label><input id="mail" type="email" aria-describedby="mail-e" value="ana@"><p id="mail-e"></p></div><button class="btn">Continuar</button></form>
+<script type="module">const __r = document.getElementById('error-shake');
+
+const f = __r.querySelector('.form-error'), i = f.querySelector('input'), e = f.querySelector('p');
+f.addEventListener('submit', ev => {
+  ev.preventDefault(); const mal = !i.value || !i.checkValidity();
+  i.setAttribute('aria-invalid', String(mal)); e.textContent = mal ? 'Falta el dominio: ana@correo.com' : '';
+  if (mal) { i.classList.remove('sacude'); void i.offsetWidth; i.classList.add('sacude'); i.focus(); }
+});
+i.addEventListener('input', () => { if (i.checkValidity()) { i.removeAttribute('aria-invalid'); e.textContent = ''; } });
+</script></div>
+<div class="mu-pie"><h3>Error que se nota y se explica</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre error-shake">error-shake</button><p>Un campo rechazado al enviar.</p>
+<details><summary>Detalles</summary><p>La sacudida llama la atención y el texto dice qué hacer. El rojo solo no alcanza.</p><p><strong>Evitar:</strong> validar mientras escribe.</p></details></div>
+</article>
+<article id="confetti" class="mu-ficha " data-busca="Confeti confetti Confetti burst un hito real y poco frecuente">
+<div class="mu-escena"><div class="demo"><button class="btn press tirar">Completar curso</button></div>
+<script type="module">const __r = document.getElementById('confetti');
+
+export function confeti(origen, colores = ['#0f6b62', '#e08a3c', '#e9c46a', '#7fb8ad']) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.createElement('canvas'), x = c.getContext('2d'), d = Math.min(devicePixelRatio, 2), r = origen.getBoundingClientRect();
+  Object.assign(c.style, { position: 'fixed', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 9999 });
+  c.width = innerWidth * d; c.height = innerHeight * d; x.scale(d, d); document.body.append(c);
+  const p = Array.from({ length: 70 }, (_, i) => { const a = -Math.PI / 2 + (Math.random() - .5) * 1.7, v = 380 + Math.random() * 420;
+    return { x: r.left + r.width / 2, y: r.top, vx: Math.cos(a) * v, vy: Math.sin(a) * v, g: Math.random() * 6, w: 5 + Math.random() * 5, c: colores[i % colores.length] }; });
+  const t0 = performance.now(); let ant = t0;
+  requestAnimationFrame(function cuadro(t) {
+    const dt = Math.min((t - ant) / 1000, .032), vida = (t - t0) / 1800; ant = t;
+    if (vida >= 1) return c.remove();
+    x.clearRect(0, 0, innerWidth, innerHeight); x.globalAlpha = Math.min(1, (1 - vida) * 3);
+    for (const q of p) { q.vy += 1250 * dt; q.vx *= 1 - 1.2 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.g += 7 * dt;
+      x.save(); x.translate(q.x, q.y); x.rotate(q.g); x.scale(1, Math.cos(q.g * 1.7)); x.fillStyle = q.c; x.fillRect(-q.w / 2, -3, q.w, 6); x.restore(); }
+    requestAnimationFrame(cuadro);
+  });
+}
+const b = __r.querySelector('.tirar'); b.onclick = () => confeti(b);
+</script></div>
+<div class="mu-pie"><h3>Confeti</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre confetti">confetti</button><p>Un hito real y poco frecuente.</p>
+<details><summary>Detalles</summary><p>Sin librerías: un canvas que se crea, cae y se borra solo.</p><p><strong>Evitar:</strong> acciones repetidas; temas serios (salud, deudas, bajas).</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-numeros" aria-labelledby="t-numeros"><h2 id="t-numeros">Números</h2><div class="mu-grilla">
+<article id="contador" class="mu-ficha " data-busca="Contar hasta el valor contador Number counter una cifra que cambia por una acción, o un logro al entrar en pantalla">
+<div class="mu-escena"><style>.contador { font-size:2.6rem; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }</style>
+<div class="demo"><span class="contador">12.480</span><button class="btn sec sumar">Sumar ventas</button></div>
+<script type="module">const __r = document.getElementById('contador');
+
+const fmt = new Intl.NumberFormat('es-AR');
+export function contar(el, hasta, ms = 700) {
+  const desde = el._valor ?? 0; cancelAnimationFrame(el._raf); el.ariaLabel = fmt.format(hasta);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el._valor = hasta; el.textContent = fmt.format(hasta); return; }
+  const t0 = performance.now();
+  el._raf = requestAnimationFrame(function f(t) {
+    const p = Math.max(0, Math.min((t - t0) / ms, 1)); el._valor = Math.round(desde + (hasta - desde) * (1 - (1 - p) ** 4)); // si se interrumpe, sigue desde acá
+    el.textContent = fmt.format(el._valor); if (p < 1) el._raf = requestAnimationFrame(f);
+  });
+}
+const el = __r.querySelector('.contador'); let meta = el._valor = 12480; el.role = 'img';
+__r.querySelector('.sumar').onclick = () => contar(el, meta += 735);
+</script></div>
+<div class="mu-pie"><h3>Contar hasta el valor</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre contador">contador</button><p>Una cifra que cambia por una acción, o un logro al entrar en pantalla.</p>
+<details><summary>Detalles</summary><p>Los dígitos tabulares evitan que el ancho baile. El HTML ya trae el valor final, por si no corre el JS.</p><p><strong>Evitar:</strong> precios en un checkout; tableros que se miran todo el día.</p></details></div>
+</article>
+<article id="rodillo" class="mu-ficha " data-busca="Dígitos que ruedan rodillo Rolling numbers contadores que suben de a poco, temporizadores, puntajes">
+<div class="mu-escena"><style>
+.rodillo { display:inline-flex; font-size:2.6rem; line-height:1.2; font-weight:700; font-variant-numeric:tabular-nums; }
+.rodillo .d { height:1.2em; overflow:hidden; } .rodillo .d > span { display:block; transition: transform 560ms var(--ease-out); transform: translateY(calc(var(--n) * -1.2em)); }
+.rodillo b { display:block; height:1.2em; font-weight:inherit; }
+.signo { display:block; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+@media (prefers-reduced-motion: reduce) { .rodillo .d > span { transition:none; } }
+</style>
+<div class="demo"><span class="rodillo" role="img"></span><button class="btn sec menos-uno"><svg class="signo" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button><button class="btn sec mas-uno"><svg class="signo" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
+<script type="module">const __r = document.getElementById('rodillo');
+
+export function rodar(el, n, cifras = 3) {
+  el.ariaLabel = String(n);
+  while (el.children.length < cifras) el.insertAdjacentHTML('afterbegin', `<span class="d" aria-hidden="true"><span style="--n:0">${[...'0123456789'].map(x => `<b>${x}</b>`).join('')}</span></span>`);
+  String(n).padStart(cifras, '0').split('').forEach((x, i) => el.children[i].firstChild.style.setProperty('--n', x));
+}
+const el = __r.querySelector('.rodillo'); let n = 98; rodar(el, n);
+__r.querySelector('.menos-uno').ariaLabel = 'Restar'; __r.querySelector('.mas-uno').ariaLabel = 'Sumar';
+__r.querySelector('.menos-uno').onclick = () => rodar(el, n = Math.max(0, n - 1)); __r.querySelector('.mas-uno').onclick = () => rodar(el, n = Math.min(999, n + 1));
+</script></div>
+<div class="mu-pie"><h3>Dígitos que ruedan</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre rodillo">rodillo</button><p>Contadores que suben de a poco, temporizadores, puntajes.</p>
+<details><summary>Detalles</summary><p>Solo se mueve el dígito que cambió, y con eso se entiende la magnitud del cambio.</p><p><strong>Evitar:</strong> tablas enteras.</p></details></div>
+</article>
+<article id="numero-pop" class="mu-ficha " data-busca="Número que aparece numero-pop Number pop-in insignias de notificación, cantidad del carrito">
+<div class="mu-escena"><style>
+.pop-n { display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 7px; border-radius:12px; background:var(--acento-2); color:#fff; font-family:inherit; font-weight:700; font-size:.82rem; line-height:1; font-variant-numeric:tabular-nums; }
+@media (prefers-reduced-motion: no-preference) { .pop-n.va { animation: pop-n 380ms var(--ease-spring); } }
+@keyframes pop-n { from { transform:scale(.5); opacity:.3; } }
+</style>
+<div class="demo"><button class="btn sec agregar">Agregar al carrito</button><span role="status">Carrito <span class="pop-n">2</span></span></div>
+<script type="module">const __r = document.getElementById('numero-pop');
+const n = __r.querySelector('.pop-n'); __r.querySelector('.agregar').onclick = () => { n.textContent = +n.textContent + 1; n.classList.remove('va'); void n.offsetWidth; n.classList.add('va'); };</script></div>
+<div class="mu-pie"><h3>Número que aparece</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre numero-pop">numero-pop</button><p>Insignias de notificación, cantidad del carrito.</p>
+<details><summary>Detalles</summary><p>Un salto chico avisa que algo cambió lejos de donde estabas mirando.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-texto" aria-labelledby="t-texto"><h2 id="t-texto">Texto</h2><div class="mu-grilla">
+<article id="palabras" class="mu-ficha " data-busca="Palabra por palabra palabras Staggered word fade-in respuestas de IA que llegan por partes; una frase de hero" data-repetir=".repetir-p">
+<div class="mu-escena"><style>
+.palabras span { display:inline-block; } @media (prefers-reduced-motion: no-preference) { .palabras.va span { animation: palabra 420ms calc(min(var(--i) * 40ms, 700ms)) var(--ease-out) both; } }
+@keyframes palabra { from { opacity:0; filter:blur(4px); transform:translateY(5px); } }
+</style>
+<div class="demo"><p class="palabras" style="font-size:1.25rem;max-width:34ch;margin:0">Tu envío sale mañana a la mañana y llega el jueves antes del mediodía.</p><button class="btn sec repetir-p">Repetir</button></div>
+<script type="module">const __r = document.getElementById('palabras');
+
+export function porPalabra(el) { const t = el._t ??= el.textContent; const v = document.createElement('span'); v.ariaHidden = 'true'; v.style.display = 'inline';
+  t.trim().split(/\s+/).forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; s.style.setProperty('--i', i); v.append(s, ' '); });
+  const lector = document.createElement('span'); lector.textContent = t; lector.style.cssText = 'position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap';
+  el.replaceChildren(lector, v); el.classList.remove('va'); void el.offsetWidth; el.classList.add('va'); }
+const p = __r.querySelector('.palabras'); porPalabra(p); __r.querySelector('.repetir-p').onclick = () => porPalabra(p);
+</script></div>
+<div class="mu-pie"><h3>Palabra por palabra</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre palabras">palabras</button><p>Respuestas de IA que llegan por partes; una frase de hero.</p>
+<details><summary>Detalles</summary><p>El lector de pantalla recibe la frase entera. El retraso total tiene tope para que nadie espere.</p><p><strong>Evitar:</strong> párrafos largos ya disponibles.</p></details></div>
+</article>
+<article id="mascara" class="mu-ficha " data-busca="Revelar con máscara mascara Mask reveal / text reveal un título o una imagen al entrar en pantalla" data-repetir=".repetir-m">
+<div class="mu-escena"><style>
+@media (prefers-reduced-motion: no-preference) {
+  .js .revela { clip-path:inset(0 0 100% 0); translate:0 16px; transition: clip-path 800ms var(--ease-out), translate 800ms var(--ease-out); transition-delay:calc(var(--i,0) * 80ms); }
+  .js .revela.visto { clip-path:inset(-0.15em); translate:0; }
+}
+</style>
+<div class="demo mascaras" style="display:block"><div class="revela" style="font-size:2.2rem;font-weight:700;line-height:1.1;letter-spacing:-.02em">Muebles que</div><div class="revela" style="--i:1;font-size:2.2rem;font-weight:700;line-height:1.1;letter-spacing:-.02em">se heredan</div><button class="btn sec repetir-m" style="margin-top:18px">Repetir</button></div>
+<script type="module">const __r = document.getElementById('mascara');
+
+document.documentElement.classList.add('js'); // la clase va con JS para no esconder contenido si falla
+const caja = __r.querySelector('.mascaras'), els = [...caja.querySelectorAll('.revela')];
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { els.forEach(x => x.classList.add('visto')); io.disconnect(); } }), { threshold: .2 }); io.observe(caja); // observar el contenedor: lo recortado mide cero
+__r.querySelector('.repetir-m').onclick = () => { els.forEach(x => { x.style.transition = 'none'; x.classList.remove('visto'); }); void caja.offsetWidth; els.forEach(x => { x.style.transition = ''; x.classList.add('visto'); }); };
+</script></div>
+<div class="mu-pie"><h3>Revelar con máscara</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre mascara">mascara</button><p>Un título o una imagen al entrar en pantalla.</p>
+<details><summary>Detalles</summary><p>Un barrido se siente como una entrada. Sin JS el contenido queda visible.</p><p><strong>Evitar:</strong> todas las secciones de la página.</p></details></div>
+</article>
+<article id="limpiar-campo" class="mu-ficha " data-busca="Limpiar un campo limpiar-campo Input clear with dissolve buscadores y filtros">
+<div class="mu-escena"><style>
+.busca { position:relative; display:flex; width:min(320px,100%); } .busca input { width:100%; font:inherit; padding:12px 46px 12px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; } .busca button { position:absolute; right:4px; top:4px; bottom:4px; width:40px; border:0; border-radius:7px; display:grid; place-items:center; padding:0; background:none; color:var(--suave); cursor:pointer; } .busca svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.busca input:placeholder-shown + button { visibility:hidden; } .busca .fantasma { position:absolute; left:15.5px; top:13.5px; pointer-events:none; white-space:pre; } .busca .fantasma i { display:inline-block; font-style:normal; white-space:pre; }
+</style>
+<div class="demo"><div class="busca"><input aria-label="Buscar" placeholder="Buscar productos" value="lámpara de pie"><button aria-label="Limpiar búsqueda"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></div></div>
+<script type="module">const __r = document.getElementById('limpiar-campo');
+
+for (const c of __r.querySelectorAll('.busca')) { const i = c.querySelector('input'); c.querySelector('button').onclick = () => { const t = i.value; i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const g = document.createElement('span'); g.className = 'fantasma'; g.ariaHidden = 'true'; for (const w of t.split(/(?<=\s)/)) { const s = document.createElement('i'); s.textContent = w; g.append(s); } c.append(g);
+  Promise.all([...g.children].map((s, n) => s.animate({ opacity: [1, 0], transform: ['none', 'translateY(-12px)'], filter: ['none', 'blur(5px)'] }, { duration: 260, delay: n * 35, easing: 'ease-out', fill: 'forwards' }).finished)).then(() => g.remove()); }; }
+</script></div>
+<div class="mu-pie"><h3>Limpiar un campo</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre limpiar-campo">limpiar-campo</button><p>Buscadores y filtros.</p>
+<details><summary>Detalles</summary><p>El texto se disuelve hacia arriba. El campo queda vacío y con foco desde el primer instante.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-navegacion" aria-labelledby="t-navegacion"><h2 id="t-navegacion">Navegación</h2><div class="mu-grilla">
+<article id="tabs" class="mu-ficha " data-busca="Pestañas con indicador tabs Tab indicator + crossfade pestañas y controles segmentados">
+<div class="mu-escena"><style>
+.tabs { position:relative; display:inline-flex; padding:4px; border-radius:12px; background:rgb(29 36 34 / .07); }
+.tabs [role=tab] { position:relative; z-index:1; padding:9px 16px; border:0; border-radius:8px; background:none; color:var(--suave); font-family:inherit; font-weight:600; font-size:.92rem; line-height:1.2; cursor:pointer; transition: color var(--t-enter); }
+.tabs [aria-selected=true] { color:var(--tinta); }
+.tabs .indicador { position:absolute; inset:4px auto 4px 0; width:var(--w); transform:translateX(var(--x)); border-radius:8px; background:var(--hoja); box-shadow:var(--elev-1); }
+.tabs.lista .indicador { transition: transform 260ms var(--ease-out), width 260ms var(--ease-out); }
+.paneles { display:grid; width:100%; } .paneles > div { grid-area:1/1; transition: opacity var(--t-enter), visibility var(--t-enter); }
+.paneles > div:not(.activo) { opacity:0; visibility:hidden; }
+@media (prefers-reduced-motion: reduce) { .tabs.lista .indicador { transition:none; } }
+</style>
+<div class="demo"><div class="tabs" role="tablist" aria-label="Período"><span class="indicador"></span><button role="tab" id="t1" aria-controls="p1" aria-selected="true">Día</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Semana</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Todo el mes</button></div>
+<div class="paneles"><div role="tabpanel" id="p1" aria-labelledby="t1" class="activo">Hoy entraron 14 pedidos.</div><div role="tabpanel" id="p2" aria-labelledby="t2">En la semana van 96 pedidos.</div><div role="tabpanel" id="p3" aria-labelledby="t3">El mes acumula 402 pedidos.</div></div></div>
+<script type="module">const __r = document.getElementById('tabs');
+
+for (const lista of __r.querySelectorAll('.tabs')) {
+  const tabs = [...lista.querySelectorAll('[role=tab]')];
+  const ubicar = () => { const a = tabs.find(t => t.ariaSelected === 'true'); lista.style.setProperty('--x', a.offsetLeft + 'px'); lista.style.setProperty('--w', a.offsetWidth + 'px'); };
+  const elegir = t => { for (const x of tabs) { const si = x === t; x.ariaSelected = String(si); x.tabIndex = si ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).classList.toggle('activo', si); } ubicar(); };
+  lista.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) elegir(t); });
+  lista.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const t = tabs[(tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length]; elegir(t); t.focus(); });
+  ubicar(); new ResizeObserver(ubicar).observe(lista); requestAnimationFrame(() => lista.classList.add('lista')); // sin animar la primera posición
+}
+</script></div>
+<div class="mu-pie"><h3>Pestañas con indicador</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre tabs">tabs</button><p>Pestañas y controles segmentados.</p>
+<details><summary>Detalles</summary><p>El resaltado viaja a la pestaña nueva y el contenido cruza su opacidad en el mismo lugar.</p></details></div>
+</article>
+<article id="direccion" class="mu-ficha " data-busca="Dirección con sentido direccion Slide direction + blurred page slide pasos, asistentes, lista a detalle">
+<div class="mu-escena"><style>
+.pasos { position:relative; overflow:clip; width:min(420px,100%); height:120px; } .pasos > div { position:absolute; inset:0; padding:20px; }
+</style>
+<div class="demo"><div class="pasos caja" style="padding:0" aria-live="polite"><div><strong>Paso 1 de 3</strong><br>Elegí el plan</div></div><button class="btn sec atras">Atrás</button><button class="btn adelante">Seguir</button></div>
+<script type="module">const __r = document.getElementById('direccion');
+
+const c = __r.querySelector('.pasos'), txt = ['Elegí el plan', 'Cargá tus datos', 'Confirmá el pago']; let i = 0;
+const curva = 'cubic-bezier(.22,1,.36,1)';
+function ir(dir) {
+  const j = i + dir; if (j < 0 || j >= txt.length) return; i = j;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches, dx = calmo ? 0 : 36, bl = calmo ? 'none' : 'blur(4px)';
+  for (const v of c.children) { v.inert = true; v.animate({ opacity: 0, transform: `translateX(${-dir * dx}px)`, filter: bl }, { duration: 160, easing: 'ease-out', fill: 'forwards' }).finished.then(() => v.remove()); }
+  const n = document.createElement('div'); n.innerHTML = `<strong>Paso ${i + 1} de 3</strong><br>${txt[i]}`; c.append(n);
+  n.animate([{ opacity: 0, transform: `translateX(${dir * dx}px)`, filter: bl }, { opacity: 1, transform: 'none', filter: 'none' }], { duration: 280, easing: curva });
+}
+__r.querySelector('.atras').onclick = () => ir(-1); __r.querySelector('.adelante').onclick = () => ir(1);
+</script></div>
+<div class="mu-pie"><h3>Dirección con sentido</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre direccion">direccion</button><p>Pasos, asistentes, lista a detalle.</p>
+<details><summary>Detalles</summary><p>Adelante entra desde la derecha y atrás desde la izquierda. El movimiento dice dónde estás.</p><p><strong>Evitar:</strong> secciones sin orden entre sí.</p></details></div>
+</article>
+<article id="tooltip" class="mu-ficha " data-busca="Un solo tooltip que viaja tooltip Traveling tooltip barras de herramientas con iconos">
+<div class="mu-escena"><style>
+.barra { position:relative; display:inline-flex; gap:4px; padding:5px; border-radius:12px; background:var(--hoja); box-shadow:var(--elev-1); margin-top:36px; }
+.barra button { width:40px; height:40px; border:0; border-radius:7px; background:none; font:600 1rem/1 Georgia,serif; color:inherit; cursor:pointer; } .barra button:hover { background:rgb(29 36 34 / .06); }
+.tip { position:absolute; left:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:7px; background:var(--tinta); color:#fff; font-size:.82rem; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-press); }
+.tip.ver { opacity:1; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-exit); }
+.tip.ver.viaja { transition: transform var(--t-enter) var(--ease-out), opacity var(--t-press); }
+@media (prefers-reduced-motion: reduce) { .tip.ver.viaja { transition:none; } }
+</style>
+<div class="demo"><div class="barra" role="toolbar" aria-label="Formato"><button aria-label="Negrita"><b>N</b></button><button aria-label="Cursiva"><i>K</i></button><button aria-label="Subrayado"><u>S</u></button><span class="tip" aria-hidden="true"></span></div></div>
+<script type="module">const __r = document.getElementById('tooltip');
+
+for (const barra of __r.querySelectorAll('.barra')) {
+  const tip = barra.querySelector('.tip'); let t;
+  const ver = b => { const abierto = tip.classList.contains('ver'); clearTimeout(t);
+    t = setTimeout(() => { tip.textContent = b.ariaLabel; tip.classList.toggle('viaja', abierto); tip.style.setProperty('--x', b.offsetLeft + b.offsetWidth / 2 + 'px'); tip.classList.add('ver'); }, abierto ? 0 : 250); };
+  const ocultar = () => { clearTimeout(t); t = setTimeout(() => tip.classList.remove('ver', 'viaja'), 60); };
+  for (const b of barra.querySelectorAll('button')) { b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && ver(b)); b.addEventListener('focus', () => b.matches(':focus-visible') && ver(b)); b.addEventListener('blur', ocultar); }
+  barra.addEventListener('pointerleave', ocultar); barra.addEventListener('keydown', e => e.key === 'Escape' && ocultar());
+}
+</script></div>
+<div class="mu-pie"><h3>Un solo tooltip que viaja</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre tooltip">tooltip</button><p>Barras de herramientas con iconos.</p>
+<details><summary>Detalles</summary><p>Espera un instante la primera vez. Después se desliza de un botón a otro en lugar de parpadear.</p><p><strong>Evitar:</strong> información imprescindible (en táctil no se ve).</p></details></div>
+</article>
+<article id="dock" class="mu-ficha " data-busca="Dock con magnificación dock Magnification (dock) menú corto de iconos en portfolios o apps con personalidad">
+<div class="mu-escena"><style>
+.dock { display:inline-flex; gap:10px; padding:10px; border-radius:18px; background:var(--hoja); box-shadow:var(--elev-2); margin-top:24px; }
+.dock a { display:grid; place-items:center; width:46px; height:46px; border-radius:10px; background:var(--c); color:#fff; font-weight:700; text-decoration:none; transform-origin:50% 100%; transform:scale(var(--s,1)); transition: transform 90ms ease-out; }
+.dock:not(:hover) a { transition: transform 300ms var(--ease-out); }
+</style>
+<div class="demo"><nav class="dock" aria-label="Accesos"><a href="#dock" style="--c:#0f6b62" aria-label="Inicio">I</a><a href="#dock" style="--c:#a4500f" aria-label="Trabajos">T</a><a href="#dock" style="--c:#38545f" aria-label="Notas">N</a><a href="#dock" style="--c:#6a5a1c" aria-label="Contacto">C</a></nav></div>
+<script type="module">const __r = document.getElementById('dock');
+
+const puede = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+for (const dock of __r.querySelectorAll('.dock')) {
+  const items = [...dock.children];
+  dock.addEventListener('pointermove', e => { if (!puede.matches) return; const x0 = dock.getBoundingClientRect().left;
+    for (const a of items) { const d = Math.abs(e.clientX - x0 - a.offsetLeft + dock.offsetLeft - a.offsetWidth / 2); a.style.setProperty('--s', 1 + .38 * Math.max(0, Math.cos(Math.min(d / 110, 1) * Math.PI / 2))); } });
+  dock.addEventListener('pointerleave', () => items.forEach(a => a.style.removeProperty('--s')));
+}
+</script></div>
+<div class="mu-pie"><h3>Dock con magnificación</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre dock">dock</button><p>Menú corto de iconos en portfolios o apps con personalidad.</p>
+<details><summary>Detalles</summary><p>El ícono cercano crece según la distancia al cursor. Usa transform, así que no empuja el layout.</p><p><strong>Evitar:</strong> navegación principal de un sitio informativo.</p></details></div>
+</article>
+<article id="buscador-expandible" class="mu-ficha " data-busca="Lupa que se abre buscador-expandible Expanding search encabezados con poco lugar donde se busca de vez en cuando">
+<div class="mu-escena"><style>
+.lupa { display:inline-grid; grid-template-columns:44px 1fr; align-items:center; max-width:100%; border:1.5px solid #7c8784; border-radius:999px; background:var(--hoja); }
+.lupa.lista { transition: grid-template-columns var(--t-surface) var(--ease-out); } .lupa.lista.cerrada { transition-duration:var(--t-exit); }
+.lupa.cerrada { grid-template-columns:44px 0fr; }
+.lupa button { width:44px; height:44px; padding:0; border:0; border-radius:50%; background:none; color:inherit; cursor:pointer; display:grid; place-items:center; }
+.lupa button svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+.lupa > span { min-width:0; overflow:hidden; } .lupa input { display:block; width:210px; max-width:calc(100vw - 110px); height:44px; padding:0 16px 0 2px; border:0; outline:0; background:none; color:inherit; font:inherit; font-size:16px; opacity:1; transition: opacity var(--t-enter) 60ms, visibility 0s; }
+.lupa.cerrada input { opacity:0; visibility:hidden; transition: opacity var(--t-press), visibility var(--t-exit); }
+.lupa:has(input:focus-visible) { outline:2px solid var(--acento); outline-offset:2px; } /* el foco se dibuja en la caja entera */
+@media (prefers-reduced-motion: reduce) { .lupa.lista, .lupa.lista.cerrada { transition:none; } }
+</style>
+<div class="demo"><form class="lupa" role="search"><button aria-label="Buscar"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2L17 17"/></svg></button><span><input type="search" name="q" aria-label="Qué buscás" placeholder="Buscar en el sitio"></span></form><span class="lupa-aviso" role="status" style="color:var(--suave)"></span></div>
+<script type="module">const __r = document.getElementById('buscador-expandible');
+
+for (const f of __r.querySelectorAll('.lupa')) {
+  const b = f.querySelector('button'), i = f.querySelector('input');
+  const abrir = si => { f.classList.toggle('cerrada', !si); b.ariaExpanded = String(si); b.ariaLabel = si ? 'Buscar' : 'Abrir la búsqueda'; };
+  const abierta = () => !f.classList.contains('cerrada');
+  abrir(false); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('lista'))); // sin animación al cargar
+  b.addEventListener('mousedown', e => e.preventDefault()); // que tocar la lupa no le saque el foco al campo
+  b.addEventListener('click', e => { if (abierta() && i.value.trim()) return; e.preventDefault(); abrir(!abierta()); (abierta() ? i : b).focus(); }); // con texto, envía
+  i.addEventListener('keydown', e => { if (e.key !== 'Escape') return; e.preventDefault(); if (i.value) i.value = ''; else { abrir(false); b.focus(); } }); // primero limpia, después cierra
+  f.addEventListener('focusout', e => { if (!f.contains(e.relatedTarget) && !i.value.trim()) abrir(false); });
+  f.addEventListener('submit', e => { e.preventDefault(); if (i.value.trim()) f.parentElement.querySelector('.lupa-aviso').textContent = `Buscaste "${i.value.trim()}"`; }); // solo demo: quitarlo para que el formulario navegue
+}
+</script></div>
+<div class="mu-pie"><h3>Lupa que se abre</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre buscador-expandible">buscador-expandible</button><p>Encabezados con poco lugar donde se busca de vez en cuando.</p>
+<details><summary>Detalles</summary><p>La lupa no se mueve: el campo crece a su lado y ya tiene el foco. Vacío, se cierra solo al salir. Sin JS queda abierto.</p><p><strong>Evitar:</strong> sitios donde buscar es lo principal: el campo va siempre abierto.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-superficies" aria-labelledby="t-superficies"><h2 id="t-superficies">Menús y modales</h2><div class="mu-grilla">
+<article id="menu" class="mu-ficha " data-busca="Menú con origen menu Origin-aware dropdown todo menú o popover: crece desde donde se hizo clic">
+<div class="mu-escena"><style>
+.menu { position:relative; display:inline-block; }
+.menu ul { position:absolute; z-index:10; top:calc(100% + 8px); left:0; min-width:200px; margin:0; padding:6px; list-style:none; border-radius:14px; background:var(--hoja); box-shadow:var(--elev-3); transform-origin:24px 0; opacity:0; visibility:hidden; transform:scale(.95) translateY(-4px); transition: opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), visibility var(--t-exit); }
+.menu.abierto ul { opacity:1; visibility:visible; transform:none; transition: opacity var(--t-enter), transform var(--t-enter) var(--ease-out), visibility 0s; }
+.menu li button { width:100%; padding:10px 12px; border:0; border-radius:8px; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; } .menu li button:is(:hover,:focus-visible) { background:rgb(29 36 34 / .07); }
+@media (prefers-reduced-motion: reduce) { .menu ul { transform:none; } }
+</style>
+<div class="demo" style="min-height:190px;align-items:flex-start"><div class="menu"><button class="btn sec" aria-haspopup="menu" aria-expanded="false">Opciones</button><ul role="menu"><li role="none"><button role="menuitem">Duplicar</button></li><li role="none"><button role="menuitem">Mover a carpeta</button></li><li role="none"><button role="menuitem">Archivar</button></li></ul></div></div>
+<script type="module">const __r = document.getElementById('menu');
+
+for (const m of __r.querySelectorAll('.menu')) {
+  const b = m.querySelector('[aria-haspopup]'), items = [...m.querySelectorAll('[role=menuitem]')];
+  const abrir = (si, foco) => { m.classList.toggle('abierto', si); b.ariaExpanded = String(si); if (foco) (si ? items[0] : b).focus(); };
+  b.addEventListener('click', () => abrir(!m.classList.contains('abierto'), true));
+  m.addEventListener('click', e => e.target.closest('[role=menuitem]') && abrir(false, true));
+  m.addEventListener('keydown', e => { const i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') abrir(false, true); else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); } });
+  document.addEventListener('pointerdown', e => m.contains(e.target) || abrir(false));
+  m.addEventListener('focusout', e => e.relatedTarget && !m.contains(e.relatedTarget) && abrir(false));
+}
+</script></div>
+<div class="mu-pie"><h3>Menú con origen</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre menu">menu</button><p>Todo menú o popover: crece desde donde se hizo clic.</p>
+<details><summary>Detalles</summary><p>Abre desde el botón, no desde el centro, y cierra más rápido de lo que abre.</p></details></div>
+</article>
+<article id="modal" class="mu-ficha " data-busca="Modal de salida rápida modal Fast-exit modal + stage focus todo modal: entra suave, sale rápido, atenúa el resto">
+<div class="mu-escena"><style>
+.modal { width:min(420px,calc(100vw - 32px)); padding:24px; border:0; border-radius:20px; background:var(--hoja); color:inherit; box-shadow:var(--elev-3); opacity:0; transform:scale(.96) translateY(8px); transition: opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
+.modal[open] { opacity:1; transform:none; transition-duration:260ms; transition-timing-function:var(--ease-out); }
+@starting-style { .modal[open] { opacity:0; transform:scale(.96) translateY(8px); } }
+.modal::backdrop { background:rgb(20 28 26 / .45); backdrop-filter:blur(3px); opacity:0; transition: opacity var(--t-exit), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
+.modal[open]::backdrop { opacity:1; transition-duration:260ms; }
+@starting-style { .modal[open]::backdrop { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .modal, .modal[open] { transform:none; } }
+</style>
+<div class="demo"><button class="btn sec abrir-modal">Eliminar proyecto</button></div>
+<dialog class="modal" aria-labelledby="m-t"><h3 id="m-t" style="margin:0 0 6px">¿Eliminar “Catálogo 2026”?</h3><p style="margin:0 0 20px;color:var(--suave)">Se borran 24 archivos. Podés recuperarlos durante 30 días.</p><form method="dialog" style="display:flex;gap:10px;justify-content:flex-end"><button class="btn sec" autofocus>Conservar</button><button class="btn" style="background:var(--mal)">Eliminar proyecto</button></form></dialog>
+<script type="module">const __r = document.getElementById('modal');
+const d = __r.querySelector('.modal'); __r.querySelector('.abrir-modal').onclick = () => d.showModal(); 
+d.addEventListener('click', e => { const r = d.getBoundingClientRect(); // clic en el fondo
+  if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close(); });
+</script></div>
+<div class="mu-pie"><h3>Modal de salida rápida</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre modal">modal</button><p>Todo modal: entra suave, sale rápido, atenúa el resto.</p>
+<details><summary>Detalles</summary><p>Usa <code>dialog</code> nativo: foco atrapado, Escape y capa superior vienen gratis.</p><p><strong>Evitar:</strong> contenido que podría vivir en la página.</p></details></div>
+</article>
+<article id="menu-morph" class="mu-ficha " data-busca="Botón que se vuelve menú menu-morph Plus to menu morph botón flotante que se convierte en el panel que abre">
+<div class="mu-escena"><style>
+.crece { position:relative; width:52px; height:52px; border-radius:26px; background:var(--acento); color:#fff; overflow:hidden; transition: width 260ms var(--ease-out), height 260ms var(--ease-out), border-radius 260ms var(--ease-out); }
+.crece.abierto { width:210px; height:190px; border-radius:18px; transition-duration:var(--t-surface); }
+.crece > button { position:absolute; right:0; bottom:0; width:52px; height:52px; border:0; background:none; color:inherit; font-size:0; cursor:pointer; z-index:1; }
+.crece > button::before, .crece > button::after { content:""; position:absolute; left:17px; top:25px; width:18px; height:2px; border-radius:1px; background:currentColor; transition: rotate var(--t-surface) var(--ease-out); } .crece > button::after { rotate:90deg; }
+.crece.abierto > button::before { rotate:45deg; } .crece.abierto > button::after { rotate:135deg; }
+.crece > div { position:absolute; left:0; bottom:0; width:210px; height:190px; padding:8px; display:grid; align-content:start; opacity:0; visibility:hidden; filter:blur(4px); transition: opacity var(--t-press), visibility var(--t-press), filter var(--t-press); }
+.crece.abierto > div { opacity:1; visibility:visible; filter:none; transition: opacity var(--t-enter) 90ms, filter var(--t-enter) 90ms, visibility 0s; }
+.crece a { padding:9px 12px; border-radius:10px; color:inherit; text-decoration:none; font-weight:600; } .crece a:is(:hover,:focus-visible) { background:rgb(255 255 255 / .16); outline-color:#fff; outline-offset:-2px; }
+@media (prefers-reduced-motion: reduce) { .crece, .crece * { transition-duration:1ms !important; transition-delay:0s !important; } }
+</style>
+<div class="demo" style="min-height:200px;align-items:flex-end"><div class="crece"><button aria-expanded="false" aria-label="Crear">+</button><div><a href="#menu-morph">Nueva nota</a><a href="#menu-morph">Subir archivo</a><a href="#menu-morph">Carpeta</a></div></div></div>
+<script type="module">const __r = document.getElementById('menu-morph');
+
+const c = __r.querySelector('.crece'), b = c.querySelector('button'); const poner = si => { c.classList.toggle('abierto', si); b.ariaExpanded = String(si); };
+b.onclick = () => poner(!c.classList.contains('abierto')); c.addEventListener('keydown', e => { if (e.key === 'Escape') { poner(false); b.focus(); } }); document.addEventListener('pointerdown', e => c.contains(e.target) || poner(false));
+</script></div>
+<div class="mu-pie"><h3>Botón que se vuelve menú</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre menu-morph">menu-morph</button><p>Botón flotante que se convierte en el panel que abre.</p>
+<details><summary>Detalles</summary><p>Es el mismo elemento que crece. El ojo nunca lo pierde.</p><p><strong>Evitar:</strong> menús comunes de una barra (usar menu).</p></details></div>
+</article>
+<article id="gooey" class="mu-ficha " data-busca="Acciones líquidas gooey Gooey plus reveal 2 a 4 acciones de crear en apps con tono lúdico">
+<div class="mu-escena"><style>
+.goo { position:relative; width:192px; height:192px; } /* --x y --y: adónde sale cada acción. En una barra, todas en fila: --x:70px, 140px... con --y:0px */
+ .goo .capa { position:absolute; inset:0; filter:url(#goo); } .goo .capa i, .goo button { position:absolute; left:70px; top:70px; width:52px; height:52px; border-radius:50%; transition: transform 380ms var(--ease-ios); }
+.goo .capa i { background:var(--acento-2); } .goo button { border:0; background:none; color:#fff; font-family:inherit; font-weight:700; font-size:1.1rem; line-height:1; cursor:pointer; }
+.goo button:not(.mas) { opacity:0; visibility:hidden; transition: transform 380ms var(--ease-ios), opacity var(--t-exit), visibility var(--t-exit); }
+.goo.abierto [style*="--x"] { transform:translate(var(--x), var(--y)); opacity:1; visibility:visible; } .goo.abierto .mas { rotate:45deg; } .goo .mas { font-size:0; transition: rotate 300ms var(--ease-out); z-index:1; }
+.goo .mas::before, .goo .mas::after { content:""; position:absolute; left:17px; top:25px; width:18px; height:2px; border-radius:1px; background:currentColor; } .goo .mas::after { rotate:90deg; } /* dibujado: el "+" de la tipografía no queda centrado y se corre al girar */
+@media (prefers-reduced-motion: reduce) { .goo * { transition-duration:1ms !important; } }
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="7"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -9"/></filter></svg>
+<div class="demo"><div class="goo"><div class="capa" aria-hidden="true"><i style="--x:0px;--y:-70px"></i><i style="--x:61px;--y:35px"></i><i style="--x:-61px;--y:35px"></i><i></i></div><button style="--x:0px;--y:-70px" aria-label="Foto">F</button><button style="--x:61px;--y:35px" aria-label="Video">V</button><button style="--x:-61px;--y:35px" aria-label="Audio">A</button><button class="mas" aria-expanded="false" aria-label="Agregar">+</button></div></div>
+<script type="module">const __r = document.getElementById('gooey');
+const g = __r.querySelector('.goo'), b = g.querySelector('.mas'); b.onclick = () => { b.ariaExpanded = String(g.classList.toggle('abierto')); };</script></div>
+<div class="mu-pie"><h3>Acciones líquidas</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre gooey">gooey</button><p>2 a 4 acciones de crear en apps con tono lúdico.</p>
+<details><summary>Detalles</summary><p>Un filtro SVG une las gotas mientras se separan. Los iconos van en otra capa para que no se deformen. El botón queda fijo en el centro y las acciones salen alrededor.</p><p><strong>Evitar:</strong> sitios sobrios; más de cuatro acciones.</p></details></div>
+</article>
+<article id="toast" class="mu-ficha " data-busca="Aviso temporal toast Toast open / close confirmar algo que ya pasó, con deshacer">
+<div class="mu-escena"><style>
+.avisos { position:fixed; z-index:50; inset:auto 0 max(20px,env(safe-area-inset-bottom)); display:grid; justify-items:center; gap:8px; pointer-events:none; padding:0 16px; }
+.aviso { pointer-events:auto; display:flex; gap:16px; align-items:center; padding:12px 16px; border-radius:12px; background:var(--tinta); color:#fff; box-shadow:var(--elev-3); }
+</style>
+<div class="demo"><button class="btn sec avisar">Archivar mensaje</button></div><div class="avisos" role="status"></div>
+<script type="module">const __r = document.getElementById('toast');
+
+const pila = __r.querySelector('.avisos'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
+export function avisar(texto, ms = 4000) {
+  const a = document.createElement('div'); a.className = 'aviso'; a.textContent = texto; pila.append(a);
+  const fuera = { opacity: 0, transform: calmo.matches ? 'none' : 'translateY(14px) scale(.97)' };
+  a.animate([fuera, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.22,1,.36,1)' });
+  const cerrar = () => a.animate(fuera, { duration: 150, easing: 'ease-in', fill: 'forwards' }).finished.then(() => a.remove());
+  let t = setTimeout(cerrar, ms); a.onpointerenter = () => clearTimeout(t); a.onpointerleave = () => t = setTimeout(cerrar, 1500);
+}
+__r.querySelector('.avisar').onclick = () => avisar('Mensaje archivado');
+</script></div>
+<div class="mu-pie"><h3>Aviso temporal</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre toast">toast</button><p>Confirmar algo que ya pasó, con deshacer.</p>
+<details><summary>Detalles</summary><p>Sube desde abajo, se pausa mientras lo mirás y sale más rápido.</p><p><strong>Evitar:</strong> errores que exigen una acción: van junto al campo.</p></details></div>
+</article>
+<article id="foco-escena" class="mu-ficha " data-busca="Atenuar el resto foco-escena Stage the focus / blur resaltar una fila, plan o dato entre varios">
+<div class="mu-escena"><style>
+.escena { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; width:100%; } .escena > a { color:inherit; text-decoration:none; transition: opacity var(--t-enter), filter var(--t-enter); }
+.escena:has(> a:is(:hover,:focus-visible)) > a:not(:hover,:focus-visible) { opacity:.55; filter:blur(1.5px) saturate(.6); }
+</style>
+<div class="demo"><div class="escena"><a class="caja" href="#foco-escena">Norte<br><strong>1.204</strong></a><a class="caja" href="#foco-escena">Centro<br><strong>3.870</strong></a><a class="caja" href="#foco-escena">Sur<br><strong>962</strong></a></div></div></div>
+<div class="mu-pie"><h3>Atenuar el resto</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre foco-escena">foco-escena</button><p>Resaltar una fila, plan o dato entre varios.</p>
+<details><summary>Detalles</summary><p>En lugar de agrandar lo importante, baja lo demás. Si todo grita, nada se escucha.</p><p><strong>Evitar:</strong> listas largas que se recorren rápido.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-tarjetas" aria-labelledby="t-tarjetas"><h2 id="t-tarjetas">Tarjetas e imágenes</h2><div class="mu-grilla">
+<article id="elemento-compartido" class="mu-ficha mu-doble" data-busca="La tarjeta crece desde su lugar elemento-compartido Shared element / expanding card abrir una tarjeta a su detalle, dentro de la página o entre páginas">
+<div class="mu-escena"><style>
+.grilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; width:100%; }
+.grilla button { padding:0; border:0; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; } .foto { display:block; aspect-ratio:4/3; border-radius:12px; background:var(--f); margin-bottom:8px; }
+.detalle { display:grid; grid-template-columns:minmax(0,1.3fr) 1fr; gap:22px; width:100%; align-items:center; } .detalle h3 { font-size:1.6rem; margin:0 0 6px; line-height:1.15; } @media (max-width:560px) { .detalle { grid-template-columns:1fr; } }
+::view-transition-group(*) { animation-duration:380ms; animation-timing-function:cubic-bezier(.32,.72,0,1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation-duration:1ms; } }
+</style>
+<div class="demo vista"></div>
+<script type="module">const __r = document.getElementById('elemento-compartido');
+
+const datos = [['Silla Tero', 'linear-gradient(145deg,#d9b48a,#8a5a34)'], ['Mesa Ombú', 'linear-gradient(145deg,#8fb0a5,#2f5a50)'], ['Lámpara Junco', 'linear-gradient(145deg,#e6cf8c,#a87d22)']];
+const vista = __r.querySelector('.vista');
+const lista = () => vista.innerHTML = `<div class="grilla">${datos.map(([n, f], i) => `<button data-i="${i}"><span class="foto" style="--f:${f}"></span><strong>${n}</strong></button>`).join('')}</div>`;
+const detalle = i => vista.innerHTML = `<div class="detalle"><span class="foto" style="--f:${datos[i][1]}"></span><div><h3>${datos[i][0]}</h3><p style="color:var(--suave);margin:0 0 16px">Madera maciza, hecha a pedido en 20 días.</p><button class="btn sec volver" data-i="${i}">Volver</button></div></div>`;
+async function transicion(i, cambiar) {
+  if (!document.startViewTransition) return cambiar();
+  const nombrar = si => { const b = vista.querySelector(`[data-i="${i}"]`), base = b.closest('.detalle') || b; base.querySelector('.foto').style.viewTransitionName = si ? 'foto' : ''; base.querySelector('h3,strong').style.viewTransitionName = si ? 'titulo' : ''; };
+  nombrar(true); await document.startViewTransition(() => { cambiar(); nombrar(true); }).finished; nombrar(false); // solo el elegido lleva nombre: repetirlo rompe la transición
+}
+vista.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, abre = !b.classList.contains('volver');
+  await transicion(i, () => abre ? detalle(i) : lista()); (abre ? vista.querySelector('.volver') : vista.querySelector(`[data-i="${i}"]`))?.focus({ preventScroll: true }); });
+lista();
+</script></div>
+<div class="mu-pie"><h3>La tarjeta crece desde su lugar</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre elemento-compartido">elemento-compartido</button><p>Abrir una tarjeta a su detalle, dentro de la página o entre páginas.</p>
+<details><summary>Detalles</summary><p>La foto y el título viajan a la vista nueva. Usa View Transitions; si no existe, el cambio es directo.</p></details></div>
+</article>
+<article id="tilt" class="mu-ficha " data-busca="Inclinación 3D tilt 3D tilt una tapa, tarjeta o producto protagonista">
+<div class="mu-escena"><style>
+.tilt { position:relative; width:260px; aspect-ratio:1.586; border-radius:16px; padding:18px; color:#fff; background:linear-gradient(140deg,#14514a,#0b2f2b); box-shadow:var(--elev-3); overflow:hidden; transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform 420ms var(--ease-out); }
+.tilt.sigue { transition: transform 80ms linear; } .tilt::after { content:""; position:absolute; inset:0; background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%), rgb(255 255 255 / .28), transparent 65%); opacity:0; transition: opacity var(--t-enter); } .tilt.sigue::after { opacity:1; }
+</style>
+<div class="demo"><div class="tilt"><strong>Socio</strong></div></div>
+<script type="module">const __r = document.getElementById('tilt');
+
+const puede = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+for (const t of __r.querySelectorAll('.tilt')) {
+  let r; t.addEventListener('pointerenter', () => r = t.getBoundingClientRect()); // medir una vez: el rect cambia al inclinarse
+  t.addEventListener('pointermove', e => { if (!puede.matches || !r) return; const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    t.classList.add('sigue'); for (const [k, v] of [['--ry', (x - .5) * 16 + 'deg'], ['--rx', (.5 - y) * 16 + 'deg'], ['--mx', x * 100 + '%'], ['--my', y * 100 + '%']]) t.style.setProperty(k, v); });
+  t.addEventListener('pointerleave', () => { t.classList.remove('sigue'); t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
+}
+</script></div>
+<div class="mu-pie"><h3>Inclinación 3D</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre tilt">tilt</button><p>Una tapa, tarjeta o producto protagonista.</p>
+<details><summary>Detalles</summary><p>Hasta 8 grados, con un reflejo que sigue al mouse.</p><p><strong>Evitar:</strong> grillas de tarjetas con texto.</p></details></div>
+</article>
+<article id="spotlight" class="mu-ficha mu-doble" data-busca="Luz que sigue al mouse spotlight Mouse spotlight grillas de funciones en fondo oscuro">
+<div class="mu-escena"><style>
+.luces { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; width:100%; padding:16px; border-radius:18px; background:#0e1514; color:#e4ebe9; }
+.luces > div { position:relative; padding:22px; border-radius:12px; background:rgb(255 255 255 / .08); } .luces > div > * { position:relative; }
+.luces > div::before { content:""; position:absolute; inset:0; border-radius:inherit; background:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px), rgb(120 225 210 / .5), transparent); opacity:var(--ver,0); transition: opacity var(--t-surface); }
+.luces > div::after { content:""; position:absolute; inset:1px; border-radius:11px; background:radial-gradient(240px circle at calc(var(--mx,-300px) - 1px) calc(var(--my,-300px) - 1px), #1c2927, #141d1b); }
+.luces > div > * { z-index:1; }
+</style>
+<div class="demo"><div class="luces"><div><strong>Stock al día</strong><br><span>Se actualiza con cada venta.</span></div><div><strong>Varios depósitos</strong><br><span>Mové mercadería entre sedes.</span></div><div><strong>Alertas</strong><br><span>Avisa antes del quiebre.</span></div></div></div>
+<script type="module">const __r = document.getElementById('spotlight');
+
+for (const g of __r.querySelectorAll('.luces')) {
+  let punto, cuadro;
+  const pintar = () => { cuadro = 0; if (!punto) return;
+    const [x, y] = punto, z = g.getBoundingClientRect(), medidas = [...g.children].map(c => c.getBoundingClientRect()); // primero medir todo, después escribir
+    g.style.setProperty('--ver', x >= z.left && x <= z.right && y >= z.top && y <= z.bottom ? 1 : 0);
+    medidas.forEach((r, i) => { g.children[i].style.setProperty('--mx', x - r.left + 'px'); g.children[i].style.setProperty('--my', y - r.top + 'px'); }); };
+  const pedir = () => cuadro ||= requestAnimationFrame(pintar);
+  const mover = e => { punto = [e.clientX, e.clientY]; pedir(); };
+  g.addEventListener('pointerenter', mover); g.addEventListener('pointermove', mover);
+  g.addEventListener('pointerleave', () => { punto = null; g.style.setProperty('--ver', 0); });
+  addEventListener('scroll', () => punto && pedir(), { passive: true, capture: true }); // con el mouse quieto, la luz sigue bajo el cursor
+}
+</script></div>
+<div class="mu-pie"><h3>Luz que sigue al mouse</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre spotlight">spotlight</button><p>Grillas de funciones en fondo oscuro.</p>
+<details><summary>Detalles</summary><p>La luz toca también los bordes de las tarjetas vecinas, como si fuera una sola lámpara. No reemplazar las medidas por <code>background-attachment: fixed</code>: es más corto, pero la luz desaparece en cuanto una tarjeta tiene <code>transform</code>.</p><p><strong>Evitar:</strong> fondos claros, donde casi no se percibe.</p></details></div>
+</article>
+<article id="mazo" class="mu-ficha " data-busca="Mazo que se abre mazo Card stack hover insinuar que hay más elementos: carpetas, colecciones">
+<div class="mu-escena"><style>
+.mazo { position:relative; display:block; width:150px; height:190px; margin:14px 70px; } .mazo i { position:absolute; inset:0; border-radius:12px; background:var(--f); border:4px solid #fffefb; box-shadow:var(--elev-2); transform-origin:50% 100%; transform:rotate(calc(var(--n) * 3deg)); transition: transform 420ms var(--ease-spring); }
+.mazo:is(:hover,:focus-visible) i { transform:translateX(calc(var(--n) * 38px)) rotate(calc(var(--n) * 9deg)); }
+@media (prefers-reduced-motion: reduce) { .mazo i { transition:none; } }
+</style>
+<div class="demo"><a class="mazo" href="#mazo" aria-label="Ver la colección, 3 fotos"><i style="--n:-1;--f:#8fb0a5"></i><i style="--n:1;--f:#e0b98c"></i><i style="--n:0;--f:#2f5a50"></i></a></div></div>
+<div class="mu-pie"><h3>Mazo que se abre</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre mazo">mazo</button><p>Insinuar que hay más elementos: carpetas, colecciones.</p>
+<details><summary>Detalles</summary><p>Al pasar, las cartas se despliegan y muestran que atrás hay contenido.</p></details></div>
+</article>
+<article id="avatares" class="mu-ficha " data-busca="Grupo de avatares avatares Avatar group hover equipos, participantes">
+<div class="mu-escena"><style>
+.gente { display:flex; padding-top:10px; } .gente a { display:grid; place-items:center; width:44px; height:44px; margin-left:-10px; border-radius:50%; border:3px solid var(--papel); background:var(--c); color:#fff; font-weight:700; font-size:.82rem; text-decoration:none; transition: transform 380ms var(--ease-spring); }
+.gente a:first-child { margin-left:0; } .gente a:is(:hover,:focus-visible) { transform:translateY(-8px); } .gente a:is(:hover,:focus-visible) + a, .gente a:has(+ a:is(:hover,:focus-visible)) { transform:translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .gente a { transition:none; } }
+</style>
+<div class="demo"><div class="gente"><a href="#avatares" style="--c:#0f6b62" aria-label="Marta Ruiz">MR</a><a href="#avatares" style="--c:#9a4a10" aria-label="Iván Paz">IP</a><a href="#avatares" style="--c:#38545f" aria-label="Lucía Soto">LS</a><a href="#avatares" style="--c:#6a5a1c" aria-label="Dario Gil">DG</a></div></div></div>
+<div class="mu-pie"><h3>Grupo de avatares</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre avatares">avatares</button><p>Equipos, participantes.</p>
+<details><summary>Detalles</summary><p>El elegido sube y los vecinos acompañan un poco menos. Solo CSS.</p></details></div>
+</article>
+<article id="foto-zoom" class="mu-ficha " data-busca="Foto que se abre curvándose foto-zoom Bending photo zoom galerías y fotos de producto">
+<div class="mu-escena"><style>
+.mini { padding:0; border:0; background:none; cursor:zoom-in; border-radius:10px; } .mini .img, .visor .img { display:block; background:radial-gradient(circle at 30% 30%,#f3d9a8,transparent 45%),linear-gradient(160deg,#c98a4b,#40594f 70%); border-radius:10px; } .mini .img { width:150px; aspect-ratio:3/2; }
+.visor { padding:0; border:0; background:none; max-width:none; max-height:none; overflow:visible; } .visor .img { width:min(720px,88vw); aspect-ratio:3/2; cursor:zoom-out; } .visor::backdrop { background:rgb(14 21 20 / .75); }
+</style>
+<div class="demo"><button class="mini" aria-label="Ampliar foto del taller"><span class="img"></span></button></div><dialog class="visor" aria-label="Foto del taller"><span class="img"></span></dialog>
+<script type="module">const __r = document.getElementById('foto-zoom');
+
+const mini = __r.querySelector('.mini'), v = __r.querySelector('.visor'), grande = v.querySelector('.img'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
+const desde = () => { const a = mini.getBoundingClientRect(), b = v.getBoundingClientRect(); return `perspective(1200px) translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})`; };
+function mover(abre) {
+  if (calmo.matches) return grande.animate({ opacity: abre ? [0, 1] : [1, 0] }, 150).finished;
+  const m = desde(), fin = 'perspective(1200px) translate(0px, 0px) scale(1)', medio = m.replace(/translate\(([-\d.e]+)px, ([-\d.e]+)px\) scale\(([-\d.e]+)\)/, (_, x, y, s) => `translate(${x * .35}px, ${y * .35}px) scale(${(+s + 2) / 3}) rotateX(${abre ? 14 : -10}deg) skewX(${x > 0 ? -4 : 4}deg)`);
+  return grande.animate({ transform: abre ? [m, medio, fin] : [fin, medio, m] }, { duration: abre ? 460 : 280, easing: 'cubic-bezier(.32,.72,0,1)' }).finished;
+}
+mini.onclick = () => { v.showModal(); mover(true); };
+const cerrar = async () => { await mover(false); v.close(); }; v.addEventListener('click', cerrar); v.addEventListener('cancel', e => { e.preventDefault(); cerrar(); });
+</script></div>
+<div class="mu-pie"><h3>Foto que se abre curvándose</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre foto-zoom">foto-zoom</button><p>Galerías y fotos de producto.</p>
+<details><summary>Detalles</summary><p>Viaja desde la miniatura al centro y se dobla un poco a mitad de camino.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-listas" aria-labelledby="t-listas"><h2 id="t-listas">Listas</h2><div class="mu-grilla">
+<article id="ordenar" class="mu-ficha " data-busca="Filas que se reacomodan ordenar Animated sorting (FLIP) ordenar o filtrar filas y tarjetas">
+<div class="mu-escena"><style>.filas { display:grid; gap:6px; width:min(420px,100%); margin:0; padding:0; list-style:none; } .filas li { display:flex; justify-content:space-between; padding:12px 16px; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); font-variant-numeric:tabular-nums; }</style>
+<div class="demo"><ul class="filas a-ordenar"><li data-v="320"><span>Córdoba</span>320</li><li data-v="875"><span>Rosario</span>875</li><li data-v="140"><span>Salta</span>140</li><li data-v="610"><span>Mendoza</span>610</li></ul><button class="btn sec orden">Ordenar por ventas</button></div>
+<script type="module">const __r = document.getElementById('ordenar');
+
+export function flip(items, cambiar, ms = 340) {
+  const antes = new Map([...items].map(e => [e, e.getBoundingClientRect()])); // incluye animaciones en curso: por eso se puede interrumpir
+  cambiar(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for (const [e, a] of antes) { e.getAnimations().filter(x => x.id === 'flip').forEach(x => x.cancel()); const b = e.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top;
+    if (dx || dy) e.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { id: 'flip', duration: ms, easing: 'cubic-bezier(.22,1,.36,1)' }); }
+}
+const ul = __r.querySelector('.a-ordenar'); let s = -1;
+__r.querySelector('.orden').onclick = () => { flip(ul.children, () => ul.append(...[...ul.children].sort((a, b) => s * (a.dataset.v - b.dataset.v)))); s = -s; };
+</script></div>
+<div class="mu-pie"><h3>Filas que se reacomodan</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre ordenar">ordenar</button><p>Ordenar o filtrar filas y tarjetas.</p>
+<details><summary>Detalles</summary><p>Cada fila viaja a su lugar nuevo. La función <code>flip</code> sirve para cualquier cambio de layout.</p><p><strong>Evitar:</strong> más de unas 60 filas visibles.</p></details></div>
+</article>
+<article id="reordenar" class="mu-ficha " data-busca="Arrastrar abre el hueco reordenar Drag and drop / gap-opening reorder tareas, prioridades, listas de reproducción">
+<div class="mu-escena"><style>
+.tareas { display:grid; gap:8px; width:min(420px,100%); margin:0; padding:0; list-style:none; } .tareas li { display:flex; align-items:center; gap:8px; padding:8px 14px 8px 6px; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); user-select:none; }
+.tareas.activa li { transition: transform var(--t-enter) var(--ease-out); } .tareas li.lleva { transition:none !important; z-index:2; position:relative; box-shadow:var(--elev-3); }
+.manija { width:36px; height:36px; border:0; background:none; color:var(--suave); font-size:1.1rem; cursor:grab; touch-action:none; } .lleva .manija { cursor:grabbing; }
+</style>
+<div class="demo"><ul class="tareas"><li><button class="manija" aria-label="Mover Definir tono">⠿</button>Definir tono</li><li><button class="manija" aria-label="Mover Elegir tipografía">⠿</button>Elegir tipografía</li><li><button class="manija" aria-label="Mover Armar grilla">⠿</button>Armar grilla</li><li><button class="manija" aria-label="Mover Revisar textos">⠿</button>Revisar textos</li></ul><span class="r-aviso" role="status" style="position:absolute;clip-path:inset(50%)"></span></div>
+<script type="module">const __r = document.getElementById('reordenar');
+
+const ul = __r.querySelector('.tareas'), aviso = __r.querySelector('.r-aviso');
+ul.addEventListener('pointerdown', e => {
+  const m = e.target.closest('.manija'); if (!m || e.button) return; e.preventDefault(); m.focus(); m.setPointerCapture(e.pointerId);
+  const li = m.closest('li'), items = [...ul.children], de = items.indexOf(li), cajas = items.map(x => x.getBoundingClientRect()), paso = cajas[de].height + 8, y0 = e.clientY; let a = de;
+  ul.classList.add('activa'); li.classList.add('lleva');
+  const mover = ev => { const dy = ev.clientY - y0, c = cajas[de].top + cajas[de].height / 2 + dy; li.style.transform = `translateY(${dy}px) scale(1.02)`;
+    a = cajas.filter((r, i) => i !== de && r.top + r.height / 2 < c).length;
+    items.forEach((x, i) => { if (x !== li) x.style.transform = i > de && i <= a ? `translateY(${-paso}px)` : i < de && i >= a ? `translateY(${paso}px)` : ''; }); };
+  const soltar = ev => { m.removeEventListener('pointermove', mover); m.removeEventListener('pointerup', soltar); m.removeEventListener('pointercancel', soltar);
+    if (ev.type === 'pointercancel') a = de; const antes = li.getBoundingClientRect().top; ul.classList.remove('activa'); items.forEach(x => x.style.transform = ''); li.classList.remove('lleva');
+    const resto = items.filter(x => x !== li); if (a !== de) { ul.insertBefore(li, resto[a] || null); aviso.textContent = `Ahora está en la posición ${a + 1}`; m.focus(); }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) li.animate([{ transform: `translateY(${antes - li.getBoundingClientRect().top}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' }); };
+  m.addEventListener('pointermove', mover); m.addEventListener('pointerup', soltar); m.addEventListener('pointercancel', soltar);
+});
+ul.addEventListener('keydown', e => { const d = { ArrowUp: -1, ArrowDown: 1 }[e.key], m = e.target.closest('.manija'); if (!d || !m) return; e.preventDefault();
+  const li = m.closest('li'), otro = d < 0 ? li.previousElementSibling : li.nextElementSibling; if (!otro) return; d < 0 ? otro.before(li) : otro.after(li); m.focus(); aviso.textContent = `Ahora está en la posición ${[...ul.children].indexOf(li) + 1}`; });
+</script></div>
+<div class="mu-pie"><h3>Arrastrar abre el hueco</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre reordenar">reordenar</button><p>Tareas, prioridades, listas de reproducción.</p>
+<details><summary>Detalles</summary><p>Los demás se corren mientras arrastrás. También funciona con flechas del teclado sobre la manija.</p><p><strong>Evitar:</strong> orden que se puede calcular solo.</p></details></div>
+</article>
+<article id="deshacer" class="mu-ficha " data-busca="Borrar y deshacer deshacer Animated undo borrar o archivar de una lista">
+<div class="mu-escena"><style>
+.correo { width:min(420px,100%); margin:0; padding:0; list-style:none; } .correo li { overflow:hidden; } .correo li > div { display:flex; justify-content:space-between; align-items:center; padding:10px 10px 10px 16px; margin-bottom:6px; border-radius:10px; background:var(--hoja); border:1px solid var(--linea); }
+.correo button, .deshacer { border:0; background:none; color:var(--acento); font-family:inherit; font-weight:600; font-size:.9rem; line-height:1; padding:9px; cursor:pointer; } .franja { min-height:40px; }
+</style>
+<div class="demo"><ul class="correo"><li><div>Factura de octubre<button>Borrar</button></div></li><li><div>Reunión del jueves<button>Borrar</button></div></li><li><div>Fotos del local<button>Borrar</button></div></li></ul><div class="franja" role="status"></div></div>
+<script type="module">const __r = document.getElementById('deshacer');
+
+const ul = __r.querySelector('.correo'), franja = __r.querySelector('.franja'), calmo = matchMedia('(prefers-reduced-motion: reduce)');
+// Una sola animación por fila: deshacer a mitad de camino la da vuelta en el acto.
+ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const li = b.closest('li');
+  const an = li._an ??= li.animate([{ height: li.offsetHeight + 'px', opacity: 1, transform: 'none' }, { height: li.offsetHeight + 'px', opacity: 0, transform: 'translateX(-24px)', offset: .45 }, { height: '0px', opacity: 0, transform: 'translateX(-24px)' }], { duration: calmo.matches ? 1 : 300, easing: 'ease-out', fill: 'both' });
+  an.playbackRate = 1; an.play(); li.inert = true; franja.innerHTML = 'Borrado. <button class="deshacer">Deshacer</button>';
+  franja.querySelector('button').onclick = () => { an.reverse(); li.inert = false; franja.textContent = 'Recuperado'; b.focus({ preventScroll: true }); an.finished.then(() => { if (an.playbackRate < 0) { an.cancel(); li._an = null; } }); }; });
+</script></div>
+<div class="mu-pie"><h3>Borrar y deshacer</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre deshacer">deshacer</button><p>Borrar o archivar de una lista.</p>
+<details><summary>Detalles</summary><p>Se va, el hueco se cierra y, si te arrepentís, vuelve al mismo lugar.</p><p><strong>Evitar:</strong> borrados que no se pueden revertir (ahí va una confirmación).</p></details></div>
+</article>
+<article id="disolver" class="mu-ficha " data-busca="Se deshace y cae disolver Gravity dissolve borrar una foto o vaciar la papelera en apps con personalidad">
+<div class="mu-escena"><style>.polvo { position:relative; width:220px; aspect-ratio:4/3; } .polvo .img { position:absolute; inset:0; border-radius:10px; background:linear-gradient(150deg,#e6cf8c,#a4500f 55%,#38545f); } .polvo i { position:absolute; background:linear-gradient(150deg,#e6cf8c,#a4500f 55%,#38545f); }</style>
+<div class="demo"><div class="polvo"><span class="img"></span></div><button class="btn sec borrar-foto">Borrar foto</button></div>
+<script type="module">const __r = document.getElementById('disolver');
+
+const p = __r.querySelector('.polvo'), img = p.querySelector('.img'), b = __r.querySelector('.borrar-foto'); let ido = false;
+b.onclick = async () => { b.disabled = true;
+  if (ido) { img.style.opacity = 1; img.animate({ opacity: [0, 1] }, 200); }
+  else if (matchMedia('(prefers-reduced-motion: reduce)').matches) img.style.opacity = 0;
+  else { const W = p.clientWidth, H = p.clientHeight, C = 16, F = 12, w = W / C, h = H / F, an = []; img.style.opacity = 0;
+    for (let y = 0; y < F; y++) for (let x = 0; x < C; x++) { const t = document.createElement('i'); t.style.cssText = `left:${x * w}px;top:${y * h}px;width:${w + .5}px;height:${h + .5}px;background-size:${W}px ${H}px;background-position:${-x * w}px ${-y * h}px`; p.append(t);
+      an.push(t.animate({ transform: ['none', `translate(${(Math.random() - .5) * 70}px, ${160 + Math.random() * 120}px) rotate(${(Math.random() - .5) * 200}deg) scale(.4)`], opacity: [1, 1, 0] }, { duration: 620, delay: (F - y) * 22 + Math.random() * 90, easing: 'cubic-bezier(.55,0,1,.45)', fill: 'forwards' }).finished.then(() => t.remove())); }
+    await Promise.all(an); }
+  ido = !ido; b.textContent = ido ? 'Recuperar' : 'Borrar foto'; b.disabled = false; };
+</script></div>
+<div class="mu-pie"><h3>Se deshace y cae</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre disolver">disolver</button><p>Borrar una foto o vaciar la papelera en apps con personalidad.</p>
+<details><summary>Detalles</summary><p>Los pedazos aceleran al caer, porque así se comporta la gravedad.</p><p><strong>Evitar:</strong> borrados frecuentes.</p></details></div>
+</article>
+<article id="resaltar-cambio" class="mu-ficha " data-busca="Marcar lo que cambió resaltar-cambio Change blindness highlight datos que cambian solos: precios, stock, tableros">
+<div class="mu-escena"><style>.dato { padding:4px 10px; border-radius:8px; font-weight:700; font-variant-numeric:tabular-nums; }</style>
+<div class="demo"><span>Dólar oficial</span><span class="dato">1.482,50</span><button class="btn sec cotizar">Simular cambio</button></div>
+<script type="module">const __r = document.getElementById('resaltar-cambio');
+
+const d = __r.querySelector('.dato'); let v = 1482.5; export const resaltar = el => el.animate([{ backgroundColor: 'rgb(224 138 60 / .45)' }, { backgroundColor: 'rgb(224 138 60 / 0)' }], { duration: 1400, easing: 'ease-out' });
+__r.querySelector('.cotizar').onclick = () => { const dif = (Math.random() - .5) * 20; v += dif; d.textContent = (dif > 0 ? '▲ ' : '▼ ') + v.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); resaltar(d); };
+</script></div>
+<div class="mu-pie"><h3>Marcar lo que cambió</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre resaltar-cambio">resaltar-cambio</button><p>Datos que cambian solos: precios, stock, tableros.</p>
+<details><summary>Detalles</summary><p>Si algo cambia sin aviso, no se ve. Un destello que se apaga alcanza. La flecha evita depender del color.</p><p><strong>Evitar:</strong> muchas celdas a la vez.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-carga" aria-labelledby="t-carga"><h2 id="t-carga">Carga</h2><div class="mu-grilla">
+<article id="skeleton" class="mu-ficha " data-busca="Esqueleto y revelado skeleton Skeleton loader and reveal contenido que tarda más de 300ms y cuya forma se conoce">
+<div class="mu-escena"><style>
+.carga { display:grid; width:min(360px,100%); } .carga > * { grid-area:1/1; transition: opacity var(--t-surface), filter var(--t-surface); } .carga .hueso span { display:block; height:14px; margin:5px 0; border-radius:6px; background:rgb(29 36 34 / .12); animation: latido 1.4s ease-in-out infinite; }
+@keyframes latido { 50% { opacity:.45; } } .carga[aria-busy=true] .real { opacity:0; filter:blur(4px); visibility:hidden; } .carga[aria-busy=false] .hueso { opacity:0; }
+@media (prefers-reduced-motion: reduce) { .carga .hueso span { animation:none; } .carga .real { filter:none !important; } }
+</style>
+<div class="demo"><div class="carga caja" aria-busy="true"><div class="hueso" aria-hidden="true"><span style="width:45%"></span><span></span><span style="width:80%"></span></div><div class="real"><strong>Informe semanal</strong><br>Las ventas subieron 8% y el ticket promedio se mantuvo.</div></div><button class="btn sec cargar">Alternar</button></div>
+<script type="module">const __r = document.getElementById('skeleton');
+const c = __r.querySelector('.carga'); const alt = () => c.ariaBusy = String(c.ariaBusy !== 'true'); __r.querySelector('.cargar').onclick = alt; setTimeout(alt, 1200);</script></div>
+<div class="mu-pie"><h3>Esqueleto y revelado</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre skeleton">skeleton</button><p>Contenido que tarda más de 300ms y cuya forma se conoce.</p>
+<details><summary>Detalles</summary><p>Ocupa el lugar exacto del contenido, así nada salta cuando llega.</p><p><strong>Evitar:</strong> esperas menores: no mostrar nada.</p></details></div>
+</article>
+<article id="shimmer" class="mu-ficha " data-busca="Texto con brillo shimmer Shimmer text estado en curso: pensando, generando">
+<div class="mu-escena"><style>
+.brillo { font-weight:600; color:transparent; background:linear-gradient(100deg,#5b6562 40%,#b9c3c0 50%,#5b6562 60%) 0 0/250% 100%; background-clip:text; animation: brillo 2.2s linear infinite; } @keyframes brillo { from { background-position:125% 0; } to { background-position:-25% 0; } }
+.brillo.organico { background:radial-gradient(60px 40px at 50% 50%,#c0cbc7,transparent) 0 0/220% 100%, radial-gradient(90px 50px at 50% 50%,#8fb0a5,transparent) 0 0/340% 100%, #4d5855; background-clip:text; animation: org1 3.1s linear infinite, org2 4.7s linear infinite; animation-composition:replace; }
+@property --o1 { syntax:"<percentage>"; inherits:false; initial-value:130%; } @property --o2 { syntax:"<percentage>"; inherits:false; initial-value:130%; }
+.brillo.organico { background-position: var(--o1) 0, var(--o2) 0, 0 0; } @keyframes org1 { to { --o1:-30%; } } @keyframes org2 { to { --o2:-30%; } }
+@media (prefers-reduced-motion: reduce) { .brillo { animation:none !important; background:none; color:var(--suave); } }
+</style>
+<div class="demo"><span class="brillo">Analizando documentos</span><span class="brillo organico">Escribiendo la propuesta</span></div></div>
+<div class="mu-pie"><h3>Texto con brillo</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre shimmer">shimmer</button><p>Estado en curso: pensando, generando.</p>
+<details><summary>Detalles</summary><p>La versión orgánica usa dos ritmos distintos y no se nota el bucle.</p><p><strong>Evitar:</strong> títulos y texto que hay que leer.</p></details></div>
+</article>
+<article id="matriz" class="mu-ficha " data-busca="Matriz de puntos matriz Dot matrix loader espera corta con carácter propio">
+<div class="mu-escena"><style>
+.matriz { display:grid; grid-template-columns:repeat(4,6px); gap:4px; } .matriz i { width:6px; height:6px; border-radius:50%; background:var(--acento); opacity:.18; animation: punto 1.2s calc(var(--r) * 1.2s - 1.2s) infinite ease-in-out; } @keyframes punto { 0%,45%,100% { opacity:.18; } 15% { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .matriz i { animation-duration:3s; animation-delay:0s; } }
+</style>
+<div class="demo"><span class="matriz" data-patron="barrido" role="img" aria-label="Cargando"></span><span class="matriz" data-patron="onda" role="img" aria-label="Cargando"></span><span class="matriz" data-patron="orbita" role="img" aria-label="Cargando"></span><span class="matriz" data-patron="azar" role="img" aria-label="Cargando"></span></div>
+<script type="module">const __r = document.getElementById('matriz');
+
+const patron = { barrido: x => x / 4, onda: (x, y) => Math.hypot(x - 1.5, y - 1.5) / 3, orbita: (x, y) => Math.atan2(y - 1.5, x - 1.5) / (2 * Math.PI) + .5, azar: () => Math.random() };
+for (const m of __r.querySelectorAll('.matriz')) m.innerHTML = Array.from({ length: 16 }, (_, i) => `<i style="--r:${patron[m.dataset.patron](i % 4, i >> 2).toFixed(2)}"></i>`).join('');
+</script></div>
+<div class="mu-pie"><h3>Matriz de puntos</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre matriz">matriz</button><p>Espera corta con carácter propio.</p>
+<details><summary>Detalles</summary><p>Una sola grilla. Cambia el patrón cambiando el retraso de cada punto.</p><p><strong>Evitar:</strong> progreso medible (usar una barra).</p></details></div>
+</article>
+<article id="pasos-honestos" class="mu-ficha " data-busca="Mostrar el trabajo pasos-honestos Labor illusion procesos que de verdad tardan: mostrar qué se está haciendo">
+<div class="mu-escena"><style>
+.labor { display:grid; gap:8px; margin:0; padding:0; list-style:none; } .labor li { display:flex; gap:10px; align-items:center; color:var(--suave); transition: color var(--t-enter); } .labor li::before { content:""; width:16px; height:16px; border-radius:50%; border:2px solid #a9b3b0; transition: background var(--t-enter), border-color var(--t-enter); }
+.labor li.curso { color:var(--tinta); } .labor li.curso::before { border-color:var(--acento) transparent var(--acento) var(--acento); animation: girar 900ms linear infinite; } .labor li.hecho::before { background:var(--bien); border-color:var(--bien); } @keyframes girar { to { rotate:1turn; } }
+@media (prefers-reduced-motion: reduce) { .labor li.curso::before { animation-duration:3s; } }
+</style>
+<div class="demo"><ol class="labor"><li>Leyendo 128 filas</li><li>Cruzando con la lista de precios</li><li>Armando el resumen</li></ol><button class="btn sec trabajar">Procesar</button></div>
+<script type="module">const __r = document.getElementById('pasos-honestos');
+
+const li = [...__r.querySelectorAll('.labor li')], b = __r.querySelector('.trabajar');
+const marcar = n => li.forEach((x, i) => { x.className = i < n ? 'hecho' : i === n ? 'curso' : ''; if (i === n) x.ariaCurrent = 'step'; else x.ariaCurrent = null; }); // llamar con cada evento del servidor
+b.onclick = async () => { b.disabled = true; for (let n = 0; n <= 3; n++) { marcar(n); await new Promise(r => setTimeout(r, 700)); } b.disabled = false; };
+</script></div>
+<div class="mu-pie"><h3>Mostrar el trabajo</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre pasos-honestos">pasos-honestos</button><p>Procesos que de verdad tardan: mostrar qué se está haciendo.</p>
+<details><summary>Detalles</summary><p>La espera pesa menos si se ve qué pasa. Cada paso tiene que salir de un evento real.</p><p><strong>Evitar:</strong> inventar demoras o pasos falsos.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-gestos" aria-labelledby="t-gestos"><h2 id="t-gestos">Gestos</h2><div class="mu-grilla">
+<article id="slider-magnetico" class="mu-ficha " data-busca="Control que se imanta slider-magnetico Magnetic slider ajustes con pocas opciones buenas: tamaños, planes, propina">
+<div class="mu-escena"><style>
+.iman { width:min(340px,100%); } .iman input { width:100%; height:32px; margin:0; accent-color:var(--acento); cursor:grab; } .iman .marcas { display:flex; justify-content:space-between; font-size:.86rem; color:var(--suave); font-variant-numeric:tabular-nums; }
+</style>
+<div class="demo"><div class="iman"><label for="prop"><strong>Propina</strong> <output>10%</output></label><input id="prop" type="range" min="0" max="20" step="0.1" value="10"><div class="marcas" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div></div></div>
+<script type="module">const __r = document.getElementById('slider-magnetico');
+
+for (const c of __r.querySelectorAll('.iman')) { const i = c.querySelector('input'), o = c.querySelector('output'), PASO = 5; let raf;
+  const cerca = () => Math.round(i.value / PASO) * PASO, decir = () => { o.textContent = cerca() + '%'; i.setAttribute('aria-valuetext', cerca() + ' por ciento'); };
+  i.addEventListener('input', decir); i.addEventListener('pointerdown', () => cancelAnimationFrame(raf)); // agarrarlo interrumpe
+  i.addEventListener('change', () => { let v = 0, x = +i.value, ant = performance.now(); const m = cerca(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return void (i.value = m);
+    raf = requestAnimationFrame(function f(t) { const dt = Math.min((t - ant) / 1000, .03); ant = t; v += (420 * (m - x) - 26 * v) * dt; x += v * dt; i.value = x; if (Math.abs(m - x) + Math.abs(v) > .05) raf = requestAnimationFrame(f); else i.value = m; }); });
+  i.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); cancelAnimationFrame(raf); i.value = cerca() + d * PASO; decir(); } }); decir(); }
+</script></div>
+<div class="mu-pie"><h3>Control que se imanta</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre slider-magnetico">slider-magnetico</button><p>Ajustes con pocas opciones buenas: tamaños, planes, propina.</p>
+<details><summary>Detalles</summary><p>Se puede soltar en cualquier lado y va solo a la parada más cercana. Es un range nativo.</p><p><strong>Evitar:</strong> valores continuos y precisos.</p></details></div>
+</article>
+<article id="hoja" class="mu-ficha " data-busca="Hoja con resistencia e inercia hoja Rubber banding + fling + interruptible hojas inferiores y cajones en celular">
+<div class="mu-escena"><style>
+.tel { position:relative; width:280px; height:340px; overflow:hidden; border-radius:26px; background:#dfe4e1; box-shadow:var(--elev-1); padding:20px; } .hoja { position:absolute; inset:auto 0 -120px; height:320px; padding:10px 20px; border-radius:20px 20px 0 0; background:var(--hoja); box-shadow:var(--elev-3); touch-action:none; cursor:grab; user-select:none; }
+.hoja::before { content:""; display:block; width:38px; height:5px; margin:0 auto 14px; border-radius:3px; background:#b4bdba; }
+</style>
+<div class="demo"><div class="tel"><button class="btn sec abrir-hoja">Ver opciones</button><div class="hoja" role="group" aria-label="Opciones"><strong>Compartir lista</strong><p style="color:var(--suave)">Arrastrá hacia abajo para cerrar o tirá para arriba.</p><button class="btn sec cerrar-hoja">Cerrar</button></div></div></div>
+<script type="module">const __r = document.getElementById('hoja');
+
+const h = __r.querySelector('.hoja'), ALTO = 210, calmo = matchMedia('(prefers-reduced-motion: reduce)'); let y = 0, v = 0, raf, abierta = true;
+const pintar = () => h.style.transform = `translateY(${y}px)`;
+function ir(si, vel = 0) { abierta = si; h.inert = !si; const m = si ? 0 : ALTO; cancelAnimationFrame(raf); if (calmo.matches) { y = m; return pintar(); } v = vel; let ant = performance.now();
+  raf = requestAnimationFrame(function f(t) { const dt = Math.min((t - ant) / 1000, .03); ant = t; v += (380 * (m - y) - 36 * v) * dt; y += v * dt; pintar(); if (Math.abs(m - y) + Math.abs(v) > .4) raf = requestAnimationFrame(f); else { y = m; pintar(); } }); }
+const goma = d => -(1 - 1 / (-d * .55 / ALTO + 1)) * ALTO; // d negativo: cuanto más se tira, menos cede
+h.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; cancelAnimationFrame(raf); h.setPointerCapture(e.pointerId); const y0 = e.clientY - y; let uy = e.clientY, ut = e.timeStamp; v = 0;
+  const mov = ev => { const d = ev.clientY - y0; y = d < 0 ? goma(d) : d; const dt = ev.timeStamp - ut; if (dt > 0) { v = .7 * (ev.clientY - uy) / dt * 1000 + .3 * v; uy = ev.clientY; ut = ev.timeStamp; } pintar(); };
+  const fin = ev => { h.removeEventListener('pointermove', mov); if (ev.timeStamp - ut > 80) v = 0; ir(y + v * .15 < ALTO / 2, v); }; // proyecta dónde terminaría con esa velocidad
+  h.addEventListener('pointermove', mov); h.addEventListener('pointerup', fin, { once: true }); h.addEventListener('pointercancel', fin, { once: true }); });
+__r.querySelector('.abrir-hoja').onclick = () => ir(true); __r.querySelector('.cerrar-hoja').onclick = () => { ir(false); __r.querySelector('.abrir-hoja').focus(); };
+</script></div>
+<div class="mu-pie"><h3>Hoja con resistencia e inercia</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre hoja">hoja</button><p>Hojas inferiores y cajones en celular.</p>
+<details><summary>Detalles</summary><p>Pasado el límite ofrece resistencia. Un gesto rápido la cierra aunque el recorrido sea corto, y se puede agarrar mientras se mueve.</p><p><strong>Evitar:</strong> escritorio (usar modal o panel).</p></details></div>
+</article>
+<article id="carrusel" class="mu-ficha mu-entero" data-busca="Carrusel nativo con bordes difusos carrusel Scroll snap + faded edges fichas horizontales, sobre todo en celular">
+<div class="mu-escena"><style>
+.carril { display:flex; gap:14px; width:100%; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:2px; scrollbar-width:none; padding:6px 2px 14px; --i:0px; --d:36px; mask-image:linear-gradient(to right, transparent, #000 var(--i), #000 calc(100% - var(--d)), transparent); }
+.carril > * { flex:0 0 min(230px,72%); scroll-snap-align:start; min-height:110px; } .carril:focus-visible { outline-offset:-2px; }
+.carril { cursor:grab; user-select:none; -webkit-user-select:none; } .carril.arrastra { cursor:grabbing; scroll-snap-type:none; }
+.flechas { display:flex; gap:8px; justify-content:center; width:100%; } .flechas button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); cursor:pointer; transition: opacity var(--t-enter); } .flechas [aria-disabled=true] { opacity:.4; cursor:default; } .flechas svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+<div class="demo"><div class="carril" tabindex="0" role="region" aria-label="Opiniones"><div class="caja">“Llegó antes de lo prometido.”</div><div class="caja">“La madera es preciosa.”</div><div class="caja">“Me ayudaron a elegir.”</div><div class="caja">“Quedó perfecta en el living.”</div><div class="caja">“Volvería a comprar.”</div><div class="caja">“Muy buen embalaje.”</div></div><div class="flechas"><button aria-label="Anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button><button aria-label="Siguiente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button></div></div>
+<script type="module">const __r = document.getElementById('carrusel');
+
+// El dedo y el trackpad usan el scroll nativo. Con mouse no alcanza: se arrastra o se usan las flechas
+function deslizar(c, centrado) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), [antes, despues] = c.parentElement.querySelectorAll('.flechas button');
+  let id = null, x0, s0, xa, ta, v, movio = false, meta = null, t;
+  const tope = () => c.scrollWidth - c.clientWidth;
+  const paradas = () => [...c.children].map(h => { const r = h.getBoundingClientRect(); return Math.max(0, Math.min(tope(), c.scrollLeft + r.left - c.getBoundingClientRect().left - (centrado ? (c.clientWidth - r.width) / 2 : parseFloat(getComputedStyle(c).scrollPaddingLeft) || 0))); });
+  const fin = () => { if (id !== null) return; clearTimeout(t); meta = null; c.classList.remove('arrastra'); };
+  const ir = x => { if (x === undefined) return; meta = x; clearTimeout(t); t = setTimeout(fin, 1000); if (Math.abs(x - c.scrollLeft) < 1) fin(); else c.scrollTo({ left: x, behavior: calmo.matches ? 'instant' : 'smooth' }); };
+  const estado = () => { antes.ariaDisabled = String(c.scrollLeft < 1); despues.ariaDisabled = String(c.scrollLeft > tope() - 1); };
+  antes.onclick = () => ir(paradas().findLast(p => p < (meta ?? c.scrollLeft) - 1)); despues.onclick = () => ir(paradas().find(p => p > (meta ?? c.scrollLeft) + 1));
+  c.addEventListener('scrollend', fin); c.addEventListener('scroll', estado, { passive: true }); new ResizeObserver(estado).observe(c);
+  c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; id = e.pointerId; x0 = xa = e.clientX; s0 = c.scrollLeft; ta = e.timeStamp; v = 0; movio = false; });
+  c.addEventListener('pointermove', e => { if (e.pointerId !== id) return;
+    if (!movio) { if (Math.abs(e.clientX - x0) < 5) return; movio = true; c.setPointerCapture(id); c.classList.add('arrastra'); }
+    c.scrollLeft = s0 + x0 - e.clientX; v = .7 * (e.clientX - xa) / Math.max(1, e.timeStamp - ta) + .3 * v; xa = e.clientX; ta = e.timeStamp; });
+  const soltar = e => { if (e.pointerId !== id) return; id = null; if (!movio) return; setTimeout(() => movio = false);
+    const x = c.scrollLeft - (e.timeStamp - ta > 80 ? 0 : v * 180); ir(paradas().reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a)); }; // la velocidad cuenta
+  c.addEventListener('pointerup', soltar); c.addEventListener('pointercancel', soltar);
+  c.addEventListener('dragstart', e => e.preventDefault()); c.addEventListener('click', e => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true); // arrastrar no abre el link
+}
+for (const c of __r.querySelectorAll('.carril')) { const f = () => { c.style.setProperty('--i', Math.min(c.scrollLeft, 36) + 'px'); c.style.setProperty('--d', Math.min(c.scrollWidth - c.clientWidth - c.scrollLeft, 36) + 'px'); }; c.addEventListener('scroll', f, { passive: true }); new ResizeObserver(f).observe(c); deslizar(c, false); }
+</script></div>
+<div class="mu-pie"><h3>Carrusel nativo con bordes difusos</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre carrusel">carrusel</button><p>Fichas horizontales, sobre todo en celular.</p>
+<details><summary>Detalles</summary><p>El difuminado avisa que hay más y desaparece al llegar al final. Con mouse se arrastra o se usan las flechas.</p><p><strong>Evitar:</strong> contenido imprescindible.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-pulido" aria-labelledby="t-pulido"><h2 id="t-pulido">Pulido visual</h2><div class="mu-grilla">
+<article id="radio-concentrico" class="mu-ficha mu-doble" data-busca="Radios concéntricos radio-concentrico Concentric radius una caja redondeada dentro de otra">
+<div class="mu-escena"><style>.conc { --r:22px; --p:10px; padding:var(--p); border-radius:var(--r); background:var(--hoja); box-shadow:var(--elev-2); } .conc > div { height:90px; background:#8fb0a5; border-radius:max(0px, calc(var(--r) - var(--p))); }</style>
+<div class="demo ad"><figure><div class="conc"><div style="border-radius:22px"></div></div><figcaption>Antes: los dos con 22px</figcaption></figure><figure><div class="conc"><div></div></div><figcaption>Después: 22 y 12</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Radios concéntricos</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre radio-concentrico">radio-concentrico</button><p>Una caja redondeada dentro de otra.</p>
+<details><summary>Detalles</summary><p>Radio interior = exterior menos relleno.</p><p><strong>Evitar:</strong> rellenos más grandes que el radio exterior.</p></details></div>
+</article>
+<article id="borde-translucido" class="mu-ficha mu-doble" data-busca="Bordes translúcidos borde-translucido Transparent borders bordes sobre cualquier color o foto">
+<div class="mu-escena"><style>.bt { padding:18px; border-radius:12px; background:#cfe3dc; border:1px solid rgb(10 40 34 / .14); }</style>
+<div class="demo ad"><figure><div class="bt" style="border-color:#ccc">Entrega gratis</div><figcaption>Antes: #ccc</figcaption></figure><figure><div class="bt">Entrega gratis</div><figcaption>Después: tinta al 14%</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Bordes translúcidos</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre borde-translucido">borde-translucido</button><p>Bordes sobre cualquier color o foto.</p>
+<details><summary>Detalles</summary><p>Un gris fijo parece pegado encima. Uno transparente toma el color de abajo.</p></details></div>
+</article>
+<article id="sombra-capas" class="mu-ficha mu-doble" data-busca="Sombras en capas y teñidas sombra-capas Layered, tinted shadows todo lo que flota">
+<div class="mu-escena"><style>
+.sc { padding:22px; border-radius:14px; background:var(--hoja); --s:165 45% 18%; box-shadow:0 0 0 1px hsl(var(--s) / .05), 0 1px 1px hsl(var(--s) / .07), 0 4px 6px hsl(var(--s) / .08), 0 12px 20px hsl(var(--s) / .10); }
+.sc.brillo-sup { background:var(--acento); color:#fff; box-shadow:inset 0 1px 0 rgb(255 255 255 / .25), 0 1px 2px hsl(var(--s) / .3), 0 4px 10px hsl(var(--s) / .2); }
+</style>
+<div class="demo ad" style="background:#bcd6cd;padding:28px;border-radius:14px"><figure><div class="sc" style="box-shadow:0 10px 40px rgb(0 0 0 / .4)">Resumen</div><figcaption style="color:#24413a">Antes: una sombra negra grande</figcaption></figure><figure><div class="sc">Resumen</div><figcaption style="color:#24413a">Después: cuatro capas con el matiz del fondo</figcaption></figure><figure><div class="sc brillo-sup">Con luz superior</div><figcaption style="color:#24413a">Un filo claro de 1px arriba le da volumen</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Sombras en capas y teñidas</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre sombra-capas">sombra-capas</button><p>Todo lo que flota.</p>
+<details><summary>Detalles</summary><p>Tres o cuatro sombras chicas dan una luz creíble. Sobre color, la sombra toma el matiz del fondo.</p><p><strong>Evitar:</strong> tarjetas en reposo dentro de una grilla plana (alcanza con un borde).</p></details></div>
+</article>
+<article id="centrado-optico" class="mu-ficha mu-doble" data-busca="Centrado óptico centrado-optico Optical centering play en círculos, botones con icono, mayúsculas en insignias">
+<div class="mu-escena"><style>.play { display:grid; place-items:center; width:72px; height:72px; border-radius:50%; background:var(--acento); } .play svg { width:28px; height:28px; fill:#fff; } .play.optico svg { translate:8% 0; }</style>
+<div class="demo ad"><figure><div class="play"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3l20 11L4 25z"/></svg></div><figcaption>Antes: centro matemático</figcaption></figure><figure><div class="play optico"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3l20 11L4 25z"/></svg></div><figcaption>Después: centro visual</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Centrado óptico</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre centrado-optico">centrado-optico</button><p>Play en círculos, botones con icono, mayúsculas en insignias.</p>
+<details><summary>Detalles</summary><p>El triángulo pesa más a la izquierda. Se corre alrededor de un 8% de su ancho hacia la derecha.</p></details></div>
+</article>
+<article id="grano" class="mu-ficha mu-doble" data-busca="Degradado con grano grano Grain + anti-banding degradados grandes y oscuros de fondo">
+<div class="mu-escena"><style>
+.grad { position:relative; isolation:isolate; min-height:190px; padding:22px; border-radius:16px; overflow:hidden; color:#fff; background:radial-gradient(120% 140% at 15% 0%, #1d7a6f, #0c3a35 55%, #071d1b); }
+.grad.con-grano::after { content:""; position:absolute; inset:0; z-index:-1; opacity:.5; mix-blend-mode:overlay; pointer-events:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+</style>
+<div class="demo ad"><figure><div class="grad">Taller abierto</div><figcaption>Antes: liso</figcaption></figure><figure><div class="grad con-grano">Taller abierto</div><figcaption>Después: ruido en overlay al 50%</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Degradado con grano</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre grano">grano</button><p>Degradados grandes y oscuros de fondo.</p>
+<details><summary>Detalles</summary><p>El ruido rompe las franjas y agrega textura. El grano va sobre el fondo y nunca sobre el texto.</p><p><strong>Evitar:</strong> detrás de texto chico; superficies de trabajo.</p></details></div>
+</article>
+<article id="degradado-suave" class="mu-ficha mu-doble" data-busca="Degradado con curva degradado-suave Eased gradient velos sobre fotos, transiciones entre secciones">
+<div class="mu-escena"><style>.velo { position:relative; height:190px; border-radius:14px; overflow:hidden; color:#fff; display:flex; align-items:flex-end; padding:18px; background:var(--v), linear-gradient(120deg,#e9c98f,#c98a4b); --v:linear-gradient(to top, rgb(20 28 26 / .8), rgb(20 28 26 / .72) 14%, rgb(20 28 26 / .55) 30%, rgb(20 28 26 / .32) 47%, rgb(20 28 26 / .14) 64%, rgb(20 28 26 / .04) 80%, transparent); }</style>
+<div class="demo ad"><figure><div class="velo" style="--v:linear-gradient(to top, rgb(20 28 26 / .8), transparent 55%)">Colección otoño</div><figcaption>Antes: lineal, corte visible</figcaption></figure><figure><div class="velo">Colección otoño</div><figcaption>Después: siete paradas con curva</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Degradado con curva</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre degradado-suave">degradado-suave</button><p>Velos sobre fotos, transiciones entre secciones.</p>
+<details><summary>Detalles</summary><p>Un degradado lineal deja ver dónde termina. Con paradas intermedias se apaga sin línea.</p></details></div>
+</article>
+<article id="tipografia-fina" class="mu-ficha mu-doble" data-busca="Detalles tipográficos tipografia-fina Tabular nums, slashed zero, balance, hanging quotes, highlight tablas, código, títulos, citas, resaltados">
+<div class="mu-escena"><style>
+.t-num td, .numeros { font-variant-numeric:tabular-nums; } .t-cod, code { font-variant-numeric:slashed-zero; }
+.t-titulo { text-wrap:balance; } .t-parrafo { text-wrap:pretty; }
+.t-cita { quotes:"“" "”"; margin:0; padding-left:.5em; } .t-cita::before { content:open-quote; position:absolute; translate:-100% 0; } .t-cita::after { content:close-quote; } .t-cita { position:relative; }
+.t-marca { background:#f2d58a; color:inherit; padding:.08em .22em; margin:0 -.22em; border-radius:.2em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+</style>
+<div class="demo ad"><figure><div class="caja" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Antes: queda una palabra sola</figcaption></figure><figure><div class="caja t-titulo" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Después: text-wrap: balance</figcaption></figure><figure><blockquote class="t-cita" style="max-width:26ch">La cita cuelga la comilla afuera y el texto queda alineado.</blockquote><figcaption>Comillas colgantes</figcaption></figure><figure><p style="margin:0">El resaltado <mark class="t-marca">sobresale un poco del texto</mark> y no lo aprieta.</p><figcaption>Resaltado con aire</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Detalles tipográficos</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre tipografia-fina">tipografia-fina</button><p>Tablas, código, títulos, citas, resaltados.</p>
+<details><summary>Detalles</summary><p>Cinco arreglos de una línea.</p></details></div>
+</article>
+<article id="grupo-opacidad" class="mu-ficha mu-doble" data-busca="Desvanecer como grupo grupo-opacidad Fade as one group elementos superpuestos que aparecen o se atenúan juntos">
+<div class="mu-escena"><style>.solape { display:flex; } .solape i { width:64px; height:64px; margin-right:-18px; border-radius:50%; background:var(--c); } .solape.bien { opacity:.45; } .solape.mal i { opacity:.45; }</style>
+<div class="demo ad"><figure><div class="solape mal"><i style="--c:#0f6b62"></i><i style="--c:#b4540a"></i><i style="--c:#38545f"></i></div><figcaption>Antes: opacidad en cada uno</figcaption></figure><figure><div class="solape bien"><i style="--c:#0f6b62"></i><i style="--c:#b4540a"></i><i style="--c:#38545f"></i></div><figcaption>Después: opacidad en el grupo</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Desvanecer como grupo</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre grupo-opacidad">grupo-opacidad</button><p>Elementos superpuestos que aparecen o se atenúan juntos.</p>
+<details><summary>Detalles</summary><p>La opacidad va en el contenedor. Si va en cada hijo, se transparentan los solapes.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-efectos-3d" aria-labelledby="t-efectos-3d"><h2 id="t-efectos-3d">3D e imágenes</h2><div class="mu-grilla">
+<article id="escena-3d" class="mu-ficha mu-entero" data-busca="Producto que se gira escena-3d Interactive 3D scene productos cuya forma decide la compra">
+<div class="mu-escena"><style>
+.giro3d { display:grid; place-items:center; width:100%; height:320px; perspective:1000px; touch-action:pan-y; cursor:grab; border-radius:16px; background:radial-gradient(circle at 50% 40%,#fffefb,#dcdcd2); } .cubo { position:relative; width:170px; height:210px; transform-style:preserve-3d; transform:rotateX(var(--x,-14deg)) rotateY(var(--y,-32deg)); }
+.cubo > * { position:absolute; left:50%; top:50%; display:grid; place-items:center; color:#fff; font:700 1.3rem/1.2 Georgia,serif; text-align:center; backface-visibility:hidden; } .cubo .f { width:170px; height:210px; margin:-105px -85px; background:#14514a; } .cubo .l { width:60px; height:210px; margin:-105px -30px; background:#0c3a35; } .cubo .t { width:170px; height:60px; margin:-30px -85px; background:#2b7a70; }
+</style>
+<div class="demo"><div class="giro3d" tabindex="0" role="img" aria-label="Caja de yerba, se puede girar con el mouse o con las flechas"><div class="cubo"><div class="f" style="transform:translateZ(30px)">Yerba<br>del Monte</div><div class="f" style="transform:rotateY(180deg) translateZ(30px)">500 g</div><div class="l" style="transform:rotateY(90deg) translateZ(85px)"></div><div class="l" style="transform:rotateY(-90deg) translateZ(85px)"></div><div class="t" style="transform:rotateX(90deg) translateZ(105px)"></div><div class="t" style="transform:rotateX(-90deg) translateZ(105px)"></div></div></div></div>
+<script type="module">const __r = document.getElementById('escena-3d');
+
+for (const e of __r.querySelectorAll('.giro3d')) { const c = e.firstElementChild; let x = -14, y = -32, v = 0, raf; const pintar = () => { x = Math.max(-50, Math.min(50, x)); c.style.setProperty('--x', x + 'deg'); c.style.setProperty('--y', y + 'deg'); };
+  e.addEventListener('pointerdown', ev => { cancelAnimationFrame(raf); e.setPointerCapture(ev.pointerId); let px = ev.clientX, py = ev.clientY; v = 0;
+    const m = q => { v = (q.clientX - px) * .5; y += v; x -= (q.clientY - py) * .35; px = q.clientX; py = q.clientY; pintar(); };
+    const f = () => { e.removeEventListener('pointermove', m); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(function i() { v *= .95; y += v; pintar(); if (Math.abs(v) > .05) raf = requestAnimationFrame(i); }); };
+    e.addEventListener('pointermove', m); e.addEventListener('pointerup', f, { once: true }); e.addEventListener('pointercancel', f, { once: true }); });
+  e.addEventListener('keydown', ev => { const d = { ArrowLeft: [0, -15], ArrowRight: [0, 15], ArrowUp: [-10, 0], ArrowDown: [10, 0] }[ev.key]; if (d) { ev.preventDefault(); x += d[0]; y += d[1]; pintar(); } }); }
+</script></div>
+<div class="mu-pie"><h3>Producto que se gira</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre escena-3d">escena-3d</button><p>Productos cuya forma decide la compra.</p>
+<details><summary>Detalles</summary><p>Esta versión usa CSS 3D y sirve para cajas y libros. Para un modelo GLB real, ver references/efectos.md.</p><p><strong>Evitar:</strong> productos planos o intangibles; si dos fotos alcanzan.</p></details></div>
+</article>
+<article id="acordeon-imagenes" class="mu-ficha mu-entero" data-busca="Acordeón de imágenes acordeon-imagenes Image accordion comparar 3 a 6 estilos o ambientes">
+<div class="mu-escena"><style>
+.acor { display:flex; gap:8px; width:100%; height:320px; } .acor button { position:relative; flex:1 1 0; min-width:0; padding:0; border:0; border-radius:14px; overflow:hidden; background:var(--f); color:#fff; text-align:left; font:inherit; cursor:pointer; transition: flex-grow 520ms var(--ease-ios); } .acor button.abierta { flex-grow:5; }
+.acor span { position:absolute; left:16px; right:16px; bottom:14px; white-space:nowrap; overflow:hidden; opacity:0; transition: opacity var(--t-exit); } .acor .abierta span { opacity:1; transition: opacity var(--t-surface) 160ms; } .acor strong { font-size:1.2rem; }
+@media (max-width:600px) { .acor { flex-direction:column; height:460px; } } @media (prefers-reduced-motion: reduce) { .acor button { transition:none; } }
+</style>
+<div class="demo"><div class="acor"><button class="abierta" aria-expanded="true" style="--f:linear-gradient(#a97a4c,#4c3018)"><span><strong>Rústico</strong><br>Algarrobo y hierro</span></button><button aria-expanded="false" style="--f:linear-gradient(#7d9b90,#1f4a41)"><span><strong>Nórdico</strong><br>Guatambú claro</span></button><button aria-expanded="false" style="--f:linear-gradient(#8f9ca3,#2a3d46)"><span><strong>Industrial</strong><br>Acero y vidrio</span></button><button aria-expanded="false" style="--f:linear-gradient(#cdb06b,#6a4c10)"><span><strong>Clásico</strong><br>Roble y cuero</span></button></div></div>
+<script type="module">const __r = document.getElementById('acordeon-imagenes');
+
+for (const a of __r.querySelectorAll('.acor')) { const abrir = b => { for (const x of a.children) { x.classList.toggle('abierta', x === b); x.ariaExpanded = String(x === b); } };
+  for (const b of a.children) { b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && abrir(b)); b.addEventListener('focus', () => abrir(b)); b.addEventListener('click', () => abrir(b)); } }
+</script></div>
+<div class="mu-pie"><h3>Acordeón de imágenes</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre acordeon-imagenes">acordeon-imagenes</button><p>Comparar 3 a 6 estilos o ambientes.</p>
+<details><summary>Detalles</summary><p>Con hover, foco o toque se abre una. En celular se apila en vertical.</p><p><strong>Evitar:</strong> colecciones grandes.</p></details></div>
+</article>
+<article id="galeria-curva" class="mu-ficha mu-entero" data-busca="Galería curva galeria-curva Curved 3D gallery estudios de diseño o desarrollo: mostrar oficio">
+<div class="mu-escena"><style>
+.curva { display:flex; gap:18px; scroll-snap-type:x mandatory; width:100%; margin:0; list-style:none; overflow-x:auto; scrollbar-width:none; padding:40px calc(50% - 100px); perspective:900px; } .curva li { flex:0 0 200px; scroll-snap-align:center; transform-style:preserve-3d; pointer-events:none; }
+/* las piezas quedan detrás del plano del li: sin esto, él se queda con el clic */
+.curva a { display:flex; align-items:flex-end; height:260px; padding:16px; border-radius:14px; background:var(--f); color:#fff; font-weight:700; text-decoration:none; transform:translateZ(calc(var(--d,0) * var(--d,0) * 90px - 60px)) rotateY(calc(var(--d,0) * -26deg)); }
+.curva { cursor:grab; user-select:none; -webkit-user-select:none; } .curva.arrastra { cursor:grabbing; scroll-snap-type:none; } .curva a { cursor:inherit; pointer-events:auto; }
+.flechas { display:flex; gap:8px; justify-content:center; width:100%; } .flechas button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); cursor:pointer; transition: opacity var(--t-enter); } .flechas [aria-disabled=true] { opacity:.4; cursor:default; } .flechas svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+@media (prefers-reduced-motion: reduce) { .curva a { transform:none; } }
+</style>
+<div class="demo" style="overflow:hidden"><ul class="curva"><li><a href="#galeria-curva" style="--f:#2f5a50">Marca</a></li><li><a href="#galeria-curva" style="--f:#9a5a24">Editorial</a></li><li><a href="#galeria-curva" style="--f:#38545f">Producto</a></li><li><a href="#galeria-curva" style="--f:#7a6420">Espacios</a></li><li><a href="#galeria-curva" style="--f:#7b3b34">Motion</a></li><li><a href="#galeria-curva" style="--f:#41512e">Web</a></li></ul><div class="flechas"><button aria-label="Anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button><button aria-label="Siguiente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button></div></div>
+<script type="module">const __r = document.getElementById('galeria-curva');
+
+// El dedo y el trackpad usan el scroll nativo. Con mouse no alcanza: se arrastra o se usan las flechas
+function deslizar(c, centrado) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), [antes, despues] = c.parentElement.querySelectorAll('.flechas button');
+  let id = null, x0, s0, xa, ta, v, movio = false, meta = null, t;
+  const tope = () => c.scrollWidth - c.clientWidth;
+  const paradas = () => [...c.children].map(h => { const r = h.getBoundingClientRect(); return Math.max(0, Math.min(tope(), c.scrollLeft + r.left - c.getBoundingClientRect().left - (centrado ? (c.clientWidth - r.width) / 2 : parseFloat(getComputedStyle(c).scrollPaddingLeft) || 0))); });
+  const fin = () => { if (id !== null) return; clearTimeout(t); meta = null; c.classList.remove('arrastra'); };
+  const ir = x => { if (x === undefined) return; meta = x; clearTimeout(t); t = setTimeout(fin, 1000); if (Math.abs(x - c.scrollLeft) < 1) fin(); else c.scrollTo({ left: x, behavior: calmo.matches ? 'instant' : 'smooth' }); };
+  const estado = () => { antes.ariaDisabled = String(c.scrollLeft < 1); despues.ariaDisabled = String(c.scrollLeft > tope() - 1); };
+  antes.onclick = () => ir(paradas().findLast(p => p < (meta ?? c.scrollLeft) - 1)); despues.onclick = () => ir(paradas().find(p => p > (meta ?? c.scrollLeft) + 1));
+  c.addEventListener('scrollend', fin); c.addEventListener('scroll', estado, { passive: true }); new ResizeObserver(estado).observe(c);
+  c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; id = e.pointerId; x0 = xa = e.clientX; s0 = c.scrollLeft; ta = e.timeStamp; v = 0; movio = false; });
+  c.addEventListener('pointermove', e => { if (e.pointerId !== id) return;
+    if (!movio) { if (Math.abs(e.clientX - x0) < 5) return; movio = true; c.setPointerCapture(id); c.classList.add('arrastra'); }
+    c.scrollLeft = s0 + x0 - e.clientX; v = .7 * (e.clientX - xa) / Math.max(1, e.timeStamp - ta) + .3 * v; xa = e.clientX; ta = e.timeStamp; });
+  const soltar = e => { if (e.pointerId !== id) return; id = null; if (!movio) return; setTimeout(() => movio = false);
+    const x = c.scrollLeft - (e.timeStamp - ta > 80 ? 0 : v * 180); ir(paradas().reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a)); }; // la velocidad cuenta
+  c.addEventListener('pointerup', soltar); c.addEventListener('pointercancel', soltar);
+  if (centrado) c.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) ir(paradas()[[...c.children].findIndex(h => h.contains(e.target))]); }); // con Tab, la pieza enfocada va al centro
+  c.addEventListener('dragstart', e => e.preventDefault()); c.addEventListener('click', e => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true); // arrastrar no abre el link
+}
+for (const c of __r.querySelectorAll('.curva')) { let raf = 0; const f = () => { raf = 0; const m = c.scrollLeft + c.clientWidth / 2; for (const li of c.children) li.style.setProperty('--d', Math.max(-1.6, Math.min(1.6, (li.offsetLeft - c.offsetLeft + li.offsetWidth / 2 - m) / 320)).toFixed(3)); };
+  c.addEventListener('scroll', () => raf ||= requestAnimationFrame(f), { passive: true }); new ResizeObserver(f).observe(c); c.scrollLeft = 436; f(); deslizar(c, true); }
+</script></div>
+<div class="mu-pie"><h3>Galería curva</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre galeria-curva">galeria-curva</button><p>Estudios de diseño o desarrollo: mostrar oficio.</p>
+<details><summary>Detalles</summary><p>Es una lista con scroll nativo. La curva se calcula según la posición de cada pieza, y funciona con dedo, trackpad, mouse (arrastrando o con las flechas) y teclado.</p><p><strong>Evitar:</strong> tiendas y sitios donde se busca algo puntual.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-efectos-canvas" aria-labelledby="t-efectos-canvas"><h2 id="t-efectos-canvas">Canvas</h2><div class="mu-grilla">
+<article id="particulas" class="mu-ficha mu-entero" data-busca="Figuras de partículas particulas Particle figures explicar cómo muchos datos, personas o dispositivos forman un sistema">
+<div class="mu-escena"><style>.part { position:relative; width:100%; } .part canvas { display:block; width:100%; height:320px; border-radius:16px; background:#0e1514; }</style>
+<div class="demo"><div class="part"><canvas role="img" aria-label="600 sensores dispersos que se ordenan en una red"></canvas></div><button class="btn sec" data-forma="nube">Dispersos</button><button class="btn sec" data-forma="grupos">Por sucursal</button><button class="btn sec" data-forma="anillo">Un sistema</button></div>
+<script type="module">const __r = document.getElementById('particulas');
+
+const cv = __r.querySelector('.part canvas'), x = cv.getContext('2d'), N = 600, calmo = matchMedia('(prefers-reduced-motion: reduce)'), azar = Array.from({ length: N }, () => [Math.random(), Math.random()]);
+const formas = { nube: i => [azar[i][0], azar[i][1]], anillo: i => { const a = i / N * Math.PI * 2, r = .3 + (i % 3) * .05; return [.5 + Math.cos(a) * r * H / W, .5 + Math.sin(a) * r]; },
+  grupos: i => { const g = i % 5, a = azar[i][0] * Math.PI * 2, r = Math.sqrt(azar[i][1]) * .15; return [.14 + g * .18 + Math.cos(a) * r * H / W, .5 + (g % 2 ? .16 : -.16) + Math.sin(a) * r]; } };
+let W = 1, H = 1, forma = 'nube', visible = false, raf = 0; const p = azar.map(([a, b]) => ({ x: a, y: b, vx: 0, vy: 0 }));
+function cuadro(t) { raf = 0; x.clearRect(0, 0, W, H); let quieto = true;
+  p.forEach((q, i) => { let [tx, ty] = formas[forma](i); if (!calmo.matches) { tx += Math.sin(t / 1400 + i) * .004; ty += Math.cos(t / 1700 + i * 2) * .008; const k = .012 + (i % 7) * .002; q.vx = (q.vx + (tx - q.x) * k) * .86; q.vy = (q.vy + (ty - q.y) * k) * .86; q.x += q.vx; q.y += q.vy; quieto = false; } else { q.x = tx; q.y = ty; }
+    x.fillStyle = i % 5 ? '#7fd0c4' : '#ffb066'; x.fillRect(q.x * W - 1, q.y * H - 1, 2.4, 2.4); }); if (visible && !quieto) raf = requestAnimationFrame(cuadro); }
+const seguir = () => raf ||= requestAnimationFrame(cuadro);
+new ResizeObserver(() => { const d = Math.min(devicePixelRatio, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); seguir(); }).observe(cv);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) seguir(); }).observe(cv); // fuera de pantalla no gasta batería
+__r.querySelectorAll('[data-forma]').forEach(b => b.onclick = () => { forma = b.dataset.forma; seguir(); });
+</script></div>
+<div class="mu-pie"><h3>Figuras de partículas</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre particulas">particulas</button><p>Explicar cómo muchos datos, personas o dispositivos forman un sistema.</p>
+<details><summary>Detalles</summary><p>Cada punto representa algo. Dispersos, agrupados y conectados cuentan la historia.</p><p><strong>Evitar:</strong> fondo decorativo sin significado.</p></details></div>
+</article>
+<article id="agua" class="mu-ficha mu-entero" data-busca="Agua que responde agua Interactive water ripples spas, hoteles, bienestar: transmitir calma">
+<div class="mu-escena"><style>.agua { position:relative; width:100%; height:320px; border-radius:16px; overflow:hidden; background:#2d6f73; } .agua canvas { width:100%; height:100%; display:block; } .agua h3 { position:absolute; inset:auto 24px 20px; margin:0; color:#fff; font:400 2rem/1.1 Georgia,serif; pointer-events:none; }</style>
+<div class="demo"><div class="agua"><canvas aria-hidden="true"></canvas><h3>Termas del Arroyo</h3></div></div>
+<script type="module">const __r = document.getElementById('agua');
+
+const caja = __r.querySelector('.agua'), cv = caja.querySelector('canvas'), x = cv.getContext('2d'), calmo = matchMedia('(prefers-reduced-motion: reduce)').matches; const w = cv.width = 240, h = cv.height = 90;
+let a = new Float32Array(w * h), b = new Float32Array(w * h), raf = 0, visible = false; const im = x.createImageData(w, h);
+const gota = (px, py, f = 260) => { for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const X = px + i | 0, Y = py + j | 0; if (X > 0 && X < w - 1 && Y > 0 && Y < h - 1 && i * i + j * j < 6) a[Y * w + X] += f / 5; } if (visible) raf ||= requestAnimationFrame(cuadro); };
+function dibujar() { for (let y = 0, k = 0; y < h; y++) for (let X = 0; X < w; X++, k++) { const n = X && X < w - 1 && y && y < h - 1, lx = n ? a[k - 1] - a[k + 1] : 0, ly = n ? a[k - w] - a[k + w] : 0, l = (lx + ly) * 1.5, f = y / h, o = k * 4; im.data[o] = 70 - f * 42 + l; im.data[o + 1] = 142 - f * 52 + l; im.data[o + 2] = 143 - f * 44 + l; im.data[o + 3] = 255; } x.putImageData(im, 0, 0); }
+function cuadro() { raf = 0; let e = 0; for (let y = 1; y < h - 1; y++) for (let X = 1; X < w - 1; X++) { const k = y * w + X, v = ((a[k - 1] + a[k + 1] + a[k - w] + a[k + w]) / 2 - b[k]) * .982; b[k] = v; e += Math.abs(v); } [a, b] = [b, a]; dibujar(); if (visible && e > 40) raf = requestAnimationFrame(cuadro); }
+dibujar();
+if (!calmo) { let ux = 0, uy = 0; caja.addEventListener('pointermove', e => { const r = caja.getBoundingClientRect(), X = (e.clientX - r.left) / r.width * w, Y = (e.clientY - r.top) / r.height * h; if (Math.hypot(X - ux, Y - uy) > 5) { gota(X, Y, 90); ux = X; uy = Y; } });
+  caja.addEventListener('pointerdown', e => { const r = caja.getBoundingClientRect(); gota((e.clientX - r.left) / r.width * w, (e.clientY - r.top) / r.height * h, 420); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) gota(w * .62, h * .4, 420); }).observe(caja); }
+</script></div>
+<div class="mu-pie"><h3>Agua que responde</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre agua">agua</button><p>Spas, hoteles, bienestar: transmitir calma.</p>
+<details><summary>Detalles</summary><p>Simulación de ondas en baja resolución, estirada por CSS. Se detiene sola cuando el agua se calma.</p><p><strong>Evitar:</strong> sitios donde la gente viene a resolver algo.</p></details></div>
+</article>
+<article id="navegacion-jugable" class="mu-ficha mu-entero" data-busca="Navegación jugable navegacion-jugable Playable navigation campañas de entretenimiento, portfolios creativos">
+<div class="mu-escena"><style>
+.mundo { position:relative; width:100%; height:260px; overflow:hidden; border-radius:16px; background:linear-gradient(#cfe3dc 70%,#77896f 70%); touch-action:manipulation; } .mundo a { position:absolute; bottom:30%; left:var(--l); translate:-50% 0; width:84px; height:112px; display:grid; place-items:center; border-radius:42px 42px 0 0; background:#38545f; color:#fff; font-weight:700; font-size:.88rem; text-decoration:none; transition: background var(--t-enter), scale var(--t-enter) var(--ease-out); transform-origin:50% 100%; } .mundo a.cerca { background:#a4500f; scale:1.08; }
+.heroe { position:absolute; bottom:calc(30% - 12px); left:0; width:30px; height:44px; margin-left:-15px; border-radius:15px 15px 8px 8px; background:#1d2422; pointer-events:none; } .heroe::before { content:""; position:absolute; top:11px; left:calc(50% + var(--m,1) * 5px - 5px); width:10px; height:5px; background:radial-gradient(circle,#fff 2px,transparent 2.5px) 0 0/5px 5px; } .mundo p { position:absolute; left:16px; top:12px; margin:0; font-size:.88rem; color:#24413a; }
+</style>
+<div class="demo"><nav class="mundo" tabindex="0" aria-label="Secciones"><p>Flechas para caminar, Enter para entrar</p><a href="#trabajos" style="--l:22%">Trabajos</a><a href="#estudio" style="--l:52%">Estudio</a><a href="#contacto" style="--l:82%">Contacto</a><span class="heroe" aria-hidden="true"></span></nav></div>
+<script type="module">const __r = document.getElementById('navegacion-jugable');
+
+const m = __r.querySelector('.mundo'), y = m.querySelector('.heroe'), puertas = [...m.querySelectorAll('a')], calmo = matchMedia('(prefers-reduced-motion: reduce)'); let x = 40, v = 0, dir = 0, meta = null, raf = 0, ant = 0;
+const cerca = () => puertas.find(p => Math.abs(p.offsetLeft - x) < 52); // offsetLeft es el centro: el corrimiento va con translate
+const pintar = t => { y.style.transform = `translateX(${x}px) translateY(${!calmo.matches && Math.abs(v) > 20 ? -Math.abs(Math.sin(t / 85)) * 5 : 0}px)`; const c = cerca(); puertas.forEach(p => p.classList.toggle('cerca', p === c)); };
+function cuadro(t) { const dt = Math.min((t - ant) / 1000, .03); ant = t; const d = meta !== null ? (Math.abs(meta - x) < 6 ? (meta = null, 0) : Math.sign(meta - x)) : dir; v += (d * 260 - v) * Math.min(1, dt * 12); x = Math.max(20, Math.min(m.clientWidth - 20, x + v * dt)); if (d) y.style.setProperty('--m', d); pintar(t); raf = d || Math.abs(v) > 2 ? requestAnimationFrame(cuadro) : 0; }
+const andar = () => { if (!raf) { ant = performance.now(); raf = requestAnimationFrame(cuadro); } };
+m.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); dir = d; meta = null; andar(); } else if (e.key === 'Enter' && e.target === m) cerca()?.click(); });
+m.addEventListener('keyup', e => e.key.startsWith('Arrow') && (dir = 0)); m.addEventListener('blur', () => dir = 0); m.addEventListener('pointerdown', e => { if (!e.target.closest('a')) { meta = e.clientX - m.getBoundingClientRect().left; andar(); } }); pintar(0);
+</script></div>
+<div class="mu-pie"><h3>Navegación jugable</h3><span class="mu-gesto">Usá las flechas</span><button class="mu-copiar" aria-label="Copiar el nombre navegacion-jugable">navegacion-jugable</button><p>Campañas de entretenimiento, portfolios creativos.</p>
+<details><summary>Detalles</summary><p>Se camina con las flechas o tocando el suelo. Las puertas son links comunes, así que también se puede ir directo.</p><p><strong>Evitar:</strong> cualquier sitio donde alguien llega con apuro.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-efectos-scroll" aria-labelledby="t-efectos-scroll"><h2 id="t-efectos-scroll">Scroll</h2><div class="mu-grilla">
+<article id="parallax" class="mu-ficha mu-libre" data-busca="Parallax parallax Parallax viajes, hoteles, arquitectura: ayudar a imaginar un lugar">
+<div class="mu-escena"><style>
+.paisaje { position:relative; height:clamp(400px,60vw,78vh); border-radius:18px; overflow:hidden; background:linear-gradient(#eeb98a,#f3dcb4 62%); --p:.5; }
+.paisaje svg { position:absolute; left:-2%; bottom:0; width:104%; height:66%; overflow:visible; } /* los trazos siguen por debajo del borde: al subir no dejan hueco */
+.paisaje h3 { position:absolute; inset:17% 0 auto; margin:0; text-align:center; font:700 clamp(2.4rem,8vw,5.4rem)/1 Georgia,serif; letter-spacing:-.02em; color:#3d3423; } .paisaje i { position:absolute; top:7%; right:6%; width:clamp(56px,10vw,130px); aspect-ratio:1; border-radius:50%; background:#fbeecb; }
+/* --v: px que la capa se aparta del scroll en todo el recorrido. Negativo se atrasa (lejos), positivo se adelanta (cerca). Entre la primera y la última tiene que haber 400 o más: con menos parece una foto quieta */
+@media (prefers-reduced-motion: no-preference) { .paisaje [data-v] { transform:translateY(calc((var(--p) - .5) * var(--v) * -1px)); will-change:transform; } }
+</style>
+<div class="paisaje"><i data-v style="--v:-640"></i><h3 data-v style="--v:-460">Valle del Uco</h3><svg data-v style="--v:-250" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#c2a98b" d="M0 170L180 60l130 90L480 20l190 140 120-70 210 110v900H0z"/></svg><svg data-v style="--v:-90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#94977a" d="M0 190L140 130l170 80 190-90 210 100 150-60 140 50v900H0z"/></svg><svg data-v style="--v:90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#5f7a5d" d="M0 250q160-80 330-20t360-20 310 30v900H0z"/></svg><svg data-v style="--v:300" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#26422f" d="M0 330q240-70 500-15t500-15v900H0z"/></svg></div>
+<script type="module">const __r = document.getElementById('parallax');
+
+// Escribe --p (0 al entrar por abajo, 1 al salir por arriba). Solo trabaja mientras el elemento se ve.
+export function progreso(el, modo = 'cruza') { let raf = 0, activo = false;
+  const medir = () => { raf = 0; const r = el.getBoundingClientRect(), p = modo === 'fijo' ? -r.top / (r.height - innerHeight) : (innerHeight - r.top) / (innerHeight + r.height); el.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(4)); };
+  new IntersectionObserver(([e]) => { activo = e.isIntersecting; medir(); }).observe(el); const pedir = () => activo && (raf ||= requestAnimationFrame(medir)); addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); }
+__r.querySelectorAll('.paisaje').forEach(e => progreso(e));
+</script></div>
+<div class="mu-pie"><h3>Parallax</h3><span class="mu-gesto">Bajá por la página</span><button class="mu-copiar" aria-label="Copiar el nombre parallax">parallax</button><p>Viajes, hoteles, arquitectura: ayudar a imaginar un lugar.</p>
+<details><summary>Detalles</summary><p>Capas a distinta velocidad. El progreso del scroll se escribe en <code>--p</code> y el CSS decide qué hacer con él.</p><p><strong>Evitar:</strong> sitios de trabajo o con mucho texto.</p></details></div>
+</article>
+<article id="tipografia-cinetica" class="mu-ficha mu-libre" data-busca="Tipografía cinética tipografia-cinetica Kinetic typography landing de lanzamiento: una sola ventaja, muy grande">
+<div class="mu-escena"><style>
+.cinetica { min-height:120vh; } .cinetica p { position:sticky; top:32vh; margin:0; font-size:clamp(2.2rem,7vw,4.8rem); font-weight:800; line-height:1.05; letter-spacing:-.035em; text-wrap:balance; }
+@media (prefers-reduced-motion: no-preference) { .cinetica span { opacity:clamp(.14, calc((var(--p,0) * 1.5 - var(--i) * .11 - .1) * 7), 1); } }
+</style>
+<div class="cinetica"><p><span style="--i:0">Del</span> <span style="--i:1">boceto</span> <span style="--i:2">a</span> <span style="--i:3">tu</span> <span style="--i:4">casa</span> <span style="--i:5">en</span> <span style="--i:6">veinte</span> <span style="--i:7">días</span></p></div>
+<script type="module">const __r = document.getElementById('tipografia-cinetica');
+
+const el = __r.querySelector('.cinetica'); let raf = 0;
+const medir = () => { raf = 0; const r = el.getBoundingClientRect(); el.style.setProperty('--p', Math.min(1, Math.max(0, (innerHeight * .6 - r.top) / r.height))); };
+addEventListener('scroll', () => raf ||= requestAnimationFrame(medir), { passive: true }); medir();
+</script></div>
+<div class="mu-pie"><h3>Tipografía cinética</h3><span class="mu-gesto">Bajá por la página</span><button class="mu-copiar" aria-label="Copiar el nombre tipografia-cinetica">tipografia-cinetica</button><p>Landing de lanzamiento: una sola ventaja, muy grande.</p>
+<details><summary>Detalles</summary><p>Cada palabra se llena a medida que bajás. El texto es texto real y se puede seleccionar.</p><p><strong>Evitar:</strong> más de una frase; textos que hay que leer rápido.</p></details></div>
+</article>
+<article id="despiece" class="mu-ficha mu-libre" data-busca="Vista de despiece despiece Exploded view productos cuya ingeniería o materiales son el argumento">
+<div class="mu-escena"><style>
+.despiece { height:220vh; --p:0; } .despiece > div { position:sticky; top:8vh; height:84vh; display:grid; place-items:center; } .piezas { position:relative; width:min(300px,70vw); height:70px; --sep:clamp(0, calc(var(--p) * 1.4 - .15), 1); }
+.pieza { position:absolute; inset:0; transform:translateY(calc(var(--n) * (14px + var(--sep) * 96px))); z-index:calc(10 - var(--k)); } .pieza i { position:absolute; inset:0; border-radius:50%; background:var(--c); box-shadow:0 12px 0 -1px color-mix(in srgb,var(--c),#000 28%); }
+.pieza b { position:absolute; left:50%; top:100%; margin-top:14px; translate:-50% 0; font-size:.88rem; white-space:nowrap; opacity:clamp(0, calc((var(--sep) - .6) * 3), 1); background:var(--papel); padding:0 8px; border-radius:4px; }
+@media (prefers-reduced-motion: reduce) { .despiece { height:auto; --p:1 !important; } .despiece > div { position:static; height:600px; } }
+</style>
+<div class="despiece"><div><div class="piezas"><div class="pieza" style="--n:-2;--k:1;--c:#c98a4b"><i></i><b>Asiento de guatambú</b></div><div class="pieza" style="--n:-1;--k:2;--c:#d9c7a0"><i></i><b>Fieltro de lana</b></div><div class="pieza" style="--n:0;--k:3;--c:#77896f"><i></i><b>Base de acero</b></div><div class="pieza" style="--n:1;--k:4;--c:#38545f"><i></i><b>Regatón de goma</b></div></div></div></div>
+<script type="module">const __r = document.getElementById('despiece');
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { const el = __r.querySelector('.despiece'); let raf = 0;
+  const medir = () => { raf = 0; const r = el.getBoundingClientRect(); el.style.setProperty('--p', Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)))); }; addEventListener('scroll', () => raf ||= requestAnimationFrame(medir), { passive: true }); medir(); }
+</script></div>
+<div class="mu-pie"><h3>Vista de despiece</h3><span class="mu-gesto">Bajá por la página</span><button class="mu-copiar" aria-label="Copiar el nombre despiece">despiece</button><p>Productos cuya ingeniería o materiales son el argumento.</p>
+<details><summary>Detalles</summary><p>Las piezas se separan con el scroll y aparece el nombre de cada una.</p><p><strong>Evitar:</strong> servicios y software.</p></details></div>
+</article>
+<article id="storytelling" class="mu-ficha mu-libre" data-busca="Relato con scroll storytelling Scroll storytelling explicar paso a paso un producto complejo">
+<div class="mu-escena"><style>
+.relato { display:grid; grid-template-columns:1fr 1fr; gap:40px; } .relato ol { margin:0; padding:0; list-style:none; } .relato li { min-height:70vh; display:grid; align-content:center; opacity:.65; transition: opacity var(--t-surface); } .relato li.activo { opacity:1; } .relato h3 { margin:0 0 6px; font-size:1.4rem; }
+.relato .escenario { position:sticky; top:15vh; height:70vh; border-radius:18px; overflow:hidden; } .relato .escenario > * { position:absolute; inset:0; display:grid; place-items:center; color:#fff; font:700 5rem/1 Georgia,serif; background:var(--c); opacity:0; transform:scale(1.03); transition: opacity 420ms, transform 700ms var(--ease-out); } .relato .escenario > .activo { opacity:1; transform:none; }
+@media (max-width:640px) { .relato { grid-template-columns:1fr; gap:0; } .relato .escenario { order:-1; top:0; height:38vh; z-index:1; } }
+@media (prefers-reduced-motion: reduce) { .relato .escenario > * { transform:none; } }
+</style>
+<div class="relato"><ol><li class="activo"><div><h3>Medís el espacio</h3>Sacás una foto y la app calcula las medidas.</div></li><li><div><h3>Elegís la madera</h3>Ves cada veta con la luz de tu living.</div></li><li><div><h3>Lo armamos</h3>Te mandamos una foto por semana desde el taller.</div></li></ol><div class="escenario" aria-hidden="true"><div class="activo" style="--c:#38545f">1</div><div style="--c:#9a5a24">2</div><div style="--c:#2f5a50">3</div></div></div>
+<script type="module">const __r = document.getElementById('storytelling');
+
+for (const r of __r.querySelectorAll('.relato')) { const pasos = [...r.querySelectorAll('li')], vistas = [...r.querySelector('.escenario').children];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const n = pasos.indexOf(e.target); [pasos, vistas].forEach(g => g.forEach((x, i) => x.classList.toggle('activo', i === n))); } }), { rootMargin: '-50% 0px -50% 0px' }); pasos.forEach(p => io.observe(p)); }
+</script></div>
+<div class="mu-pie"><h3>Relato con scroll</h3><span class="mu-gesto">Bajá por la página</span><button class="mu-copiar" aria-label="Copiar el nombre storytelling">storytelling</button><p>Explicar paso a paso un producto complejo.</p>
+<details><summary>Detalles</summary><p>El texto avanza y la imagen fija cambia con cada paso. No secuestra el scroll.</p><p><strong>Evitar:</strong> mensajes que entran en una frase.</p></details></div>
+</article>
+</div></section>
+<p class="mu-nada" role="status" hidden></p>
+</main></div>
+<script type="module">
+const fichas = [...document.querySelectorAll('.mu-ficha')], grupos = [...document.querySelectorAll('.mu-grupo')], links = [...document.querySelectorAll('.mu-lado a')], nada = document.querySelector('.mu-nada'), campo = document.querySelector('.mu-buscar');
+const normal = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+const filtrar = () => { const t = normal(campo.value.trim()); let n = 0;
+  for (const f of fichas) { f.hidden = !normal(f.dataset.busca).includes(t); n += !f.hidden; }
+  grupos.forEach((g, i) => { const v = g.querySelectorAll('.mu-ficha:not([hidden])').length; g.hidden = links[i].hidden = !v; links[i].lastElementChild.textContent = v; });
+  nada.hidden = n > 0; nada.textContent = n ? '' : `No hay ninguna animación para "${campo.value.trim()}".`; dispatchEvent(new Event('scroll')); };
+campo.addEventListener('input', () => { filtrar(); if (scrollY > 400) scrollTo({ top: 0, behavior: 'instant' }); });
+document.addEventListener('click', async e => {
+  if (e.target.closest('.mu-escena a[href^="#"]')) e.preventDefault(); // los links de las demos no saltan de lugar
+  const b = e.target.closest('.mu-copiar'); if (!b || b.dataset.t) return; b.dataset.t = 1; const id = b.textContent;
+  try { await navigator.clipboard.writeText(id); b.textContent = 'Copiado'; } catch { b.textContent = 'No se pudo copiar'; } setTimeout(() => { b.textContent = id; delete b.dataset.t; }, 1200); });
+const donde = new IntersectionObserver(es => es.forEach(e => { const a = links[grupos.indexOf(e.target)]; if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }), { rootMargin: '-20% 0px -75% 0px' }); grupos.forEach(g => donde.observe(g));
+const alEntrar = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; alEntrar.unobserve(e.target); e.target.querySelector(e.target.dataset.repetir).click(); }), { threshold: .6 }); fichas.forEach(f => f.dataset.repetir && alEntrar.observe(f));
+</script>

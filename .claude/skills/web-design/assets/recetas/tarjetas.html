@@ -52,7 +52,7 @@ for (const t of document.querySelectorAll('.tilt')) {
 </section><!--fin-->
 
 <section data-receta="spotlight" data-nombre="Mouse spotlight" data-usar="grillas de funciones en fondo oscuro" data-evitar="fondos claros, donde casi no se percibe">
-<h2>Luz que sigue al mouse <code>spotlight</code></h2><p>La luz toca también los bordes de las tarjetas vecinas, como si fuera una sola lámpara.</p>
+<h2>Luz que sigue al mouse <code>spotlight</code></h2><p>La luz toca también los bordes de las tarjetas vecinas, como si fuera una sola lámpara. No reemplazar las medidas por <code>background-attachment: fixed</code>: es más corto, pero la luz desaparece en cuanto una tarjeta tiene <code>transform</code>.</p>
 <style>
 .luces { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; width:100%; padding:16px; border-radius:18px; background:#0e1514; color:#e4ebe9; }
 .luces > div { position:relative; padding:22px; border-radius:12px; background:rgb(255 255 255 / .08); } .luces > div > * { position:relative; }
@@ -63,8 +63,16 @@ for (const t of document.querySelectorAll('.tilt')) {
 <div class="demo"><div class="luces"><div><strong>Stock al día</strong><br><span>Se actualiza con cada venta.</span></div><div><strong>Varios depósitos</strong><br><span>Mové mercadería entre sedes.</span></div><div><strong>Alertas</strong><br><span>Avisa antes del quiebre.</span></div></div></div>
 <script type="module">
 for (const g of document.querySelectorAll('.luces')) {
-  g.addEventListener('pointermove', e => { g.style.setProperty('--ver', 1); for (const c of g.children) { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); } });
-  g.addEventListener('pointerleave', () => g.style.setProperty('--ver', 0));
+  let punto, cuadro;
+  const pintar = () => { cuadro = 0; if (!punto) return;
+    const [x, y] = punto, z = g.getBoundingClientRect(), medidas = [...g.children].map(c => c.getBoundingClientRect()); // primero medir todo, después escribir
+    g.style.setProperty('--ver', x >= z.left && x <= z.right && y >= z.top && y <= z.bottom ? 1 : 0);
+    medidas.forEach((r, i) => { g.children[i].style.setProperty('--mx', x - r.left + 'px'); g.children[i].style.setProperty('--my', y - r.top + 'px'); }); };
+  const pedir = () => cuadro ||= requestAnimationFrame(pintar);
+  const mover = e => { punto = [e.clientX, e.clientY]; pedir(); };
+  g.addEventListener('pointerenter', mover); g.addEventListener('pointermove', mover);
+  g.addEventListener('pointerleave', () => { punto = null; g.style.setProperty('--ver', 0); });
+  addEventListener('scroll', () => punto && pedir(), { passive: true, capture: true }); // con el mouse quieto, la luz sigue bajo el cursor
 }
 </script>
 </section><!--fin-->

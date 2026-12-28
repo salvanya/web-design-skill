@@ -55,6 +55,59 @@ for (const f of archivos) {
   for (const m of src.matchAll(/(?<![&\w])#(?:[0-9a-f]{6}|[0-9a-f]{3})\b(?!-)/gi)) contar(usos.hex, m[0].toLowerCase());
   for (const m of src.matchAll(/-(slate|gray|zinc|neutral|stone)-\d{2,3}\b/g)) contar(usos.grises, m[1]);
 }
+// Abrir y cerrar con la misma duración, de más de 200ms: al cerrar, la demora se nota.
+const vars = new Map(todo.flatMap(([, s]) => [...s.matchAll(/(--[\w-]+)\s*:\s*([\d.]+m?s)\b/g)].map(m => [m[1], m[2]])));
+const ms = v => { const t = v.replace(/var\((--[\w-]+)[^()]*\)/g, (_, n) => vars.get(n) || '').match(/(?<![\w.-])(\d*\.?\d+)(m?s)\b/); return t ? t[1] * (t[2] === 's' ? 1000 : 1) : 0; };
+const partir = t => t.split(/,(?![^(]*\))/).map(x => x.trim()).filter(Boolean);
+const duracion = d => Math.max(0, ...[...d.matchAll(/(?<![\w-])transition(?:-duration)?\s*:\s*([^;]+)/g)].flatMap(m => partir(m[1]).map(ms)));
+const ABIERTO = /\.(?:is-)?(?:open(?:ed)?|abiert[oa])(?![\w-])|\[open\]|:popover-open|\[data-(?:state|open)=["']?(?:open|true)["']?\]|\[aria-hidden=["']?false["']?\]/g;
+const AMBIGUO = /\.(?:is-)?(?:active|show|visible)(?![\w-])/g; // también son carruseles o apariciones por scroll: solo cuentan si el nombre dice que es una superficie
+const SUPERFICIE = /menu|modal|dialog|drop|drawer|popover|panel|sheet|overlay|sidebar|toast|cajon|hoja/i;
+const OCULTO = /(?<![\w-])opacity\s*:\s*0?\.?0+\s*(?:;|$)|visibility\s*:\s*hidden|translate[XY3d]*\s*[(:][^;]*100%/, VISTO = /(?<![\w-])opacity\s*:\s*(?:1|\.\d*[1-9]|0\.\d*[1-9])|visibility\s*:\s*visible|(?:transform|translate)\s*:\s*(?:none|0|translate[XY3d]*\(0)/;
+function reglasCss(css) { // selectores ya resueltos, con anidado
+  const pila = [{ sel: [''], d: '' }], fin = []; let t = '';
+  for (let i = 0; i < css.length; i++) {
+    const c = css[i], tope = pila.at(-1);
+    if (c === '{') {
+      const s = t.trim(), at = s.startsWith('@');
+      const sel = at ? tope.sel : tope.sel.flatMap(p => partir(s).map(h => h.includes('&') ? h.replaceAll('&', p) : `${p} ${h}`.trim()));
+      pila.push({ sel, d: '', i: i - t.trimStart().length, inicio: tope.inicio || /^@starting-style/.test(s) }); t = '';
+    } else if (c === '}') { tope.d += t; t = ''; if (pila.length > 1) { pila.pop(); if (!tope.inicio) fin.push(tope); } }
+    else { t += c; if (c === ';') { tope.d += t; t = ''; } }
+  }
+  return fin.filter(r => r.d.trim()).flatMap(r => r.sel.map(sel => ({ sel: sel.replace(/\s+/g, ' '), d: r.d, i: r.i })));
+}
+// Etiqueta JSX completa desde su "<", sin cortar en los ">" que estén dentro de llaves.
+const etiqueta = (s, i) => { let n = 0, j = i; for (; j < s.length && j < i + 4000; j++) { if (s[j] === '{') n++; else if (s[j] === '}') n--; else if (s[j] === '>' && !n) break; } return s.slice(i, j); };
+const llaves = (s, i) => { let n = 0, j = i; for (; j < s.length; j++) { if (s[j] === '{') n++; else if (s[j] === '}' && !--n) break; } return s.slice(i, j + 1); };
+for (const [rel, src] of todo) {
+  const lento = (i, que, t) => hallazgos.push({ id: 'cierre-lento', gravedad: 'media', problema: 'Abre y cierra a la misma velocidad', arreglo: 'cerrar en unos 140ms (--t-exit; receta menu)', donde: `${rel}:${src.slice(0, i).split('\n').length} "${que}" ${Math.round(t)}ms` });
+  const bloques = /\.s?css$/.test(rel) ? [[0, src]] : [...src.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(m => [m.index + m[0].indexOf('>') + 1, m[1]]);
+  for (const [desde, css] of bloques) {
+    const reglas = reglasCss(css.replace(/#\{[^}]*\}/g, m => 'x'.repeat(m.length))), vistos = new Set();
+    for (const r of reglas) {
+      const base = r.sel.replace(ABIERTO, '').replace(SUPERFICIE.test(r.sel) ? AMBIGUO : /$^/, '').trim();
+      if (base === r.sel || !VISTO.test(r.d) || vistos.has(base)) continue;
+      const cola = base.split(' ').at(-1), iguales = reglas.filter(x => x.sel === base || x.sel === cola);
+      if (!iguales.some(x => OCULTO.test(x.d)) || reglas.some(x => x.sel === r.sel && /(?<![\w-])transition/.test(x.d))) continue;
+      const con = iguales.filter(x => duracion(x.d) > 200)[0];
+      if (con) { vistos.add(base); lento(desde + con.i, con.sel, duracion(con.d)); }
+    }
+  }
+  // Tailwind: una sola duration-* para las dos ramas de un condicional.
+  for (const m of src.matchAll(/\?\s*(["'`])([^"'`]*)\1\s*:\s*(["'`])([^"'`]*)\3/g)) {
+    const ramas = [m[2], m[4]], cerca = src.slice(Math.max(0, src.lastIndexOf('className', m.index)), m.index + m[0].length + 200).split(/[>\n]\s*</)[0];
+    const d = cerca.match(/(?<![\w:-])duration-\[?(\d+)/);
+    if (d && +d[1] > 200 && !ramas.some(x => /duration-/.test(x)) && ramas.some(x => /(?<![\w-])(?:opacity-0|invisible|-?translate-[xy]-full)(?![\w-])/.test(x)) && ramas.some(x => /(?<![\w-])(?:opacity-100|visible|translate-[xy]-0)(?![\w-])/.test(x))) lento(m.index, d[0], +d[1]);
+  }
+  // Motion: exit sin transition propia hereda la de la entrada.
+  for (const m of src.matchAll(/<(?:motion|m)\.\w+/g)) {
+    const e = etiqueta(src, m.index), s = e.search(/\bexit=\{\{/), t = e.search(/\stransition=\{\{/);
+    if (s < 0 || t < 0 || /transition/.test(llaves(e, e.indexOf('{', s)))) continue;
+    const d = llaves(e, e.indexOf('{', t)).match(/\bduration:\s*(\d*\.?\d+)/);
+    if (d && d[1] > 0.2) lento(m.index, m[0].slice(1), d[1] * 1000);
+  }
+}
 const junto = todo.map(t => t[1]).join('\n'), falta = (cond, id, gravedad, problema, arreglo) => cond && hallazgos.push({ id, gravedad, problema, arreglo, donde: 'todo el proyecto' });
 const hayHtml = /<html\b|<head\b|export const metadata|<Head\b|<svelte:head|useHead\(/.test(junto);
 if (archivos.length) {

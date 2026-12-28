@@ -1,6 +1,6 @@
 # web-design
 
-Una skill de [Claude Code](https://claude.com/claude-code) para que las webs que hace dejen de verse genéricas. Le da al agente criterios de diseño, 66 recetas de animación y pulido visual, y scripts para revisar el resultado en un navegador.
+Una skill de [Claude Code](https://claude.com/claude-code) para que las webs que hace dejen de verse genéricas. Le da al agente criterios de diseño, 75 recetas de animación y pulido visual, y scripts para revisar el resultado en un navegador.
 
 Está escrita en español.
 
@@ -44,6 +44,8 @@ En Claude Code:
 
 Abrí `assets/recetas/index.html`, dentro de la carpeta de la skill, para probar los efectos en vivo. El nombre en verde de cada receta es el que le pedís al agente.
 
+Para verlas todas juntas, abrí [`showcase.html`](showcase.html): es un solo archivo, con buscador. Si cambiás una receta, se rehace desde la raíz del repo con `node .claude/skills/web-design/scripts/showcase.mjs`.
+
 Hay botones, navegación, tarjetas, listas, estados de carga, texto, gestos y efectos grandes como parallax, 3D, partículas y scroll storytelling. Están hechas con HTML, CSS y JavaScript, sin dependencias, y cada una indica cuándo usarla y, si corresponde, cuándo evitarla.
 
 ## Qué incluye
@@ -54,7 +56,7 @@ Todo está en `.claude/skills/web-design/`:
 |---|---|
 | `SKILL.md` | Las instrucciones que sigue el agente |
 | `references/` | Guías de layout y tipografía, color, movimiento, efectos, React y herramientas |
-| `assets/recetas/` | Las 66 recetas y la galería |
+| `assets/recetas/` | Las 75 recetas y la galería |
 | `assets/react/` | Componentes para React, Tailwind y Motion: modal, pestañas, listas reordenables y otros |
 | `assets/tokens.css` | Duraciones, curvas y otros valores base |
 | `scripts/` | Las herramientas de abajo |

@@ -32,7 +32,7 @@ Probados con React 19, Motion 15 y Tailwind 4. Copiar los que hagan falta junto 
 
 ## Pasar una receta vanilla a React
 
-- Las que son solo CSS (`press`, `checkbox`, `learn-more`, `avatares`, `mazo`, `skeleton`, todo `pulido`) se copian igual.
+- Las que son solo CSS (`press`, `tecla`, `relleno`, `checkbox`, `learn-more`, `avatares`, `mazo`, `skeleton`, todo `pulido`) se copian igual.
 - Las que tienen JS: el código va en un `useEffect` con una `ref`, en lugar de `document.querySelector`, y devuelve una función que saca los listeners y observadores.
 - Las clases de estado (`.abierto`) pasan a estado de React, reflejado en `data-*` o `aria-*`. En Tailwind: `data-[abierto=true]:scale-100`.
 - Lo que cambia en cada cuadro no pasa por `useState`: `useMotionValue`, o escribir en la `ref`.

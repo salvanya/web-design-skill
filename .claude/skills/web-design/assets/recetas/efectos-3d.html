@@ -39,15 +39,40 @@ for (const a of document.querySelectorAll('.acor')) { const abrir = b => { for (
 </section><!--fin-->
 
 <section data-receta="galeria-curva" data-nombre="Curved 3D gallery" data-usar="estudios de diseño o desarrollo: mostrar oficio" data-evitar="tiendas y sitios donde se busca algo puntual">
-<h2>Galería curva <code>galeria-curva</code></h2><p>Es una lista con scroll nativo. La curva se calcula según la posición de cada pieza, y funciona con rueda, dedo y teclado.</p>
+<h2>Galería curva <code>galeria-curva</code></h2><p>Es una lista con scroll nativo. La curva se calcula según la posición de cada pieza, y funciona con dedo, trackpad, mouse (arrastrando o con las flechas) y teclado.</p>
 <style>
-.curva { display:flex; gap:18px; width:100%; margin:0; list-style:none; overflow-x:auto; scrollbar-width:none; padding:40px calc(50% - 100px); perspective:900px; } .curva li { flex:0 0 200px; transform-style:preserve-3d; } .curva a { display:flex; align-items:flex-end; height:260px; padding:16px; border-radius:14px; background:var(--f); color:#fff; font-weight:700; text-decoration:none; transform:translateZ(calc(var(--d,0) * var(--d,0) * 90px - 60px)) rotateY(calc(var(--d,0) * -26deg)); }
+.curva { display:flex; gap:18px; scroll-snap-type:x mandatory; width:100%; margin:0; list-style:none; overflow-x:auto; scrollbar-width:none; padding:40px calc(50% - 100px); perspective:900px; } .curva li { flex:0 0 200px; scroll-snap-align:center; transform-style:preserve-3d; pointer-events:none; }
+/* las piezas quedan detrás del plano del li: sin esto, él se queda con el clic */
+.curva a { display:flex; align-items:flex-end; height:260px; padding:16px; border-radius:14px; background:var(--f); color:#fff; font-weight:700; text-decoration:none; transform:translateZ(calc(var(--d,0) * var(--d,0) * 90px - 60px)) rotateY(calc(var(--d,0) * -26deg)); }
+.curva { cursor:grab; user-select:none; -webkit-user-select:none; } .curva.arrastra { cursor:grabbing; scroll-snap-type:none; } .curva a { cursor:inherit; pointer-events:auto; }
+.flechas { display:flex; gap:8px; justify-content:center; width:100%; } .flechas button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); cursor:pointer; transition: opacity var(--t-enter); } .flechas [aria-disabled=true] { opacity:.4; cursor:default; } .flechas svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 @media (prefers-reduced-motion: reduce) { .curva a { transform:none; } }
 </style>
-<div class="demo" style="overflow:hidden"><ul class="curva"><li><a href="#galeria-curva" style="--f:#2f5a50">Marca</a></li><li><a href="#galeria-curva" style="--f:#9a5a24">Editorial</a></li><li><a href="#galeria-curva" style="--f:#38545f">Producto</a></li><li><a href="#galeria-curva" style="--f:#7a6420">Espacios</a></li><li><a href="#galeria-curva" style="--f:#7b3b34">Motion</a></li><li><a href="#galeria-curva" style="--f:#41512e">Web</a></li></ul></div>
+<div class="demo" style="overflow:hidden"><ul class="curva"><li><a href="#galeria-curva" style="--f:#2f5a50">Marca</a></li><li><a href="#galeria-curva" style="--f:#9a5a24">Editorial</a></li><li><a href="#galeria-curva" style="--f:#38545f">Producto</a></li><li><a href="#galeria-curva" style="--f:#7a6420">Espacios</a></li><li><a href="#galeria-curva" style="--f:#7b3b34">Motion</a></li><li><a href="#galeria-curva" style="--f:#41512e">Web</a></li></ul><div class="flechas"><button aria-label="Anterior"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4L6 9l5 5"/></svg></button><button aria-label="Siguiente"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4l5 5-5 5"/></svg></button></div></div>
 <script type="module">
+// El dedo y el trackpad usan el scroll nativo. Con mouse no alcanza: se arrastra o se usan las flechas
+function deslizar(c, centrado) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), [antes, despues] = c.parentElement.querySelectorAll('.flechas button');
+  let id = null, x0, s0, xa, ta, v, movio = false, meta = null, t;
+  const tope = () => c.scrollWidth - c.clientWidth;
+  const paradas = () => [...c.children].map(h => { const r = h.getBoundingClientRect(); return Math.max(0, Math.min(tope(), c.scrollLeft + r.left - c.getBoundingClientRect().left - (centrado ? (c.clientWidth - r.width) / 2 : parseFloat(getComputedStyle(c).scrollPaddingLeft) || 0))); });
+  const fin = () => { if (id !== null) return; clearTimeout(t); meta = null; c.classList.remove('arrastra'); };
+  const ir = x => { if (x === undefined) return; meta = x; clearTimeout(t); t = setTimeout(fin, 1000); if (Math.abs(x - c.scrollLeft) < 1) fin(); else c.scrollTo({ left: x, behavior: calmo.matches ? 'instant' : 'smooth' }); };
+  const estado = () => { antes.ariaDisabled = String(c.scrollLeft < 1); despues.ariaDisabled = String(c.scrollLeft > tope() - 1); };
+  antes.onclick = () => ir(paradas().findLast(p => p < (meta ?? c.scrollLeft) - 1)); despues.onclick = () => ir(paradas().find(p => p > (meta ?? c.scrollLeft) + 1));
+  c.addEventListener('scrollend', fin); c.addEventListener('scroll', estado, { passive: true }); new ResizeObserver(estado).observe(c);
+  c.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; id = e.pointerId; x0 = xa = e.clientX; s0 = c.scrollLeft; ta = e.timeStamp; v = 0; movio = false; });
+  c.addEventListener('pointermove', e => { if (e.pointerId !== id) return;
+    if (!movio) { if (Math.abs(e.clientX - x0) < 5) return; movio = true; c.setPointerCapture(id); c.classList.add('arrastra'); }
+    c.scrollLeft = s0 + x0 - e.clientX; v = .7 * (e.clientX - xa) / Math.max(1, e.timeStamp - ta) + .3 * v; xa = e.clientX; ta = e.timeStamp; });
+  const soltar = e => { if (e.pointerId !== id) return; id = null; if (!movio) return; setTimeout(() => movio = false);
+    const x = c.scrollLeft - (e.timeStamp - ta > 80 ? 0 : v * 180); ir(paradas().reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a)); }; // la velocidad cuenta
+  c.addEventListener('pointerup', soltar); c.addEventListener('pointercancel', soltar);
+  if (centrado) c.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) ir(paradas()[[...c.children].findIndex(h => h.contains(e.target))]); }); // con Tab, la pieza enfocada va al centro
+  c.addEventListener('dragstart', e => e.preventDefault()); c.addEventListener('click', e => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true); // arrastrar no abre el link
+}
 for (const c of document.querySelectorAll('.curva')) { let raf = 0; const f = () => { raf = 0; const m = c.scrollLeft + c.clientWidth / 2; for (const li of c.children) li.style.setProperty('--d', Math.max(-1.6, Math.min(1.6, (li.offsetLeft - c.offsetLeft + li.offsetWidth / 2 - m) / 320)).toFixed(3)); };
-  c.addEventListener('scroll', () => raf ||= requestAnimationFrame(f), { passive: true }); new ResizeObserver(f).observe(c); c.scrollLeft = 436; f(); }
+  c.addEventListener('scroll', () => raf ||= requestAnimationFrame(f), { passive: true }); new ResizeObserver(f).observe(c); c.scrollLeft = 436; f(); deslizar(c, true); }
 </script>
 </section><!--fin-->
 </main>

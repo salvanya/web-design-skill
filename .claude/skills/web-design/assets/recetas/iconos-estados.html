@@ -10,13 +10,14 @@
 <section data-receta="icon-swap" data-nombre="Icon swap / crossfade con blur" data-usar="copiar, silenciar, play/pausa: dos iconos en el mismo lugar" data-evitar="">
 <h2>Cambio de icono <code>icon-swap</code></h2><p>Un corte seco parece un error. El desenfoque hace que se lea como una transformación.</p>
 <style>
+.swap-caja { display:grid; justify-items:center; gap:8px; width:10rem; } .swap-aviso { min-height:1.5em; font-size:.875rem; line-height:1.5; color:var(--suave); } /* lugar reservado: el aviso no corre al botón */
 .swap { display:inline-grid; place-items:center; width:44px; height:44px; border:0; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); color:inherit; cursor:pointer; }
 .swap svg { grid-area:1/1; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition: opacity var(--t-enter), transform var(--t-enter) var(--ease-out), filter var(--t-enter); }
 .swap .b, .swap.activo .a { opacity:0; transform:scale(.6); filter:blur(3px); }
 .swap.activo .b { opacity:1; transform:none; filter:none; }
 @media (prefers-reduced-motion: reduce) { .swap svg { transform:none !important; filter:none !important; } }
 </style>
-<div class="demo"><button class="swap press" aria-label="Copiar enlace"><svg class="a" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M4 12V5a1 1 0 0 1 1-1h7"/></svg><svg class="b" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button><span role="status" class="swap-aviso" style="color:var(--suave)"></span></div>
+<div class="demo"><div class="swap-caja"><button class="swap press" aria-label="Copiar enlace"><svg class="a" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M4 12V5a1 1 0 0 1 1-1h7"/></svg><svg class="b" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg></button><span role="status" class="swap-aviso"></span></div></div>
 <script type="module">
 const b = document.querySelector('.swap'), aviso = document.querySelector('.swap-aviso'); let t;
 b.addEventListener('click', async () => {
@@ -32,7 +33,8 @@ b.addEventListener('click', async () => {
 <style>
 .morph { width:44px; height:44px; padding:10px; border:0; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); color:inherit; cursor:pointer; }
 .morph svg { display:block; width:24px; height:24px; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
-.morph line { transform-origin:12px 12px; transition: transform var(--t-surface) var(--ease-out), opacity var(--t-press); }
+.morph .l1 { transform-origin:12px 7px; } .morph .l3 { transform-origin:12px 17px; } /* cada línea gira sobre su propio centro: si no, la X sale corrida */
+.morph line { transition: transform var(--t-surface) var(--ease-out), opacity var(--t-press); }
 .morph[aria-expanded=true] .l1 { transform: translateY(5px) rotate(45deg); }
 .morph[aria-expanded=true] .l2 { opacity:0; }
 .morph[aria-expanded=true] .l3 { transform: translateY(-5px) rotate(-45deg); }
@@ -63,8 +65,9 @@ b.addEventListener('click', async () => {
 </section><!--fin-->
 
 <section data-receta="like" data-nombre="Like button" data-usar="favoritos, me gusta" data-evitar="">
-<h2>Me gusta <code>like</code></h2><p>Se comprime antes de saltar: esa anticipación es lo que le da peso.</p>
+<h2>Me gusta <code>like</code></h2><p>Se comprime antes de saltar: esa anticipación es lo que le da peso. Se marca al instante, sin esperar al servidor; si el guardado falla, vuelve atrás y avisa.</p>
 <style>
+.like-aviso { flex:0 0 100%; min-height:1.5em; font-size:.875rem; line-height:1.5; color:var(--mal); } /* renglón propio y reservado: el error no corre al corazón */
 .like { position:relative; width:48px; height:48px; border:0; background:none; cursor:pointer; color:var(--suave); }
 .like svg { width:26px; height:26px; fill:transparent; stroke:currentColor; stroke-width:1.8; transition: fill var(--t-press), stroke var(--t-press); }
 .like[aria-pressed=true] svg { fill:#d13b3b; stroke:#d13b3b; }
@@ -76,8 +79,22 @@ b.addEventListener('click', async () => {
 @keyframes like-pop { 20% { transform:scale(.72); } 55% { transform:scale(1.18); } }
 @keyframes like-chispa { from { opacity:1; transform:translateY(-10px); } to { opacity:0; transform:translateY(-26px) scale(.3); } }
 </style>
-<div class="demo"><button class="like" aria-pressed="false" aria-label="Me gusta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></button></div>
-<script type="module">const b = document.querySelector('.like'); b.addEventListener('click', () => { const si = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(si)); b.classList.remove('salta'); if (si) { void b.offsetWidth; b.classList.add('salta'); } });</script>
+<div class="demo"><button class="like" aria-pressed="false" aria-label="Me gusta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.500 10c0 5.400-7.500 10-7.500 10z"/></svg><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></button><label><input type="checkbox" class="like-falla"> Simular un error del servidor</label><span class="like-aviso" role="status"></span></div>
+<script type="module">
+const b = document.querySelector('.like'), aviso = document.querySelector('.like-aviso'), falla = document.querySelector('.like-falla');
+const guardar = si => new Promise((ok, mal) => setTimeout(() => falla.checked ? mal(new Error('sin guardar')) : ok(), 700)); // reemplazar por el pedido real; tiene que rechazar si falla
+const marcado = () => b.getAttribute('aria-pressed') === 'true';
+const pintar = si => { b.setAttribute('aria-pressed', String(si)); b.classList.remove('salta'); if (si) { void b.offsetWidth; b.classList.add('salta'); } };
+let guardado = marcado(), enviando = false; // guardado: lo último que aceptó el servidor
+b.addEventListener('click', async () => {
+  pintar(!marcado()); aviso.textContent = '';
+  if (enviando) return; // de a un pedido por vez: el que está en curso manda después el último estado
+  enviando = true;
+  try { while (marcado() !== guardado) { const si = marcado(); await guardar(si); guardado = si; } }
+  catch { if (marcado() !== guardado) { b.classList.remove('salta'); b.setAttribute('aria-pressed', String(guardado)); aviso.textContent = 'No se pudo guardar. Probá de nuevo.'; } } // vuelve sin festejar
+  finally { enviando = false; }
+});
+</script>
 </section><!--fin-->
 
 <section data-receta="checkbox" data-nombre="Checkbox check" data-usar="casillas y listas de tareas" data-evitar="">
@@ -93,9 +110,32 @@ b.addEventListener('click', async () => {
 <div class="demo"><label class="casilla"><input type="checkbox"> Recibir novedades</label><label class="casilla"><input type="checkbox" checked> Aceptar condiciones</label></div>
 </section><!--fin-->
 
+<section data-receta="interruptor" data-nombre="Toggle switch / day-night" data-usar="modo oscuro; sin el dibujo, cualquier ajuste que se aplica al instante" data-evitar="opciones que se confirman con un botón Guardar (usar checkbox)">
+<h2>Interruptor de día y noche <code>interruptor</code></h2><p>El sol viaja y se vuelve luna: el dibujo muestra el estado sin leer nada. Arranca según el sistema de cada persona.</p>
+<style>
+.tema { position:relative; width:64px; height:34px; padding:0; border:1.5px solid #7c8784; border-radius:999px; background:#d5e6ef; cursor:pointer; transition: background var(--t-surface), border-color var(--t-surface); }
+.tema::before { content:""; position:absolute; inset:-7px; } /* zona de toque de 44px o más */
+.tema .astro { position:absolute; left:3.5px; top:3.5px; width:24px; height:24px; border-radius:50%; overflow:hidden; background:#e08a1e; transition: transform var(--t-surface) var(--ease-ios), background var(--t-surface); }
+.tema .astro::after { content:""; position:absolute; inset:0; border-radius:50%; background:#1b2740; transform:translate(26px,-14px); transition: transform var(--t-surface) var(--ease-ios); } /* la sombra que recorta la luna */
+.tema svg { position:absolute; left:9px; top:7px; width:20px; height:18px; fill:#fff; opacity:0; transform:translateY(5px); transition: opacity var(--t-exit), transform var(--t-exit) var(--ease-out); }
+.tema[aria-checked=true] { background:#1b2740; border-color:#7f8db0; } .tema[aria-checked=true] .astro { transform:translateX(30px); background:#f3ecd2; } .tema[aria-checked=true] .astro::after { transform:translate(8px,-5px); }
+.tema[aria-checked=true] svg { opacity:1; transform:none; transition: opacity var(--t-enter) 100ms, transform var(--t-surface) 100ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .tema .astro, .tema .astro::after { transition: background var(--t-surface); } .tema svg { transform:none; } }
+.muestra-tema { color-scheme:light; padding:16px 20px; border-radius:12px; background:#fffefb; color:#1d2422; box-shadow:var(--elev-1); transition: background var(--t-surface), color var(--t-surface); } .muestra-tema[data-tema=oscuro] { color-scheme:dark; background:#161c1b; color:#e4ebe9; }
+</style>
+<div class="demo"><button class="tema" role="switch" aria-checked="false" aria-label="Modo oscuro"><svg viewBox="0 0 20 18" aria-hidden="true"><circle cx="4" cy="4" r="1.3"/><circle cx="12" cy="7" r="1"/><circle cx="6" cy="13" r="1.1"/><circle cx="16" cy="14" r=".8"/></svg><span class="astro"></span></button><div class="muestra-tema">Así se ve la página.</div></div>
+<script type="module">
+const b = document.querySelector('.tema'), raiz = document.querySelector('.muestra-tema'); // en un sitio real: document.documentElement
+const sistema = matchMedia('(prefers-color-scheme: dark)'); let elegido = null; // en un sitio real: localStorage.getItem('tema'), aplicado en el <head> para que no parpadee
+const pintar = () => { const oscuro = elegido ? elegido === 'oscuro' : sistema.matches; b.ariaChecked = String(oscuro); raiz.dataset.tema = oscuro ? 'oscuro' : 'claro'; };
+b.addEventListener('click', () => { elegido = b.ariaChecked === 'true' ? 'claro' : 'oscuro'; pintar(); });
+sistema.addEventListener('change', pintar); pintar();
+</script>
+</section><!--fin-->
+
 <section data-receta="text-swap" data-nombre="Text state swap" data-usar="etiquetas que cambian de estado en el lugar" data-evitar="texto que cambia varias veces por segundo">
 <h2>Texto que cambia de estado <code>text-swap</code></h2><p>Sale hacia arriba y entra desde abajo, 4px, con algo de blur.</p>
-<style>.texto-estado { display:inline-block; font-weight:600; }</style>
+<style>.texto-estado { display:inline-block; min-width:6.2em; font-weight:600; } /* ancho del texto más largo: lo de al lado no se corre */</style>
 <div class="demo"><span role="status"><span class="texto-estado">Sin guardar</span></span><button class="btn sec cambiar-texto">Avanzar</button></div>
 <script type="module">
 const calmo = matchMedia('(prefers-reduced-motion: reduce)');
@@ -126,7 +166,7 @@ document.querySelector('.cambiar-texto').onclick = () => cambiarTexto(document.q
 const f = document.querySelector('.form-error'), i = f.querySelector('input'), e = f.querySelector('p');
 f.addEventListener('submit', ev => {
   ev.preventDefault(); const mal = !i.value || !i.checkValidity();
-  i.setAttribute('aria-invalid', String(mal)); e.textContent = mal ? 'Falta el dominio. Por ejemplo: ana@correo.com' : '';
+  i.setAttribute('aria-invalid', String(mal)); e.textContent = mal ? 'Falta el dominio: ana@correo.com' : '';
   if (mal) { i.classList.remove('sacude'); void i.offsetWidth; i.classList.add('sacude'); i.focus(); }
 });
 i.addEventListener('input', () => { if (i.checkValidity()) { i.removeAttribute('aria-invalid'); e.textContent = ''; } });

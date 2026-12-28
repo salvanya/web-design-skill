@@ -43,10 +43,10 @@ document.querySelector('.repetir-m').onclick = () => { els.forEach(x => { x.styl
 <section data-receta="limpiar-campo" data-nombre="Input clear with dissolve" data-usar="buscadores y filtros" data-evitar="">
 <h2>Limpiar un campo <code>limpiar-campo</code></h2><p>El texto se disuelve hacia arriba. El campo queda vacío y con foco desde el primer instante.</p>
 <style>
-.busca { position:relative; display:flex; width:min(320px,100%); } .busca input { width:100%; font:inherit; padding:12px 46px 12px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; } .busca button { position:absolute; right:4px; top:4px; bottom:4px; width:40px; border:0; border-radius:7px; background:none; font-size:1.2rem; color:var(--suave); cursor:pointer; }
+.busca { position:relative; display:flex; width:min(320px,100%); } .busca input { width:100%; font:inherit; padding:12px 46px 12px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; } .busca button { position:absolute; right:4px; top:4px; bottom:4px; width:40px; border:0; border-radius:7px; display:grid; place-items:center; padding:0; background:none; color:var(--suave); cursor:pointer; } .busca svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
 .busca input:placeholder-shown + button { visibility:hidden; } .busca .fantasma { position:absolute; left:15.5px; top:13.5px; pointer-events:none; white-space:pre; } .busca .fantasma i { display:inline-block; font-style:normal; white-space:pre; }
 </style>
-<div class="demo"><div class="busca"><input aria-label="Buscar" placeholder="Buscar productos" value="lámpara de pie"><button aria-label="Limpiar búsqueda">×</button></div></div>
+<div class="demo"><div class="busca"><input aria-label="Buscar" placeholder="Buscar productos" value="lámpara de pie"><button aria-label="Limpiar búsqueda"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9"/></svg></button></div></div>
 <script type="module">
 for (const c of document.querySelectorAll('.busca')) { const i = c.querySelector('input'); c.querySelector('button').onclick = () => { const t = i.value; i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.focus();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const g = document.createElement('span'); g.className = 'fantasma'; g.ariaHidden = 'true'; for (const w of t.split(/(?<=\s)/)) { const s = document.createElement('i'); s.textContent = w; g.append(s); } c.append(g);

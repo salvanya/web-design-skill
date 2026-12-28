@@ -50,7 +50,7 @@ Código de estos detalles: receta `tipografia-fina`.
 - Un filo claro de 1px arriba da volumen a botones llenos.
 - Elegir borde o sombra según el caso. Los dos juntos y fuertes ensucian.
 - Lo que se superpone y se atenúa, se atenúa como grupo: opacidad en el contenedor (`grupo-opacidad`).
-- Iconos de un solo set, con el mismo grosor de trazo. Los emojis cambian según el sistema.
+- Iconos de un solo set, con el mismo grosor de trazo. "+", "−" y "×" también van dibujados: como letras quedan fuera de centro, y se nota más si giran. Los emojis cambian según el sistema.
 
 ## Celular
 
@@ -70,7 +70,7 @@ Cada pieza interactiva tiene reposo, hover, foco, pulsado, deshabilitado y carga
 - **Foco:** `:focus-visible { outline: 2px solid; outline-offset: 2px }`. No sacarlo, ni animarlo.
 - **Error:** decir qué pasó y cómo seguir, junto al campo. Color más icono o texto, nunca color solo.
 - **Vacío:** qué va a haber ahí y un botón para empezar.
-- **Borrar:** si se puede deshacer, sin confirmación y con "Deshacer". Si no se puede, confirmación que nombre lo que se pierde.
+- **Borrar:** si se puede deshacer, sin confirmación y con "Deshacer". Si no se puede, confirmación que nombre lo que se pierde; si además se hace seguido, mantener apretado (receta `mantener-confirmar`).
 - Probar con un nombre larguísimo, cero elementos y mil elementos.
 
 ## Textos
