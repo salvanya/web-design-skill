@@ -7,7 +7,7 @@
 <body>
 <main>
 <h1>Números</h1>
-<section data-receta="contador" data-nombre="Number counter" data-usar="una cifra que cambia por una acción, o un logro al entrar en pantalla" data-evitar="precios en un checkout; tableros que se miran todo el día">
+<section data-receta="contador" data-nombre="Number counter" data-usar="una cifra que cambia por una acción, o un logro al entrar en pantalla" data-evitar="precios en un checkout; tableros que se miran todo el día; cifras que cambian seguido o de a poco, y cuentas regresivas (usar rodillo)">
 <h2>Contar hasta el valor <code>contador</code></h2><p>Los dígitos tabulares evitan que el ancho baile. El HTML ya trae el valor final, por si no corre el JS.</p>
 <style>.contador { font-size:2.6rem; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }</style>
 <div class="demo"><span class="contador">12.480</span><button class="btn sec sumar">Sumar ventas</button></div>
@@ -27,25 +27,68 @@ document.querySelector('.sumar').onclick = () => contar(el, meta += 735);
 </script>
 </section><!--fin-->
 
-<section data-receta="rodillo" data-nombre="Rolling numbers" data-usar="contadores que suben de a poco, temporizadores, puntajes" data-evitar="tablas enteras">
-<h2>Dígitos que ruedan <code>rodillo</code></h2><p>Solo se mueve el dígito que cambió, y con eso se entiende la magnitud del cambio.</p>
+<section data-receta="rodillo" data-nombre="Rolling numbers / odometer counter / countdown timer" data-usar="cifras que cambian de a poco o seguido: recaudación, puntajes, cupos, cuentas regresivas" data-evitar="tablas enteras; un salto grande que se ve una sola vez (usar contador); cifras que hay que leer mientras cambian (ver recorrer-serie); plazos inventados o que se reinician">
+<h2>Dígitos que ruedan <code>rodillo</code></h2><p>Solo se mueven los dígitos que cambiaron, y con eso se entiende la magnitud. Ruedan hacia arriba si la cifra crece y hacia abajo si baja, con los separadores y la moneda de cada idioma. Con <code>placas</code>, cada dígito va en su placa.</p>
 <style>
-.rodillo { display:inline-flex; font-size:2.6rem; line-height:1.2; font-weight:700; font-variant-numeric:tabular-nums; }
-.rodillo .d { height:1.2em; overflow:hidden; } .rodillo .d > span { display:block; transition: transform 560ms var(--ease-out); transform: translateY(calc(var(--n) * -1.2em)); }
-.rodillo b { display:block; height:1.2em; font-weight:inherit; }
-.signo { display:block; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
-@media (prefers-reduced-motion: reduce) { .rodillo .d > span { transition:none; } }
+@property --rodar { syntax:"<number>"; inherits:true; initial-value:0; } @property --estela { syntax:"<number>"; inherits:true; initial-value:0; }
+.rodillo { --paso:1.3em; --velo:.3em; --curva:var(--ease-out); display:inline-flex; font-size:2rem; line-height:1.2; font-weight:700; font-variant-numeric:tabular-nums; white-space:pre; }
+.rodillo > span { display:grid; grid-template-columns:1fr; transition: grid-template-columns var(--t-surface) var(--ease-out), opacity var(--t-enter); } .rodillo > .sobra { grid-template-columns:0fr; opacity:0; } /* las cifras nuevas abren lugar; las que sobran lo cierran */
+.rodillo i { display:grid; min-width:0; overflow:hidden; font-style:normal; }
+.rodillo .tambor { --rodar:var(--meta); --estela:var(--meta); --espera:calc(min(var(--orden), 6) * var(--t-stagger)); --prisa:min(1, max(var(--rodar) - var(--estela), var(--estela) - var(--rodar))); /* la estela es el mismo giro 40ms más tarde: la distancia entre los dos es la velocidad */
+  padding-block:var(--velo); margin-block:calc(var(--velo) * -1); mask:linear-gradient(transparent, #000 var(--velo) calc(100% - var(--velo)), transparent); transition: --rodar var(--t-emphasis) var(--curva) var(--espera), --estela var(--t-emphasis) var(--curva) calc(var(--espera) + 40ms); }
+.rodillo .tambor b { --humo:color-mix(in srgb, currentColor calc(var(--prisa) * 24%), transparent); grid-area:1/1; font-weight:inherit; text-align:center; transform:translateY(calc((mod(var(--i) - var(--rodar) + var(--base) / 2, var(--base)) - var(--base) / 2) * var(--paso)));
+  text-shadow:0 calc(var(--prisa) * .07em) var(--humo), 0 calc(var(--prisa) * -.07em) var(--humo), 0 calc(var(--prisa) * .14em) var(--humo), 0 calc(var(--prisa) * -.14em) var(--humo); }
+.rodillo.placas { --paso:1.5em; --velo:0em; --curva:var(--ease-spring); gap:.1em; font-size:inherit; line-height:1.5; } .placas .tambor { mask:none; border-radius:var(--r-sm); background:var(--hoja); box-shadow:var(--elev-1); } .placas .tambor b { padding-inline:.28em; }
+.cuenta { container-type:inline-size; width:min(400px,100%); text-align:center; } .cuenta p { margin:0; font-size:.92rem; color:var(--suave); } .cuenta strong { color:var(--tinta); font-weight:600; }
+.cuenta-fila:not([hidden]) { display:flex; justify-content:center; gap:.2em; margin:12px 0 10px; font-size:clamp(1rem,7.6cqi,2rem); } .cuenta-fila > span { display:grid; justify-items:center; gap:6px; } .cuenta-fila small { font-size:.8rem; line-height:1.2; color:var(--suave); } .cuenta-fila > b { line-height:1.5; font-weight:600; color:var(--suave); }
+.de-a-uno { display:flex; gap:8px; } .signo { display:block; width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+@media (prefers-reduced-motion: reduce) { .rodillo > span, .rodillo .tambor { transition:none; } }
 </style>
-<div class="demo"><span class="rodillo" role="img"></span><button class="btn sec menos-uno"><svg class="signo" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button><button class="btn sec mas-uno"><svg class="signo" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></div>
+<div class="demo"><span class="rodillo recaudado">$ 998.500</span><span class="de-a-uno"><button class="btn sec menos-uno"><svg class="signo" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button><button class="btn sec mas-uno"><svg class="signo" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button></span>
+<div class="cuenta"><p><strong>Abren las inscripciones</strong></p>
+<div class="cuenta-fila" role="timer" hidden><span><span class="rodillo placas" data-segundos="86400"></span><small>días</small></span><b aria-hidden="true">:</b><span><span class="rodillo placas" data-segundos="3600"></span><small>horas</small></span><b aria-hidden="true">:</b><span><span class="rodillo placas" data-segundos="60"></span><small>min</small></span><b aria-hidden="true">:</b><span><span class="rodillo placas" data-segundos="1"></span><small>seg</small></span></div>
+<p class="cuenta-fecha"></p></div></div>
 <script type="module">
-export function rodar(el, n, cifras = 3) {
-  el.ariaLabel = String(n);
-  while (el.children.length < cifras) el.insertAdjacentHTML('afterbegin', `<span class="d" aria-hidden="true"><span style="--n:0">${[...'0123456789'].map(x => `<b>${x}</b>`).join('')}</span></span>`);
-  String(n).padStart(cifras, '0').split('').forEach((x, i) => el.children[i].firstChild.style.setProperty('--n', x));
+// Devuelve la función que pone un valor: el primero aparece quieto y los demás ruedan. El HTML ya trae la cifra, por si no corre el JS.
+// formato: las opciones de Intl.NumberFormat (moneda, porcentaje, decimales). cifras: completa con ceros. sentido: 1 o -1 para que siempre ruede hacia el mismo lado.
+// bases: ruedas que no llegan al 9, por posición: { 1: 6 } hace que las decenas pasen del 0 al 5 en un paso. entrada: da una vuelta la primera vez que se ve.
+export function rodillo(el, { idioma = 'es-AR', formato = {}, cifras = 1, sentido = 0, bases = {}, entrada = false } = {}) {
+  const fmt = new Intl.NumberFormat(idioma, { numberingSystem: 'latn', minimumIntegerDigits: cifras, ...formato }), piezas = new Map(); let antes;
+  const crear = (texto, lugar) => { const nodo = document.createElement('span'), i = nodo.appendChild(document.createElement('i')); if (lugar === undefined) { i.textContent = texto; return { nodo }; }
+    const base = bases[lugar] || 10; i.className = 'tambor'; i.style.setProperty('--base', base); i.style.setProperty('--meta', texto); i.innerHTML = Array.from({ length: base }, (_, n) => `<b style="--i:${n}">${n}</b>`).join(''); return { nodo, i, base, giro: +texto }; }; // una rueda nueva aparece ya en su cifra: nunca se ve un cero adelante
+  const girar = (p, pasos) => p.i.style.setProperty('--meta', p.giro += pasos);
+  const poner = n => {
+    const partes = fmt.formatToParts(n), enteros = partes.reduce((s, p) => s + (p.type === 'integer' ? p.value.length : 0), 0), lista = []; let lugar = enteros - 1;
+    // Cada dígito se reconoce por su lugar (unidad, decena, décimo): así 999 y 1.000 comparten las tres ruedas de la derecha.
+    for (const { type, value } of partes) if (type === 'integer' || type === 'fraction') for (const d of value) lista.push([`d${lugar}`, d, lugar--]); else lista.push([type === 'group' ? `group${lugar}` : `${type}${value}${lugar === enteros - 1}`, value]);
+    const primera = antes === undefined, hacia = sentido || Math.sign(Math.abs(n) - Math.abs(antes ?? n)) || 1, vivas = new Set(); let siguiente = null, orden = 0;
+    if (primera) { el.replaceChildren(); el.role = 'img'; }
+    for (const [clave, texto, lugar] of lista.reverse()) {
+      let p = piezas.get(clave); vivas.add(clave);
+      if (!p) { piezas.set(clave, p = crear(texto, lugar)); el.insertBefore(p.nodo, siguiente); if (!primera) { p.nodo.className = 'sobra'; void p.nodo.offsetWidth; } }
+      p.nodo.classList.remove('sobra'); siguiente = p.nodo;
+      if (p.i) { p.i.style.setProperty('--orden', orden++); girar(p, (((texto - p.giro) * hacia) % p.base + p.base) % p.base * hacia); }
+    }
+    for (const [clave, p] of piezas) if (!vivas.has(clave)) { p.nodo.classList.add('sobra'); Promise.allSettled(p.nodo.getAnimations().map(a => a.finished)).then(() => { if (p.nodo.classList.contains('sobra')) { p.nodo.remove(); if (piezas.get(clave) === p) piezas.delete(clave); } }); }
+    antes = n; el.ariaLabel = fmt.format(n);
+  };
+  if (entrada) new IntersectionObserver((es, ojo) => { if (es.some(e => e.isIntersecting)) { ojo.disconnect(); for (const p of piezas.values()) if (p.i) girar(p, p.base * (sentido || 1)); } }, { threshold: .6 }).observe(el);
+  return poner;
 }
-const el = document.querySelector('.rodillo'); let n = 98; rodar(el, n);
-document.querySelector('.menos-uno').ariaLabel = 'Restar'; document.querySelector('.mas-uno').ariaLabel = 'Sumar';
-document.querySelector('.menos-uno').onclick = () => rodar(el, n = Math.max(0, n - 1)); document.querySelector('.mas-uno').onclick = () => rodar(el, n = Math.min(999, n + 1));
+// hasta: la fecha en milisegundos, con zona horaria: Date.parse('2027-03-01T10:00-03:00'). Devuelve cómo frenarla.
+export function cuentaRegresiva(fila, hasta, alLlegar) {
+  const partes = [...fila.querySelectorAll('[data-segundos]')].map(el => ({ cada: +el.dataset.segundos, poner: rodillo(el, { cifras: 2, sentido: -1, bases: el.dataset.segundos < 3600 ? { 1: 6 } : {} }) })); let reloj, visto;
+  const tic = () => { const falta = Math.max(0, hasta - Date.now()), total = Math.ceil(falta / 1000); let resto = total;
+    if (total !== visto) { visto = total; for (const p of partes) { p.poner(Math.floor(resto / p.cada)); resto %= p.cada; } }
+    if (total) reloj = setTimeout(tic, falta % 1000 || 1000); else alLlegar?.(); }; // se guía por el reloj: no se atrasa, y al volver a la pestaña muestra lo que falta de verdad
+  tic(); fila.hidden = false; return () => clearTimeout(reloj);
+}
+const $ = s => document.querySelector(s), poner = rodillo($('.recaudado'), { formato: { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }, entrada: true }); let total = 998500; poner(total);
+$('.menos-uno').ariaLabel = 'Restar 1.500'; $('.mas-uno').ariaLabel = 'Sumar 1.500';
+$('.menos-uno').onclick = () => poner(total = Math.max(0, total - 1500)); $('.mas-uno').onclick = () => poner(total += 1500);
+const apertura = Date.now() + ((2 * 24 + 14) * 60 + 37) * 60000 + 5000; // en un sitio, una fecha fija, y el texto de .cuenta-fecha escrito en el HTML
+$('.cuenta-fecha').textContent = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(apertura);
+cuentaRegresiva($('.cuenta-fila'), apertura, () => { $('.cuenta strong').textContent = 'Las inscripciones están abiertas'; $('.cuenta-fila').hidden = true; });
 </script>
 </section><!--fin-->
 
