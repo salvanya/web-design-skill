@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="90 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="97 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>16</span></a><a href="#g-iconos-estados">Iconos y estados <span>13</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>5</span></a><a href="#g-superficies">Menús y modales <span>7</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>7</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>5</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>16</span></a><a href="#g-iconos-estados">Iconos y estados <span>17</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>7</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>90 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>97 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -564,7 +564,7 @@ const o = __r.querySelector('.ok'); __r.querySelector('.repetir-ok').onclick = (
 <div class="mu-pie"><h3>Confirmación que se siente</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre success-check">success-check</button><p>Cierre de un proceso: pago, alta, envío.</p>
 <details><summary>Detalles</summary><p>La gente recuerda el final del proceso. Acá se justifica medio segundo de animación.</p><p><strong>Evitar:</strong> cada autoguardado.</p></details></div>
 </article>
-<article id="like" class="mu-ficha " data-busca="Me gusta like Like button favoritos, me gusta">
+<article id="like" class="mu-ficha " data-busca="Me gusta like Like button favoritos y me gusta sin número: el corazón solo">
 <div class="mu-escena"><style>
 .like-aviso { flex:0 0 100%; min-height:1.5em; font-size:.875rem; line-height:1.5; color:var(--mal); } /* renglón propio y reservado: el error no corre al corazón */
 .like { position:relative; width:48px; height:48px; border:0; background:none; cursor:pointer; color:var(--suave); }
@@ -595,8 +595,91 @@ b.addEventListener('click', async () => {
   finally { enviando = false; }
 });
 </script></div>
-<div class="mu-pie"><h3>Me gusta</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre like">like</button><p>Favoritos, me gusta.</p>
-<details><summary>Detalles</summary><p>Se comprime antes de saltar: esa anticipación es lo que le da peso. Se marca al instante, sin esperar al servidor; si el guardado falla, vuelve atrás y avisa.</p></details></div>
+<div class="mu-pie"><h3>Me gusta</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre like">like</button><p>Favoritos y me gusta sin número: el corazón solo.</p>
+<details><summary>Detalles</summary><p>Se comprime antes de saltar: esa anticipación es lo que le da peso. Se marca al instante, sin esperar al servidor; si el guardado falla, vuelve atrás y avisa.</p><p><strong>Evitar:</strong> mostrar cuántos hay (usar latido).</p></details></div>
+</article>
+<article id="latido" class="mu-ficha " data-busca="Corazón que late latido Pulse heart / like button with count me gusta con la cantidad a la vista: publicaciones, comentarios, reseñas">
+<div class="mu-escena"><style>
+.lat { --lado:24px; --vivo:#d13b3b; display:inline-flex; align-items:center; gap:calc(var(--lado) * .36); min-height:44px; padding:calc(var(--lado) * .42) calc(var(--lado) * .75) calc(var(--lado) * .42) calc(var(--lado) * .6); border:0; border-radius:999px; background:var(--hoja); box-shadow:var(--elev-1); color:var(--tinta); font:inherit; font-size:calc(var(--lado) * .68); font-weight:600; line-height:1.2; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.lat svg { flex:none; width:var(--lado); height:var(--lado); fill:transparent; stroke:var(--suave); stroke-width:1.8; stroke-linejoin:round; } .lat-si svg, .lat:not(.lat-lista)[aria-pressed=true] svg { fill:var(--vivo); stroke:var(--vivo); }
+@media (hover:hover) { .lat:enabled:not(.lat-si):hover svg { stroke:var(--vivo); } } .lat:disabled { opacity:.5; cursor:not-allowed; }
+.lat-n { display:inline-grid; font-variant-numeric:tabular-nums; } .lat-n > *, .lat-n::before { grid-area:1/1; } .lat-n::before { content:attr(data-ancho); visibility:hidden; } /* guarda lugar para la cifra más larga: de 999 a 1.000 el botón no se mueve */
+.lat-cifras { display:flex; } .lat-c { display:inline-grid; overflow:hidden; overflow:clip; } .lat-c > span { grid-area:1/1; }
+@media (prefers-reduced-motion:reduce) { .lat svg { transition:fill var(--t-press), stroke var(--t-press); } }
+@media (forced-colors:active) { .lat { border:1px solid; } .lat svg { stroke:ButtonText; } .lat-si svg { fill:Highlight; stroke:Highlight; } }
+.lat-aviso { flex:0 0 100%; min-height:1.5em; font-size:.875rem; line-height:1.5; text-align:center; color:var(--mal); }
+</style>
+<div class="demo" style="justify-content:center"><button class="lat" type="button" aria-pressed="false" aria-label="Me gusta, 1.204" style="--lado:40px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span class="lat-n" data-n="1204">1.204</span></button>
+<button class="lat" type="button" aria-pressed="false" aria-label="Me gusta, 999"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg><span class="lat-n" data-n="999">999</span></button>
+<label><input type="checkbox" class="lat-falla"> Simular un error del servidor</label><span class="lat-aviso" role="status"></span></div>
+<script type="module">const __r = document.getElementById('latido');
+
+// data-n es el total que ya se muestra, con el propio incluido si aria-pressed es true. Devuelve poner(si), para cambios que no vienen de un toque: no late.
+export function latido(boton, { guardar = async si => {}, alCambiar = () => {}, alFallar = () => {}, nombre = 'Me gusta', formato = n => n.toLocaleString('es-AR') } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), icono = boton.querySelector('svg'), caja = boton.querySelector('.lat-n'), cifras = document.createElement('span'), rebote = getComputedStyle(boton).getPropertyValue('--ease-spring').trim() || 'cubic-bezier(.3,1.5,.5,1)';
+  const marcado = () => boton.getAttribute('aria-pressed') === 'true', otros = caja ? +caja.dataset.n - marcado() : 0;
+  let visto = marcado(), guardado = visto, enviando = false, bajando = false, fase; // marcado: lo que eligió la persona. visto: lo que muestra el dibujo. guardado: lo que aceptó el servidor
+  const contar = rueda => { if (!caja) return; const texto = [...formato(otros + visto)], va = visto ? 1 : -1; while (cifras.children.length < texto.length) cifras.prepend(Object.assign(document.createElement('span'), { className: 'lat-c' })); while (cifras.children.length > texto.length) cifras.firstChild.remove();
+    texto.forEach((x, i) => { const c = cifras.children[i], sale = c.lastElementChild; if (sale?.textContent === x) return; const entra = document.createElement('span'); entra.textContent = x; if (!rueda || calmo.matches) return c.replaceChildren(entra);
+      const t = { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }; if (sale) { const e = getComputedStyle(sale); sale.animate({ translate: [e.translate, `0 ${-va * 100}%`], opacity: [e.opacity, 0] }, t).finished.then(() => sale.remove(), () => {}); } // sale desde donde esté
+      c.append(entra); entra.animate({ translate: [`0 ${va * 100}%`, '0 0'], opacity: [0, 1] }, t); }); };
+  const pintar = () => { if (visto === marcado()) return; visto = marcado(); boton.classList.toggle('lat-si', visto); contar(true); };
+  const latir = () => { if (calmo.matches) return pintar(); if (bajando) return; bajando = true; // si ya se está encogiendo, al llegar al punto toma el último estado
+    const baja = icono.animate({ scale: [getComputedStyle(icono).scale.replace('none', '1'), '.26'] }, { duration: 150, easing: 'cubic-bezier(.4,0,.7,.6)', fill: 'forwards' }); fase?.cancel(); boton.animate({ scale: ['1', '.96', '1'] }, { duration: 420, easing: 'ease-out' });
+    baja.finished.then(() => { bajando = false; pintar(); fase = icono.animate({ scale: ['.26', '1'] }, { duration: 420, easing: rebote }); baja.cancel(); }); };
+  const poner = (si, late = false) => { boton.setAttribute('aria-pressed', String(si)); boton.setAttribute('aria-label', caja ? `${nombre}, ${formato(otros + si)}` : nombre); late ? latir() : pintar(); };
+  boton.addEventListener('click', async () => { poner(!marcado(), true); alCambiar(marcado()); if (enviando) return; enviando = true; // de a un pedido por vez: al terminar manda el último estado
+    try { while (marcado() !== guardado) { const si = marcado(); await guardar(si); guardado = si; } } catch (e) { if (marcado() !== guardado) { poner(guardado); alFallar(e); } } finally { enviando = false; } });
+  if (caja) { cifras.className = 'lat-cifras'; caja.dataset.ancho = [formato(otros), formato(otros + 1)].sort((a, b) => b.length - a.length)[0]; caja.replaceChildren(cifras); contar(false); } boton.classList.toggle('lat-si', visto); boton.classList.add('lat-lista'); return si => { guardado = si; poner(si); };
+}
+const aviso = __r.querySelector('.lat-aviso'), falla = __r.querySelector('.lat-falla');
+const guardar = () => new Promise((ok, mal) => setTimeout(() => falla.checked ? mal(new Error('sin guardar')) : ok(), 700)); // reemplazar por el pedido real; tiene que rechazar si falla
+__r.querySelectorAll('.lat').forEach(b => latido(b, { guardar, alCambiar: () => { aviso.textContent = ''; }, alFallar: () => { aviso.textContent = 'No se pudo guardar. Probá de nuevo.'; } }));
+</script></div>
+<div class="mu-pie"><h3>Corazón que late</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre latido">latido</button><p>Me gusta con la cantidad a la vista: publicaciones, comentarios, reseñas.</p>
+<details><summary>Detalles</summary><p>Se encoge hasta ser un punto, cambia de color ahí, donde no se nota el corte, y vuelve con un latido mientras ruedan solo las cifras que cambiaron. Responde aunque se toque muchas veces seguidas. Si el guardado falla, vuelve atrás y avisa.</p><p><strong>Evitar:</strong> guardar sin mostrar cuántos (usar like); totales que cambian solos (usar rodillo).</p></details></div>
+</article>
+<article id="puntaje" class="mu-ficha " data-busca="Estrellas en ola puntaje Star rating / peek rating pedir una nota de 1 a 5: reseñas, atención, entregas; y mostrar el promedio">
+<div class="mu-escena"><style>
+.estr, .estr-media { --sol:#f2a60d; --sol-borde:#a86200; }
+.estr { --alto:9; position:relative; display:inline-flex; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; } .estr:has(:disabled) { opacity:.5; }
+.estr label { position:relative; display:grid; place-items:center; width:44px; height:48px; border-radius:var(--r-sm); cursor:pointer; } .estr label:has(:disabled) { cursor:not-allowed; } .estr label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:-1px; }
+.estr input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit; }
+.estr svg { width:32px; height:32px; fill:transparent; stroke:#717c79; stroke-width:1.6; stroke-linejoin:round; pointer-events:none; translate:0 var(--y,0px); transition:translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), fill var(--t-press), stroke var(--t-press); }
+.estr .e-alza svg { transition:translate 340ms var(--ease-spring) var(--d,0ms), scale 340ms var(--ease-spring), fill var(--t-press) var(--d,0ms), stroke var(--t-press) var(--d,0ms); } .estr .e-punta svg { scale:1.16; }
+.estr .e-si svg, .estr:not(.estr-lista) label:has(:checked) svg, .estr:not(.estr-lista) label:has(~ label :checked) svg { fill:var(--sol); stroke:var(--sol-borde); } /* sin script igual se pintan hasta la elegida */
+.e-tip { position:absolute; left:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:7px; background:var(--tinta); color:#fff; font-size:.82rem; font-weight:600; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translateX(var(--x,0)) translateX(-50%); transition:opacity var(--t-press); } .e-tip.ver { opacity:1; } .e-tip.viaja { transition:transform var(--t-enter) var(--ease-out), opacity var(--t-press); }
+.estr-media { display:inline-block; width:100px; height:20px; vertical-align:-4px; background:linear-gradient(90deg, var(--sol) calc(var(--v) / 5 * 100%), rgb(29 36 34 / .2) 0); -webkit-mask:var(--forma) 0 0 / 20px 20px repeat-x; mask:var(--forma) 0 0 / 20px 20px repeat-x; --forma:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1 1 22 22'%3E%3Cpath d='M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion:reduce) { .estr svg, .estr .e-alza svg { translate:none; scale:none !important; transition:fill var(--t-press), stroke var(--t-press); } .e-tip.viaja { transition:opacity var(--t-press); } }
+@media (forced-colors:active) { .estr svg { stroke:ButtonText; } .estr .e-si svg { fill:Highlight; stroke:Highlight; } .e-tip { border:1px solid; } }
+.estr-demo { display:grid; justify-items:center; gap:4px; padding-top:28px; text-align:center; } .estr-demo p { margin:0; color:var(--suave); font-size:.92rem; } .estr-demo .estr-total { margin-top:14px; color:var(--tinta); font-variant-numeric:tabular-nums; }
+</style>
+<div class="demo" style="justify-content:center"><div class="estr-demo"><div class="estr" role="radiogroup" aria-label="Tu puntaje"><label data-texto="Mala"><input type="radio" name="puntaje" value="1" aria-label="1 estrella, mala"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z"/></svg></label><label data-texto="Regular"><input type="radio" name="puntaje" value="2" aria-label="2 estrellas, regular"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z"/></svg></label><label data-texto="Buena"><input type="radio" name="puntaje" value="3" aria-label="3 estrellas, buena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z"/></svg></label><label data-texto="Muy buena"><input type="radio" name="puntaje" value="4" aria-label="4 estrellas, muy buena"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z"/></svg></label><label data-texto="Excelente"><input type="radio" name="puntaje" value="5" aria-label="5 estrellas, excelente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z"/></svg></label></div><p class="estr-dice">Elegí una nota</p><p class="estr-total"><span class="estr-media" role="img" aria-label="Promedio: 4,3 de 5" style="--v:4.3"></span> <span aria-hidden="true">4,3</span> · 128 reseñas</p></div></div>
+<script type="module">const __r = document.getElementById('puntaje');
+
+// alElegir recibe de 1 a 5, o 0 si se borró. También sale el 'change' nativo. Con required no se puede borrar. Si se cambia checked por código, llamar a la función que devuelve.
+export function puntaje(grupo, { alElegir = n => {} } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), radios = [...grupo.querySelectorAll('input[type=radio]')], fichas = radios.map(r => r.closest('label')), tip = document.createElement('span'), rebote = getComputedStyle(grupo).getPropertyValue('--ease-spring').trim() || 'cubic-bezier(.3,1.5,.5,1)', alto = parseFloat(getComputedStyle(grupo).getPropertyValue('--alto')) || 9;
+  let previa = 0, quieta = 0, toque = null, comer = false; // previa: hasta dónde se asoma. quieta: la recién elegida, que no se vuelve a levantar hasta que el mouse pase por otra
+  tip.className = 'e-tip'; tip.ariaHidden = 'true'; grupo.append(tip); const valor = () => radios.findIndex(r => r.checked) + 1;
+  const pintar = () => { const hasta = previa || valor(); fichas.forEach((f, i) => { const n = i + 1, alza = n <= previa; f.classList.toggle('e-si', n <= hasta); f.classList.toggle('e-alza', alza); f.classList.toggle('e-punta', n === previa);
+      f.style.setProperty('--y', alza ? -alto * (.35 + .65 * n / previa) + 'px' : '0px'); f.style.setProperty('--d', alza ? (previa - n) * 24 + 'ms' : '0ms'); }); // la ola nace bajo el mouse y va hacia atrás: la primera respuesta no espera
+    if (previa) { const f = fichas[previa - 1]; tip.classList.toggle('viaja', tip.classList.contains('ver')); tip.textContent = f.dataset.texto || previa; tip.style.setProperty('--x', f.offsetLeft + f.offsetWidth / 2 + 'px'); } tip.classList.toggle('ver', previa > 0); };
+  const asomar = n => { if (n === previa || n && n === quieta) return; previa = n; quieta = 0; pintar(); }, cual = e => { const c = grupo.getBoundingClientRect(); return Math.max(1, Math.min(radios.length, Math.ceil((e.clientX - c.left) / c.width * radios.length))); };
+  const asentar = () => { const n = valor(); previa = 0; quieta = n || quieta; pintar(); if (n && !calmo.matches) fichas[n - 1].querySelector('svg').animate({ scale: ['1.16', '1.36', '1'] }, { duration: 420, easing: rebote }); alElegir(n); };
+  const avisar = r => { for (const t of ['input', 'change']) r.dispatchEvent(new Event(t, { bubbles: true })); }, borrar = () => { const r = radios[valor() - 1]; if (!r || r.required) return; quieta = +valor(); r.checked = false; avisar(r); };
+  grupo.addEventListener('pointerdown', e => { comer = false; if (e.button || radios[0].disabled) return; toque = { id: e.pointerId, n: cual(e), antes: valor(), mueve: false }; if (e.pointerType !== 'mouse') asomar(toque.n); });
+  grupo.addEventListener('pointermove', e => { if (radios[0].disabled || toque && toque.id !== e.pointerId) return; const n = cual(e); if (toque && !toque.mueve && n !== toque.n) { toque.mueve = true; grupo.setPointerCapture(e.pointerId); } asomar(n); });
+  grupo.addEventListener('pointerup', e => { if (toque?.id !== e.pointerId) return; const t = toque, n = cual(e); toque = t.mueve ? null : t; if (!t.mueve) return; comer = true; setTimeout(() => comer = false, 60); const r = radios[n - 1]; if (r.checked) { quieta = n; previa = 0; pintar(); } else { r.checked = true; avisar(r); } });
+  grupo.addEventListener('pointercancel', () => { toque = null; quieta = 0; asomar(0); }); grupo.addEventListener('pointerleave', () => { quieta = 0; asomar(0); });
+  grupo.addEventListener('click', e => { const t = toque; toque = null; if (comer) { comer = false; e.preventDefault(); return; } if (e.detail && t?.antes && radios[t.antes - 1] === e.target) borrar(); }); // el clic que cierra el deslizamiento no elige
+  grupo.addEventListener('keydown', e => { if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); borrar(); } });
+  grupo.addEventListener('change', asentar); radios[0].form?.addEventListener('reset', () => setTimeout(pintar)); grupo.classList.add('estr-lista'); pintar(); return pintar;
+}
+__r.querySelectorAll('.estr').forEach(g => { const dice = g.parentElement.querySelector('.estr-dice'); puntaje(g, { alElegir: n => { dice.textContent = n ? `Tu nota: ${n} de 5, ${g.querySelectorAll('label')[n - 1].dataset.texto.toLowerCase()}` : 'Elegí una nota'; } }); });
+</script></div>
+<div class="mu-pie"><h3>Estrellas en ola</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre puntaje">puntaje</button><p>Pedir una nota de 1 a 5: reseñas, atención, entregas; y mostrar el promedio.</p>
+<details><summary>Detalles</summary><p>Al pasar el mouse, las estrellas se levantan hasta la que está debajo y un cartel dice qué significa esa nota. Al elegir bajan y la elegida salta. En el celular se desliza el dedo y se suelta. Tocar otra vez la misma nota la borra. Debajo hay radios nativos.</p><p><strong>Evitar:</strong> preguntas de sí o no; escalas de 0 a 10 (ahí van botones con número).</p></details></div>
 </article>
 <article id="checkbox" class="mu-ficha " data-busca="Casilla checkbox Checkbox check casillas y listas de tareas">
 <div class="mu-escena"><style>
@@ -610,6 +693,36 @@ b.addEventListener('click', async () => {
 <div class="demo"><label class="casilla"><input type="checkbox"> Recibir novedades</label><label class="casilla"><input type="checkbox" checked> Aceptar condiciones</label></div></div>
 <div class="mu-pie"><h3>Casilla</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre checkbox">checkbox</button><p>Casillas y listas de tareas.</p>
 <details><summary>Detalles</summary><p>Primero se llena, después se dibuja la tilde. Sigue siendo un input nativo.</p></details></div>
+</article>
+<article id="gelatina" class="mu-ficha " data-busca="Fichas de gelatina gelatina Jelly radio / choice chips elegir una entre 3 y 7 fichas de distinto largo, aunque ocupen dos renglones: frecuencia, motivo, categoría">
+<div class="mu-escena"><style>
+.gel { --crece:.14; --gelatina:linear(0, 0.09, 0.307, 0.572, 0.826, 1.028, 1.161, 1.225, 1.23, 1.194, 1.137, 1.074, 1.019, 0.978, 0.954, 0.946, 0.949, 0.96, 0.974, 0.988, 1, 1.008, 1.012, 1.013, 1); display:flex; flex-wrap:wrap; justify-content:center; gap:12px 8px; padding:4px 14px; /* a los costados entra el empujón */ -webkit-tap-highlight-color:transparent; }
+.gel label { position:relative; display:grid; border-radius:999px; background:var(--hoja); box-shadow:var(--elev-1); color:var(--tinta); font-weight:600; font-size:.95rem; line-height:1.2; cursor:pointer; translate:var(--dx,0px); user-select:none; -webkit-user-select:none; }
+.gel label > span { display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:8px 16px; } .gel input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit; }
+.gel label:has(:checked) { z-index:1; background:var(--acento); color:#fff; scale:var(--s,1.06) 1; transform:scaleY(var(--s,1.06)); } /* ancho y alto van por separado para que lleguen a destiempo; sin script crece menos, porque nadie corre a las vecinas */
+.gel label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:2px; } .gel label:has(:disabled) { color:var(--suave); opacity:.6; cursor:not-allowed; }
+@media (hover:hover) { .gel label:hover:not(:has(:checked,:disabled)) { background:color-mix(in srgb, var(--acento) 9%, var(--hoja)); } }
+.gel-lista label { transition:scale var(--t-enter) var(--ease-out), transform var(--t-enter) var(--ease-out), translate 520ms var(--gelatina) var(--d,0ms), background-color var(--t-press), color var(--t-press); } .gel-lista label:active:not(:has(:checked,:disabled)) { scale:.95; transition-duration:var(--t-press); }
+.gel-lista label:has(:checked) { transition:scale 520ms var(--gelatina), transform 560ms var(--gelatina) 55ms, translate var(--t-enter) var(--ease-out), background-color var(--t-press), color var(--t-press); }
+@media (prefers-reduced-motion:reduce) { .gel label, .gel label:has(:checked) { translate:none; scale:none !important; transform:none; transition:background-color var(--t-press), color var(--t-press); } }
+@media (forced-colors:active) { .gel label { border:1px solid; } .gel label:has(:checked) { forced-color-adjust:none; background:Highlight; color:HighlightText; } }
+</style>
+<div class="demo" style="justify-content:center"><div style="display:grid;gap:14px;justify-items:center"><span id="gel-rotulo">¿Cada cuánto te escribimos?</span><div class="gel" role="radiogroup" aria-labelledby="gel-rotulo"><label><input type="radio" name="avisos" value="nunca"><span>Nunca</span></label><label><input type="radio" name="avisos" value="mes" checked><span>Una vez al mes</span></label><label><input type="radio" name="avisos" value="semana"><span>Cada semana</span></label><label><input type="radio" name="avisos" value="dia"><span>Todos los días</span></label></div></div></div>
+<script type="module">const __r = document.getElementById('gelatina');
+
+// El movimiento es todo CSS: acá solo se calcula cuánto lugar pide la elegida. Si se cambia checked por código, llamar a la función que devuelve.
+export function gelatina(grupo, { empuje = 4, tope = 20 } = {}) { // tope: px que crece como máximo, para que un texto largo no se salga
+  const fichas = [...grupo.querySelectorAll('label')], radios = fichas.map(f => f.querySelector('input')), crece = parseFloat(getComputedStyle(grupo).getPropertyValue('--crece')) || .14;
+  const acomodar = () => { const i = radios.findIndex(r => r.checked), renglon = fichas[i]?.offsetTop, ancho = fichas[i]?.offsetWidth || 1, extra = Math.min(ancho * crece, tope); // offsetTop no cuenta los transform
+    fichas.forEach((f, j) => { const lejos = j - i, vecina = i >= 0 && lejos && f.offsetTop === renglon; f.style.setProperty('--dx', vecina ? Math.sign(lejos) * (extra / 2 + empuje) + 'px' : '0px'); f.style.setProperty('--d', vecina ? (Math.abs(lejos) - 1) * 28 + 'ms' : '0ms'); });
+    fichas[i]?.style.setProperty('--s', 1 + extra / ancho); };
+  grupo.addEventListener('change', acomodar); radios[0].form?.addEventListener('reset', () => setTimeout(acomodar)); new ResizeObserver(acomodar).observe(grupo); acomodar();
+  requestAnimationFrame(() => requestAnimationFrame(() => grupo.classList.add('gel-lista'))); return acomodar; // sin animar la primera posición
+}
+__r.querySelectorAll('.gel').forEach(g => gelatina(g));
+</script></div>
+<div class="mu-pie"><h3>Fichas de gelatina</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre gelatina">gelatina</button><p>Elegir una entre 3 y 7 fichas de distinto largo, aunque ocupen dos renglones: frecuencia, motivo, categoría.</p>
+<details><summary>Detalles</summary><p>La elegida se hincha, primero a lo ancho y después a lo alto, y empuja a las de su renglón, que se corren una tras otra. Se nota cuál es sin leer. Son radios nativos: responden a las flechas y viajan en el formulario.</p><p><strong>Evitar:</strong> formularios largos o de trabajo (ahí van radios comunes); filtros donde se marcan varias.</p></details></div>
 </article>
 <article id="ajuste" class="mu-ficha " data-busca="Interruptor de ajuste ajuste Toggle switch / settings switch (Material) ajustes de sí o no que se aplican al instante: avisos, privacidad, permisos">
 <div class="mu-escena"><style>
@@ -696,6 +809,52 @@ i.addEventListener('input', () => { if (i.checkValidity()) { i.removeAttribute('
 </script></div>
 <div class="mu-pie"><h3>Error que se nota y se explica</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre error-shake">error-shake</button><p>Un campo rechazado al enviar.</p>
 <details><summary>Detalles</summary><p>La sacudida llama la atención y el texto dice qué hacer. El rojo solo no alcanza.</p><p><strong>Evitar:</strong> validar mientras escribe.</p></details></div>
+</article>
+<article id="codigo" class="mu-ficha " data-busca="Código en casillas codigo Code slots / OTP one-time code input el código de 4 a 8 cifras que llega por SMS, correo o aplicación">
+<div class="mu-escena"><style>
+.cod { position:relative; width:min(100%,300px); } .cod input { width:100%; height:54px; margin:0; padding:0 14px; border:1.5px solid #7c8784; border-radius:var(--r-md); background:var(--hoja); color:inherit; font-family:inherit; font-size:1.4rem; font-weight:600; line-height:1; letter-spacing:.4em; }
+.cod-lista input { position:absolute; inset:0; z-index:1; height:100%; padding:0; border:0; opacity:0; font-size:16px; letter-spacing:0; cursor:text; } /* tapa las casillas: recibe el toque, el teclado y el autocompletado */
+.cod-fila { display:flex; gap:6px; } .cod-lugar { position:relative; display:grid; place-items:center; flex:1 1 0; min-width:0; height:54px; border:1.5px solid #7c8784; border-radius:var(--r-md); background:var(--hoja); font-size:1.5rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; transition:border-color var(--t-press), box-shadow var(--t-press), color var(--t-press), translate 380ms var(--ease-out), opacity 260ms 90ms; } .cod-lugar > span { grid-area:1/1; }
+.cod-lugar.cod-aca { border-color:var(--acento); box-shadow:0 0 0 3px color-mix(in srgb, var(--acento) 22%, transparent); } .cod-aca:not(.cod-llena)::after { content:""; grid-area:1/1; width:2px; height:24px; border-radius:1px; background:var(--acento); animation:cod-cursor 1.1s steps(1) infinite; } @keyframes cod-cursor { 55% { opacity:0; } }
+.cod[data-estado=mal] .cod-lugar { border-color:var(--mal); color:var(--mal); } .cod[data-estado=espera] .cod-lugar { animation:cod-espera 1s calc(var(--i) * 90ms) ease-in-out infinite; } @keyframes cod-espera { 40% { opacity:.5; } }
+.cod[data-estado=bien] .cod-lugar { translate:var(--c,0) 0; opacity:0; } .cod-ok { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; opacity:0; } .cod-ok svg { width:54px; height:54px; padding:13px; border-radius:var(--r-md); background:var(--bien); fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; } .cod-ok path { stroke-dasharray:1; stroke-dashoffset:1; }
+.cod[data-estado=bien] .cod-ok { opacity:1; transition:opacity 180ms 160ms; } .cod[data-estado=bien] .cod-ok svg { animation:cod-junta 420ms 160ms var(--ease-spring) backwards; } .cod[data-estado=bien] .cod-ok path { stroke-dashoffset:0; transition:stroke-dashoffset 300ms 340ms var(--ease-out); } @keyframes cod-junta { from { scale:1.5 1; } }
+@media (prefers-reduced-motion:no-preference) { .cod[data-estado=mal] .cod-fila { animation:cod-no 340ms ease-out; } } @keyframes cod-no { 20% { translate:-7px; } 45% { translate:6px; } 70% { translate:-3px; } }
+@media (prefers-reduced-motion:reduce) { .cod-lugar, .cod-lugar::after, .cod .cod-ok svg { animation:none !important; } .cod[data-estado=bien] .cod-lugar { translate:none; } .cod .cod-ok path { transition:none !important; } }
+@media (forced-colors:active) { .cod-aca { outline:2px solid Highlight; } .cod-ok svg { stroke:CanvasText; } }
+.cod-demo { display:grid; justify-items:center; gap:10px; width:100%; } .cod-demo label { font-weight:600; font-size:.95rem; text-align:center; } .cod-pie { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:0 8px; min-height:32px; font-size:.9rem; color:var(--suave); text-align:center; } .cod-pie.cod-pie-mal { color:var(--mal); } .cod-otra { min-height:32px; padding:0 8px; border:0; background:none; color:var(--acento); font:inherit; font-weight:600; cursor:pointer; } .cod-otra[hidden] { display:none; }
+</style>
+<div class="demo"><div class="cod-demo"><label for="cod-sms">Escribí el código que te mandamos</label><div class="cod"><input id="cod-sms" name="codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" data-cifras="6" required aria-describedby="cod-dice"></div><div class="cod-pie"><span id="cod-dice" role="status">Para probar, el correcto es 123456</span><button class="cod-otra" type="button" hidden>Reintentar</button></div></div></div>
+<script type="module">const __r = document.getElementById('codigo');
+
+// verificar(codigo) devuelve true o false, y rechaza si no se pudo preguntar. alCambiar recibe: '' (escribiendo), 'espera', 'bien', 'mal' o 'falla'. Devuelve { revisar, vaciar }.
+export function codigo(input, { verificar, alCambiar = () => {} }) {
+  const caja = input.closest('.cod'), N = +input.dataset.cifras || 6, calmo = matchMedia('(prefers-reduced-motion: reduce)'), rebote = getComputedStyle(caja).getPropertyValue('--ease-spring').trim() || 'cubic-bezier(.3,1.5,.5,1)', fila = document.createElement('div'); let estado = '', reloj;
+  fila.className = 'cod-fila'; fila.ariaHidden = 'true'; fila.innerHTML = Array.from({ length: N }, (_, i) => `<div class="cod-lugar" style="--i:${i}"></div>`).join(''); caja.append(fila); caja.insertAdjacentHTML('beforeend', '<div class="cod-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M4.5 12.5l5 5 10-11"/></svg></div>'); const lugares = [...fila.children];
+  const pasar = e => { estado = caja.dataset.estado = e; input.readOnly = e === 'espera' || e === 'bien'; if (e === 'mal') input.setAttribute('aria-invalid', 'true'); else if (e !== '' || input.value) input.removeAttribute('aria-invalid'); alCambiar(e); };
+  const pintar = () => { const v = input.value, cambian = lugares.map((l, i) => (l.dataset.v || '') !== (v[i] || '') ? i : -1).filter(i => i >= 0); cambian.forEach((i, k) => { const l = lugares[i], sale = l.querySelector('span:not([data-sale])'), x = v[i] || ''; l.dataset.v = x; l.classList.toggle('cod-llena', !!x);
+      if (sale) { sale.dataset.sale = ''; sale.animate({ opacity: 0, translate: calmo.matches ? '0 0' : '0 8px' }, { duration: 130, delay: x ? 0 : (cambian.length - 1 - k) * 28, easing: 'ease-out', fill: 'forwards' }).finished.then(() => sale.remove()); } // al vaciar, de atrás para adelante
+      if (x) { const s = document.createElement('span'); s.textContent = x; l.append(s); s.animate({ opacity: [0, 1, 1], ...(!calmo.matches && { translate: ['0 10px', '0 0'], scale: [.8, 1] }) }, { duration: 340, delay: k * 24, easing: rebote, fill: 'backwards' }); } }); marcar(); };
+  const marcar = () => { const a = input.selectionStart, todo = input.selectionEnd - a > 1, aca = document.activeElement === input && !input.readOnly && !todo ? Math.min(a, N - 1) : -1; lugares.forEach((l, i) => l.classList.toggle('cod-aca', i === aca)); };
+  const cursor = (i, junta = true) => { i = Math.max(0, Math.min(i, input.value.length)); input.setSelectionRange(i, junta ? Math.min(i + 1, input.value.length) : i); marcar(); }; // elegir una casilla llena la selecciona: lo que se escribe la reemplaza
+  const revisar = async () => { const v = input.value; if (v.length < N || estado === 'espera' || estado === 'bien') return; clearTimeout(reloj); pasar('espera'); marcar(); let bien; try { bien = await verificar(v); } catch { pasar('falla'); cursor(N); return; }
+    if (bien) { const medio = fila.offsetWidth / 2; lugares.forEach(l => l.style.setProperty('--c', medio - (l.offsetLeft - fila.offsetLeft) - l.offsetWidth / 2 + 'px')); pasar('bien'); marcar(); return; }
+    pasar('mal'); if (document.activeElement === input) input.select(); marcar(); reloj = setTimeout(vaciar, 620); }; // queda todo seleccionado: si ya está escribiendo el nuevo, reemplaza al viejo
+  const vaciar = () => { clearTimeout(reloj); input.value = ''; estado = caja.dataset.estado = ''; input.readOnly = false; pintar(); input.dispatchEvent(new Event('change', { bubbles: true })); };
+  input.addEventListener('input', e => { clearTimeout(reloj); const antes = input.value.slice(0, input.selectionStart).replace(/\D/g, '').length; input.value = input.value.replace(/\D/g, '').slice(0, N); if (estado || input.value) pasar(''); cursor(antes, !e.inputType?.startsWith('delete')); pintar(); if (input.value.length === N && !e.inputType?.startsWith('delete')) revisar(); });
+  input.addEventListener('paste', e => { if (input.readOnly) return; const t = e.clipboardData.getData('text'), v = t.match(new RegExp(`(?<!\\d)\\d{${N}}(?!\\d)`))?.[0] || t.replace(/\D/g, ''); if (v.length < N) return; e.preventDefault(); input.value = v.slice(0, N); input.setSelectionRange(N, N); input.dispatchEvent(new Event('input', { bubbles: true })); }); // del mensaje entero toma el código
+  input.addEventListener('keydown', e => { if (input.readOnly || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return; const a = input.selectionStart, i = { ArrowLeft: a - 1, ArrowRight: a + 1, Home: 0, End: N }[e.key]; if (i !== undefined) { e.preventDefault(); cursor(i); } else if (e.key === 'Enter' && input.value.length === N) { e.preventDefault(); revisar(); } });
+  input.addEventListener('click', e => { if (input.readOnly || !e.detail) return; const c = fila.getBoundingClientRect(); cursor(Math.floor((e.clientX - c.left) / c.width * N)); }); input.addEventListener('focus', () => requestAnimationFrame(() => { if (document.activeElement === input && estado !== 'mal') cursor(input.value.length); })); input.addEventListener('blur', marcar); document.addEventListener('selectionchange', () => document.activeElement === input && marcar());
+  caja.classList.add('cod-lista'); caja.dataset.estado = ''; pintar(); return { revisar, vaciar };
+}
+const campo = __r.querySelector('.cod input'), pie = __r.querySelector('.cod-pie'), dice = pie.querySelector('span'), otra = pie.querySelector('button');
+const TEXTOS = { '': '', espera: 'Verificando…', bien: 'Código correcto', mal: 'Ese código no es. Revisalo y escribilo de nuevo.', falla: 'No pudimos verificarlo.' };
+const preguntar = c => new Promise((ok, mal) => setTimeout(() => c === '000000' ? mal(new Error('sin conexión')) : ok(c === '123456'), 700)); // reemplazar por el pedido real. En la demo, 000000 simula que no hay conexión
+const c = codigo(campo, { verificar: preguntar, alCambiar: e => { dice.textContent = TEXTOS[e]; pie.classList.toggle('cod-pie-mal', e === 'mal' || e === 'falla'); otra.hidden = e !== 'falla'; } });
+otra.addEventListener('click', () => { campo.focus(); c.revisar(); });
+</script></div>
+<div class="mu-pie"><h3>Código en casillas</h3><span class="mu-gesto">Escribí</span><button class="mu-copiar" aria-label="Copiar el nombre codigo">codigo</button><p>El código de 4 a 8 cifras que llega por SMS, correo o aplicación.</p>
+<details><summary>Detalles</summary><p>Cada cifra cae en su lugar y se verifica sola al completar. Si está mal, se sacude y se vacía de atrás para adelante; si está bien, las casillas se juntan en una tilde. Es un solo campo nativo: acepta pegar el mensaje entero y el autocompletado del SMS.</p><p><strong>Evitar:</strong> contraseñas y datos que la persona sabe de memoria; códigos largos o con letras (ahí va un campo común).</p></details></div>
 </article>
 <article id="confetti" class="mu-ficha " data-busca="Confeti confetti Confetti burst un hito real y poco frecuente">
 <div class="mu-escena"><div class="demo"><button class="btn press tirar">Completar curso</button></div>
@@ -1060,7 +1219,7 @@ for (const c of __r.querySelectorAll('.busca')) { const i = c.querySelector('inp
 </article>
 </div></section>
 <section class="mu-grupo" id="g-navegacion" aria-labelledby="t-navegacion"><h2 id="t-navegacion">Navegación</h2><div class="mu-grilla">
-<article id="tabs" class="mu-ficha " data-busca="Pestañas con indicador tabs Tab indicator + crossfade pestañas y controles segmentados">
+<article id="tabs" class="mu-ficha " data-busca="Pestañas con indicador tabs Tab indicator + crossfade pestañas que cambian el contenido de un panel">
 <div class="mu-escena"><style>
 .tabs { position:relative; display:inline-flex; padding:4px; border-radius:12px; background:rgb(29 36 34 / .07); }
 .tabs [role=tab] { position:relative; z-index:1; padding:9px 16px; border:0; border-radius:8px; background:none; color:var(--suave); font-family:inherit; font-weight:600; font-size:.92rem; line-height:1.2; cursor:pointer; transition: color var(--t-enter); }
@@ -1084,8 +1243,8 @@ for (const lista of __r.querySelectorAll('.tabs')) {
   ubicar(); new ResizeObserver(ubicar).observe(lista); requestAnimationFrame(() => lista.classList.add('lista')); // sin animar la primera posición
 }
 </script></div>
-<div class="mu-pie"><h3>Pestañas con indicador</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre tabs">tabs</button><p>Pestañas y controles segmentados.</p>
-<details><summary>Detalles</summary><p>El resaltado viaja a la pestaña nueva y el contenido cruza su opacidad en el mismo lugar.</p></details></div>
+<div class="mu-pie"><h3>Pestañas con indicador</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre tabs">tabs</button><p>Pestañas que cambian el contenido de un panel.</p>
+<details><summary>Detalles</summary><p>El resaltado viaja a la pestaña nueva y el contenido cruza su opacidad en el mismo lugar.</p><p><strong>Evitar:</strong> elegir un valor o un filtro (usar segmentado).</p></details></div>
 </article>
 <article id="direccion" class="mu-ficha " data-busca="Dirección con sentido direccion Slide direction + blurred page slide pasos, asistentes, lista a detalle">
 <div class="mu-escena"><style>
@@ -1182,6 +1341,48 @@ for (const f of __r.querySelectorAll('.lupa')) {
 <div class="mu-pie"><h3>Lupa que se abre</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre buscador-expandible">buscador-expandible</button><p>Encabezados con poco lugar donde se busca de vez en cuando.</p>
 <details><summary>Detalles</summary><p>La lupa no se mueve: el campo crece a su lado y ya tiene el foco. Vacío, se cierra solo al salir. Sin JS queda abierto.</p><p><strong>Evitar:</strong> sitios donde buscar es lo principal: el campo va siempre abierto.</p></details></div>
 </article>
+<article id="ramas" class="mu-ficha " data-busca="Menú con ramas ramas Branched menu / collapsible sidebar tree menú lateral de un panel o de una documentación, con secciones y páginas adentro">
+<div class="mu-escena"><style>
+.ramas { --linea-rama:#cdd3d0; width:min(100%,250px); font-size:.95rem; line-height:1.3; } .ramas ul { margin:0; padding:0; list-style:none; }
+.ramas > ul > li > :is(button, a) { display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:8px; border:0; border-radius:var(--r-sm); background:none; color:var(--tinta); font:inherit; font-weight:600; text-align:left; text-decoration:none; cursor:pointer; }
+.ramas svg { flex:none; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .ramas > ul > li > * > svg:first-child { color:var(--suave); }
+.ramas button > span { display:flex; align-items:center; gap:8px; flex:1; } .ramas button > span::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--acento); scale:0; transition:scale var(--t-exit) var(--ease-out); } .rama-activa > [aria-expanded=false] > span::after { scale:1; transition:scale var(--t-enter) var(--ease-out) 80ms; }
+.ramas .rama-flecha { width:18px; height:18px; color:var(--suave); transition:rotate var(--t-enter) var(--ease-out); } .ramas [aria-expanded=false] .rama-flecha { rotate:-90deg; }
+.rama-pliegue { display:grid; grid-template-rows:1fr; transition:grid-template-rows 280ms var(--ease-out), visibility 0s; } .rama-pliegue > div { position:relative; min-height:0; overflow:hidden; } .rama-pliegue ul { padding-bottom:6px; transition:opacity var(--t-enter); }
+[aria-expanded=false] + .rama-pliegue { grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows 170ms var(--ease-out), visibility 170ms; } [aria-expanded=false] + .rama-pliegue ul { opacity:0; transition-duration:var(--t-press); }
+.rama-pliegue li { position:relative; padding-left:38px; } .rama-pliegue li::before { content:""; box-sizing:border-box; position:absolute; left:18px; top:0; width:16px; height:50%; border:solid var(--linea-rama); border-width:0 0 2px 2px; border-bottom-left-radius:10px; } .rama-pliegue li:not(:last-child)::after { content:""; position:absolute; left:18px; top:0; bottom:0; width:2px; background:var(--linea-rama); }
+.rama-pliegue a { display:flex; align-items:center; min-height:36px; padding:6px 10px; border-radius:var(--r-sm); color:var(--suave); text-decoration:none; transition:color var(--t-press); } .ramas a[aria-current] { color:var(--acento); } .rama-pliegue a[aria-current] { font-weight:600; } .ramas > ul > li > a[aria-current] > svg { color:inherit; } .ramas :is(a, button):focus-visible { outline-offset:-2px; }
+@media (hover:hover) { .ramas :is(a, button):hover { background:rgb(29 36 34 / .06); } .rama-pliegue a:not([aria-current]):hover { color:var(--tinta); } } @media (pointer:coarse) { .ramas :is(a, button) { min-height:44px !important; } }
+.ramas .rama-trazo { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; stroke:var(--acento); stroke-width:2; stroke-linecap:butt; }
+@media (prefers-reduced-motion:reduce) { .rama-pliegue, .ramas .rama-flecha, .ramas button > span::after { transition:none !important; } }
+@media (forced-colors:active) { .ramas .rama-trazo { stroke:Highlight; } .rama-pliegue li:not(:last-child)::after { background:CanvasText; } }
+</style>
+<div class="demo" style="min-height:372px;align-items:flex-start;justify-content:center"><nav class="ramas" aria-label="Panel"><ul><li><a href="#ramas"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 9L10 3.5 16.5 9v7.5h-4.5v-4.5h-4v4.5H3.5z"/></svg>Inicio</a></li><li class="rama"><button type="button" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 7h11l.8 9.5H3.7zM7.2 7a2.8 2.8 0 0 1 5.6 0"/></svg><span>Ventas</span><svg class="rama-flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></button><div class="rama-pliegue"><div><ul><li><a href="#ramas">Pedidos</a></li><li><a href="#ramas" aria-current="page">Devoluciones</a></li><li><a href="#ramas">Cupones</a></li></ul></div></div></li><li class="rama"><button type="button" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l6.5 3.5v7L10 17l-6.5-3.5v-7zM3.5 6.5L10 10l6.5-3.5M10 10v7"/></svg><span>Catálogo</span><svg class="rama-flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></button><div class="rama-pliegue"><div><ul><li><a href="#ramas">Productos</a></li><li><a href="#ramas">Categorías</a></li><li><a href="#ramas">Listas de precios</a></li></ul></div></div></li><li class="rama"><button type="button" aria-expanded="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 6.5h6M14 6.5h2.5M3.5 13.5H6M10.5 13.5h6M11.8 4.5v4M8.2 11.5v4"/></svg><span>Ajustes</span><svg class="rama-flecha" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 8l4 4 4-4"/></svg></button><div class="rama-pliegue"><div><ul><li><a href="#ramas">Equipo</a></li><li><a href="#ramas">Facturación</a></li></ul></div></div></li></ul></nav></div>
+<script type="module">const __r = document.getElementById('ramas');
+
+// La página actual sale de aria-current="page". Devuelve marcar(enlace), para cuando se navega por código. Sin script quedan todas las secciones abiertas.
+export function ramas(nav) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), enlaces = [...nav.querySelectorAll('a')], actual = () => nav.querySelector('a[aria-current]');
+  const secciones = [...nav.querySelectorAll('.rama')].map((li, n) => { const boton = li.querySelector('button'), pliegue = li.querySelector('.rama-pliegue'), hijos = [...pliegue.querySelectorAll('li')]; pliegue.id ||= `rama-${n + 1}`; boton.setAttribute('aria-controls', pliegue.id);
+    pliegue.firstElementChild.insertAdjacentHTML('beforeend', '<svg class="rama-trazo" aria-hidden="true"><path stroke-dasharray="0 9999"/></svg>'); return { li, boton, hijos, trazo: pliegue.querySelector('.rama-trazo path'), en: -1, turno: 0 }; });
+  const tronco = (s, i) => s.hijos[i].offsetTop + s.hijos[i].offsetHeight / 2 - 10, entero = (s, i) => tronco(s, i) + 20.1; // 14.1 de curva y 6 de rama
+  const dibujar = (s, i) => { s.en = i; s.trazo.setAttribute('d', `M19 0V${tronco(s, i)}a9 9 0 0 0 9 9h6`); }, largo = s => parseFloat(getComputedStyle(s.trazo).strokeDasharray) || 0;
+  const estirar = (s, desde, hasta, ms, curva) => { s.trazo.getAnimations().forEach(a => a.cancel()); s.trazo.style.strokeDasharray = `${hasta} 9999`; return calmo.matches || desde === hasta ? null : s.trazo.animate({ strokeDasharray: [`${desde} 9999`, `${hasta} 9999`] }, { duration: ms, easing: curva }).finished; };
+  const llevar = async (s, i) => { if (i === s.en && i < 0) return; const turno = ++s.turno, visto = largo(s); let desde = visto;
+    if (s.en >= 0 && i !== s.en) { const comun = i < 0 ? 0 : Math.min(tronco(s, s.en), tronco(s, i)); if (visto > comun) { desde = comun; try { await estirar(s, visto, comun, 130, 'cubic-bezier(.4,0,.8,.6)'); } catch { return; } } } // 1: vuelve hasta donde los caminos se separan
+    if (turno !== s.turno) return; if (i < 0) { s.en = -1; return; } dibujar(s, i); try { await estirar(s, desde, entero(s, i), 260, 'cubic-bezier(.22,1,.36,1)'); } catch {} }; // 2: sigue hasta la nueva
+  const abrir = (s, si) => s.boton.setAttribute('aria-expanded', String(si));
+  const marcar = enlace => { enlaces.forEach(a => a === enlace ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); for (const s of secciones) { const i = s.hijos.findIndex(h => h.contains(enlace)); s.li.classList.toggle('rama-activa', i >= 0); if (i >= 0) abrir(s, true); llevar(s, i); } };
+  const quieto = () => { for (const s of secciones) { const i = s.hijos.findIndex(h => h.contains(actual())); s.turno++; s.trazo.getAnimations().forEach(a => a.cancel()); s.li.classList.toggle('rama-activa', i >= 0); if (i >= 0) dibujar(s, i); else s.en = -1; s.trazo.style.strokeDasharray = `${i < 0 ? 0 : entero(s, i)} 9999`; } };
+  for (const s of secciones) { abrir(s, s.li.contains(actual())); s.boton.addEventListener('click', () => abrir(s, s.boton.getAttribute('aria-expanded') !== 'true')); }
+  nav.addEventListener('click', e => { const a = e.target.closest('a'); if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) marcar(a); });
+  let ancho = nav.offsetWidth; new ResizeObserver(() => { if (nav.offsetWidth !== ancho) { ancho = nav.offsetWidth; quieto(); } }).observe(nav); document.fonts.ready.then(quieto); quieto(); return marcar; // si cambia el ancho, un texto puede pasar a dos renglones
+}
+__r.querySelectorAll('.ramas').forEach(n => ramas(n));
+</script></div>
+<div class="mu-pie"><h3>Menú con ramas</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre ramas">ramas</button><p>Menú lateral de un panel o de una documentación, con secciones y páginas adentro.</p>
+<details><summary>Detalles</summary><p>Cada sección es un tronco y cada página, una rama. Al elegir otra, la línea vuelve hasta donde los dos caminos se separan y sigue hasta la nueva: se ve de dónde a dónde se fue. Con la sección cerrada, un punto recuerda que estás ahí adentro. Son enlaces y botones comunes.</p><p><strong>Evitar:</strong> más de dos niveles; menos de seis páginas (alcanza una lista); sitios chicos, donde el menú va arriba.</p></details></div>
+</article>
 </div></section>
 <section class="mu-grupo" id="g-superficies" aria-labelledby="t-superficies"><h2 id="t-superficies">Menús y modales</h2><div class="mu-grilla">
 <article id="menu" class="mu-ficha " data-busca="Menú con origen menu Origin-aware dropdown todo menú o popover: crece desde donde se hizo clic">
@@ -1207,7 +1408,60 @@ for (const m of __r.querySelectorAll('.menu')) {
 }
 </script></div>
 <div class="mu-pie"><h3>Menú con origen</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre menu">menu</button><p>Todo menú o popover: crece desde donde se hizo clic.</p>
-<details><summary>Detalles</summary><p>Abre desde el botón, no desde el centro, y cierra más rápido de lo que abre.</p></details></div>
+<details><summary>Detalles</summary><p>Abre desde el botón, no desde el centro, y cierra más rápido de lo que abre.</p><p><strong>Evitar:</strong> elegir un valor de un formulario (usar desplegable).</p></details></div>
+</article>
+<article id="desplegable" class="mu-ficha " data-busca="Selector con guía desplegable Glide select / custom dropdown select elegir un valor entre 4 y 15 opciones: envío, orden, estado, categoría; sobre todo si cada una lleva un dato al lado">
+<div class="mu-escena"><style>
+.dp { position:relative; display:inline-grid; max-width:100%; font-weight:600; font-size:.95rem; line-height:1.2; } .dp select { min-height:44px; padding:0 12px; border:1.5px solid #7c8784; border-radius:var(--r-md); background:var(--hoja); color:inherit; font:inherit; }
+.dp-listo select { position:absolute; inset:0; width:100%; height:100%; opacity:0; pointer-events:none; } /* no se oculta del todo: así el aviso de campo obligatorio aparece en su lugar */
+.dp-boton { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 12px 0 16px; border:0; border-radius:var(--r-md); background:var(--hoja); box-shadow:var(--elev-1); color:inherit; font:inherit; text-align:left; cursor:pointer; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; } .dp-boton:disabled { opacity:.5; cursor:not-allowed; }
+.dp-texto { display:grid; flex:1; min-width:0; white-space:nowrap; } .dp-texto > * { overflow:hidden; text-overflow:ellipsis; } .dp-texto i { height:0; visibility:hidden; font-style:normal; } /* mide lo que la opción más larga: al elegir, el botón no cambia de ancho */
+.dp svg { flex:none; width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; } .dp-boton svg { color:var(--suave); transition:rotate var(--t-exit) var(--ease-out); } .dp-abierto .dp-boton svg { rotate:180deg; transition-duration:var(--t-enter); }
+.dp-menu { position:absolute; z-index:10; top:calc(100% + 8px); left:var(--dx,0px); min-width:100%; max-width:calc(100vw - 32px); max-height:var(--alto,320px); overflow:auto; overscroll-behavior:contain; padding:6px; border-radius:14px; background:var(--hoja); box-shadow:var(--elev-3); transform-origin:calc(var(--dx,0px) * -1) 0; opacity:0; visibility:hidden; transform:scale(.9); transition:opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), visibility var(--t-exit); }
+.dp-abierto .dp-menu { opacity:1; visibility:visible; transform:none; transition:opacity var(--t-press), transform var(--t-enter) var(--ease-out), visibility 0s; }
+.dp-arriba .dp-menu { top:auto; bottom:calc(100% + 8px); transform-origin:calc(var(--dx,0px) * -1) 100%; } /* --dx: lo que se corre para no salirse de la pantalla. El origen sigue en la esquina del botón */
+.dp-op { position:relative; display:flex; align-items:center; gap:8px; min-height:40px; padding:0 12px 0 8px; border-radius:8px; white-space:nowrap; cursor:pointer; } @media (pointer:coarse) { .dp-op { min-height:46px; } } .dp-op > span { min-width:0; overflow:hidden; text-overflow:ellipsis; } .dp-op > small { margin-left:auto; padding-left:20px; color:var(--suave); font-size:.88rem; font-weight:400; font-variant-numeric:tabular-nums; }
+.dp-op svg { color:var(--acento); stroke-width:2.2; opacity:0; } .dp-op[aria-selected=true] svg { opacity:1; } .dp-op[aria-disabled=true] { color:var(--suave); cursor:not-allowed; } .dp-op[aria-disabled=true] > span { opacity:.75; }
+.dp-guia { position:absolute; left:6px; right:6px; top:0; height:var(--h,40px); border-radius:8px; background:rgb(29 36 34 / .08); translate:0 var(--y,0px); } .dp-guia.viaja { transition:translate 200ms var(--ease-out), height 200ms var(--ease-out); }
+@media (prefers-reduced-motion:reduce) { .dp-menu { transform:none; } .dp-guia.viaja, .dp-boton svg { transition:none !important; } }
+@media (forced-colors:active) { .dp-boton, .dp-menu { border:1px solid; } .dp-guia { background:none; outline:2px solid Highlight; outline-offset:-2px; } }
+</style>
+<div class="demo" style="min-height:252px;align-items:flex-start;justify-content:center"><div style="display:grid;gap:8px"><label for="envio">Cómo lo recibís</label><span class="dp"><select id="envio" name="envio"><option value="retiro" data-nota="Gratis">Retiro en el local</option><option value="correo" data-nota="$ 4.200" selected>Correo, 5 días</option><option value="moto" data-nota="Sin cupo" disabled>Moto, hoy</option><option value="expreso" data-nota="$ 7.900">Expreso, mañana</option></select></span></div></div>
+<script type="module">const __r = document.getElementById('desplegable');
+
+// Las opciones salen del select; data-nota agrega el dato de la derecha. Avisa con 'change' en el select. Si se cambia el valor por código, llamar a la función que devuelve.
+let cuenta = 0;
+export function desplegable(select) {
+  const caja = select.closest('.dp'), id = `${select.id || 'dp'}-${++cuenta}`, calmo = matchMedia('(prefers-reduced-motion: reduce)'), normal = s => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(), crear = (tag, clase, padre, extra = {}) => { const e = document.createElement(tag); e.className = clase; for (const k in extra) e.setAttribute(k, extra[k]); padre.append(e); return e; };
+  const boton = crear('button', 'dp-boton', caja, { type: 'button', id: id + '-b', role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': id }), texto = crear('span', 'dp-texto', boton), dicho = crear('span', '', texto); boton.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5l4 4 4-4"/></svg>');
+  const menu = crear('div', 'dp-menu', caja, { id, role: 'listbox' }), guia = crear('div', 'dp-guia', menu, { 'aria-hidden': 'true' }), rotulo = select.labels[0], opciones = [...select.options];
+  const filas = opciones.map((o, i) => { const f = crear('div', 'dp-op', menu, { role: 'option', id: `${id}-${i}`, 'aria-disabled': String(o.disabled) }); f.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>'; crear('span', '', f).textContent = o.label; if (o.dataset.nota) crear('small', '', f).textContent = o.dataset.nota; crear('i', '', texto, { 'aria-hidden': 'true' }).textContent = o.label; return f; });
+  if (rotulo) { rotulo.id ||= id + '-r'; for (const e of [boton, menu]) e.setAttribute('aria-labelledby', rotulo.id); rotulo.addEventListener('click', e => { e.preventDefault(); boton.focus(); }); } else for (const e of [boton, menu]) e.setAttribute('aria-label', select.ariaLabel || '');
+  let abierto = false, activa = -1, delBoton = false, buscado = '', reloj;
+  const pintar = () => { const o = opciones[select.selectedIndex]; dicho.textContent = o?.label ?? ''; filas.forEach((f, i) => f.setAttribute('aria-selected', String(i === select.selectedIndex))); boton.disabled = select.disabled; };
+  const apuntar = (i, viaja = true) => { if (i < 0 || i >= filas.length || opciones[i].disabled) return; const f = filas[i]; guia.classList.toggle('viaja', viaja && activa >= 0); activa = i; guia.style.setProperty('--y', f.offsetTop + 'px'); guia.style.setProperty('--h', f.offsetHeight + 'px'); boton.setAttribute('aria-activedescendant', f.id);
+    if (f.offsetTop - 6 < menu.scrollTop) menu.scrollTop = f.offsetTop - 6; else if (f.offsetTop + f.offsetHeight + 6 > menu.scrollTop + menu.clientHeight) menu.scrollTop = f.offsetTop + f.offsetHeight + 6 - menu.clientHeight; };
+  const mover = (desde, paso) => { for (let i = desde; i >= 0 && i < filas.length; i += paso) if (!opciones[i].disabled) return apuntar(i); };
+  const abrir = () => { if (abierto || boton.disabled) return; const b = boton.getBoundingClientRect(), abajo = innerHeight - b.bottom - 16, arriba = b.top - 16; caja.style.setProperty('--alto', '320px'); const sube = menu.offsetHeight > abajo && arriba > abajo; // si abajo no entra, abre hacia arriba
+    caja.classList.toggle('dp-arriba', sube); caja.style.setProperty('--dx', Math.max(8 - b.left, Math.min(0, document.documentElement.clientWidth - 8 - b.left - menu.offsetWidth)) * (b.left > 8) + 'px'); caja.style.setProperty('--alto', Math.max(120, Math.min(320, sube ? arriba : abajo)) + 'px');
+    abierto = true; caja.classList.add('dp-abierto'); boton.setAttribute('aria-expanded', 'true'); activa = -1; if (select.selectedIndex >= 0 && !opciones[select.selectedIndex].disabled) apuntar(select.selectedIndex, false); else mover(0, 1); };
+  const cerrar = () => { if (!abierto) return; abierto = delBoton = false; caja.classList.remove('dp-abierto'); boton.setAttribute('aria-expanded', 'false'); boton.removeAttribute('aria-activedescendant'); };
+  const elegir = i => { if (i < 0 || opciones[i].disabled) return; const antes = select.selectedIndex; cerrar(); if (i === antes) return; select.selectedIndex = i; pintar(); dicho.animate({ opacity: [0, 1], translate: [calmo.matches ? '0 0' : `0 ${i > antes ? 8 : -8}px`, '0 0'] }, { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' }); for (const t of ['input', 'change']) select.dispatchEvent(new Event(t, { bubbles: true })); };
+  const fila = e => filas.indexOf(e.target.closest?.('.dp-op')); let salteo = false;
+  boton.addEventListener('pointerdown', e => { if (e.button || e.pointerType !== 'mouse') return; salteo = true; if (abierto) cerrar(); else { abrir(); delBoton = true; } }); // con mouse abre al apretar, como el nativo
+  boton.addEventListener('click', () => { if (salteo) { salteo = false; return; } abierto ? cerrar() : abrir(); });
+  document.addEventListener('pointerup', e => { if (delBoton && menu.contains(e.target)) elegir(fila(e)); delBoton = false; setTimeout(() => salteo = false); }); document.addEventListener('pointerdown', e => caja.contains(e.target) || cerrar());
+  menu.addEventListener('mousedown', e => e.preventDefault()); menu.addEventListener('pointermove', e => { const i = fila(e); if (i !== activa) apuntar(i); }); menu.addEventListener('click', e => elegir(fila(e))); // el foco queda siempre en el botón
+  const escribir = x => { clearTimeout(reloj); reloj = setTimeout(() => buscado = '', 600); buscado += normal(x); const t = [...buscado].every(c => c === buscado[0]) ? buscado[0] : buscado, n = filas.length, base = t.length > 1 ? activa : activa + 1; for (let k = 0; k < n; k++) { const i = (base + k + n) % n; if (!opciones[i].disabled && normal(opciones[i].label).startsWith(t)) return apuntar(i); } }; // repetir una letra pasa a la siguiente
+  boton.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey) return; const letra = e.key.length === 1 && (e.key !== ' ' || buscado); if (e.key === 'Tab') return void (abierto && elegir(activa)); if (!letra && !['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', ' ', 'Escape'].includes(e.key) || e.key === 'Escape' && !abierto) return;
+    e.preventDefault(); if (abierto && e.key === 'Escape') e.stopPropagation(); if (!abierto) { abrir(); if (letra) escribir(e.key); return; }
+    if (letra) escribir(e.key); else if (e.key === 'Escape') cerrar(); else if (e.key === 'Enter' || e.key === ' ') elegir(activa); else if (e.key === 'Home') mover(0, 1); else if (e.key === 'End') mover(filas.length - 1, -1); else { const d = e.key === 'ArrowDown' ? 1 : -1; mover(activa + d, d); } });
+  boton.addEventListener('blur', cerrar); select.addEventListener('focus', () => boton.focus()); select.form?.addEventListener('reset', () => setTimeout(pintar)); select.tabIndex = -1; select.ariaHidden = 'true'; caja.classList.add('dp-listo'); pintar(); return pintar;
+}
+__r.querySelectorAll('.dp select').forEach(s => desplegable(s));
+</script></div>
+<div class="mu-pie"><h3>Selector con guía</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre desplegable">desplegable</button><p>Elegir un valor entre 4 y 15 opciones: envío, orden, estado, categoría; sobre todo si cada una lleva un dato al lado.</p>
+<details><summary>Detalles</summary><p>El menú nace de la esquina del botón y una sola guía se desliza de fila en fila. Si el mouse sale, la guía espera donde quedó. Mejora un select común, que sigue siendo el que viaja en el formulario. Se maneja con flechas, escribiendo las primeras letras, o apretando y soltando sobre la opción.</p><p><strong>Evitar:</strong> acciones (usar menu); listas largas, que piden un buscador; formularios largos en celular (ahí el select nativo es más cómodo).</p></details></div>
 </article>
 <article id="modal" class="mu-ficha " data-busca="Modal de salida rápida modal Fast-exit modal + stage focus todo modal: entra suave, sale rápido, atenúa el resto">
 <div class="mu-escena"><style>
@@ -1883,6 +2137,58 @@ __r.querySelectorAll('.elas input').forEach(i => elastico(i));
 </script></div>
 <div class="mu-pie"><h3>Interruptor elástico</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre elastico">elastico</button><p>Un ajuste protagonista que da gusto tocar: sonido, disponible, modo descanso.</p>
 <details><summary>Detalles</summary><p>El círculo se estira con la velocidad y se aplasta contra la punta, como si tuviera siempre la misma masa. Se toca, se arrastra o se lanza. Debajo hay una casilla nativa: responde al teclado, viaja en los formularios y funciona aunque falle el script.</p><p><strong>Evitar:</strong> pantallas con muchos ajustes seguidos (usar ajuste); modo oscuro (usar interruptor).</p></details></div>
+</article>
+<article id="segmentado" class="mu-ficha " data-busca="Selector de goma segmentado Rubber segment / segmented control elegir una entre 2 y 5 opciones cortas que conviene ver juntas: talle, período, unidad, filtro">
+<div class="mu-escena"><style>
+.segm { --aire:4px; --radio:var(--r-sm); position:relative; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:var(--aire); border-radius:calc(var(--radio) + var(--aire)); background:rgb(29 36 34 / .07); color:var(--suave); font-weight:600; font-size:.95rem; line-height:1; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+.segm.segm-justo, .segm-justo > .segm-capa { grid-auto-columns:auto; } /* cada opción mide lo que su texto */
+.segm label { position:relative; display:grid; border-radius:var(--radio); cursor:pointer; } .segm label > span, .segm-capa > span { display:flex; align-items:center; justify-content:center; gap:6px; min-width:44px; height:40px; padding:0 clamp(10px,3.4vw,16px); white-space:nowrap; }
+.segm label > span { transition:color var(--t-press), scale var(--t-press); } .segm label:active input:not(:checked,:disabled) + span { scale:.94; } @media (hover:hover) { .segm label:hover input:enabled + span { color:var(--tinta); } }
+.segm input { position:absolute; inset:0; z-index:1; width:100%; height:100%; margin:0; opacity:0; cursor:inherit; } .segm label:has(:disabled) { cursor:not-allowed; } .segm :disabled + span { opacity:.65; text-decoration:line-through; }
+.segm-capa { position:absolute; inset:var(--aire); display:grid; grid-auto-flow:column; grid-auto-columns:1fr; background:var(--acento); color:#fff; pointer-events:none; } .segm-capa[hidden] { display:none; }
+.segm.segm-lista label:has(:checked) { cursor:grab; } .segm.segm-agarre, .segm.segm-agarre label { cursor:grabbing !important; }
+.segm:not(.segm-lista) label:has(:checked) { background:var(--acento); color:#fff; } .segm:not(.segm-lista) label:hover :checked + span { color:#fff; } /* sin script igual se ve cuál está elegida */
+.segm:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { .segm label > span { transition:none; } .segm label:active input + span { scale:1 !important; } }
+@media (forced-colors:active) { .segm { border:1px solid; } .segm-capa { display:none; } .segm label:has(:checked) { forced-color-adjust:none; background:Highlight; color:HighlightText; } .segm label :checked + span { color:inherit !important; } }
+.segm-demo { display:grid; justify-items:center; gap:10px; } .segm-demo output { color:var(--suave); font-size:.92rem; }
+</style>
+<div class="demo" style="justify-content:center;gap:28px 56px"><div class="segm-demo"><div class="segm" role="radiogroup" aria-label="Talle"><label><input type="radio" name="talle" value="XS"><span>XS</span></label><label><input type="radio" name="talle" value="S" checked><span>S</span></label><label><input type="radio" name="talle" value="M"><span>M</span></label><label><input type="radio" name="talle" value="L"><span>L</span></label><label><input type="radio" name="talle" value="XL" disabled><span>XL</span></label></div><output>Talle S: quedan 7</output></div>
+<div class="segm segm-justo" role="radiogroup" aria-label="Mensajes"><label><input type="radio" name="bandeja" value="todos" checked><span>Todos</span></label><label><input type="radio" name="bandeja" value="nuevos"><span>Sin leer</span></label><label><input type="radio" name="bandeja" value="archivo"><span>Archivados</span></label></div></div>
+<script type="module">const __r = document.getElementById('segmentado');
+
+// Avisa con 'change', como cualquier radio; al arrastrar, recién cuando se suelta. Si se cambia checked por código, llamar a la función que devuelve.
+export function segmentado(caja, { firme = 1450, floja = 290, freno = .7 } = {}) { // más distancia entre firme y floja, más se estira
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), tope = (n, a, b) => Math.max(a, Math.min(b, n)), radios = [...caja.querySelectorAll('input[type=radio]')], capa = document.createElement('span');
+  const izq = { x: 0, v: 0 }, der = { x: 0, v: 0 }; let huecos = [], ancho = 0, reposo = 1, meta = -1, sentido = 1, raf = 0, antes = 0, toma = null, comer = false;
+  capa.className = 'segm-capa'; capa.ariaHidden = 'true'; caja.append(capa);
+  const pintar = () => { const a = tope(izq.x, 0, ancho), b = tope(der.x, a, ancho), fino = calmo.matches ? 0 : tope(((b - a) / reposo - 1) * 5, 0, 3); // estirado, adelgaza
+    capa.style.clipPath = `inset(${fino}px ${ancho - b}px ${fino}px ${a}px round var(--radio))`; };
+  const parar = () => { cancelAnimationFrame(raf); raf = 0; }, encajar = () => { parar(); izq.x = huecos[meta].a; der.x = huecos[meta].b; izq.v = der.v = 0; pintar(); };
+  const paso = (borde, fin, k, z, dt) => { borde.v += ((fin - borde.x) * k - borde.v * 2 * z * Math.sqrt(k)) * dt; borde.x += borde.v * dt; return Math.abs(fin - borde.x) < .1 && Math.abs(borde.v) < 4; };
+  const cuadro = t => { let dt = antes ? tope((t - antes) / 1000, 0, .04) : .016, quieto = false; antes = t; const h = huecos[meta], [guia, finG, cola, finC] = sentido > 0 ? [der, h.b, izq, h.a] : [izq, h.a, der, h.b];
+    for (; dt > 0; dt -= .004) { const s = Math.min(dt, .004), g = paso(guia, finG, firme, 1, s), c = paso(cola, finC, floja, freno, s); quieto = g && c; } // pasos chicos: igual a 60 y a 120 Hz
+    if (quieto) encajar(); else { pintar(); raf = requestAnimationFrame(cuadro); } };
+  const ir = () => { const i = radios.findIndex(r => r.checked), saltar = meta < 0 || calmo.matches; meta = i; capa.hidden = i < 0; if (i < 0) return parar(); const h = huecos[i]; reposo = h.b - h.a || 1;
+    sentido = Math.sign(h.a + h.b - izq.x - der.x) || sentido; if (saltar) encajar(); else if (!raf) { antes = 0; raf = requestAnimationFrame(cuadro); } };
+  const medir = () => { capa.replaceChildren(...radios.map(r => r.nextElementSibling.cloneNode(true))); const borde = parseFloat(getComputedStyle(caja).paddingLeft); ancho = caja.clientWidth - borde * 2;
+    huecos = radios.map(r => { const l = r.parentElement, a = l.offsetLeft - borde; return { a, b: a + l.offsetWidth }; }); meta = -1; ir(); };
+  const soltar = () => { toma = null; caja.classList.remove('segm-agarre'); };
+  caja.addEventListener('pointerdown', e => { comer = false; if (e.button || toma || meta < 0) return; const x = e.clientX - capa.getBoundingClientRect().left; if (x >= izq.x && x <= der.x && !radios[meta].disabled) toma = { id: e.pointerId, desde: e.clientX, px: e.clientX, t: e.timeStamp, v: 0, mueve: false }; });
+  caja.addEventListener('pointermove', e => { if (toma?.id !== e.pointerId) return; if (!toma.mueve) { if (Math.abs(e.clientX - toma.desde) < 4) return; parar(); Object.assign(toma, { mueve: true, desde: e.clientX, a: izq.x, b: der.x }); caja.setPointerCapture(e.pointerId); caja.classList.add('segm-agarre'); }
+    toma.v = toma.v * .5 + (e.clientX - toma.px) / Math.max(1, e.timeStamp - toma.t) * 500; toma.px = e.clientX; toma.t = e.timeStamp; const w = toma.b - toma.a, a = toma.a + e.clientX - toma.desde, sobra = a - tope(a, 0, ancho - w);
+    const cede = calmo.matches ? 0 : w * .4 * (1 - Math.exp(-Math.abs(sobra) / w)); izq.x = a - sobra + (sobra > 0 ? cede : 0); der.x = a - sobra + w - (sobra < 0 ? cede : 0); pintar(); }); // contra la pared se comprime
+  caja.addEventListener('pointerup', e => { if (toma?.id !== e.pointerId) return; const { mueve, t, v } = toma; soltar(); if (!mueve) return; comer = true; setTimeout(() => comer = false, 60);
+    const vel = e.timeStamp - t > 80 ? 0 : tope(v, -1800, 1800), x = (izq.x + der.x) / 2 + vel * .1, lejos = i => Math.abs((huecos[i].a + huecos[i].b) / 2 - x); // si frenó antes de soltar, no es un lanzamiento
+    const i = radios.map((_, n) => n).filter(n => !radios[n].disabled).sort((p, q) => lejos(p) - lejos(q))[0], cambia = !radios[i].checked; izq.v = der.v = vel; radios[i].checked = true; ir(); if (cambia) for (const n of ['input', 'change']) radios[i].dispatchEvent(new Event(n, { bubbles: true })); });
+  caja.addEventListener('pointercancel', e => { if (toma?.id === e.pointerId) { soltar(); ir(); } }); caja.addEventListener('click', e => { if (comer) { comer = false; e.preventDefault(); } }, true); // el clic que cierra el arrastre no elige
+  caja.addEventListener('change', ir); radios[0].form?.addEventListener('reset', () => setTimeout(ir)); new ResizeObserver(medir).observe(caja); medir(); caja.classList.add('segm-lista'); return ir;
+}
+__r.querySelectorAll('.segm').forEach(c => segmentado(c));
+const quedan = { XS: 2, S: 7, M: 4, L: 9 }, dato = __r.querySelector('.segm-demo output'); __r.querySelector('.segm-demo .segm').addEventListener('change', e => { dato.textContent = `Talle ${e.target.value}: quedan ${quedan[e.target.value]}`; }); // solo demo
+</script></div>
+<div class="mu-pie"><h3>Selector de goma</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre segmentado">segmentado</button><p>Elegir una entre 2 y 5 opciones cortas que conviene ver juntas: talle, período, unidad, filtro.</p>
+<details><summary>Detalles</summary><p>El borde de adelante llega primero y el de atrás lo alcanza: el resaltado se estira al viajar y se comprime al frenar. Se toca, se arrastra o se lanza, y el texto cambia de color justo donde pasa. Debajo hay radios nativos: las flechas, los formularios y las opciones deshabilitadas funcionan solos.</p><p><strong>Evitar:</strong> cambiar de panel (usar tabs); textos de distinto largo o que ocupan dos renglones (usar gelatina); más de cinco opciones (ahí va un select).</p></details></div>
 </article>
 </div></section>
 <section class="mu-grupo" id="g-pulido" aria-labelledby="t-pulido"><h2 id="t-pulido">Pulido visual</h2><div class="mu-grilla">

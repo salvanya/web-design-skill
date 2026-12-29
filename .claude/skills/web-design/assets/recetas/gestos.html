@@ -165,4 +165,55 @@ export function elastico(input, { rigidez = 430, freno = 27, estira = .024 } = {
 document.querySelectorAll('.elas input').forEach(i => elastico(i));
 </script>
 </section><!--fin-->
+
+<section data-receta="segmentado" data-nombre="Rubber segment / segmented control" data-usar="elegir una entre 2 y 5 opciones cortas que conviene ver juntas: talle, período, unidad, filtro" data-evitar="cambiar de panel (usar tabs); textos de distinto largo o que ocupan dos renglones (usar gelatina); más de cinco opciones (ahí va un select)">
+<h2>Selector de goma <code>segmentado</code></h2><p>El borde de adelante llega primero y el de atrás lo alcanza: el resaltado se estira al viajar y se comprime al frenar. Se toca, se arrastra o se lanza, y el texto cambia de color justo donde pasa. Debajo hay radios nativos: las flechas, los formularios y las opciones deshabilitadas funcionan solos.</p>
+<style>
+.segm { --aire:4px; --radio:var(--r-sm); position:relative; display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:var(--aire); border-radius:calc(var(--radio) + var(--aire)); background:rgb(29 36 34 / .07); color:var(--suave); font-weight:600; font-size:.95rem; line-height:1; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
+.segm.segm-justo, .segm-justo > .segm-capa { grid-auto-columns:auto; } /* cada opción mide lo que su texto */
+.segm label { position:relative; display:grid; border-radius:var(--radio); cursor:pointer; } .segm label > span, .segm-capa > span { display:flex; align-items:center; justify-content:center; gap:6px; min-width:44px; height:40px; padding:0 clamp(10px,3.4vw,16px); white-space:nowrap; }
+.segm label > span { transition:color var(--t-press), scale var(--t-press); } .segm label:active input:not(:checked,:disabled) + span { scale:.94; } @media (hover:hover) { .segm label:hover input:enabled + span { color:var(--tinta); } }
+.segm input { position:absolute; inset:0; z-index:1; width:100%; height:100%; margin:0; opacity:0; cursor:inherit; } .segm label:has(:disabled) { cursor:not-allowed; } .segm :disabled + span { opacity:.65; text-decoration:line-through; }
+.segm-capa { position:absolute; inset:var(--aire); display:grid; grid-auto-flow:column; grid-auto-columns:1fr; background:var(--acento); color:#fff; pointer-events:none; } .segm-capa[hidden] { display:none; }
+.segm.segm-lista label:has(:checked) { cursor:grab; } .segm.segm-agarre, .segm.segm-agarre label { cursor:grabbing !important; }
+.segm:not(.segm-lista) label:has(:checked) { background:var(--acento); color:#fff; } .segm:not(.segm-lista) label:hover :checked + span { color:#fff; } /* sin script igual se ve cuál está elegida */
+.segm:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce) { .segm label > span { transition:none; } .segm label:active input + span { scale:1 !important; } }
+@media (forced-colors:active) { .segm { border:1px solid; } .segm-capa { display:none; } .segm label:has(:checked) { forced-color-adjust:none; background:Highlight; color:HighlightText; } .segm label :checked + span { color:inherit !important; } }
+.segm-demo { display:grid; justify-items:center; gap:10px; } .segm-demo output { color:var(--suave); font-size:.92rem; }
+</style>
+<div class="demo" style="justify-content:center;gap:28px 56px"><div class="segm-demo"><div class="segm" role="radiogroup" aria-label="Talle"><label><input type="radio" name="talle" value="XS"><span>XS</span></label><label><input type="radio" name="talle" value="S" checked><span>S</span></label><label><input type="radio" name="talle" value="M"><span>M</span></label><label><input type="radio" name="talle" value="L"><span>L</span></label><label><input type="radio" name="talle" value="XL" disabled><span>XL</span></label></div><output>Talle S: quedan 7</output></div>
+<div class="segm segm-justo" role="radiogroup" aria-label="Mensajes"><label><input type="radio" name="bandeja" value="todos" checked><span>Todos</span></label><label><input type="radio" name="bandeja" value="nuevos"><span>Sin leer</span></label><label><input type="radio" name="bandeja" value="archivo"><span>Archivados</span></label></div></div>
+<script type="module">
+// Avisa con 'change', como cualquier radio; al arrastrar, recién cuando se suelta. Si se cambia checked por código, llamar a la función que devuelve.
+export function segmentado(caja, { firme = 1450, floja = 290, freno = .7 } = {}) { // más distancia entre firme y floja, más se estira
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), tope = (n, a, b) => Math.max(a, Math.min(b, n)), radios = [...caja.querySelectorAll('input[type=radio]')], capa = document.createElement('span');
+  const izq = { x: 0, v: 0 }, der = { x: 0, v: 0 }; let huecos = [], ancho = 0, reposo = 1, meta = -1, sentido = 1, raf = 0, antes = 0, toma = null, comer = false;
+  capa.className = 'segm-capa'; capa.ariaHidden = 'true'; caja.append(capa);
+  const pintar = () => { const a = tope(izq.x, 0, ancho), b = tope(der.x, a, ancho), fino = calmo.matches ? 0 : tope(((b - a) / reposo - 1) * 5, 0, 3); // estirado, adelgaza
+    capa.style.clipPath = `inset(${fino}px ${ancho - b}px ${fino}px ${a}px round var(--radio))`; };
+  const parar = () => { cancelAnimationFrame(raf); raf = 0; }, encajar = () => { parar(); izq.x = huecos[meta].a; der.x = huecos[meta].b; izq.v = der.v = 0; pintar(); };
+  const paso = (borde, fin, k, z, dt) => { borde.v += ((fin - borde.x) * k - borde.v * 2 * z * Math.sqrt(k)) * dt; borde.x += borde.v * dt; return Math.abs(fin - borde.x) < .1 && Math.abs(borde.v) < 4; };
+  const cuadro = t => { let dt = antes ? tope((t - antes) / 1000, 0, .04) : .016, quieto = false; antes = t; const h = huecos[meta], [guia, finG, cola, finC] = sentido > 0 ? [der, h.b, izq, h.a] : [izq, h.a, der, h.b];
+    for (; dt > 0; dt -= .004) { const s = Math.min(dt, .004), g = paso(guia, finG, firme, 1, s), c = paso(cola, finC, floja, freno, s); quieto = g && c; } // pasos chicos: igual a 60 y a 120 Hz
+    if (quieto) encajar(); else { pintar(); raf = requestAnimationFrame(cuadro); } };
+  const ir = () => { const i = radios.findIndex(r => r.checked), saltar = meta < 0 || calmo.matches; meta = i; capa.hidden = i < 0; if (i < 0) return parar(); const h = huecos[i]; reposo = h.b - h.a || 1;
+    sentido = Math.sign(h.a + h.b - izq.x - der.x) || sentido; if (saltar) encajar(); else if (!raf) { antes = 0; raf = requestAnimationFrame(cuadro); } };
+  const medir = () => { capa.replaceChildren(...radios.map(r => r.nextElementSibling.cloneNode(true))); const borde = parseFloat(getComputedStyle(caja).paddingLeft); ancho = caja.clientWidth - borde * 2;
+    huecos = radios.map(r => { const l = r.parentElement, a = l.offsetLeft - borde; return { a, b: a + l.offsetWidth }; }); meta = -1; ir(); };
+  const soltar = () => { toma = null; caja.classList.remove('segm-agarre'); };
+  caja.addEventListener('pointerdown', e => { comer = false; if (e.button || toma || meta < 0) return; const x = e.clientX - capa.getBoundingClientRect().left; if (x >= izq.x && x <= der.x && !radios[meta].disabled) toma = { id: e.pointerId, desde: e.clientX, px: e.clientX, t: e.timeStamp, v: 0, mueve: false }; });
+  caja.addEventListener('pointermove', e => { if (toma?.id !== e.pointerId) return; if (!toma.mueve) { if (Math.abs(e.clientX - toma.desde) < 4) return; parar(); Object.assign(toma, { mueve: true, desde: e.clientX, a: izq.x, b: der.x }); caja.setPointerCapture(e.pointerId); caja.classList.add('segm-agarre'); }
+    toma.v = toma.v * .5 + (e.clientX - toma.px) / Math.max(1, e.timeStamp - toma.t) * 500; toma.px = e.clientX; toma.t = e.timeStamp; const w = toma.b - toma.a, a = toma.a + e.clientX - toma.desde, sobra = a - tope(a, 0, ancho - w);
+    const cede = calmo.matches ? 0 : w * .4 * (1 - Math.exp(-Math.abs(sobra) / w)); izq.x = a - sobra + (sobra > 0 ? cede : 0); der.x = a - sobra + w - (sobra < 0 ? cede : 0); pintar(); }); // contra la pared se comprime
+  caja.addEventListener('pointerup', e => { if (toma?.id !== e.pointerId) return; const { mueve, t, v } = toma; soltar(); if (!mueve) return; comer = true; setTimeout(() => comer = false, 60);
+    const vel = e.timeStamp - t > 80 ? 0 : tope(v, -1800, 1800), x = (izq.x + der.x) / 2 + vel * .1, lejos = i => Math.abs((huecos[i].a + huecos[i].b) / 2 - x); // si frenó antes de soltar, no es un lanzamiento
+    const i = radios.map((_, n) => n).filter(n => !radios[n].disabled).sort((p, q) => lejos(p) - lejos(q))[0], cambia = !radios[i].checked; izq.v = der.v = vel; radios[i].checked = true; ir(); if (cambia) for (const n of ['input', 'change']) radios[i].dispatchEvent(new Event(n, { bubbles: true })); });
+  caja.addEventListener('pointercancel', e => { if (toma?.id === e.pointerId) { soltar(); ir(); } }); caja.addEventListener('click', e => { if (comer) { comer = false; e.preventDefault(); } }, true); // el clic que cierra el arrastre no elige
+  caja.addEventListener('change', ir); radios[0].form?.addEventListener('reset', () => setTimeout(ir)); new ResizeObserver(medir).observe(caja); medir(); caja.classList.add('segm-lista'); return ir;
+}
+document.querySelectorAll('.segm').forEach(c => segmentado(c));
+const quedan = { XS: 2, S: 7, M: 4, L: 9 }, dato = document.querySelector('.segm-demo output'); document.querySelector('.segm-demo .segm').addEventListener('change', e => { dato.textContent = `Talle ${e.target.value}: quedan ${quedan[e.target.value]}`; }); // solo demo
+</script>
+</section><!--fin-->
 </main>
