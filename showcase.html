@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="98 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="99 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>16</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>7</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>17</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>7</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>98 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>99 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -165,7 +165,7 @@ for (const zona of __r.querySelectorAll('.zona-iman')) {
 </style>
 <div class="demo" style="background:#0e1514;padding:32px;border-radius:12px"><button class="rim"><span>Generar propuesta</span></button></div></div>
 <div class="mu-pie"><h3>Borde que brilla</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre rim-glow">rim-glow</button><p>Destacar una acción especial en fondos oscuros.</p>
-<details><summary>Detalles</summary><p>Un reflejo recorre el borde despacio. Usá dos tonos de la marca, no un arcoíris.</p><p><strong>Evitar:</strong> más de uno por página; sitios sobrios.</p></details></div>
+<details><summary>Detalles</summary><p>Un reflejo recorre el borde despacio. Usá dos tonos de la marca, no un arcoíris.</p><p><strong>Evitar:</strong> más de uno por página; sitios sobrios; tarjetas y botones muy anchos, donde el reflejo se acelera en los lados largos (usar cometa).</p></details></div>
 </article>
 <article id="borde-degradado" class="mu-ficha " data-busca="Borde con degradado borde-degradado Gradient border (border-area) un botón con borde sobre una foto o un degradado: el centro deja ver el fondo">
 <div class="mu-escena"><style>
@@ -184,7 +184,70 @@ for (const zona of __r.querySelectorAll('.zona-iman')) {
 </style>
 <div class="demo" style="justify-content:center;width:100%;padding:44px 20px;border-radius:12px;background:radial-gradient(circle at 20% 20%,#fbeecb,transparent 55%),linear-gradient(120deg,#f3dcb4,#dfe9e4 70%)"><button class="borde-g">Ver la colección</button></div></div>
 <div class="mu-pie"><h3>Borde con degradado</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre borde-degradado">borde-degradado</button><p>Un botón con borde sobre una foto o un degradado: el centro deja ver el fondo.</p>
-<details><summary>Detalles</summary><p>El degradado pinta solo el borde, sin una capa que tape el centro. Quieto en reposo: gira al pasar el mouse, con el foco o mientras algo se procesa (clase <code>girando</code>). Dos o tres tonos de la marca, todos con contraste 3:1 contra el fondo.</p><p><strong>Evitar:</strong> más de uno por pantalla; fondos oscuros y lisos (usar rim-glow); interfaces de trabajo.</p></details></div>
+<details><summary>Detalles</summary><p>El degradado pinta solo el borde, sin una capa que tape el centro. Quieto en reposo: gira al pasar el mouse, con el foco o mientras algo se procesa (clase <code>girando</code>). Dos o tres tonos de la marca, todos con contraste 3:1 contra el fondo.</p><p><strong>Evitar:</strong> más de uno por pantalla; fondos oscuros y lisos (usar rim-glow o cometa); interfaces de trabajo.</p></details></div>
+</article>
+<article id="cometa" class="mu-ficha mu-doble" data-busca="Cometa en el borde cometa Star border / comet border un único botón, pastilla o tarjeta que tiene que llamar la atención en una página oscura: probar gratis, plan recomendado, lanzamiento">
+<div class="mu-escena"><style>
+.com { --com-luz:#fff; --com-cola:#5fd6c6; position:relative; isolation:isolate; border:1px solid rgb(255 255 255 / .16); }
+.com-luz { position:absolute; inset:-1px; z-index:-1; pointer-events:none; } /* encima del fondo y debajo del texto. El resplandor sale unos 35px: la sección que lo contiene lleva overflow-x:clip, o en celulares aparece scroll horizontal */
+.com-luz svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; }
+.com-capa { stroke:color-mix(in oklab, var(--com-luz) var(--com-mezcla), var(--com-cola)); stroke-width:1.5; stroke-opacity:.085; stroke-dashoffset:calc(var(--com-l) - var(--com-h, 0px)); }
+.com-todo { stroke:var(--com-luz); stroke-width:1.5; opacity:0; }
+.com-estrella { position:absolute; left:0; top:0; width:13px; height:13px; offset-rotate:0deg; offset-distance:var(--com-h, 0px); }
+.com-estrella::before { content:""; position:absolute; inset:-34px; border-radius:50%; background:radial-gradient(closest-side, color-mix(in oklab, var(--com-luz) 34%, transparent), color-mix(in oklab, var(--com-cola) 10%, transparent) 36%, transparent); }
+.com-estrella::after { content:""; position:absolute; inset:0; background:var(--com-luz); clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%); }
+.com-mota { position:absolute; left:-1px; top:-1px; width:2px; height:2px; border-radius:50%; background:var(--com-luz); opacity:0; }
+@media (prefers-reduced-motion: no-preference) { .com-estrella::after { animation: com-titila 1.7s var(--ease-in-out) infinite alternate; } }
+@keyframes com-titila { 0% { scale:.7; } 35% { scale:1.1; } 55% { scale:.8; } 100% { scale:1.25; rotate:18deg; } }
+@media (forced-colors: active) { .com-luz { display:none; } }
+.com-noche { display:flex; overflow:clip; flex-wrap:wrap; justify-content:center; align-items:center; gap:36px 56px; width:100%; padding:44px 20px; border-radius:var(--r-md); background:#0e1514; color:#fff; }
+.com-boton { padding:15px 24px; border-radius:999px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
+.com-tarjeta { width:min(100%,250px); padding:20px; border-radius:var(--r-lg); background:#17211f; } .com-tarjeta strong { display:block; font-size:1.06rem; } .com-tarjeta p { margin:4px 0 0; font-size:.92rem; line-height:1.5; color:#b3c0bc; }
+.com-noche :focus-visible { outline-color:#5fd6c6; }
+</style>
+<div class="demo"><div class="com-noche"><button type="button" class="com com-boton">Probar 30 días gratis</button><div class="com com-tarjeta"><strong>Plan Estudio</strong><p>Hasta diez personas, con historial completo y soporte por teléfono.</p></div></div></div>
+<script type="module">const __r = document.getElementById('cometa');
+
+// velocidad en px por segundo: un botón y una tarjeta se recorren al mismo paso. cola: parte del contorno. vueltas: después de esas se apaga, y vuelve con el mouse o el foco.
+export function cometa(el, { velocidad = 110, cola = .32, polvo = true, vueltas = Infinity } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), CAPAS = 24, luz = document.createElement('span'); luz.className = 'com-luz'; luz.setAttribute('aria-hidden', 'true');
+  luz.innerHTML = `<svg><path class="com-todo"/>${'<path class="com-capa"/>'.repeat(CAPAS)}</svg>${'<i class="com-mota"></i>'.repeat(polvo ? 8 : 0)}<i class="com-estrella"></i>`; el.prepend(luz);
+  const trazos = luz.querySelectorAll('path'), estrella = luz.querySelector('.com-estrella'), motas = luz.querySelectorAll('.com-mota');
+  let largo = 0, ancho = 0, camino = 0, ritmo = 1, atento = false, visible = false, raf = 0, antes, ultima = 0, turno = 0;
+  const trazar = (w, h) => {
+    if (!w || !h) { largo = 0; return; } // oculto: no hay contorno que recorrer
+    const css = getComputedStyle(el).borderTopLeftRadius, r = Math.max(.5, Math.min(parseFloat(css) * (css.includes('%') ? w / 100 : 1), w / 2, h / 2)), a = r - .5, giro = (x, y) => `A${a} ${a} 0 0 1 ${x} ${y}`;
+    const d = `M${r} .5H${w - r}${giro(w - .5, r)}V${h - r}${giro(w - r, h - .5)}H${r}${giro(.5, h - r)}V${r}${giro(r, .5)}Z`; // el mismo trazo para la cola y para la estrella: nunca se separan
+    trazos.forEach(p => p.setAttribute('d', d)); estrella.style.offsetPath = `path("${d}")`; largo = trazos[0].getTotalLength(); ancho = w;
+    // La cola son trazos de distinto largo que terminan en el mismo punto: donde se superponen más, brilla más.
+    [...trazos].slice(1).forEach((p, i) => { const l = largo * cola * ((i + 1) / CAPAS) ** 1.4; p.style.setProperty('--com-l', l + 'px'); p.style.setProperty('--com-mezcla', 100 - i / (CAPAS - 1) * 100 + '%'); p.style.strokeDasharray = `${l} ${largo - l}`; });
+    andar();
+  };
+  const pintar = () => { luz.style.setProperty('--com-h', (calmo.matches ? ancho * .72 : camino % largo) + 'px'); luz.style.opacity = calmo.matches ? 1 : Math.min(1, ritmo * 2); };
+  const soltar = () => { // una mota de polvo cada tanto, que se queda atrás y se apaga
+    const mota = motas[turno++ % motas.length], { x, y } = trazos[0].getPointAtLength(camino % largo), azar = n => (Math.random() - .5) * n;
+    mota.animate([{ translate: `${x}px ${y}px`, opacity: .9, scale: 1 }, { translate: `${x + azar(26)}px ${y + azar(26)}px`, opacity: 0, scale: .3 }], { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.22,1,.36,1)' });
+  };
+  const cuadro = t => {
+    if (!largo) { raf = 0; return; }
+    const dt = Math.min(t - antes, 50) / 1000, quiere = atento ? 2.6 : camino < vueltas * largo ? 1 : 0; antes = t;
+    ritmo += (quiere - ritmo) * (1 - Math.exp(-dt * 5)); camino += velocidad * ritmo * dt; pintar();
+    if (polvo && ritmo > .5 && camino - ultima > 24) { ultima = camino; soltar(); }
+    if (quiere || ritmo > .01) raf = visible && !calmo.matches ? requestAnimationFrame(cuadro) : 0; else { raf = ritmo = 0; pintar(); }
+  };
+  const andar = () => { if (!largo) return; pintar(); if (!raf && visible && !calmo.matches) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  const atender = si => { atento = si; andar(); };
+  el.addEventListener('pointerenter', e => e.pointerType === 'mouse' && atender(true)); el.addEventListener('pointerleave', () => atender(el.matches(':focus-visible')));
+  el.addEventListener('focusin', e => atender(e.target.matches(':focus-visible'))); el.addEventListener('focusout', () => atender(false));
+  el.addEventListener('click', () => trazos[0].animate({ opacity: [1, 0] }, { duration: 520, easing: 'ease-out' }));
+  calmo.addEventListener('change', andar);
+  new ResizeObserver(([e]) => trazar(e.borderBoxSize[0].inlineSize, e.borderBoxSize[0].blockSize)).observe(el);
+  new IntersectionObserver(es => { visible = es.at(-1).isIntersecting; andar(); }).observe(el);
+}
+__r.querySelectorAll('.com').forEach(el => cometa(el));
+</script></div>
+<div class="mu-pie"><h3>Cometa en el borde</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre cometa">cometa</button><p>Un único botón, pastilla o tarjeta que tiene que llamar la atención en una página oscura: probar gratis, plan recomendado, lanzamiento.</p>
+<details><summary>Detalles</summary><p>Una estrella recorre el contorno exacto, a la misma velocidad en los lados largos y en las curvas, con una cola que se apaga y algo de polvo. Con el mouse o el foco se apura, y al tocar se enciende todo el borde. Toma la forma del elemento: sirve igual para un botón, una pastilla o una tarjeta. Fuera de pantalla no gasta nada.</p><p><strong>Evitar:</strong> más de uno por pantalla; fondos claros, donde la luz no se ve; al lado de texto largo, donde distrae (o que se apague sola con vueltas: 2).</p></details></div>
 </article>
 <article id="boton-estado" class="mu-ficha " data-busca="Botón con espera y confirmación boton-estado Button loading / success acciones que esperan al servidor">
 <div class="mu-escena"><style>
