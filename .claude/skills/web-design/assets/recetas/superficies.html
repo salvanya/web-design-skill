@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Menús, modales y avisos</title>
 <link rel="stylesheet" href="_demo.css">
+<script src="_tema.js"></script>
 <body>
 <main>
 <h1>Menús, modales y avisos</h1>
@@ -13,7 +14,7 @@
 .menu { position:relative; display:inline-block; }
 .menu ul { position:absolute; z-index:10; top:calc(100% + 8px); left:0; min-width:200px; margin:0; padding:6px; list-style:none; border-radius:14px; background:var(--hoja); box-shadow:var(--elev-3); transform-origin:24px 0; opacity:0; visibility:hidden; transform:scale(.95) translateY(-4px); transition: opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), visibility var(--t-exit); }
 .menu.abierto ul { opacity:1; visibility:visible; transform:none; transition: opacity var(--t-enter), transform var(--t-enter) var(--ease-out), visibility 0s; }
-.menu li button { width:100%; padding:10px 12px; border:0; border-radius:8px; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; } .menu li button:is(:hover,:focus-visible) { background:rgb(29 36 34 / .07); }
+.menu li button { width:100%; padding:10px 12px; border:0; border-radius:8px; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; } .menu li button:is(:hover,:focus-visible) { background:color-mix(in srgb, var(--tinta) 7%, transparent); }
 @media (prefers-reduced-motion: reduce) { .menu ul { transform:none; } }
 </style>
 <div class="demo" style="min-height:190px;align-items:flex-start"><div class="menu"><button class="btn sec" aria-haspopup="menu" aria-expanded="false">Opciones</button><ul role="menu"><li role="none"><button role="menuitem">Duplicar</button></li><li role="none"><button role="menuitem">Mover a carpeta</button></li><li role="none"><button role="menuitem">Archivar</button></li></ul></div></div>
@@ -44,7 +45,7 @@ for (const m of document.querySelectorAll('.menu')) {
 .dp-arriba .dp-menu { top:auto; bottom:calc(100% + 8px); transform-origin:calc(var(--dx,0px) * -1) 100%; } /* --dx: lo que se corre para no salirse de la pantalla. El origen sigue en la esquina del botón */
 .dp-op { position:relative; display:flex; align-items:center; gap:8px; min-height:40px; padding:0 12px 0 8px; border-radius:8px; white-space:nowrap; cursor:pointer; } @media (pointer:coarse) { .dp-op { min-height:46px; } } .dp-op > span { min-width:0; overflow:hidden; text-overflow:ellipsis; } .dp-op > small { margin-left:auto; padding-left:20px; color:var(--suave); font-size:.88rem; font-weight:400; font-variant-numeric:tabular-nums; }
 .dp-op svg { color:var(--acento); stroke-width:2.2; opacity:0; } .dp-op[aria-selected=true] svg { opacity:1; } .dp-op[aria-disabled=true] { color:var(--suave); cursor:not-allowed; } .dp-op[aria-disabled=true] > span { opacity:.75; }
-.dp-guia { position:absolute; left:6px; right:6px; top:0; height:var(--h,40px); border-radius:8px; background:rgb(29 36 34 / .08); translate:0 var(--y,0px); } .dp-guia.viaja { transition:translate 200ms var(--ease-out), height 200ms var(--ease-out); }
+.dp-guia { position:absolute; left:6px; right:6px; top:0; height:var(--h,40px); border-radius:8px; background:color-mix(in srgb, var(--tinta) 8%, transparent); translate:0 var(--y,0px); } .dp-guia.viaja { transition:translate 200ms var(--ease-out), height 200ms var(--ease-out); }
 @media (prefers-reduced-motion:reduce) { .dp-menu { transform:none; } .dp-guia.viaja, .dp-boton svg { transition:none !important; } }
 @media (forced-colors:active) { .dp-boton, .dp-menu { border:1px solid; } .dp-guia { background:none; outline:2px solid Highlight; outline-offset:-2px; } }
 </style>
@@ -89,7 +90,7 @@ document.querySelectorAll('.dp select').forEach(s => desplegable(s));
 .modal { width:min(420px,calc(100vw - 32px)); padding:24px; border:0; border-radius:20px; background:var(--hoja); color:inherit; box-shadow:var(--elev-3); opacity:0; transform:scale(.96) translateY(8px); transition: opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
 .modal[open] { opacity:1; transform:none; transition-duration:260ms; transition-timing-function:var(--ease-out); }
 @starting-style { .modal[open] { opacity:0; transform:scale(.96) translateY(8px); } }
-.modal::backdrop { background:rgb(20 28 26 / .45); backdrop-filter:blur(3px); opacity:0; transition: opacity var(--t-exit), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
+.modal::backdrop { background:light-dark(rgb(20 28 26 / .45), rgb(0 0 0 / .6)); backdrop-filter:blur(3px); opacity:0; transition: opacity var(--t-exit), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
 .modal[open]::backdrop { opacity:1; transition-duration:260ms; }
 @starting-style { .modal[open]::backdrop { opacity:0; } }
 @media (prefers-reduced-motion: reduce) { .modal, .modal[open] { transform:none; } }
@@ -105,14 +106,14 @@ d.addEventListener('click', e => { const r = d.getBoundingClientRect(); // clic 
 <section data-receta="menu-morph" data-nombre="Plus to menu morph" data-usar="botón flotante que se convierte en el panel que abre" data-evitar="menús comunes de una barra (usar menu)">
 <h2>Botón que se vuelve menú <code>menu-morph</code></h2><p>Es el mismo elemento que crece. El ojo nunca lo pierde.</p>
 <style>
-.crece { position:relative; width:52px; height:52px; border-radius:26px; background:var(--acento); color:#fff; overflow:hidden; transition: width 260ms var(--ease-out), height 260ms var(--ease-out), border-radius 260ms var(--ease-out); }
+.crece { position:relative; width:52px; height:52px; border-radius:26px; background:var(--acento); color:var(--sobre-acento); overflow:hidden; transition: width 260ms var(--ease-out), height 260ms var(--ease-out), border-radius 260ms var(--ease-out); }
 .crece.abierto { width:210px; height:190px; border-radius:18px; transition-duration:var(--t-surface); }
 .crece > button { position:absolute; right:0; bottom:0; width:52px; height:52px; border:0; background:none; color:inherit; font-size:0; cursor:pointer; z-index:1; }
 .crece > button::before, .crece > button::after { content:""; position:absolute; left:17px; top:25px; width:18px; height:2px; border-radius:1px; background:currentColor; transition: rotate var(--t-surface) var(--ease-out); } .crece > button::after { rotate:90deg; }
 .crece.abierto > button::before { rotate:45deg; } .crece.abierto > button::after { rotate:135deg; }
 .crece > div { position:absolute; left:0; bottom:0; width:210px; height:190px; padding:8px; display:grid; align-content:start; opacity:0; visibility:hidden; filter:blur(4px); transition: opacity var(--t-press), visibility var(--t-press), filter var(--t-press); }
 .crece.abierto > div { opacity:1; visibility:visible; filter:none; transition: opacity var(--t-enter) 90ms, filter var(--t-enter) 90ms, visibility 0s; }
-.crece a { padding:9px 12px; border-radius:10px; color:inherit; text-decoration:none; font-weight:600; } .crece a:is(:hover,:focus-visible) { background:rgb(255 255 255 / .16); outline-color:#fff; outline-offset:-2px; }
+.crece a { padding:9px 12px; border-radius:10px; color:inherit; text-decoration:none; font-weight:600; } .crece a:is(:hover,:focus-visible) { background:color-mix(in srgb, currentColor 16%, transparent); outline-color:currentColor; outline-offset:-2px; }
 @media (prefers-reduced-motion: reduce) { .crece, .crece * { transition-duration:1ms !important; transition-delay:0s !important; } }
 </style>
 <div class="demo" style="min-height:200px;align-items:flex-end"><div class="crece"><button aria-expanded="false" aria-label="Crear">+</button><div><a href="#menu-morph">Nueva nota</a><a href="#menu-morph">Subir archivo</a><a href="#menu-morph">Carpeta</a></div></div></div>
@@ -127,7 +128,7 @@ b.onclick = () => poner(!c.classList.contains('abierto')); c.addEventListener('k
 <style>
 .goo { position:relative; width:192px; height:192px; } /* --x y --y: adónde sale cada acción. En una barra, todas en fila: --x:70px, 140px... con --y:0px */
  .goo .capa { position:absolute; inset:0; filter:url(#goo); } .goo .capa i, .goo button { position:absolute; left:70px; top:70px; width:52px; height:52px; border-radius:50%; transition: transform 380ms var(--ease-ios); }
-.goo .capa i { background:var(--acento-2); } .goo button { border:0; background:none; color:#fff; font-family:inherit; font-weight:700; font-size:1.1rem; line-height:1; cursor:pointer; }
+.goo .capa i { background:var(--acento-2); } .goo button { border:0; background:none; color:var(--sobre-acento); font-family:inherit; font-weight:700; font-size:1.1rem; line-height:1; cursor:pointer; }
 .goo button:not(.mas) { opacity:0; visibility:hidden; transition: transform 380ms var(--ease-ios), opacity var(--t-exit), visibility var(--t-exit); }
 .goo.abierto [style*="--x"] { transform:translate(var(--x), var(--y)); opacity:1; visibility:visible; } .goo.abierto .mas { rotate:45deg; } .goo .mas { font-size:0; transition: rotate 300ms var(--ease-out); z-index:1; }
 .goo .mas::before, .goo .mas::after { content:""; position:absolute; left:17px; top:25px; width:18px; height:2px; border-radius:1px; background:currentColor; } .goo .mas::after { rotate:90deg; } /* dibujado: el "+" de la tipografía no queda centrado y se corre al girar */
@@ -142,7 +143,7 @@ b.onclick = () => poner(!c.classList.contains('abierto')); c.addEventListener('k
 <h2>Aviso temporal <code>toast</code></h2><p>Sube desde abajo, se pausa mientras lo mirás y sale más rápido.</p>
 <style>
 .avisos { position:fixed; z-index:50; inset:auto 0 max(20px,env(safe-area-inset-bottom)); display:grid; justify-items:center; gap:8px; pointer-events:none; padding:0 16px; }
-.aviso { pointer-events:auto; display:flex; gap:16px; align-items:center; padding:12px 16px; border-radius:12px; background:var(--tinta); color:#fff; box-shadow:var(--elev-3); }
+.aviso { pointer-events:auto; display:flex; gap:16px; align-items:center; padding:12px 16px; border-radius:12px; background:var(--tinta); color:var(--hoja); box-shadow:var(--elev-3); }
 </style>
 <div class="demo"><button class="btn sec avisar">Archivar mensaje</button></div><div class="avisos" role="status"></div>
 <script type="module">
@@ -173,14 +174,14 @@ document.querySelector('.avisar').onclick = () => avisar('Mensaje archivado');
 .racimo { position:relative; isolation:isolate; flex:none; width:var(--w); height:46px; } .racimo.abierto { z-index:5; } /* ocupa lo que la píldora; lo demás flota encima */ .racimo > button, .r-pines > * { position:absolute; left:50%; top:50%; border:0; color:var(--tinta); cursor:pointer; } .racimo svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .racimo > button { width:var(--w); height:46px; padding:0; translate:-50% -50%; border-radius:23px; background:var(--hoja); box-shadow:var(--elev-2); font-family:inherit; font-size:1rem; font-weight:700; line-height:46px; font-variant-numeric:tabular-nums; transition: width var(--t-enter) var(--ease-out), height var(--t-enter) var(--ease-out); }
 .r-n { position:absolute; right:15px; top:0; transition: opacity var(--t-enter) 80ms; } .r-cerrar { position:absolute; left:calc(50% - 10px); top:calc(50% - 10px); opacity:0; rotate:-90deg; transition: opacity var(--t-press), rotate var(--t-enter) var(--ease-out); }
-.r-pines button { overflow:visible; font:700 .95rem/1 "Segoe UI",system-ui,sans-serif; display:grid; place-items:center; width:44px; height:44px; margin:-22px; padding:0; border-radius:50%; background:var(--c); box-shadow:0 0 0 2px var(--hoja); translate:var(--sx) 0; scale:.64; transition: translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), opacity var(--t-exit), box-shadow var(--t-enter); } .r-pines button.detras { opacity:0; }
+.r-pines button { overflow:visible; font:700 .95rem/1 "Segoe UI",system-ui,sans-serif; display:grid; place-items:center; width:44px; height:44px; margin:-22px; padding:0; border-radius:50%; background:var(--c); color:#1d2422; box-shadow:0 0 0 2px var(--hoja); translate:var(--sx) 0; scale:.64; transition: translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), opacity var(--t-exit), box-shadow var(--t-enter); } .r-pines button.detras { opacity:0; }
 .r-pines i { width:var(--radio); height:2px; margin-top:-1px; transform-origin:0 50%; rotate:var(--a); scale:0 1; background:var(--tinta); opacity:.28; z-index:-1; pointer-events:none; transition: scale var(--t-exit) var(--ease-out), opacity var(--t-exit); } .r-pines i.mira { opacity:.85; }
 .r-pines img, .r-ficha img { width:100%; height:100%; border-radius:50%; object-fit:cover; } .r-ok { position:absolute; right:-4px; bottom:-4px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--tinta); color:var(--hoja); scale:0; transition: scale var(--t-exit) var(--ease-out); } .racimo .r-ok svg { width:12px; height:12px; stroke-width:2.6; }
 .racimo.abierto { & > button { width:44px; height:44px; transition-duration:var(--t-surface); } & .r-n { opacity:0; transition: opacity var(--t-press); } & .r-cerrar { opacity:1; rotate:0deg; transition: opacity var(--t-enter) 90ms, rotate var(--t-surface) var(--ease-out) 60ms; }
-  & .r-pines button { translate:var(--x) var(--y); scale:1; opacity:1; box-shadow:0 0 0 2px var(--hoja), 0 4px 10px hsl(var(--sombra) / .22); transition: translate var(--t-emphasis) var(--ease-spring) calc(var(--i) * 24ms), scale var(--t-enter) var(--ease-out), opacity var(--t-press), box-shadow var(--t-enter); } & .r-pines button.mira { scale:1.14; z-index:1; }
+  & .r-pines button { translate:var(--x) var(--y); scale:1; opacity:1; box-shadow:0 0 0 2px var(--hoja), 0 4px 10px color-mix(in srgb, var(--sombra) 22%, transparent); transition: translate var(--t-emphasis) var(--ease-spring) calc(var(--i) * 24ms), scale var(--t-enter) var(--ease-out), opacity var(--t-press), box-shadow var(--t-enter); } & .r-pines button.mira { scale:1.14; z-index:1; }
   & .r-pines i { scale:1 1; transition: scale var(--t-surface) var(--ease-out) calc(var(--i) * 24ms + 60ms), opacity var(--t-exit); } & [aria-pressed=true] .r-ok { scale:1; transition: scale var(--t-surface) var(--ease-spring); } }
 .r-ficha { position:absolute; left:50%; top:calc(50% + var(--abajo)); display:flex; align-items:center; gap:12px; width:max-content; max-width:260px; padding:8px 20px 8px 8px; translate:-50% 8px; border-radius:16px; background:var(--hoja); box-shadow:var(--elev-2); line-height:1.3; opacity:0; visibility:hidden; transition: opacity var(--t-exit), translate var(--t-exit) var(--ease-out), visibility var(--t-exit); } .r-ficha.va { opacity:1; visibility:visible; translate:-50% 0; transition: opacity var(--t-enter), translate var(--t-enter) var(--ease-out), visibility 0s; }
-.r-ficha > span:first-child { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--c); font-weight:700; font-size:.88rem; } .r-ficha svg { width:20px; height:20px; fill:none; stroke:var(--tinta); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .r-ficha strong, .r-ficha small { display:block; } .r-ficha small { font-size:.86rem; color:var(--suave); }
+.r-ficha > span:first-child { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--c); color:#1d2422; font-weight:700; font-size:.88rem; } .r-ficha svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .r-ficha strong, .r-ficha small { display:block; } .r-ficha small { font-size:.86rem; color:var(--suave); }
 @media (prefers-reduced-motion: reduce) { .racimo, .racimo *, .r-ficha { transition-property:opacity, visibility !important; } .racimo.abierto .r-pines { animation: r-aparece var(--t-enter); } .r-ficha { translate:-50% 0; } } @keyframes r-aparece { from { opacity:0; } }
 </style>
 <div class="demo" style="justify-content:center;gap:60px 104px;padding:80px 0 132px"><div class="racimo" role="group" aria-label="Quién lo revisa" data-que="personas"><button aria-expanded="false"><span class="r-n" aria-hidden="true"></span><svg class="r-cerrar" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9m0-9l-9 9"/></svg></button><div class="r-pines"><button data-nombre="Ana Ruiz" data-detalle="Diseño, libre hoy" style="--c:#f2a56b"><span>AR</span></button><button data-nombre="Bruno Paz" data-detalle="Desarrollo, libre hoy" style="--c:#86d0a2"><span>BP</span></button><button data-nombre="Carla Núñez" data-detalle="Contenido, vuelve mañana" style="--c:#98c0f4"><span>CN</span></button><button data-nombre="Dante Soto" data-detalle="Producto, libre hoy" style="--c:#f2a0b4"><span>DS</span></button><button data-nombre="Elena Vera" data-detalle="Legales, vuelve el lunes" style="--c:#f3cf72"><span>EV</span></button></div><div class="r-ficha" aria-hidden="true"><span></span><span><strong></strong><small></small></span></div></div>

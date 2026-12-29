@@ -77,7 +77,8 @@ node "${CLAUDE_SKILL_DIR}/scripts/receta.mjs" tabs modal    # código completo d
 
 Pedir solo las que hacen falta. No leer los HTML enteros.
 
-- Cada receta es HTML, CSS y JS sin dependencias. Las variables `--t-*`, `--ease-*`, `--r-*` y `--elev-*` están en `assets/tokens.css`: copiarlas una vez o reemplazarlas por los tokens del proyecto. `--acento`, `--hoja`, `--tinta`, `--papel`, `--suave`, `--linea`, `--mal` y `--bien` son colores de la demo y van siempre reemplazados por los del proyecto.
+- Cada receta es HTML, CSS y JS sin dependencias. Las variables `--t-*`, `--ease-*`, `--r-*` y `--elev-*` están en `assets/tokens.css`: copiarlas una vez o reemplazarlas por los tokens del proyecto. `--acento`, `--hoja`, `--tinta`, `--papel`, `--suave`, `--linea`, `--mal`, `--bien` y `--sobre-acento` (el texto encima de los cuatro de color) son colores de la demo y van siempre reemplazados por los del proyecto.
+- Todas traen tema claro y oscuro. Donde el color cambia dice `light-dark(claro, oscuro)`, y vale el claro mientras el proyecto no declare `color-scheme`. Si el proyecto tiene modo oscuro, ver cómo conectarlo en [color.md](references/color.md); si no lo tiene, dejar solo el primer valor.
 - Adaptar nombres y estructura al proyecto. Lo que no se toca es el comportamiento: teclado, `aria-*`, interrupción y movimiento reducido.
 - Un formulario en un modal combina `modal`, `error-shake` y `boton-estado`. Si todavía no hay adónde enviar, decirlo en la pantalla en lugar de fingir el éxito.
 - En React, leer [react.md](references/react.md): hay componentes listos en `assets/react/` para lo que cambia de verdad (salidas, elementos compartidos, reordenar). Las recetas que son solo CSS se usan igual.
@@ -95,7 +96,7 @@ Los valores y las razones completas están en [movimiento.md](references/movimie
 
 ## Verificar antes de entregar
 
-1. Correr `ver.mjs` en 320, 375, 768 y 1280, y mirar las capturas: una columna mal ubicada no aparece en ninguna medición. Con movimiento nuevo, correrlo también con `--calmo`.
+1. Correr `ver.mjs` en 320, 375, 768 y 1280, y mirar las capturas: una columna mal ubicada no aparece en ninguna medición. Con movimiento nuevo, correrlo también con `--calmo`; si hay modo oscuro, con `--oscuro`.
 2. Que no queden `scrollHorizontal`, `contrasteBajo`, `botonesPartidos` ni errores de consola causados por el cambio.
 3. Probar lo interactivo con teclas reales: `--teclas "Tab*3,Enter,Escape"` informa el foco en cada paso. En formularios, probar también el error del servidor, el doble envío y volver a abrir después de cerrar.
 4. Correr los tests, tipos o lint que tenga el proyecto.

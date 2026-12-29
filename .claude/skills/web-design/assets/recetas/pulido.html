@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pulido visual: antes y después</title>
 <link rel="stylesheet" href="_demo.css">
+<script src="_tema.js"></script>
 <body>
 <main>
 <h1>Pulido visual: antes y después</h1>
@@ -16,22 +17,22 @@
 
 <section data-receta="borde-translucido" data-nombre="Transparent borders" data-usar="bordes sobre cualquier color o foto" data-evitar="">
 <h2>Bordes translúcidos <code>borde-translucido</code></h2><p>Un gris fijo parece pegado encima. Uno transparente toma el color de abajo.</p>
-<style>.bt { padding:18px; border-radius:12px; background:#cfe3dc; border:1px solid rgb(10 40 34 / .14); }</style>
+<style>.bt { padding:18px; border-radius:12px; background:light-dark(#cfe3dc, #24413a); border:1px solid light-dark(rgb(10 40 34 / .14), rgb(228 235 233 / .14)); }</style>
 <div class="demo ad"><figure><div class="bt" style="border-color:#ccc">Entrega gratis</div><figcaption>Antes: #ccc</figcaption></figure><figure><div class="bt">Entrega gratis</div><figcaption>Después: tinta al 14%</figcaption></figure></div>
 </section><!--fin-->
 
 <section data-receta="sombra-capas" data-nombre="Layered, tinted shadows" data-usar="todo lo que flota" data-evitar="tarjetas en reposo dentro de una grilla plana (alcanza con un borde)">
 <h2>Sombras en capas y teñidas <code>sombra-capas</code></h2><p>Tres o cuatro sombras chicas dan una luz creíble. Sobre color, la sombra toma el matiz del fondo.</p>
 <style>
-.sc { padding:22px; border-radius:14px; background:var(--hoja); --s:165 45% 18%; box-shadow:0 0 0 1px hsl(var(--s) / .05), 0 1px 1px hsl(var(--s) / .07), 0 4px 6px hsl(var(--s) / .08), 0 12px 20px hsl(var(--s) / .10); }
-.sc.brillo-sup { background:var(--acento); color:#fff; box-shadow:inset 0 1px 0 rgb(255 255 255 / .25), 0 1px 2px hsl(var(--s) / .3), 0 4px 10px hsl(var(--s) / .2); }
+.sc { padding:22px; border-radius:14px; background:var(--hoja); --s:light-dark(hsl(165 45% 18%), hsl(165 60% 5%)); box-shadow:0 0 0 1px color-mix(in srgb, var(--s) 5%, transparent), 0 1px 1px color-mix(in srgb, var(--s) 7%, transparent), 0 4px 6px color-mix(in srgb, var(--s) 8%, transparent), 0 12px 20px color-mix(in srgb, var(--s) 10%, transparent); }
+.sc.brillo-sup { background:var(--acento); color:var(--sobre-acento); box-shadow:inset 0 1px 0 rgb(255 255 255 / .25), 0 1px 2px color-mix(in srgb, var(--s) 30%, transparent), 0 4px 10px color-mix(in srgb, var(--s) 20%, transparent); }
 </style>
-<div class="demo ad" style="background:#bcd6cd;padding:28px;border-radius:14px"><figure><div class="sc" style="box-shadow:0 10px 40px rgb(0 0 0 / .4)">Resumen</div><figcaption style="color:#24413a">Antes: una sombra negra grande</figcaption></figure><figure><div class="sc">Resumen</div><figcaption style="color:#24413a">Después: cuatro capas con el matiz del fondo</figcaption></figure><figure><div class="sc brillo-sup">Con luz superior</div><figcaption style="color:#24413a">Un filo claro de 1px arriba le da volumen</figcaption></figure></div>
+<div class="demo ad" style="background:light-dark(#bcd6cd, #2c443d);padding:28px;border-radius:14px"><figure><div class="sc" style="box-shadow:0 10px 40px rgb(0 0 0 / .4)">Resumen</div><figcaption style="color:light-dark(#24413a, #cfe3dc)">Antes: una sombra negra grande</figcaption></figure><figure><div class="sc">Resumen</div><figcaption style="color:light-dark(#24413a, #cfe3dc)">Después: cuatro capas con el matiz del fondo</figcaption></figure><figure><div class="sc brillo-sup">Con luz superior</div><figcaption style="color:light-dark(#24413a, #cfe3dc)">Un filo claro de 1px arriba le da volumen</figcaption></figure></div>
 </section><!--fin-->
 
 <section data-receta="centrado-optico" data-nombre="Optical centering" data-usar="play en círculos, botones con icono, mayúsculas en insignias" data-evitar="">
 <h2>Centrado óptico <code>centrado-optico</code></h2><p>El triángulo pesa más a la izquierda. Se corre alrededor de un 8% de su ancho hacia la derecha.</p>
-<style>.play { display:grid; place-items:center; width:72px; height:72px; border-radius:50%; background:var(--acento); } .play svg { width:28px; height:28px; fill:#fff; } .play.optico svg { translate:8% 0; }</style>
+<style>.play { display:grid; place-items:center; width:72px; height:72px; border-radius:50%; background:var(--acento); } .play svg { width:28px; height:28px; fill:var(--sobre-acento); } .play.optico svg { translate:8% 0; }</style>
 <div class="demo ad"><figure><div class="play"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3l20 11L4 25z"/></svg></div><figcaption>Antes: centro matemático</figcaption></figure><figure><div class="play optico"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3l20 11L4 25z"/></svg></div><figcaption>Después: centro visual</figcaption></figure></div>
 </section><!--fin-->
 
@@ -56,7 +57,7 @@
 .t-num td, .numeros { font-variant-numeric:tabular-nums; } .t-cod, code { font-variant-numeric:slashed-zero; }
 .t-titulo { text-wrap:balance; } .t-parrafo { text-wrap:pretty; }
 .t-cita { quotes:"“" "”"; margin:0; padding-left:.5em; } .t-cita::before { content:open-quote; position:absolute; translate:-100% 0; } .t-cita::after { content:close-quote; } .t-cita { position:relative; }
-.t-marca { background:#f2d58a; color:inherit; padding:.08em .22em; margin:0 -.22em; border-radius:.2em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.t-marca { background:light-dark(#f2d58a, #6b5518); color:inherit; padding:.08em .22em; margin:0 -.22em; border-radius:.2em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 </style>
 <div class="demo ad"><figure><div class="caja" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Antes: queda una palabra sola</figcaption></figure><figure><div class="caja t-titulo" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Después: text-wrap: balance</figcaption></figure><figure><blockquote class="t-cita" style="max-width:26ch">La cita cuelga la comilla afuera y el texto queda alineado.</blockquote><figcaption>Comillas colgantes</figcaption></figure><figure><p style="margin:0">El resaltado <mark class="t-marca">sobresale un poco del texto</mark> y no lo aprieta.</p><figcaption>Resaltado con aire</figcaption></figure></div>
 </section><!--fin-->

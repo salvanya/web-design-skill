@@ -4,19 +4,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Efectos con scroll</title>
 <link rel="stylesheet" href="_demo.css">
+<script src="_tema.js"></script>
 <body>
 <main>
 <h1>Efectos con scroll</h1>
 <section data-receta="parallax" data-nombre="Parallax" data-usar="viajes, hoteles, arquitectura: ayudar a imaginar un lugar" data-evitar="sitios de trabajo o con mucho texto">
 <h2>Parallax <code>parallax</code></h2><p>Capas a distinta velocidad. El progreso del scroll se escribe en <code>--p</code> y el CSS decide qué hacer con él.</p>
 <style>
-.paisaje { position:relative; height:clamp(400px,60vw,78vh); border-radius:18px; overflow:hidden; background:linear-gradient(#eeb98a,#f3dcb4 62%); --p:.5; }
+.paisaje { position:relative; height:clamp(400px,60vw,78vh); border-radius:18px; overflow:hidden; background:linear-gradient(light-dark(#eeb98a, #141f36),light-dark(#f3dcb4, #46536b) 62%); --p:.5; }
 .paisaje svg { position:absolute; left:-2%; bottom:0; width:104%; height:66%; overflow:visible; } /* los trazos siguen por debajo del borde: al subir no dejan hueco */
-.paisaje h3 { position:absolute; inset:17% 0 auto; margin:0; text-align:center; font:700 clamp(2.4rem,8vw,5.4rem)/1 Georgia,serif; letter-spacing:-.02em; color:#3d3423; } .paisaje i { position:absolute; top:7%; right:6%; width:clamp(56px,10vw,130px); aspect-ratio:1; border-radius:50%; background:#fbeecb; }
+.paisaje h3 { position:absolute; inset:17% 0 auto; margin:0; text-align:center; font:700 clamp(2.4rem,8vw,5.4rem)/1 Georgia,serif; letter-spacing:-.02em; color:light-dark(#3d3423, #f3ead6); } .paisaje i { position:absolute; top:7%; right:6%; width:clamp(56px,10vw,130px); aspect-ratio:1; border-radius:50%; background:light-dark(#fbeecb, #e3e8ee); }
 /* --v: px que la capa se aparta del scroll en todo el recorrido. Negativo se atrasa (lejos), positivo se adelanta (cerca). Entre la primera y la última tiene que haber 400 o más: con menos parece una foto quieta */
 @media (prefers-reduced-motion: no-preference) { .paisaje [data-v] { transform:translateY(calc((var(--p) - .5) * var(--v) * -1px)); will-change:transform; } }
 </style>
-<div class="paisaje"><i data-v style="--v:-640"></i><h3 data-v style="--v:-460">Valle del Uco</h3><svg data-v style="--v:-250" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#c2a98b" d="M0 170L180 60l130 90L480 20l190 140 120-70 210 110v900H0z"/></svg><svg data-v style="--v:-90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#94977a" d="M0 190L140 130l170 80 190-90 210 100 150-60 140 50v900H0z"/></svg><svg data-v style="--v:90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#5f7a5d" d="M0 250q160-80 330-20t360-20 310 30v900H0z"/></svg><svg data-v style="--v:300" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#26422f" d="M0 330q240-70 500-15t500-15v900H0z"/></svg></div>
+<div class="paisaje"><i data-v style="--v:-640"></i><h3 data-v style="--v:-460">Valle del Uco</h3><svg data-v style="--v:-250" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="light-dark(#c2a98b, #4d5c74)" d="M0 170L180 60l130 90L480 20l190 140 120-70 210 110v900H0z"/></svg><svg data-v style="--v:-90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="light-dark(#94977a, #35475a)" d="M0 190L140 130l170 80 190-90 210 100 150-60 140 50v900H0z"/></svg><svg data-v style="--v:90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="light-dark(#5f7a5d, #22363d)" d="M0 250q160-80 330-20t360-20 310 30v900H0z"/></svg><svg data-v style="--v:300" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="light-dark(#26422f, #101d1f)" d="M0 330q240-70 500-15t500-15v900H0z"/></svg></div>
 <script type="module">
 // Escribe --p (0 al entrar por abajo, 1 al salir por arriba). Solo trabaja mientras el elemento se ve.
 export function progreso(el, modo = 'cruza') { let raf = 0, activo = false;

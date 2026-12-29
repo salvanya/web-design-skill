@@ -4,13 +4,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Efectos 3D</title>
 <link rel="stylesheet" href="_demo.css">
+<script src="_tema.js"></script>
 <body>
 <main>
 <h1>Efectos 3D</h1>
 <section data-receta="escena-3d" data-nombre="Interactive 3D scene" data-usar="productos cuya forma decide la compra" data-evitar="productos planos o intangibles; si dos fotos alcanzan">
 <h2>Producto que se gira <code>escena-3d</code></h2><p>Esta versión usa CSS 3D y sirve para cajas y libros. Para un modelo GLB real, ver references/efectos.md.</p>
 <style>
-.giro3d { display:grid; place-items:center; width:100%; height:320px; perspective:1000px; touch-action:pan-y; cursor:grab; border-radius:16px; background:radial-gradient(circle at 50% 40%,#fffefb,#dcdcd2); } .cubo { position:relative; width:170px; height:210px; transform-style:preserve-3d; transform:rotateX(var(--x,-14deg)) rotateY(var(--y,-32deg)); }
+.giro3d { display:grid; place-items:center; width:100%; height:320px; perspective:1000px; touch-action:pan-y; cursor:grab; border-radius:16px; background:radial-gradient(circle at 50% 40%,light-dark(#fffefb, #34403d),light-dark(#dcdcd2, #181f1d)); } .cubo { position:relative; width:170px; height:210px; transform-style:preserve-3d; transform:rotateX(var(--x,-14deg)) rotateY(var(--y,-32deg)); }
 .cubo > * { position:absolute; left:50%; top:50%; display:grid; place-items:center; color:#fff; font:700 1.3rem/1.2 Georgia,serif; text-align:center; backface-visibility:hidden; } .cubo .f { width:170px; height:210px; margin:-105px -85px; background:#14514a; } .cubo .l { width:60px; height:210px; margin:-105px -30px; background:#0c3a35; } .cubo .t { width:170px; height:60px; margin:-30px -85px; background:#2b7a70; }
 </style>
 <div class="demo"><div class="giro3d" tabindex="0" role="img" aria-label="Caja de yerba, se puede girar con el mouse o con las flechas"><div class="cubo"><div class="f" style="transform:translateZ(30px)">Yerba<br>del Monte</div><div class="f" style="transform:rotateY(180deg) translateZ(30px)">500 g</div><div class="l" style="transform:rotateY(90deg) translateZ(85px)"></div><div class="l" style="transform:rotateY(-90deg) translateZ(85px)"></div><div class="t" style="transform:rotateX(90deg) translateZ(105px)"></div><div class="t" style="transform:rotateX(-90deg) translateZ(105px)"></div></div></div></div>

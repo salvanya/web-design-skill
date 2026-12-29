@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Capturas + inspección con Chrome/Edge, sin dependencias (Node 22+).
-//   node ver.mjs <url|archivo.html> [--anchos 375,1280] [--out capturas] [--calmo] [--visible] [--js "expresión"] [--teclas "Tab*3,Enter"] [--nombre modal]
-// --calmo emula prefers-reduced-motion. --visible captura solo la primera pantalla. --js corre algo antes de capturar.
+//   node ver.mjs <url|archivo.html> [--anchos 375,1280] [--out capturas] [--calmo] [--oscuro] [--visible] [--js "expresión"] [--teclas "Tab*3,Enter"] [--nombre modal]
+// --calmo emula prefers-reduced-motion. --oscuro emula prefers-color-scheme: dark. --visible captura solo la primera pantalla. --js corre algo antes de capturar.
 // --teclas manda teclas reales (Tab, Shift+Tab, Enter, Escape, Space, flechas) e informa dónde quedó el foco. --nombre se agrega al archivo, para no pisar capturas.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 const args = process.argv.slice(2);
 const TECLAS = { Tab: 9, Enter: 13, Escape: 27, Space: 32, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40 };
 const opcion = (n, d) => { const i = args.indexOf('--' + n); return i < 0 ? d : args[i + 1]; };
-if (!args[0] || args[0].startsWith('--')) { console.error('Uso: node ver.mjs <url|archivo.html> [--anchos 375,1280] [--out dir] [--calmo] [--visible] [--js "..."]'); process.exit(1); }
+if (!args[0] || args[0].startsWith('--')) { console.error('Uso: node ver.mjs <url|archivo.html> [--anchos 375,1280] [--out dir] [--calmo] [--oscuro] [--visible] [--js "..."]'); process.exit(1); }
 const url = /^(https?|file):/.test(args[0]) ? args[0] : pathToFileURL(resolve(args[0])).href;
 const anchos = opcion('anchos', '375,1280').split(',').map(Number);
 const out = resolve(opcion('out', 'capturas'));
@@ -62,7 +62,7 @@ try {
   // Medir a mitad de una transición da contrastes falsos: espera a que terminen las animaciones finitas.
   const quieto = () => evaluar(`(async () => { await new Promise(r => setTimeout(r, 60)); const finitas = document.getAnimations().filter(a => a.playState === 'running' && a.effect.getComputedTiming().endTime < 1e6); await Promise.race([Promise.allSettled(finitas.map(a => a.finished)), new Promise(r => setTimeout(r, 1500))]); })()`);
   await cdp('Page.enable'); await cdp('Runtime.enable');
-  if (args.includes('--calmo')) await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: args.includes('--oscuro') ? 'dark' : 'light' }, ...(args.includes('--calmo') ? [{ name: 'prefers-reduced-motion', value: 'reduce' }] : [])] });
   mkdirSync(out, { recursive: true });
   const inspeccion = readFileSync(new URL('./inspeccion.js', import.meta.url), 'utf8');
   const reporte = [];
@@ -95,7 +95,7 @@ try {
     const { cssContentSize: t } = await cdp('Page.getLayoutMetrics');
     const clip = args.includes('--visible') ? undefined : { x: 0, y: 0, width, height: Math.min(datos.scrollHorizontal ? await evaluar('document.documentElement.offsetHeight') : t.height, 8000), scale: 1 };
     const { data } = await cdp('Page.captureScreenshot', { format: 'png', clip, captureBeyondViewport: !!clip });
-    const archivo = join(out, `${width}${args.includes('--calmo') ? '-calmo' : ''}${opcion('nombre') ? '-' + opcion('nombre') : ''}.png`);
+    const archivo = join(out, `${width}${args.includes('--calmo') ? '-calmo' : ''}${args.includes('--oscuro') ? '-oscuro' : ''}${opcion('nombre') ? '-' + opcion('nombre') : ''}.png`);
     writeFileSync(archivo, Buffer.from(data, 'base64'));
     reporte.push({ captura: archivo, ...datos });
   }

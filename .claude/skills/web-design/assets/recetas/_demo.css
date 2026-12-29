@@ -1,7 +1,9 @@
 /* Solo para la galería. No copiar a los proyectos. */
 @import url("../tokens.css");
-:root { --papel:#f6f5f1; --hoja:#fffefb; --tinta:#1d2422; --suave:#5b6562; --linea:rgb(29 36 34 / .12);
-  --acento:#0f6b62; --acento-2:#b4540a; --mal:#a92a1f; --bien:#1c7040; color-scheme:light; }
+:root { color-scheme:light dark; /* el botón de _tema.js lo fija en uno de los dos */
+  --papel:light-dark(#f6f5f1, #121817); --hoja:light-dark(#fffefb, #1f2826); --tinta:light-dark(#1d2422, #e4ebe9); --suave:light-dark(#5b6562, #a0ada9); --linea:color-mix(in srgb, var(--tinta) 12%, transparent);
+  --acento:light-dark(#0f6b62, #62c4b7); --acento-2:light-dark(#b4540a, #e9a468); --mal:light-dark(#a92a1f, #f1958a); --bien:light-dark(#1c7040, #7fcb9c);
+  --sobre-acento:light-dark(#fff, #0e1b19); /* lo que va encima de --acento, --acento-2, --mal y --bien */ }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--papel); color:var(--tinta); font:16px/1.55 "Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
 main { max-width:1040px; margin:auto; padding:32px 24px 96px; }
@@ -11,7 +13,10 @@ h1 { font-size:1.9rem; line-height:1.15; letter-spacing:-.02em; margin:0 0 28px;
 [data-receta] > h2 code { font:500 .8rem/1 Consolas,monospace; color:var(--acento); margin-left:8px; }
 [data-receta] > p { margin:4px 0 18px; color:var(--suave); max-width:62ch; text-wrap:pretty; }
 .demo { display:flex; flex-wrap:wrap; gap:18px; align-items:center; min-height:88px; }
-.btn { font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; padding:calc((44px - 1em) / 2) 24px; border:0; border-radius:var(--r-sm); background:var(--acento); color:#fff; cursor:pointer; white-space:nowrap; }
+.btn { font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; padding:calc((44px - 1em) / 2) 24px; border:0; border-radius:var(--r-sm); background:var(--acento); color:var(--sobre-acento); cursor:pointer; white-space:nowrap; }
 .btn.sec { background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); }
 .caja { background:var(--hoja); border-radius:var(--r-md); box-shadow:var(--elev-2); padding:20px; }
 :focus-visible { outline:2px solid var(--acento); outline-offset:3px; }
+main > h1 { padding-right:56px; } /* lugar para el botón de tema */
+.ver-tema { position:absolute; z-index:30; top:24px; right:24px; flex:none; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); cursor:pointer; }
+.ver-tema svg { width:20px; height:20px; transition:rotate var(--t-surface) var(--ease-out); } .ver-tema[aria-pressed=true] svg { rotate:180deg; } @media (prefers-reduced-motion: reduce) { .ver-tema svg { transition:none; } }

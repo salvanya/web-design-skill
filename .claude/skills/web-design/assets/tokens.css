@@ -21,12 +21,15 @@
   --r-md: 12px;
   --r-sm: 8px;
 
-  /* Profundidad: varias capas chicas. --sombra es el matiz del fondo donde cae. */
-  --sombra: 210 30% 20%;
-  --elev-1: 0 0 0 1px hsl(var(--sombra) / .06), 0 1px 2px hsl(var(--sombra) / .08);
-  --elev-2: 0 0 0 1px hsl(var(--sombra) / .05), 0 1px 1px hsl(var(--sombra) / .05),
-            0 3px 6px hsl(var(--sombra) / .06), 0 10px 20px hsl(var(--sombra) / .07);
-  --elev-3: 0 0 0 1px hsl(var(--sombra) / .05), 0 2px 3px hsl(var(--sombra) / .05),
-            0 8px 14px hsl(var(--sombra) / .07), 0 22px 36px hsl(var(--sombra) / .09),
-            0 44px 64px hsl(var(--sombra) / .08);
+  /* Profundidad: varias capas chicas. --sombra es el matiz del fondo donde cae; --filo, el borde.
+     El segundo valor de light-dark() es el tema oscuro: sin color-scheme en el proyecto, siempre vale el primero.
+     Sobre oscuro la sombra casi no se ve, y el filo claro es el que separa las superficies. */
+  --sombra: light-dark(hsl(210 30% 20%), #000);
+  --filo: light-dark(color-mix(in srgb, var(--sombra) 5%, transparent), rgb(255 255 255 / .1));
+  --elev-1: 0 0 0 1px light-dark(color-mix(in srgb, var(--sombra) 6%, transparent), rgb(255 255 255 / .1)), 0 1px 2px color-mix(in srgb, var(--sombra) 8%, transparent);
+  --elev-2: 0 0 0 1px var(--filo), 0 1px 1px color-mix(in srgb, var(--sombra) 5%, transparent),
+            0 3px 6px color-mix(in srgb, var(--sombra) 6%, transparent), 0 10px 20px color-mix(in srgb, var(--sombra) 7%, transparent);
+  --elev-3: 0 0 0 1px var(--filo), 0 2px 3px color-mix(in srgb, var(--sombra) 5%, transparent),
+            0 8px 14px color-mix(in srgb, var(--sombra) 7%, transparent), 0 22px 36px color-mix(in srgb, var(--sombra) 9%, transparent),
+            0 44px 64px color-mix(in srgb, var(--sombra) 8%, transparent);
 }

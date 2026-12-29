@@ -28,13 +28,13 @@ export function TarjetasExpandibles({ items }: { items: Item[] }) {
       </div>
       <AnimatePresence>
         {abierto && (
-          <motion.article key={abierto.id} aria-label={abierto.titulo} className="absolute inset-0 z-10 grid content-start gap-4 bg-white"
-            initial={{ backgroundColor: "rgb(255 255 255 / 0)" }} animate={{ backgroundColor: "rgb(255 255 255 / 1)" }} exit={{ backgroundColor: "rgb(255 255 255 / 0)" }}>
+          <motion.article key={abierto.id} aria-label={abierto.titulo} className="absolute inset-0 isolate z-10 grid content-start gap-4">
+            <motion.div aria-hidden="true" className="absolute inset-0 -z-10 bg-white dark:bg-neutral-900" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
             <motion.img layoutId={`${uid}-img-${abierto.id}`} transition={superficie} src={abierto.imagen} alt="" width={800} height={450} style={{ borderRadius: 16 }} className="aspect-video w-full object-cover" />
             <motion.h3 layoutId={`${uid}-t-${abierto.id}`} layout="position" transition={superficie} className="w-fit text-2xl font-semibold">{abierto.titulo}</motion.h3>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.12 } }} exit={{ opacity: 0, transition: { duration: 0.08 } }}>
               <p className="max-w-prose">{abierto.texto}</p>
-              <button ref={cerrarRef} onClick={cerrar} className="mt-4 rounded-lg px-4 py-2 font-semibold ring-1 ring-black/15">Volver</button>
+              <button ref={cerrarRef} onClick={cerrar} className="mt-4 rounded-lg px-4 py-2 font-semibold ring-1 ring-black/15 dark:ring-white/20">Volver</button>
             </motion.div>
           </motion.article>
         )}

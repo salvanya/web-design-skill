@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Números</title>
 <link rel="stylesheet" href="_demo.css">
+<script src="_tema.js"></script>
 <body>
 <main>
 <h1>Números</h1>
@@ -95,7 +96,7 @@ cuentaRegresiva($('.cuenta-fila'), apertura, () => { $('.cuenta strong').textCon
 <section data-receta="numero-pop" data-nombre="Number pop-in" data-usar="insignias de notificación, cantidad del carrito" data-evitar="">
 <h2>Número que aparece <code>numero-pop</code></h2><p>Un salto chico avisa que algo cambió lejos de donde estabas mirando.</p>
 <style>
-.pop-n { display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 7px; border-radius:12px; background:var(--acento-2); color:#fff; font-family:inherit; font-weight:700; font-size:.82rem; line-height:1; font-variant-numeric:tabular-nums; }
+.pop-n { display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 7px; border-radius:12px; background:var(--acento-2); color:var(--sobre-acento); font-family:inherit; font-weight:700; font-size:.82rem; line-height:1; font-variant-numeric:tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { .pop-n.va { animation: pop-n 380ms var(--ease-spring); } }
 @keyframes pop-n { from { transform:scale(.5); opacity:.3; } }
 </style>
@@ -114,7 +115,7 @@ cuentaRegresiva($('.cuenta-fila'), apertura, () => { $('.cuenta strong').textCon
 .serie-lienzo { position:relative; height:116px; background:linear-gradient(var(--linea) 0 0) 0 0/100% 1px, linear-gradient(var(--linea) 0 0) 0 50%/100% 1px, linear-gradient(var(--linea) 0 0) 0 100%/100% 1px; background-repeat:no-repeat; }
 .serie-lienzo svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .serie-lienzo path { fill:none; stroke-width:2; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 .serie-resto path { stroke:color-mix(in srgb, var(--suave) 72%, var(--hoja)); } .serie-hecho { clip-path:inset(-4px calc(100% - var(--x) * 1%) -4px -4px); } .serie-hecho .linea { stroke:var(--acento); } .serie-hecho .area { fill:var(--acento); opacity:.12; }
-.serie-lienzo i { position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 3px var(--hoja), 0 1px 6px 3px rgb(29 36 34 / .18); }
+.serie-lienzo i { position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 3px var(--hoja), 0 1px 6px 3px light-dark(rgb(29 36 34 / .18), rgb(0 0 0 / .5)); }
 .serie-escala { display:flex; flex-direction:column; justify-content:space-between; margin:-.5em 0; }
 .serie-horas { position:relative; display:flex; justify-content:space-between; align-items:center; height:24px; margin-top:12px; } .serie-horas .desde { opacity:calc((var(--x) - 20) / 6); } .serie-horas .hasta { opacity:calc((80 - var(--x)) / 6); } /* se apagan cuando la pastilla les pasa por encima */
 .serie-horas b { position:absolute; left:clamp(0px, calc(var(--x) * 1% - var(--pastilla) / 2), calc(100% - var(--pastilla))); width:var(--pastilla); padding:6px 0; border-radius:6px; background:var(--tinta); color:var(--hoja); font-weight:600; text-align:center; }
@@ -158,14 +159,14 @@ serie(document.querySelector('.serie'), [4130, 2820, 3120, 4630, 7320, 5230, 417
 .medidor { width:174px; max-width:100%; overflow:hidden; border-radius:23px; background:var(--hoja); box-shadow:var(--elev-2); font-variant-numeric:tabular-nums; transition: width 200ms var(--ease-out); } .medidor button { border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
 .medidor-cab { display:flex; align-items:center; gap:10px; width:100%; padding:9px 14px 9px 10px; border-radius:23px; transition: padding 200ms var(--ease-out), gap 200ms var(--ease-out); } .medidor button:focus-visible { outline-offset:-3px; }
 .medidor-aro { position:relative; flex:none; display:grid; place-items:center; width:28px; height:28px; transition: width 200ms var(--ease-out), height 200ms var(--ease-out); } .medidor-aro svg { position:absolute; inset:0; width:100%; height:100%; rotate:-90deg; }
-.medidor-aro circle { fill:none; stroke:var(--c, rgb(29 36 34 / .14)); stroke-width:4.5; transition: opacity var(--t-exit), stroke-dasharray var(--t-surface) var(--ease-out), stroke-dashoffset var(--t-surface) var(--ease-out); } .medidor-aro .fuera { opacity:.2; } .medidor-aro b { font-size:.84rem; line-height:1; }
+.medidor-aro circle { fill:none; stroke:var(--c, color-mix(in srgb, var(--tinta) 14%, transparent)); stroke-width:4.5; transition: opacity var(--t-exit), stroke-dasharray var(--t-surface) var(--ease-out), stroke-dashoffset var(--t-surface) var(--ease-out); } .medidor-aro .fuera { opacity:.2; } .medidor-aro b { font-size:.84rem; line-height:1; }
 .medidor-texto { position:relative; flex:1; min-width:0; align-self:stretch; display:grid; align-items:center; line-height:1.35; white-space:nowrap; } .medidor-texto > * { grid-area:1/1; } .medidor-texto > :first-child { font-weight:600; }
 .medidor-abierto { position:absolute; inset:0 auto; align-content:center; display:grid; } .medidor-abierto small { font-size:.88rem; color:var(--suave); }
 .medidor-aro b, .medidor-abierto { opacity:0; visibility:hidden; transition: opacity var(--t-press), visibility var(--t-press); } .medidor-texto > :first-child { transition: opacity var(--t-enter) 80ms; }
 .medidor-flecha { flex:none; width:16px; height:16px; fill:none; stroke:var(--suave); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition: rotate 200ms var(--ease-out); }
 .medidor-detalle { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; transition: grid-template-rows 200ms var(--ease-out), opacity var(--t-press), visibility 200ms; } .medidor-detalle > div { min-width:0; min-height:0; white-space:nowrap; overflow:hidden; }
 .medidor ul { list-style:none; margin:0 8px; padding:8px 0; border-block:1px solid var(--linea); } .medidor li button { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 10px; border-radius:14px; } .medidor li button::before { content:""; width:10px; height:10px; border-radius:3px; background:var(--c); }
-.medidor li button[aria-pressed=true] { background:rgb(29 36 34 / .08); } @media (hover: hover) { .medidor li button:hover { background:rgb(29 36 34 / .05); } .medidor li button[aria-pressed=true]:hover { background:rgb(29 36 34 / .1); } } .medidor li span, .medidor-resto :last-child { margin-left:auto; }
+.medidor li button[aria-pressed=true] { background:color-mix(in srgb, var(--tinta) 8%, transparent); } @media (hover: hover) { .medidor li button:hover { background:color-mix(in srgb, var(--tinta) 5%, transparent); } .medidor li button[aria-pressed=true]:hover { background:color-mix(in srgb, var(--tinta) 10%, transparent); } } .medidor li span, .medidor-resto :last-child { margin-left:auto; }
 .medidor-resto { display:flex; margin:0; padding:12px 18px 16px; font-size:.92rem; color:var(--suave); } .medidor-resto.pasado { color:var(--mal); font-weight:600; }
 .medidor:has(> [aria-expanded=true]) { width:320px; transition-duration:var(--t-surface); & .medidor-cab { gap:14px; padding:16px 18px; transition-duration:var(--t-surface); } & .medidor-aro { width:62px; height:62px; transition-duration:var(--t-surface); } & .medidor-flecha { rotate:180deg; transition-duration:var(--t-surface); }
   & .medidor-aro b, & .medidor-abierto { opacity:1; visibility:visible; transition: opacity var(--t-enter) 100ms, visibility 0s; } & .medidor-texto > :first-child { opacity:0; transition: opacity var(--t-press); } & .medidor-detalle { grid-template-rows:1fr; opacity:1; visibility:visible; transition: grid-template-rows var(--t-surface) var(--ease-out), opacity var(--t-enter) 80ms, visibility 0s; } }
@@ -173,7 +174,7 @@ serie(document.querySelector('.serie'), [4130, 2820, 3120, 4630, 7320, 5230, 417
 </style>
 <div class="demo" style="min-height:374px;align-items:flex-start"><div class="medidor" data-limite="128" data-unidad="GB">
 <button class="medidor-cab" aria-expanded="false"><span class="medidor-aro"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/></svg><b></b></span><span class="medidor-texto"><span></span><span class="medidor-abierto"><strong>Almacenamiento</strong><small></small></span></span><svg class="medidor-flecha" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
-<div class="medidor-detalle"><div><ul><li><button data-valor="43.2" style="--c:#0f6b62">Fotos</button></li><li><button data-valor="24.8" style="--c:#c47a12">Videos</button></li><li><button data-valor="10.8" style="--c:#6a6fd0">Documentos</button></li><li><button data-valor="3.1" style="--c:#a83a72">Mensajes</button></li></ul><p class="medidor-resto"><span></span><span></span></p></div></div></div></div>
+<div class="medidor-detalle"><div><ul><li><button data-valor="43.2" style="--c:light-dark(#0f6b62, #4fb3a6)">Fotos</button></li><li><button data-valor="24.8" style="--c:light-dark(#c47a12, #e0a04a)">Videos</button></li><li><button data-valor="10.8" style="--c:light-dark(#6a6fd0, #989df0)">Documentos</button></li><li><button data-valor="3.1" style="--c:light-dark(#a83a72, #e283b0)">Mensajes</button></li></ul><p class="medidor-resto"><span></span><span></span></p></div></div></div></div>
 <script type="module">
 const num = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }), pct = new Intl.NumberFormat('es-AR', { style: 'percent' });
 // Los datos salen del HTML: data-limite, data-unidad y un data-valor por fila. Devuelve la función que redibuja: llamarla después de cambiar un valor.

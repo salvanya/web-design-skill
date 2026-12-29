@@ -22,9 +22,9 @@ export function BotonEstado({ accion, textos }: Props) {
     catch { clearTimeout(t); setEstado("error"); }
   };
   return (
-    <motion.button {...pulsar} onClick={correr} aria-busy={estado === "espera"} className="relative inline-grid cursor-pointer place-items-center rounded-lg bg-teal-800 px-5 py-3 font-semibold whitespace-nowrap text-white">
+    <motion.button {...pulsar} onClick={correr} aria-busy={estado === "espera"} className="relative inline-grid cursor-pointer place-items-center rounded-lg bg-teal-800 px-5 py-3 font-semibold whitespace-nowrap text-white dark:bg-teal-300 dark:text-teal-950">
       <span aria-hidden="true" className="invisible grid">{Object.values(textos).map(t => <span key={t} className="col-start-1 row-start-1">{t}</span>)}<span className="col-start-1 row-start-1 inline-flex items-center gap-2"><Tilde />{textos.hecho}</span></span>
-      {estado === "hecho" && !calmo && <motion.span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit]" initial={{ boxShadow: "0 0 0 0px #1c7040", opacity: 0.6 }} animate={{ boxShadow: "0 0 0 10px #1c7040", opacity: 0 }} transition={{ ...entrar, duration: 0.62, delay: 0.12 }} />}
+      {estado === "hecho" && !calmo && <motion.span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-[inherit] text-green-800 dark:text-green-400" initial={{ boxShadow: "0 0 0 0px currentColor", opacity: 0.6 }} animate={{ boxShadow: "0 0 0 10px currentColor", opacity: 0 }} transition={{ ...entrar, duration: 0.62, delay: 0.12 }} />}
       <span role="status" className="absolute inset-0 grid place-items-center">
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.span key={estado} className="inline-flex items-center gap-2" initial={{ opacity: 0, y: 6, filter: "blur(3px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)", transition: entrar }} exit={{ opacity: 0, y: -6, filter: "blur(3px)", transition: salir }}>

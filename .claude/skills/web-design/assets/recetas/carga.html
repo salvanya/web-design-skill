@@ -4,13 +4,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Carga y espera</title>
 <link rel="stylesheet" href="_demo.css">
+<script src="_tema.js"></script>
 <body>
 <main>
 <h1>Carga y espera</h1>
 <section data-receta="skeleton" data-nombre="Skeleton loader and reveal" data-usar="contenido que tarda más de 300ms y cuya forma se conoce" data-evitar="esperas menores: no mostrar nada">
 <h2>Esqueleto y revelado <code>skeleton</code></h2><p>Ocupa el lugar exacto del contenido, así nada salta cuando llega.</p>
 <style>
-.carga { display:grid; width:min(360px,100%); } .carga > * { grid-area:1/1; transition: opacity var(--t-surface), filter var(--t-surface); } .carga .hueso span { display:block; height:14px; margin:5px 0; border-radius:6px; background:rgb(29 36 34 / .12); animation: latido 1.4s ease-in-out infinite; }
+.carga { display:grid; width:min(360px,100%); } .carga > * { grid-area:1/1; transition: opacity var(--t-surface), filter var(--t-surface); } .carga .hueso span { display:block; height:14px; margin:5px 0; border-radius:6px; background:color-mix(in srgb, var(--tinta) 12%, transparent); animation: latido 1.4s ease-in-out infinite; }
 @keyframes latido { 50% { opacity:.45; } } .carga[aria-busy=true] .real { opacity:0; filter:blur(4px); visibility:hidden; } .carga[aria-busy=false] .hueso { opacity:0; }
 @media (prefers-reduced-motion: reduce) { .carga .hueso span { animation:none; } .carga .real { filter:none !important; } }
 </style>
@@ -21,8 +22,8 @@
 <section data-receta="shimmer" data-nombre="Shimmer text" data-usar="estado en curso: pensando, generando" data-evitar="títulos (usar texto-destello o texto-degradado); texto que hay que leer">
 <h2>Texto con brillo <code>shimmer</code></h2><p>La versión orgánica usa dos ritmos distintos y no se nota el bucle.</p>
 <style>
-.brillo { font-weight:600; color:transparent; background:linear-gradient(100deg,#5b6562 40%,#b9c3c0 50%,#5b6562 60%) 0 0/250% 100%; background-clip:text; animation: brillo 2.2s linear infinite; } @keyframes brillo { from { background-position:125% 0; } to { background-position:-25% 0; } }
-.brillo.organico { background:radial-gradient(60px 40px at 50% 50%,#c0cbc7,transparent) 0 0/220% 100%, radial-gradient(90px 50px at 50% 50%,#8fb0a5,transparent) 0 0/340% 100%, #4d5855; background-clip:text; animation: org1 3.1s linear infinite, org2 4.7s linear infinite; animation-composition:replace; }
+.brillo { font-weight:600; color:transparent; background:linear-gradient(100deg,light-dark(#5b6562, #8b9995) 40%,light-dark(#b9c3c0, #f4f9f7) 50%,light-dark(#5b6562, #8b9995) 60%) 0 0/250% 100%; background-clip:text; animation: brillo 2.2s linear infinite; } @keyframes brillo { from { background-position:125% 0; } to { background-position:-25% 0; } }
+.brillo.organico { background:radial-gradient(60px 40px at 50% 50%,light-dark(#c0cbc7, #f4f9f7),transparent) 0 0/220% 100%, radial-gradient(90px 50px at 50% 50%,light-dark(#8fb0a5, #c3e2d8),transparent) 0 0/340% 100%, light-dark(#4d5855, #8b9995); background-clip:text; animation: org1 3.1s linear infinite, org2 4.7s linear infinite; animation-composition:replace; }
 @property --o1 { syntax:"<percentage>"; inherits:false; initial-value:130%; } @property --o2 { syntax:"<percentage>"; inherits:false; initial-value:130%; }
 .brillo.organico { background-position: var(--o1) 0, var(--o2) 0, 0 0; } @keyframes org1 { to { --o1:-30%; } } @keyframes org2 { to { --o2:-30%; } }
 @media (prefers-reduced-motion: reduce) { .brillo { animation:none !important; background:none; color:var(--suave); } }
@@ -81,11 +82,11 @@ new IntersectionObserver(([e]) => panel.classList.toggle('fuera', !e.isIntersect
 .su-nombre { display:flex; font-weight:600; } .su-nombre span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } /* se corta el medio: el final y la extensión siempre se ven */ .su-nombre span { white-space:pre; }
 .su-dato { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; font-variant-numeric:tabular-nums; } .su-dato svg { display:none; width:16px; height:16px; margin-right:-3px; }
 .subida svg { flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
-.su-barra { height:4px; margin-top:6px; border-radius:2px; overflow:hidden; background:rgb(29 36 34 / .12); opacity:0; visibility:hidden; transition:opacity var(--t-enter), visibility var(--t-enter); } .su-barra::before { content:""; display:block; height:100%; border-radius:2px; background:var(--acento); transform:translateX(calc(var(--p,0) * 100% - 100%)); transition:transform 160ms linear; } [data-e=sube] .su-barra { opacity:1; visibility:visible; }
+.su-barra { height:4px; margin-top:6px; border-radius:2px; overflow:hidden; background:color-mix(in srgb, var(--tinta) 12%, transparent); opacity:0; visibility:hidden; transition:opacity var(--t-enter), visibility var(--t-enter); } .su-barra::before { content:""; display:block; height:100%; border-radius:2px; background:var(--acento); transform:translateX(calc(var(--p,0) * 100% - 100%)); transition:transform 160ms linear; } [data-e=sube] .su-barra { opacity:1; visibility:visible; }
 [data-e=listo] .su-dato { color:var(--bien); } [data-e=listo] .su-ok, [data-e=fallo] .su-mal, [data-e=rechazo] .su-mal { display:block; } [data-e=fallo] .su-dato, [data-e=rechazo] .su-dato { color:var(--mal); } .su-ok path { stroke-dasharray:1; }
 @media (prefers-reduced-motion:no-preference) { [data-e=listo] .su-ok path { animation:su-trazo 260ms var(--ease-out) backwards; } } @keyframes su-trazo { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 .su-otra { position:relative; display:none; padding:0; border:0; background:none; color:var(--tinta); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; } .su-otra::after { content:""; position:absolute; inset:-12px -8px; } [data-e=fallo] .su-otra { display:block; } /* el ::after lleva el blanco táctil a 44px sin agrandar la fila */
-.su-quitar { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:var(--r-sm); background:none; color:var(--suave); cursor:pointer; } .su-quitar svg { width:20px; height:20px; } @media (hover:hover) { .su-quitar:hover { background:rgb(29 36 34 / .06); color:var(--tinta); } }
+.su-quitar { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:var(--r-sm); background:none; color:var(--suave); cursor:pointer; } .su-quitar svg { width:20px; height:20px; } @media (hover:hover) { .su-quitar:hover { background:color-mix(in srgb, var(--tinta) 6%, transparent); color:var(--tinta); } }
 .su-enviar { width:100%; margin-top:8px; min-height:48px; } .su-enviar[aria-disabled=true] { background:var(--papel); color:var(--suave); cursor:default; } .su-aviso { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
 @media (prefers-reduced-motion:reduce) { .subida li, .su-zona svg { transition:opacity var(--t-exit); translate:none !important; } }
 </style>
@@ -146,7 +147,7 @@ agregar([await foto('Fachada.jpg', '#a9cfd6', '#3f6f5f', 2.4e6), await foto('Sal
 <section data-receta="pasos-honestos" data-nombre="Labor illusion" data-usar="procesos que de verdad tardan: mostrar qué se está haciendo" data-evitar="inventar demoras o pasos falsos">
 <h2>Mostrar el trabajo <code>pasos-honestos</code></h2><p>La espera pesa menos si se ve qué pasa. Cada paso tiene que salir de un evento real.</p>
 <style>
-.labor { display:grid; gap:8px; margin:0; padding:0; list-style:none; } .labor li { display:flex; gap:10px; align-items:center; color:var(--suave); transition: color var(--t-enter); } .labor li::before { content:""; width:16px; height:16px; border-radius:50%; border:2px solid #a9b3b0; transition: background var(--t-enter), border-color var(--t-enter); }
+.labor { display:grid; gap:8px; margin:0; padding:0; list-style:none; } .labor li { display:flex; gap:10px; align-items:center; color:var(--suave); transition: color var(--t-enter); } .labor li::before { content:""; width:16px; height:16px; border-radius:50%; border:2px solid light-dark(#a9b3b0, #5d6966); transition: background var(--t-enter), border-color var(--t-enter); }
 .labor li.curso { color:var(--tinta); } .labor li.curso::before { border-color:var(--acento) transparent var(--acento) var(--acento); animation: girar 900ms linear infinite; } .labor li.hecho::before { background:var(--bien); border-color:var(--bien); } @keyframes girar { to { rotate:1turn; } }
 @media (prefers-reduced-motion: reduce) { .labor li.curso::before { animation-duration:3s; } }
 </style>

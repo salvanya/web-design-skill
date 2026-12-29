@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Gestos y física</title>
 <link rel="stylesheet" href="_demo.css">
+<script src="_tema.js"></script>
 <body>
 <main>
 <h1>Gestos y física</h1>
@@ -26,8 +27,8 @@ for (const c of document.querySelectorAll('.iman')) { const i = c.querySelector(
 <section data-receta="hoja" data-nombre="Rubber banding + fling + interruptible" data-usar="hojas inferiores y cajones en celular" data-evitar="escritorio (usar modal o panel)">
 <h2>Hoja con resistencia e inercia <code>hoja</code></h2><p>Pasado el límite ofrece resistencia. Un gesto rápido la cierra aunque el recorrido sea corto, y se puede agarrar mientras se mueve.</p>
 <style>
-.tel { position:relative; width:280px; height:340px; overflow:hidden; border-radius:26px; background:#dfe4e1; box-shadow:var(--elev-1); padding:20px; } .hoja { position:absolute; inset:auto 0 -120px; height:320px; padding:10px 20px; border-radius:20px 20px 0 0; background:var(--hoja); box-shadow:var(--elev-3); touch-action:none; cursor:grab; user-select:none; }
-.hoja::before { content:""; display:block; width:38px; height:5px; margin:0 auto 14px; border-radius:3px; background:#b4bdba; }
+.tel { position:relative; width:280px; height:340px; overflow:hidden; border-radius:26px; background:light-dark(#dfe4e1, #141a19); box-shadow:var(--elev-1); padding:20px; } .hoja { position:absolute; inset:auto 0 -120px; height:320px; padding:10px 20px; border-radius:20px 20px 0 0; background:var(--hoja); box-shadow:var(--elev-3); touch-action:none; cursor:grab; user-select:none; }
+.hoja::before { content:""; display:block; width:38px; height:5px; margin:0 auto 14px; border-radius:3px; background:light-dark(#b4bdba, #56625e); }
 </style>
 <div class="demo"><div class="tel"><button class="btn sec abrir-hoja">Ver opciones</button><div class="hoja" role="group" aria-label="Opciones"><strong>Compartir lista</strong><p style="color:var(--suave)">Arrastrá hacia abajo para cerrar o tirá para arriba.</p><button class="btn sec cerrar-hoja">Cerrar</button></div></div></div>
 <script type="module">
@@ -82,7 +83,7 @@ for (const c of document.querySelectorAll('.carril')) { const f = () => { c.styl
 <h2>Rueda con inercia <code>rueda</code></h2><p>Se arrastra, se le da impulso o se toca una fila, y siempre encaja en una opción. Con el teclado: flechas, o escribir el valor. Por debajo hay un select común, así que el formulario no se entera del cambio.</p>
 <style>
 .rueda { position:relative; display:inline-flex; align-items:center; padding:6px 10px; border-radius:var(--r-lg); background:var(--hoja); box-shadow:var(--elev-2); font-size:1.3rem; font-weight:600; font-variant-numeric:tabular-nums; }
-.rueda::before { content:""; position:absolute; inset:calc(50% - 20px) 8px; border-radius:var(--r-md); background:rgb(29 36 34 / .07); } .rueda > b { position:relative; margin:0 -4px; color:var(--suave); }
+.rueda::before { content:""; position:absolute; inset:calc(50% - 20px) 8px; border-radius:var(--r-md); background:color-mix(in srgb, var(--tinta) 7%, transparent); } .rueda > b { position:relative; margin:0 -4px; color:var(--suave); }
 .g-col { position:relative; height:200px; padding:0 18px; overflow:hidden; border-radius:var(--r-md); perspective:600px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; } .g-col:active { cursor:grabbing; } .g-col:focus-visible { outline-offset:-2px; } .g-col[aria-disabled=true] { opacity:.45; pointer-events:none; }
 .g-col > * { height:40px; line-height:40px; white-space:nowrap; text-align:center; } .g-ancho { visibility:hidden; } .g-fila { position:absolute; inset:80px 0 auto; backface-visibility:hidden; }
 </style>
@@ -195,9 +196,9 @@ document.querySelectorAll('.di-demo').forEach(demo => { const [caja, poner, clic
 <style>
 .elas { --alto:36px; --aire:4px; --bola:calc(var(--alto) - var(--aire) * 2); display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:56px; cursor:pointer; }
 .elas input { --x:0px; appearance:none; position:relative; flex:none; width:calc(var(--alto) * 1.9); height:var(--alto); margin:0; border-radius:999px; background:#6f7a77; cursor:inherit; touch-action:pan-y; transition:background .28s; } .elas input:checked { --x:calc(var(--alto) * .9); }
-.elas input::before { content:""; position:absolute; left:var(--aire); top:var(--aire); width:var(--bola); height:var(--bola); border-radius:50%; background:#fff; box-shadow:0 1px 3px hsl(var(--sombra) / .35); translate:var(--x); scale:var(--sx,1) var(--sy,1); transition:transform .18s var(--ease-out); }
+.elas input::before { content:""; position:absolute; left:var(--aire); top:var(--aire); width:var(--bola); height:var(--bola); border-radius:50%; background:#fff; box-shadow:0 1px 3px color-mix(in srgb, var(--sombra) 35%, transparent); translate:var(--x); scale:var(--sx,1) var(--sy,1); transition:transform .18s var(--ease-out); }
 .elas input:not(.elas-lista)::before { transition:translate .22s var(--ease-out); } /* sin script igual se desliza */
-.elas input:is(:checked:not([data-lado]),[data-lado=si]) { background:var(--acento); } .elas input[data-lado=no] { background:#6f7a77; }
+.elas input:is(:checked:not([data-lado]),[data-lado=si]) { background:var(--acento); } .elas input:is(:checked:not([data-lado]),[data-lado=si])::before { background:var(--sobre-acento); } .elas input[data-lado=no] { background:#6f7a77; }
 @media (hover:hover) { .elas:hover input:enabled::before { transform:scale(1.04); } } .elas:active input:enabled::before { transform:scale(1.09); }
 .elas:has(:disabled) { color:var(--suave); cursor:not-allowed; } .elas input:disabled { opacity:.45; }
 @media (prefers-reduced-motion:reduce) { .elas input::before { transition:none !important; } .elas input::before, .elas:hover input:enabled::before { transform:none; } }
@@ -243,10 +244,10 @@ document.querySelectorAll('.elas input').forEach(i => elastico(i));
 .sg label:has(:disabled) { cursor:not-allowed; } .sg label:has(:disabled) > span { opacity:.6; text-decoration:line-through; } .sg-capa > .sg-no { text-decoration:line-through; } .sg:not(:has(:enabled)) { opacity:.5; }
 .sg:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:2px; }
 @media (hover:hover) { .sg label > span { transition:color var(--t-press); } .sg:not(.sg-lleva) label:hover:not(:has(:disabled)) > span { color:var(--tinta); } }
-.sg:not(.sg-lista) label:has(:checked) { background:var(--acento); } .sg:not(.sg-lista) label:has(:checked) > span { color:#fff; } /* sin script igual se ve cuál es */
+.sg:not(.sg-lista) label:has(:checked) { background:var(--acento); } .sg:not(.sg-lista) label:has(:checked) > span { color:var(--sobre-acento); } /* sin script igual se ve cuál es */
 .sg-lista label:has(:checked) { cursor:grab; } .sg-lleva, .sg-lleva label { cursor:grabbing !important; }
 /* Copia de la fila ya pintada, encima de la otra y recortada a la medida del resaltado: por eso el texto cambia de color en el borde exacto */
-.sg-capa { position:absolute; inset:0; display:grid; grid:inherit; padding:inherit; background:var(--acento); color:#fff; pointer-events:none; clip-path:inset(calc(var(--sg-aire) + var(--sg-fino,0px)) calc(100% - var(--sg-der,0px)) calc(var(--sg-aire) + var(--sg-fino,0px)) var(--sg-izq,0px) round calc(var(--sg-radio) - var(--sg-aire))); } .sg-capa[hidden] { display:none; }
+.sg-capa { position:absolute; inset:0; display:grid; grid:inherit; padding:inherit; background:var(--acento); color:var(--sobre-acento); pointer-events:none; clip-path:inset(calc(var(--sg-aire) + var(--sg-fino,0px)) calc(100% - var(--sg-der,0px)) calc(var(--sg-aire) + var(--sg-fino,0px)) var(--sg-izq,0px) round calc(var(--sg-radio) - var(--sg-aire))); } .sg-capa[hidden] { display:none; }
 @media (forced-colors:active) { .sg { border:1px solid; } .sg label:has(:disabled) { color:GrayText; } .sg-capa, .sg:not(.sg-lista) label:has(:checked) { forced-color-adjust:none; background:Highlight; } .sg-capa, .sg:not(.sg-lista) label:has(:checked) > span { color:HighlightText; } }
 .sg-demo { display:grid; justify-items:center; gap:10px; max-width:100%; } .sg-demo output { color:var(--suave); font-size:.92rem; font-variant-numeric:tabular-nums; }
 </style>

@@ -46,19 +46,22 @@ const pagina = `<!doctype html>
 <title>Muestrario de la skill web-design</title>
 <meta name="description" content="${total} animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
+<script>
+${leer('recetas/_tema.js')}</script>
 <style>
 ${leer('tokens.css')}
 ${leer('recetas/_demo.css').replace(/@import[^;]+;/, '')}
 ${extra}
 /* Página del muestrario */
-:root { --pagina:#fbfcfc; --papel:#edf1ef; --hoja:#fff; }
+:root { --pagina:light-dark(#fbfcfc, #0f1413); --papel:light-dark(#edf1ef, #181f1d); --hoja:light-dark(#fff, #242d2b); }
 html { scroll-behavior:smooth; scroll-padding-top:24px; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 body { background:var(--pagina); }
 .mu-marco { display:grid; grid-template-columns:216px minmax(0,1fr); gap:48px; max-width:1480px; margin:auto; padding:0 40px; }
 .mu-lado { position:sticky; top:0; height:100svh; overflow:auto; margin:0 -6px 0 -12px; padding:40px 6px 24px 12px; font-size:.94rem; }
 .mu-lado a { display:flex; justify-content:space-between; padding:7px 12px; margin-left:-12px; border-radius:8px; color:var(--suave); text-decoration:none; white-space:nowrap; }
 .mu-lado a span { font-variant-numeric:tabular-nums; } .mu-lado a[aria-current] { color:var(--tinta); font-weight:600; background:var(--papel); } @media (hover: hover) { .mu-lado a:hover { color:var(--tinta); } }
-.mu-buscar { width:100%; margin-bottom:20px; padding:10px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; font:inherit; font-size:16px; }
+.mu-arriba { display:flex; gap:8px; align-items:center; margin-bottom:20px; } .mu-arriba .ver-tema { position:static; }
+.mu-buscar { flex:1; min-width:0; width:100%; padding:10px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; font:inherit; font-size:16px; }
 .mu-cuerpo { max-width:none; margin:0; padding:40px 0 120px; min-width:0; }
 .mu-cuerpo > header { margin-bottom:56px; } .mu-cuerpo > header h1 { margin:0 0 14px; font-size:clamp(2.2rem,5vw,4rem); font-weight:700; line-height:1.02; letter-spacing:-.035em; max-width:16ch; } .mu-cuerpo > header p { margin:0; max-width:56ch; font-size:1.12rem; color:var(--suave); text-wrap:pretty; }
 .mu-grupo { margin-bottom:48px; } .mu-grupo > h2 { margin:0 0 20px; font-size:1.6rem; line-height:1.15; letter-spacing:-.02em; }
@@ -73,15 +76,15 @@ body { background:var(--pagina); }
 .mu-nada { padding:48px 0; color:var(--suave); } [hidden] { display:none !important; }
 @media (max-width:860px) {
   .mu-marco { display:block; padding:0 16px; } .mu-cuerpo { padding-top:20px; } .mu-cuerpo > header { margin-bottom:36px; } html { scroll-padding-top:64px; } .mu-ficha { scroll-margin-top:64px; }
-  .mu-lado { z-index:20; height:auto; margin:0 -16px; padding:8px 16px; display:flex; gap:4px; background:var(--pagina); border-bottom:1px solid var(--linea); scrollbar-width:none; } .mu-lado a { margin:0; padding:10px 12px; gap:6px; } .mu-buscar { flex:0 0 150px; margin:0 6px 0 0; } .mu-lado nav { display:flex; }
+  .mu-lado { z-index:20; height:auto; margin:0 -16px; padding:8px 16px; display:flex; gap:4px; background:var(--pagina); border-bottom:1px solid var(--linea); scrollbar-width:none; } .mu-lado a { margin:0; padding:10px 12px; gap:6px; } .mu-arriba { margin:0 6px 0 0; } .mu-buscar { flex:0 0 150px; width:150px; } .mu-lado nav { display:flex; }
   .mu-escena { padding:24px 8px; } .relato .escenario { top:62px; }
 }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías">${grupos.map(g => `<a href="#g-${g.f}">${g.titulo} <span>${g.n}</span></a>`).join('')}</nav></aside>
+<aside class="mu-lado"><div class="mu-arriba tema-lugar"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"></div><nav aria-label="Categorías">${grupos.map(g => `<a href="#g-${g.f}">${g.titulo} <span>${g.n}</span></a>`).join('')}</nav></aside>
 <main class="mu-cuerpo">
-<header><h1>${total} animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>${total} animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia. Todas tienen versión clara y oscura: se cambia con el botón al lado del buscador.</p></header>
 ${grupos.map(g => g.html).join('\n')}
 <p class="mu-nada" role="status" hidden></p>
 </main></div>

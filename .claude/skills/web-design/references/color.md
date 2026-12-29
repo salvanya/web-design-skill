@@ -38,5 +38,9 @@ Es un buen punto de partida, no una garantía: el brillo HSB no mide cuánto se 
 
 - No es invertir. Fondo gris muy oscuro con matiz, texto cerca del 90% de blanco y acentos menos saturados.
 - La altura se muestra aclarando la superficie: sobre negro las sombras casi no se ven.
-- Declarar `color-scheme: light dark` para que campos y barras acompañen.
+- Un acento claro ya no admite texto blanco encima: el color de ese texto también cambia (`--sobre-acento` en las recetas).
+- Lo que se distinguía por ser más blanco que su fondo (la pestaña activa, un menú) necesita aclararse o un filo de 1px.
+- Los tintes translúcidos salen del texto, `color-mix(in srgb, var(--tinta) 8%, transparent)`, y sirven en los dos temas.
+- Declarar `color-scheme: light dark` en `:root` para que campos y barras acompañen. Eso también activa el segundo valor de `light-dark(claro, oscuro)`, que es como están escritas las recetas. Para un control manual, fijar `color-scheme: light` o `dark` en `html`; en un contenedor cambia solo esa parte.
+- Si el proyecto maneja el tema con una clase, alcanza con `.dark { color-scheme: dark; }` y `:root { color-scheme: light; }`. `light-dark()` acepta colores, no imágenes ni sombras enteras, y necesita navegadores desde mediados de 2024. Para anteriores, pasar los segundos valores a un bloque aparte.
 - Con variables por función, cambia solo un bloque. No agregar modo oscuro si no lo pidieron: proponerlo. Para el control, receta `interruptor`.

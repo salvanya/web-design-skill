@@ -5,6 +5,23 @@
 <title>Muestrario de la skill web-design</title>
 <meta name="description" content="113 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
+<script>
+// Solo para la galería: el botón que pasa todas las recetas de claro a oscuro. No copiar a los proyectos: para eso está la receta interruptor.
+// Sigue al sistema hasta que alguien elige. Va en el <head> para que la página no parpadee.
+(() => {
+  const CLAVE = 'recetas-tema', sistema = matchMedia('(prefers-color-scheme: dark)'), boton = document.createElement('button');
+  const leer = () => { try { return localStorage.getItem(CLAVE); } catch { return null; } };
+  let elegido = leer(); const oscuro = () => elegido ? elegido === 'oscuro' : sistema.matches;
+  const pintar = () => { document.documentElement.style.colorScheme = oscuro() ? 'dark' : 'light'; boton.setAttribute('aria-pressed', oscuro()); };
+  boton.type = 'button'; boton.className = 'ver-tema'; boton.title = 'Tema oscuro'; boton.setAttribute('aria-label', 'Tema oscuro');
+  boton.innerHTML = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor"/></svg>';
+  boton.addEventListener('click', () => { const nuevo = oscuro() ? 'claro' : 'oscuro'; elegido = nuevo === (sistema.matches ? 'oscuro' : 'claro') ? null : nuevo; // si coincide con el sistema, vuelve a seguirlo
+    try { elegido ? localStorage.setItem(CLAVE, elegido) : localStorage.removeItem(CLAVE); } catch {} pintar(); for (let i = 0; i < frames.length; i++) frames[i].postMessage({ [CLAVE]: elegido }, '*'); });
+  addEventListener('message', e => { if (e.source === parent && parent !== window && e.data && CLAVE in Object(e.data)) { elegido = e.data[CLAVE]; pintar(); } }); // dentro del índice manda el botón del índice
+  sistema.addEventListener('change', pintar); pintar();
+  if (parent === window) addEventListener('DOMContentLoaded', () => { const lugar = document.querySelector('.tema-lugar'); lugar ? lugar.append(boton) : document.querySelector('main').prepend(boton); });
+})();
+</script>
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
    o fusionar con los tokens que ya existan (los del proyecto mandan). */
@@ -29,20 +46,25 @@
   --r-md: 12px;
   --r-sm: 8px;
 
-  /* Profundidad: varias capas chicas. --sombra es el matiz del fondo donde cae. */
-  --sombra: 210 30% 20%;
-  --elev-1: 0 0 0 1px hsl(var(--sombra) / .06), 0 1px 2px hsl(var(--sombra) / .08);
-  --elev-2: 0 0 0 1px hsl(var(--sombra) / .05), 0 1px 1px hsl(var(--sombra) / .05),
-            0 3px 6px hsl(var(--sombra) / .06), 0 10px 20px hsl(var(--sombra) / .07);
-  --elev-3: 0 0 0 1px hsl(var(--sombra) / .05), 0 2px 3px hsl(var(--sombra) / .05),
-            0 8px 14px hsl(var(--sombra) / .07), 0 22px 36px hsl(var(--sombra) / .09),
-            0 44px 64px hsl(var(--sombra) / .08);
+  /* Profundidad: varias capas chicas. --sombra es el matiz del fondo donde cae; --filo, el borde.
+     El segundo valor de light-dark() es el tema oscuro: sin color-scheme en el proyecto, siempre vale el primero.
+     Sobre oscuro la sombra casi no se ve, y el filo claro es el que separa las superficies. */
+  --sombra: light-dark(hsl(210 30% 20%), #000);
+  --filo: light-dark(color-mix(in srgb, var(--sombra) 5%, transparent), rgb(255 255 255 / .1));
+  --elev-1: 0 0 0 1px light-dark(color-mix(in srgb, var(--sombra) 6%, transparent), rgb(255 255 255 / .1)), 0 1px 2px color-mix(in srgb, var(--sombra) 8%, transparent);
+  --elev-2: 0 0 0 1px var(--filo), 0 1px 1px color-mix(in srgb, var(--sombra) 5%, transparent),
+            0 3px 6px color-mix(in srgb, var(--sombra) 6%, transparent), 0 10px 20px color-mix(in srgb, var(--sombra) 7%, transparent);
+  --elev-3: 0 0 0 1px var(--filo), 0 2px 3px color-mix(in srgb, var(--sombra) 5%, transparent),
+            0 8px 14px color-mix(in srgb, var(--sombra) 7%, transparent), 0 22px 36px color-mix(in srgb, var(--sombra) 9%, transparent),
+            0 44px 64px color-mix(in srgb, var(--sombra) 8%, transparent);
 }
 
 /* Solo para la galería. No copiar a los proyectos. */
 
-:root { --papel:#f6f5f1; --hoja:#fffefb; --tinta:#1d2422; --suave:#5b6562; --linea:rgb(29 36 34 / .12);
-  --acento:#0f6b62; --acento-2:#b4540a; --mal:#a92a1f; --bien:#1c7040; color-scheme:light; }
+:root { color-scheme:light dark; /* el botón de _tema.js lo fija en uno de los dos */
+  --papel:light-dark(#f6f5f1, #121817); --hoja:light-dark(#fffefb, #1f2826); --tinta:light-dark(#1d2422, #e4ebe9); --suave:light-dark(#5b6562, #a0ada9); --linea:color-mix(in srgb, var(--tinta) 12%, transparent);
+  --acento:light-dark(#0f6b62, #62c4b7); --acento-2:light-dark(#b4540a, #e9a468); --mal:light-dark(#a92a1f, #f1958a); --bien:light-dark(#1c7040, #7fcb9c);
+  --sobre-acento:light-dark(#fff, #0e1b19); /* lo que va encima de --acento, --acento-2, --mal y --bien */ }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--papel); color:var(--tinta); font:16px/1.55 "Segoe UI",system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
 main { max-width:1040px; margin:auto; padding:32px 24px 96px; }
@@ -52,21 +74,25 @@ h1 { font-size:1.9rem; line-height:1.15; letter-spacing:-.02em; margin:0 0 28px;
 [data-receta] > h2 code { font:500 .8rem/1 Consolas,monospace; color:var(--acento); margin-left:8px; }
 [data-receta] > p { margin:4px 0 18px; color:var(--suave); max-width:62ch; text-wrap:pretty; }
 .demo { display:flex; flex-wrap:wrap; gap:18px; align-items:center; min-height:88px; }
-.btn { font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; padding:calc((44px - 1em) / 2) 24px; border:0; border-radius:var(--r-sm); background:var(--acento); color:#fff; cursor:pointer; white-space:nowrap; }
+.btn { font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; padding:calc((44px - 1em) / 2) 24px; border:0; border-radius:var(--r-sm); background:var(--acento); color:var(--sobre-acento); cursor:pointer; white-space:nowrap; }
 .btn.sec { background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); }
 .caja { background:var(--hoja); border-radius:var(--r-md); box-shadow:var(--elev-2); padding:20px; }
 :focus-visible { outline:2px solid var(--acento); outline-offset:3px; }
+main > h1 { padding-right:56px; } /* lugar para el botón de tema */
+.ver-tema { position:absolute; z-index:30; top:24px; right:24px; flex:none; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); cursor:pointer; }
+.ver-tema svg { width:20px; height:20px; transition:rotate var(--t-surface) var(--ease-out); } .ver-tema[aria-pressed=true] svg { rotate:180deg; } @media (prefers-reduced-motion: reduce) { .ver-tema svg { transition:none; } }
 
 .ad { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; width:100%; } .ad > figure { margin:0; min-width:0; } .ad figcaption { font-size:.86rem; color:var(--suave); margin-top:10px; }
 /* Página del muestrario */
-:root { --pagina:#fbfcfc; --papel:#edf1ef; --hoja:#fff; }
+:root { --pagina:light-dark(#fbfcfc, #0f1413); --papel:light-dark(#edf1ef, #181f1d); --hoja:light-dark(#fff, #242d2b); }
 html { scroll-behavior:smooth; scroll-padding-top:24px; } @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
 body { background:var(--pagina); }
 .mu-marco { display:grid; grid-template-columns:216px minmax(0,1fr); gap:48px; max-width:1480px; margin:auto; padding:0 40px; }
 .mu-lado { position:sticky; top:0; height:100svh; overflow:auto; margin:0 -6px 0 -12px; padding:40px 6px 24px 12px; font-size:.94rem; }
 .mu-lado a { display:flex; justify-content:space-between; padding:7px 12px; margin-left:-12px; border-radius:8px; color:var(--suave); text-decoration:none; white-space:nowrap; }
 .mu-lado a span { font-variant-numeric:tabular-nums; } .mu-lado a[aria-current] { color:var(--tinta); font-weight:600; background:var(--papel); } @media (hover: hover) { .mu-lado a:hover { color:var(--tinta); } }
-.mu-buscar { width:100%; margin-bottom:20px; padding:10px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; font:inherit; font-size:16px; }
+.mu-arriba { display:flex; gap:8px; align-items:center; margin-bottom:20px; } .mu-arriba .ver-tema { position:static; }
+.mu-buscar { flex:1; min-width:0; width:100%; padding:10px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; font:inherit; font-size:16px; }
 .mu-cuerpo { max-width:none; margin:0; padding:40px 0 120px; min-width:0; }
 .mu-cuerpo > header { margin-bottom:56px; } .mu-cuerpo > header h1 { margin:0 0 14px; font-size:clamp(2.2rem,5vw,4rem); font-weight:700; line-height:1.02; letter-spacing:-.035em; max-width:16ch; } .mu-cuerpo > header p { margin:0; max-width:56ch; font-size:1.12rem; color:var(--suave); text-wrap:pretty; }
 .mu-grupo { margin-bottom:48px; } .mu-grupo > h2 { margin:0 0 20px; font-size:1.6rem; line-height:1.15; letter-spacing:-.02em; }
@@ -81,15 +107,15 @@ body { background:var(--pagina); }
 .mu-nada { padding:48px 0; color:var(--suave); } [hidden] { display:none !important; }
 @media (max-width:860px) {
   .mu-marco { display:block; padding:0 16px; } .mu-cuerpo { padding-top:20px; } .mu-cuerpo > header { margin-bottom:36px; } html { scroll-padding-top:64px; } .mu-ficha { scroll-margin-top:64px; }
-  .mu-lado { z-index:20; height:auto; margin:0 -16px; padding:8px 16px; display:flex; gap:4px; background:var(--pagina); border-bottom:1px solid var(--linea); scrollbar-width:none; } .mu-lado a { margin:0; padding:10px 12px; gap:6px; } .mu-buscar { flex:0 0 150px; margin:0 6px 0 0; } .mu-lado nav { display:flex; }
+  .mu-lado { z-index:20; height:auto; margin:0 -16px; padding:8px 16px; display:flex; gap:4px; background:var(--pagina); border-bottom:1px solid var(--linea); scrollbar-width:none; } .mu-lado a { margin:0; padding:10px 12px; gap:6px; } .mu-arriba { margin:0 6px 0 0; } .mu-buscar { flex:0 0 150px; width:150px; } .mu-lado nav { display:flex; }
   .mu-escena { padding:24px 8px; } .relato .escenario { top:62px; }
 }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>5</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>6</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><div class="mu-arriba tema-lugar"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"></div><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>5</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>6</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>113 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>113 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia. Todas tienen versión clara y oscura: se cambia con el botón al lado del buscador.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -173,7 +199,7 @@ for (const zona of __r.querySelectorAll('.zona-iman')) {
 .borde-g { padding:14px 24px; border:2px solid var(--acento); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
 /* Firefox todavía no conoce border-area (diciembre de 2026): ahí queda el borde liso de arriba */
 @supports (background-clip: border-area) {
-  .borde-g { border-color:transparent; background:conic-gradient(from var(--vuelta), var(--acento), var(--acento-2), #38545f, var(--acento)) border-box; background-clip:border-area; }
+  .borde-g { border-color:transparent; background:conic-gradient(from var(--vuelta), var(--acento), var(--acento-2), light-dark(#38545f, #8fb4c2), var(--acento)) border-box; background-clip:border-area; }
   @media (prefers-reduced-motion: no-preference) {
     .borde-g { animation: vuelta 3s linear infinite paused; } /* en pausa conserva el ángulo: frena y sigue sin saltos */
     .borde-g:is(:focus-visible, .girando) { animation-play-state:running; }
@@ -182,7 +208,7 @@ for (const zona of __r.querySelectorAll('.zona-iman')) {
 }
 @keyframes vuelta { to { --vuelta:360deg; } }
 </style>
-<div class="demo" style="justify-content:center;width:100%;padding:44px 20px;border-radius:12px;background:radial-gradient(circle at 20% 20%,#fbeecb,transparent 55%),linear-gradient(120deg,#f3dcb4,#dfe9e4 70%)"><button class="borde-g">Ver la colección</button></div></div>
+<div class="demo" style="justify-content:center;width:100%;padding:44px 20px;border-radius:12px;background:radial-gradient(circle at 20% 20%,light-dark(#fbeecb, #40361f),transparent 55%),linear-gradient(120deg,light-dark(#f3dcb4, #35291a),light-dark(#dfe9e4, #1a2a27) 70%)"><button class="borde-g">Ver la colección</button></div></div>
 <div class="mu-pie"><h3>Borde con degradado</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre borde-degradado">borde-degradado</button><p>Un botón con borde sobre una foto o un degradado: el centro deja ver el fondo.</p>
 <details><summary>Detalles</summary><p>El degradado pinta solo el borde, sin una capa que tape el centro. Quieto en reposo: gira al pasar el mouse, con el foco o mientras algo se procesa (clase <code>girando</code>). Dos o tres tonos de la marca, todos con contraste 3:1 contra el fondo.</p><p><strong>Evitar:</strong> más de uno por pantalla; fondos oscuros y lisos (usar rim-glow o cometa); interfaces de trabajo.</p></details></div>
 </article>
@@ -303,7 +329,7 @@ __r.querySelectorAll('.esp').forEach(el => especular(el));
 .estado { position:relative; display:inline-grid; place-items:center; }
 .estado > span { grid-area:1/1; display:inline-flex; gap:8px; align-items:center; opacity:0; filter:blur(3px); transform:translateY(6px); transition: opacity var(--t-enter), filter var(--t-enter), transform var(--t-enter) var(--ease-out); }
 .estado[data-e=listo] > .e-listo, .estado[data-e=espera] > .e-espera, .estado[data-e=hecho] > .e-hecho { opacity:1; filter:none; transform:none; }
-.estado .giro { width:14px; height:14px; border:2px solid rgb(255 255 255 / .35); border-top-color:#fff; border-radius:50%; animation: girar 700ms linear infinite; }
+.estado .giro { width:14px; height:14px; border:2px solid color-mix(in srgb, currentColor 35%, transparent); border-top-color:currentColor; border-radius:50%; animation: girar 700ms linear infinite; }
 .estado .tilde { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:1; }
 .estado::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -335,7 +361,7 @@ b.addEventListener('click', async () => {
 </article>
 <article id="tecla" class="mu-ficha " data-busca="Botón con canto tecla 3D push button / press down una acción principal en marcas lúdicas, juegos, educación">
 <div class="mu-escena"><style>
-.tecla { margin-top:5px; padding:0; border:0; border-radius:12px; background:color-mix(in srgb, var(--acento), #000 42%); color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; touch-action:manipulation; }
+.tecla { margin-top:5px; padding:0; border:0; border-radius:12px; background:color-mix(in srgb, var(--acento), #000 42%); color:var(--sobre-acento); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; touch-action:manipulation; }
 .tecla > span { display:block; padding:15px 22px; border-radius:inherit; background:var(--acento); transform:translateY(-5px); transition: transform 260ms var(--ease-spring); }
 .tecla:active > span { transform:translateY(-1px); transition: transform var(--t-press) ease-out; }
 @media (prefers-reduced-motion: reduce) { .tecla:active > span { transform:translateY(-5px); filter:brightness(.88); } }
@@ -347,7 +373,7 @@ b.addEventListener('click', async () => {
 <article id="ripple" class="mu-ficha " data-busca="Onda desde el toque ripple Ripple botones y filas táctiles: confirmar dónde se tocó">
 <div class="mu-escena"><style>
 .onda { position:relative; isolation:isolate; overflow:hidden; touch-action:manipulation; }
-.onda > i { position:absolute; z-index:-1; border-radius:50%; background:#000; opacity:.24; pointer-events:none; }
+.onda > i { position:absolute; z-index:-1; border-radius:50%; background:light-dark(#000, #fff); opacity:.24; pointer-events:none; }
 </style>
 <div class="demo"><button class="btn onda">Reservar mesa</button><button class="btn sec onda">Ver la carta</button></div>
 <script type="module">const __r = document.getElementById('ripple');
@@ -367,7 +393,7 @@ for (const b of __r.querySelectorAll('.onda')) {
 }
 </script></div>
 <div class="mu-pie"><h3>Onda desde el toque</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre ripple">ripple</button><p>Botones y filas táctiles: confirmar dónde se tocó.</p>
-<details><summary>Detalles</summary><p>Nace en el punto exacto del dedo; con teclado, en el centro. Oscurece en lugar de aclarar para que el texto blanco no pierda contraste.</p><p><strong>Evitar:</strong> sumarlo a otro efecto de pulsado en el mismo botón.</p></details></div>
+<details><summary>Detalles</summary><p>Nace en el punto exacto del dedo; con teclado, en el centro. Oscurece bajo un texto blanco y aclara bajo uno oscuro, para no quitarle contraste.</p><p><strong>Evitar:</strong> sumarlo a otro efecto de pulsado en el mismo botón.</p></details></div>
 </article>
 <article id="relleno" class="mu-ficha " data-busca="Relleno que cruza relleno Fill sweep hover botones secundarios con borde en landings y portfolios">
 <div class="mu-escena"><style>
@@ -383,13 +409,13 @@ for (const b of __r.querySelectorAll('.onda')) {
 </article>
 <article id="letras" class="mu-ficha " data-busca="Letras que giran letras Text roll hover un llamado corto en sitios con personalidad">
 <div class="mu-escena"><style>
-.letras { padding:13px 22px; border:0; border-radius:999px; background:var(--tinta); color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1.3; cursor:pointer; }
+.letras { padding:13px 22px; border:0; border-radius:999px; background:var(--tinta); color:var(--hoja); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1.3; cursor:pointer; }
 .letras .fila { display:inline-flex; overflow:hidden; white-space:pre; }
 .letras .fila i { position:relative; font-style:normal; transition: transform var(--t-exit) var(--ease-out), color var(--t-exit); }
-.letras .fila i::after { content:attr(data-l); position:absolute; left:0; top:100%; color:#8fe0d4; }
+.letras .fila i::after { content:attr(data-l); position:absolute; left:0; top:100%; color:light-dark(#8fe0d4, #0f6b62); }
 .letras:focus-visible .fila i { transform:translateY(-100%); transition: transform var(--t-surface) calc(var(--i) * var(--paso)) var(--ease-out); }
 @media (hover: hover) { .letras:hover .fila i { transform:translateY(-100%); transition: transform var(--t-surface) calc(var(--i) * var(--paso)) var(--ease-out); } }
-@media (prefers-reduced-motion: reduce) { .letras:is(:hover,:focus-visible) .fila i { transform:none; color:#8fe0d4; transition: color var(--t-enter); } }
+@media (prefers-reduced-motion: reduce) { .letras:is(:hover,:focus-visible) .fila i { transform:none; color:light-dark(#8fe0d4, #0f6b62); transition: color var(--t-enter); } }
 </style>
 <div class="demo"><button class="letras">Empecemos</button></div>
 <script type="module">const __r = document.getElementById('letras');
@@ -532,13 +558,13 @@ for (const b of __r.querySelectorAll('.progreso')) {
 </article>
 <article id="stepper" class="mu-ficha " data-busca="De agregar a cantidad stepper Quantity stepper agregar al carrito y ajustar cantidades chicas">
 <div class="mu-escena"><style>
-.cantidad { position:relative; width:144px; height:44px; border-radius:999px; background:var(--tinta); color:#fff; font-weight:600; font-size:.95rem; line-height:1; }
+.cantidad { position:relative; width:144px; height:44px; border-radius:999px; background:var(--tinta); color:var(--hoja); font-weight:600; font-size:.95rem; line-height:1; }
 .cantidad button { border:0; background:none; color:inherit; font:inherit; cursor:pointer; border-radius:999px; touch-action:manipulation; }
 .cantidad .sumar { position:absolute; inset:0; width:100%; transition: opacity var(--t-enter); } .cantidad .control { position:absolute; inset:0; display:grid; grid-template-columns:44px 1fr 44px; opacity:0; visibility:hidden; transition: opacity var(--t-exit), visibility var(--t-exit); }
 .cantidad.con .sumar { opacity:0; visibility:hidden; transition: opacity var(--t-press), visibility var(--t-press); } .cantidad.con .control { opacity:1; visibility:visible; transition: opacity var(--t-enter), visibility 0s; }
 .cantidad .control button { display:grid; place-items:center; transition: transform var(--t-exit) var(--ease-out); } .cantidad .menos { transform:translateX(26px); } .cantidad .mas { transform:translateX(-26px); }
 .cantidad.con .control button { transform:none; transition: transform var(--t-surface) var(--ease-out); }
-.cantidad .control button::before { content:""; grid-area:1/1; width:32px; height:32px; border-radius:50%; background:rgb(255 255 255 / .16); } .cantidad .control .mas::before { background:var(--acento); } .cantidad .mas[aria-disabled=true] { opacity:.4; cursor:default; }
+.cantidad .control button::before { content:""; grid-area:1/1; width:32px; height:32px; border-radius:50%; background:color-mix(in srgb, currentColor 16%, transparent); } .cantidad .control .mas::before { background:var(--acento); } .cantidad .mas[aria-disabled=true] { opacity:.4; cursor:default; }
 .cantidad svg { grid-area:1/1; z-index:1; width:14px; height:14px; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
 .cantidad .cifra { position:relative; display:grid; place-items:center; overflow:hidden; font-variant-numeric:tabular-nums; } .cantidad .cifra > span { grid-area:1/1; }
 .cantidad :focus-visible { outline-offset:2px; }
@@ -623,7 +649,7 @@ avion(__r.querySelector('.volar'), __r.querySelector('.v-aviso'), () => new Prom
 .desliza svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
 .desliza .d-guia { position:absolute; inset:0 40px 0 calc(var(--bola) + 12px); display:grid; place-items:center; text-align:center; opacity:var(--ve,1); transition:color .2s; } .desliza .d-flechas { position:absolute; right:16px; top:calc(50% - 10px); color:var(--suave); opacity:var(--ve,1); }
 /* La cápsula ocupa toda la pista y se recorta: así crece sin deformar las puntas. El overflow es para que el texto oculto no ensanche la página: clip-path solo tapa */
-.desliza .d-capsula { position:absolute; inset:4px; overflow:clip; border-radius:999px; background:var(--tono); color:#fff; clip-path:inset(0 calc(100% - var(--x) - var(--bola)) 0 0 round 999px); transform:scale(var(--sx,1),var(--sy,1)); transform-origin:0 50%; transition:background .25s; }
+.desliza .d-capsula { position:absolute; inset:4px; overflow:clip; border-radius:999px; background:var(--tono); color:var(--hoja); clip-path:inset(0 calc(100% - var(--x) - var(--bola)) 0 0 round 999px); transform:scale(var(--sx,1),var(--sy,1)); transform-origin:0 50%; transition:background .25s; }
 .desliza .d-mango { position:absolute; left:0; top:0; display:grid; place-items:center; width:var(--bola); height:var(--bola); translate:var(--x); } .desliza .d-mango svg { grid-area:1/1; transition:opacity .15s, scale .2s var(--ease-out); } .desliza .d-gira { opacity:0; scale:.6; }
 .desliza .d-listo { position:absolute; inset:0; display:flex; gap:8px; align-items:center; justify-content:center; opacity:0; translate:28% 0; transition:opacity .12s; } .desliza .d-listo path { stroke-dasharray:1; stroke-dashoffset:1; }
 .desliza[data-e=yendo] { cursor:progress; } .desliza[data-e=yendo] .d-flecha, .desliza[data-e=hecho] .d-flecha { opacity:0; scale:.6; } .desliza[data-e=yendo] .d-gira { opacity:1; scale:1; animation:d-gira .8s linear infinite; } @keyframes d-gira { to { rotate:1turn; } }
@@ -716,7 +742,7 @@ const b = __r.querySelector('.morph'); b.addEventListener('click', () => b.setAt
 <div class="mu-escena"><style>
 .ok { position:relative; display:inline-grid; place-items:center; width:64px; height:64px; }
 .ok svg { width:64px; height:64px; fill:none; stroke-linecap:round; stroke-linejoin:round; }
-.ok circle { fill:var(--bien); } .ok path { stroke:#fff; stroke-width:4; stroke-dasharray:1; }
+.ok circle { fill:var(--bien); } .ok path { stroke:var(--sobre-acento); stroke-width:4; stroke-dasharray:1; }
 .ok::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid var(--bien); opacity:0; }
 @media (prefers-reduced-motion: no-preference) {
   .ok.va svg { animation: ok-pop 420ms var(--ease-spring) both; }
@@ -738,8 +764,8 @@ const o = __r.querySelector('.ok'); __r.querySelector('.repetir-ok').onclick = (
 .like-aviso { flex:0 0 100%; min-height:1.5em; font-size:.875rem; line-height:1.5; color:var(--mal); } /* renglón propio y reservado: el error no corre al corazón */
 .like { position:relative; width:48px; height:48px; border:0; background:none; cursor:pointer; color:var(--suave); }
 .like svg { width:26px; height:26px; fill:transparent; stroke:currentColor; stroke-width:1.8; transition: fill var(--t-press), stroke var(--t-press); }
-.like[aria-pressed=true] svg { fill:#d13b3b; stroke:#d13b3b; }
-.like i { position:absolute; left:calc(50% - 2.5px); top:calc(50% - 2.5px); width:5px; height:5px; border-radius:50%; background:#d13b3b; opacity:0; rotate:calc(var(--i) * 60deg); }
+.like[aria-pressed=true] svg { fill:light-dark(#d13b3b, #f0706a); stroke:light-dark(#d13b3b, #f0706a); }
+.like i { position:absolute; left:calc(50% - 2.5px); top:calc(50% - 2.5px); width:5px; height:5px; border-radius:50%; background:light-dark(#d13b3b, #f0706a); opacity:0; rotate:calc(var(--i) * 60deg); }
 @media (prefers-reduced-motion: no-preference) {
   .like.salta svg { animation: like-pop 460ms var(--ease-out); }
   .like.salta i { animation: like-chispa 520ms 90ms var(--ease-out); }
@@ -769,7 +795,7 @@ b.addEventListener('click', async () => {
 </article>
 <article id="latido" class="mu-ficha " data-busca="Corazón que late latido Pulse heart / like button with count me gusta con la cantidad a la vista: publicaciones, comentarios, reseñas">
 <div class="mu-escena"><style>
-.lat { --lado:24px; --vivo:#d13b3b; display:inline-flex; align-items:center; gap:calc(var(--lado) * .36); min-height:44px; padding:calc(var(--lado) * .42) calc(var(--lado) * .75) calc(var(--lado) * .42) calc(var(--lado) * .6); border:0; border-radius:999px; background:var(--hoja); box-shadow:var(--elev-1); color:var(--tinta); font:inherit; font-size:calc(var(--lado) * .68); font-weight:600; line-height:1.2; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.lat { --lado:24px; --vivo:light-dark(#d13b3b, #f0706a); display:inline-flex; align-items:center; gap:calc(var(--lado) * .36); min-height:44px; padding:calc(var(--lado) * .42) calc(var(--lado) * .75) calc(var(--lado) * .42) calc(var(--lado) * .6); border:0; border-radius:999px; background:var(--hoja); box-shadow:var(--elev-1); color:var(--tinta); font:inherit; font-size:calc(var(--lado) * .68); font-weight:600; line-height:1.2; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
 .lat svg { flex:none; width:var(--lado); height:var(--lado); fill:transparent; stroke:var(--suave); stroke-width:1.8; stroke-linejoin:round; } .lat-si svg, .lat:not(.lat-lista)[aria-pressed=true] svg { fill:var(--vivo); stroke:var(--vivo); }
 @media (hover:hover) { .lat:enabled:not(.lat-si):hover svg { stroke:var(--vivo); } } .lat:disabled { opacity:.5; cursor:not-allowed; }
 .lat-n { display:inline-grid; font-variant-numeric:tabular-nums; } .lat-n > *, .lat-n::before { grid-area:1/1; } .lat-n::before { content:attr(data-ancho); visibility:hidden; } /* guarda lugar para la cifra más larga: de 999 a 1.000 el botón no se mueve */
@@ -810,15 +836,15 @@ __r.querySelectorAll('.lat').forEach(b => latido(b, { guardar, alCambiar: () => 
 </article>
 <article id="puntaje" class="mu-ficha " data-busca="Estrellas en ola puntaje Star rating / peek rating pedir una nota de 1 a 5: reseñas, atención, entregas; y mostrar el promedio">
 <div class="mu-escena"><style>
-.estr, .estr-media { --sol:#f2a60d; --sol-borde:#a86200; }
+.estr, .estr-media { --sol:#f2a60d; --sol-borde:light-dark(#a86200, #ffc552); }
 .estr { --alto:9; position:relative; display:inline-flex; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; } .estr:has(:disabled) { opacity:.5; }
 .estr label { position:relative; display:grid; place-items:center; width:44px; height:48px; border-radius:var(--r-sm); cursor:pointer; } .estr label:has(:disabled) { cursor:not-allowed; } .estr label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:-1px; }
 .estr input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit; }
-.estr svg { width:32px; height:32px; fill:transparent; stroke:#717c79; stroke-width:1.6; stroke-linejoin:round; pointer-events:none; translate:0 var(--y,0px); transition:translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), fill var(--t-press), stroke var(--t-press); }
+.estr svg { width:32px; height:32px; fill:transparent; stroke:light-dark(#717c79, #8b9995); stroke-width:1.6; stroke-linejoin:round; pointer-events:none; translate:0 var(--y,0px); transition:translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), fill var(--t-press), stroke var(--t-press); }
 .estr .e-alza svg { transition:translate 340ms var(--ease-spring) var(--d,0ms), scale 340ms var(--ease-spring), fill var(--t-press) var(--d,0ms), stroke var(--t-press) var(--d,0ms); } .estr .e-punta svg { scale:1.16; }
 .estr .e-si svg, .estr:not(.estr-lista) label:has(:checked) svg, .estr:not(.estr-lista) label:has(~ label :checked) svg { fill:var(--sol); stroke:var(--sol-borde); } /* sin script igual se pintan hasta la elegida */
-.e-tip { position:absolute; left:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:7px; background:var(--tinta); color:#fff; font-size:.82rem; font-weight:600; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translateX(var(--x,0)) translateX(-50%); transition:opacity var(--t-press); } .e-tip.ver { opacity:1; } .e-tip.viaja { transition:transform var(--t-enter) var(--ease-out), opacity var(--t-press); }
-.estr-media { display:inline-block; width:100px; height:20px; vertical-align:-4px; background:linear-gradient(90deg, var(--sol) calc(var(--v) / 5 * 100%), rgb(29 36 34 / .2) 0); -webkit-mask:var(--forma) 0 0 / 20px 20px repeat-x; mask:var(--forma) 0 0 / 20px 20px repeat-x; --forma:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1 1 22 22'%3E%3Cpath d='M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.e-tip { position:absolute; left:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:7px; background:var(--tinta); color:var(--hoja); font-size:.82rem; font-weight:600; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translateX(var(--x,0)) translateX(-50%); transition:opacity var(--t-press); } .e-tip.ver { opacity:1; } .e-tip.viaja { transition:transform var(--t-enter) var(--ease-out), opacity var(--t-press); }
+.estr-media { display:inline-block; width:100px; height:20px; vertical-align:-4px; background:linear-gradient(90deg, var(--sol) calc(var(--v) / 5 * 100%), color-mix(in srgb, var(--tinta) 20%, transparent) 0); -webkit-mask:var(--forma) 0 0 / 20px 20px repeat-x; mask:var(--forma) 0 0 / 20px 20px repeat-x; --forma:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1 1 22 22'%3E%3Cpath d='M12 3.2l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9z' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 @media (prefers-reduced-motion:reduce) { .estr svg, .estr .e-alza svg { translate:none; scale:none !important; transition:fill var(--t-press), stroke var(--t-press); } .e-tip.viaja { transition:opacity var(--t-press); } }
 @media (forced-colors:active) { .estr svg { stroke:ButtonText; } .estr .e-si svg { fill:Highlight; stroke:Highlight; } .e-tip { border:1px solid; } }
 .estr-demo { display:grid; justify-items:center; gap:4px; padding-top:28px; text-align:center; } .estr-demo p { margin:0; color:var(--suave); font-size:.92rem; } .estr-demo .estr-total { margin-top:14px; color:var(--tinta); font-variant-numeric:tabular-nums; }
@@ -854,7 +880,7 @@ __r.querySelectorAll('.estr').forEach(g => { const dice = g.parentElement.queryS
 <div class="mu-escena"><style>
 .casilla { display:inline-flex; gap:10px; align-items:center; cursor:pointer; padding:6px 0; }
 .casilla input { appearance:none; display:grid; place-items:center; width:22px; height:22px; margin:0; border:1.5px solid #7c8784; border-radius:6px; background:var(--hoja); transition: background var(--t-exit), border-color var(--t-exit); }
-.casilla input::before { content:""; width:11px; height:6px; margin-top:-3px; border:solid #fff; border-width:0 0 2px 2px; rotate:-45deg; clip-path:inset(-2px 100% -2px -2px); transition: clip-path var(--t-exit); }
+.casilla input::before { content:""; width:11px; height:6px; margin-top:-3px; border:solid var(--sobre-acento); border-width:0 0 2px 2px; rotate:-45deg; clip-path:inset(-2px 100% -2px -2px); transition: clip-path var(--t-exit); }
 .casilla input:checked { background:var(--acento); border-color:var(--acento); }
 .casilla input:checked::before { clip-path:inset(-2px); transition: clip-path var(--t-enter) 70ms var(--ease-out); }
 @media (forced-colors: active) { .casilla input { appearance:auto; } }
@@ -868,7 +894,7 @@ __r.querySelectorAll('.estr').forEach(g => { const dice = g.parentElement.queryS
 .gel { --crece:.14; --gelatina:linear(0, 0.09, 0.307, 0.572, 0.826, 1.028, 1.161, 1.225, 1.23, 1.194, 1.137, 1.074, 1.019, 0.978, 0.954, 0.946, 0.949, 0.96, 0.974, 0.988, 1, 1.008, 1.012, 1.013, 1); display:flex; flex-wrap:wrap; justify-content:center; gap:12px 8px; padding:4px 14px; /* a los costados entra el empujón */ -webkit-tap-highlight-color:transparent; }
 .gel label { position:relative; display:grid; border-radius:999px; background:var(--hoja); box-shadow:var(--elev-1); color:var(--tinta); font-weight:600; font-size:.95rem; line-height:1.2; cursor:pointer; translate:var(--dx,0px); user-select:none; -webkit-user-select:none; }
 .gel label > span { display:flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:8px 16px; } .gel input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit; }
-.gel label:has(:checked) { z-index:1; background:var(--acento); color:#fff; scale:var(--s,1.06) 1; transform:scaleY(var(--s,1.06)); } /* ancho y alto van por separado para que lleguen a destiempo; sin script crece menos, porque nadie corre a las vecinas */
+.gel label:has(:checked) { z-index:1; background:var(--acento); color:var(--sobre-acento); scale:var(--s,1.06) 1; transform:scaleY(var(--s,1.06)); } /* ancho y alto van por separado para que lleguen a destiempo; sin script crece menos, porque nadie corre a las vecinas */
 .gel label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:2px; } .gel label:has(:disabled) { color:var(--suave); opacity:.6; cursor:not-allowed; }
 @media (hover:hover) { .gel label:hover:not(:has(:checked,:disabled)) { background:color-mix(in srgb, var(--acento) 9%, var(--hoja)); } }
 .gel-lista label { transition:scale var(--t-enter) var(--ease-out), transform var(--t-enter) var(--ease-out), translate 520ms var(--gelatina) var(--d,0ms), background-color var(--t-press), color var(--t-press); } .gel-lista label:active:not(:has(:checked,:disabled)) { scale:.95; transition-duration:var(--t-press); }
@@ -1049,7 +1075,7 @@ i.addEventListener('input', () => { if (i.checkValidity()) { i.removeAttribute('
 .cod-fila { display:flex; gap:6px; } .cod-lugar { position:relative; display:grid; place-items:center; flex:1 1 0; min-width:0; height:54px; border:1.5px solid #7c8784; border-radius:var(--r-md); background:var(--hoja); font-size:1.5rem; font-weight:600; line-height:1; font-variant-numeric:tabular-nums; transition:border-color var(--t-press), box-shadow var(--t-press), color var(--t-press), translate 380ms var(--ease-out), opacity 260ms 90ms; } .cod-lugar > span { grid-area:1/1; }
 .cod-lugar.cod-aca { border-color:var(--acento); box-shadow:0 0 0 3px color-mix(in srgb, var(--acento) 22%, transparent); } .cod-aca:not(.cod-llena)::after { content:""; grid-area:1/1; width:2px; height:24px; border-radius:1px; background:var(--acento); animation:cod-cursor 1.1s steps(1) infinite; } @keyframes cod-cursor { 55% { opacity:0; } }
 .cod[data-estado=mal] .cod-lugar { border-color:var(--mal); color:var(--mal); } .cod[data-estado=espera] .cod-lugar { animation:cod-espera 1s calc(var(--i) * 90ms) ease-in-out infinite; } @keyframes cod-espera { 40% { opacity:.5; } }
-.cod[data-estado=bien] .cod-lugar { translate:var(--c,0) 0; opacity:0; } .cod-ok { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; opacity:0; } .cod-ok svg { width:54px; height:54px; padding:13px; border-radius:var(--r-md); background:var(--bien); fill:none; stroke:#fff; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; } .cod-ok path { stroke-dasharray:1; stroke-dashoffset:1; }
+.cod[data-estado=bien] .cod-lugar { translate:var(--c,0) 0; opacity:0; } .cod-ok { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; opacity:0; } .cod-ok svg { width:54px; height:54px; padding:13px; border-radius:var(--r-md); background:var(--bien); fill:none; stroke:var(--sobre-acento); stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; } .cod-ok path { stroke-dasharray:1; stroke-dashoffset:1; }
 .cod[data-estado=bien] .cod-ok { opacity:1; transition:opacity 180ms 160ms; } .cod[data-estado=bien] .cod-ok svg { animation:cod-junta 420ms 160ms var(--ease-spring) backwards; } .cod[data-estado=bien] .cod-ok path { stroke-dashoffset:0; transition:stroke-dashoffset 300ms 340ms var(--ease-out); } @keyframes cod-junta { from { scale:1.5 1; } }
 @media (prefers-reduced-motion:no-preference) { .cod[data-estado=mal] .cod-fila { animation:cod-no 340ms ease-out; } } @keyframes cod-no { 20% { translate:-7px; } 45% { translate:6px; } 70% { translate:-3px; } }
 @media (prefers-reduced-motion:reduce) { .cod-lugar, .cod-lugar::after, .cod .cod-ok svg { animation:none !important; } .cod[data-estado=bien] .cod-lugar { translate:none; } .cod .cod-ok path { transition:none !important; } }
@@ -1122,7 +1148,7 @@ const b = __r.querySelector('.tirar'); b.onclick = () => confeti(b);
 .k-texto i { position:relative; display:inline-block; width:1ch; font-style:normal; } .k-texto i::before { content:""; position:absolute; left:calc(50% - 2.5px); top:calc(50% - 2.5px); width:5px; height:5px; border-radius:50%; background:var(--suave); transition: scale var(--t-enter) var(--ease-out), opacity var(--t-enter); }
 .k-texto b { display:inline-block; min-width:1ch; font-weight:inherit; opacity:0; translate:0 7px; filter:blur(3px); transition: opacity var(--t-press), translate 0s var(--t-press), filter var(--t-press); }
 .clave.visible i::before { opacity:0; scale:.2; transition-duration:var(--t-press); } .clave.visible .k-texto b { opacity:1; translate:0; filter:none; transition: opacity var(--t-enter), translate var(--t-surface) var(--ease-out), filter var(--t-enter); transition-delay:calc(var(--i) * var(--paso)); }
-.clave button { position:relative; flex:none; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:11px; background:rgb(29 36 34 / .06); color:inherit; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition: background var(--t-exit), scale var(--t-press); } .clave button:active { scale:.95; } @media (hover: hover) { .clave button:hover { background:rgb(29 36 34 / .11); } }
+.clave button { position:relative; flex:none; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:11px; background:color-mix(in srgb, var(--tinta) 6%, transparent); color:inherit; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; transition: background var(--t-exit), scale var(--t-press); } .clave button:active { scale:.95; } @media (hover: hover) { .clave button:hover { background:color-mix(in srgb, var(--tinta) 11%, transparent); } }
 .clave button svg { grid-area:1/1; width:20px; height:20px; } .k-ojo path { vector-effect:non-scaling-stroke; } .k-parpado { transform-origin:10px 10px; transition: transform var(--t-enter) var(--ease-out); } .k-pupila { transform-origin:10px 10px; transition: transform var(--t-exit), opacity var(--t-exit); } .k-pestanas { opacity:0; transition: opacity var(--t-press); }
 .clave.visible .k-parpado { transform:scaleY(-1); } .clave.visible .k-pupila { transform:scale(.3); opacity:0; } .clave.visible .k-pestanas { opacity:1; transition: opacity var(--t-enter) 90ms; } /* el párpado de arriba baja hasta calzar con el de abajo */
 .clave button .k-borde { position:absolute; inset:0; width:100%; height:100%; stroke:var(--acento); stroke-width:2; opacity:0; transition: opacity var(--t-enter); } .k-borde rect { x:1px; y:1px; width:calc(100% - 2px); height:calc(100% - 2px); rx:10px; stroke-dasharray:1; stroke-linecap:butt; transition: stroke-dashoffset 0s var(--t-enter); } .clave.visible .k-borde { opacity:1; } .clave.visible .k-borde rect { stroke-dashoffset:-1; transition: stroke-dashoffset var(--dura) linear; }
@@ -1219,7 +1245,7 @@ boton.addEventListener('click', () => { if (corre) { turno++; filas.slice(van).f
 .tacha:has(:checked,:indeterminate) { --pulso:1; transition:--pulso .56s linear(0,.043 4%,.158 8%,.318 12%,.497 16%,.672 20%,.825 24%,.944 28%,1.026 32%,1.073 36%,1.091 40%,1.088 44%,1.072 48%,1.029 56%,1 64%,.991 72%,.992 80%,1); }
 .tacha input { appearance:none; position:relative; font-size:inherit; flex:none; width:var(--lado); height:var(--lado); margin:calc((1.45em - var(--lado)) / 2) 0; border-radius:32%; background:var(--hoja); box-shadow:inset 0 0 0 1.5px #7c8784; cursor:inherit; transition:transform .16s var(--ease-out), box-shadow .16s; }
 .tacha input::before { content:""; position:absolute; inset:0; border-radius:inherit; background:var(--acento); scale:max(0,var(--pulso)); }
-.tacha input::after { content:""; position:absolute; left:24%; top:28%; width:52%; height:27%; border:solid #fff; border-width:0 0 2.2px 2.2px; rotate:-45deg; clip-path:inset(-3px calc(100% - 106% * clamp(0,(var(--pulso) - .4) / .6,1)) -3px -3px); }
+.tacha input::after { content:""; position:absolute; left:24%; top:28%; width:52%; height:27%; border:solid var(--sobre-acento); border-width:0 0 2.2px 2.2px; rotate:-45deg; clip-path:inset(-3px calc(100% - 106% * clamp(0,(var(--pulso) - .4) / .6,1)) -3px -3px); }
 .tacha input:indeterminate::after { top:14%; height:36%; border-left-width:0; rotate:none; }
 /* Fondo y no text-decoration: se puede dibujar de a poco y sigue cada renglón */
 .tacha .t-texto { color:color-mix(in oklab,var(--suave) calc(100% * clamp(0,var(--pulso),1)),var(--tinta)); background:linear-gradient(currentColor,currentColor) 0 56% / calc(100% * clamp(0,(var(--pulso) - .12) / .88,1)) 1.5px no-repeat; } .tacha.t-todas .t-texto { background:none; color:inherit; }
@@ -1333,7 +1359,7 @@ cuentaRegresiva($('.cuenta-fila'), apertura, () => { $('.cuenta strong').textCon
 </article>
 <article id="numero-pop" class="mu-ficha " data-busca="Número que aparece numero-pop Number pop-in insignias de notificación, cantidad del carrito">
 <div class="mu-escena"><style>
-.pop-n { display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 7px; border-radius:12px; background:var(--acento-2); color:#fff; font-family:inherit; font-weight:700; font-size:.82rem; line-height:1; font-variant-numeric:tabular-nums; }
+.pop-n { display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 7px; border-radius:12px; background:var(--acento-2); color:var(--sobre-acento); font-family:inherit; font-weight:700; font-size:.82rem; line-height:1; font-variant-numeric:tabular-nums; }
 @media (prefers-reduced-motion: no-preference) { .pop-n.va { animation: pop-n 380ms var(--ease-spring); } }
 @keyframes pop-n { from { transform:scale(.5); opacity:.3; } }
 </style>
@@ -1353,7 +1379,7 @@ const n = __r.querySelector('.pop-n'); __r.querySelector('.agregar').onclick = (
 .serie-lienzo { position:relative; height:116px; background:linear-gradient(var(--linea) 0 0) 0 0/100% 1px, linear-gradient(var(--linea) 0 0) 0 50%/100% 1px, linear-gradient(var(--linea) 0 0) 0 100%/100% 1px; background-repeat:no-repeat; }
 .serie-lienzo svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .serie-lienzo path { fill:none; stroke-width:2; stroke-linejoin:round; vector-effect:non-scaling-stroke; }
 .serie-resto path { stroke:color-mix(in srgb, var(--suave) 72%, var(--hoja)); } .serie-hecho { clip-path:inset(-4px calc(100% - var(--x) * 1%) -4px -4px); } .serie-hecho .linea { stroke:var(--acento); } .serie-hecho .area { fill:var(--acento); opacity:.12; }
-.serie-lienzo i { position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 3px var(--hoja), 0 1px 6px 3px rgb(29 36 34 / .18); }
+.serie-lienzo i { position:absolute; left:calc(var(--x) * 1%); top:calc(var(--y) * 1%); width:12px; height:12px; margin:-6px 0 0 -6px; border-radius:50%; background:var(--acento); box-shadow:0 0 0 3px var(--hoja), 0 1px 6px 3px light-dark(rgb(29 36 34 / .18), rgb(0 0 0 / .5)); }
 .serie-escala { display:flex; flex-direction:column; justify-content:space-between; margin:-.5em 0; }
 .serie-horas { position:relative; display:flex; justify-content:space-between; align-items:center; height:24px; margin-top:12px; } .serie-horas .desde { opacity:calc((var(--x) - 20) / 6); } .serie-horas .hasta { opacity:calc((80 - var(--x)) / 6); } /* se apagan cuando la pastilla les pasa por encima */
 .serie-horas b { position:absolute; left:clamp(0px, calc(var(--x) * 1% - var(--pastilla) / 2), calc(100% - var(--pastilla))); width:var(--pastilla); padding:6px 0; border-radius:6px; background:var(--tinta); color:var(--hoja); font-weight:600; text-align:center; }
@@ -1398,14 +1424,14 @@ serie(__r.querySelector('.serie'), [4130, 2820, 3120, 4630, 7320, 5230, 4170, 32
 .medidor { width:174px; max-width:100%; overflow:hidden; border-radius:23px; background:var(--hoja); box-shadow:var(--elev-2); font-variant-numeric:tabular-nums; transition: width 200ms var(--ease-out); } .medidor button { border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
 .medidor-cab { display:flex; align-items:center; gap:10px; width:100%; padding:9px 14px 9px 10px; border-radius:23px; transition: padding 200ms var(--ease-out), gap 200ms var(--ease-out); } .medidor button:focus-visible { outline-offset:-3px; }
 .medidor-aro { position:relative; flex:none; display:grid; place-items:center; width:28px; height:28px; transition: width 200ms var(--ease-out), height 200ms var(--ease-out); } .medidor-aro svg { position:absolute; inset:0; width:100%; height:100%; rotate:-90deg; }
-.medidor-aro circle { fill:none; stroke:var(--c, rgb(29 36 34 / .14)); stroke-width:4.5; transition: opacity var(--t-exit), stroke-dasharray var(--t-surface) var(--ease-out), stroke-dashoffset var(--t-surface) var(--ease-out); } .medidor-aro .fuera { opacity:.2; } .medidor-aro b { font-size:.84rem; line-height:1; }
+.medidor-aro circle { fill:none; stroke:var(--c, color-mix(in srgb, var(--tinta) 14%, transparent)); stroke-width:4.5; transition: opacity var(--t-exit), stroke-dasharray var(--t-surface) var(--ease-out), stroke-dashoffset var(--t-surface) var(--ease-out); } .medidor-aro .fuera { opacity:.2; } .medidor-aro b { font-size:.84rem; line-height:1; }
 .medidor-texto { position:relative; flex:1; min-width:0; align-self:stretch; display:grid; align-items:center; line-height:1.35; white-space:nowrap; } .medidor-texto > * { grid-area:1/1; } .medidor-texto > :first-child { font-weight:600; }
 .medidor-abierto { position:absolute; inset:0 auto; align-content:center; display:grid; } .medidor-abierto small { font-size:.88rem; color:var(--suave); }
 .medidor-aro b, .medidor-abierto { opacity:0; visibility:hidden; transition: opacity var(--t-press), visibility var(--t-press); } .medidor-texto > :first-child { transition: opacity var(--t-enter) 80ms; }
 .medidor-flecha { flex:none; width:16px; height:16px; fill:none; stroke:var(--suave); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; transition: rotate 200ms var(--ease-out); }
 .medidor-detalle { display:grid; grid-template-rows:0fr; opacity:0; visibility:hidden; transition: grid-template-rows 200ms var(--ease-out), opacity var(--t-press), visibility 200ms; } .medidor-detalle > div { min-width:0; min-height:0; white-space:nowrap; overflow:hidden; }
 .medidor ul { list-style:none; margin:0 8px; padding:8px 0; border-block:1px solid var(--linea); } .medidor li button { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:0 10px; border-radius:14px; } .medidor li button::before { content:""; width:10px; height:10px; border-radius:3px; background:var(--c); }
-.medidor li button[aria-pressed=true] { background:rgb(29 36 34 / .08); } @media (hover: hover) { .medidor li button:hover { background:rgb(29 36 34 / .05); } .medidor li button[aria-pressed=true]:hover { background:rgb(29 36 34 / .1); } } .medidor li span, .medidor-resto :last-child { margin-left:auto; }
+.medidor li button[aria-pressed=true] { background:color-mix(in srgb, var(--tinta) 8%, transparent); } @media (hover: hover) { .medidor li button:hover { background:color-mix(in srgb, var(--tinta) 5%, transparent); } .medidor li button[aria-pressed=true]:hover { background:color-mix(in srgb, var(--tinta) 10%, transparent); } } .medidor li span, .medidor-resto :last-child { margin-left:auto; }
 .medidor-resto { display:flex; margin:0; padding:12px 18px 16px; font-size:.92rem; color:var(--suave); } .medidor-resto.pasado { color:var(--mal); font-weight:600; }
 .medidor:has(> [aria-expanded=true]) { width:320px; transition-duration:var(--t-surface); & .medidor-cab { gap:14px; padding:16px 18px; transition-duration:var(--t-surface); } & .medidor-aro { width:62px; height:62px; transition-duration:var(--t-surface); } & .medidor-flecha { rotate:180deg; transition-duration:var(--t-surface); }
   & .medidor-aro b, & .medidor-abierto { opacity:1; visibility:visible; transition: opacity var(--t-enter) 100ms, visibility 0s; } & .medidor-texto > :first-child { opacity:0; transition: opacity var(--t-press); } & .medidor-detalle { grid-template-rows:1fr; opacity:1; visibility:visible; transition: grid-template-rows var(--t-surface) var(--ease-out), opacity var(--t-enter) 80ms, visibility 0s; } }
@@ -1413,7 +1439,7 @@ serie(__r.querySelector('.serie'), [4130, 2820, 3120, 4630, 7320, 5230, 4170, 32
 </style>
 <div class="demo" style="min-height:374px;align-items:flex-start"><div class="medidor" data-limite="128" data-unidad="GB">
 <button class="medidor-cab" aria-expanded="false"><span class="medidor-aro"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/></svg><b></b></span><span class="medidor-texto"><span></span><span class="medidor-abierto"><strong>Almacenamiento</strong><small></small></span></span><svg class="medidor-flecha" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
-<div class="medidor-detalle"><div><ul><li><button data-valor="43.2" style="--c:#0f6b62">Fotos</button></li><li><button data-valor="24.8" style="--c:#c47a12">Videos</button></li><li><button data-valor="10.8" style="--c:#6a6fd0">Documentos</button></li><li><button data-valor="3.1" style="--c:#a83a72">Mensajes</button></li></ul><p class="medidor-resto"><span></span><span></span></p></div></div></div></div>
+<div class="medidor-detalle"><div><ul><li><button data-valor="43.2" style="--c:light-dark(#0f6b62, #4fb3a6)">Fotos</button></li><li><button data-valor="24.8" style="--c:light-dark(#c47a12, #e0a04a)">Videos</button></li><li><button data-valor="10.8" style="--c:light-dark(#6a6fd0, #989df0)">Documentos</button></li><li><button data-valor="3.1" style="--c:light-dark(#a83a72, #e283b0)">Mensajes</button></li></ul><p class="medidor-resto"><span></span><span></span></p></div></div></div></div>
 <script type="module">const __r = document.getElementById('medidor-cupo');
 
 const num = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 }), pct = new Intl.NumberFormat('es-AR', { style: 'percent' });
@@ -1479,11 +1505,11 @@ __r.querySelector('.repetir-m').onclick = () => { els.forEach(x => { x.style.tra
 </article>
 <article id="texto-degradado" class="mu-ficha " data-busca="Color que corre por las letras texto-degradado Animated gradient text una o dos palabras protagonistas de una portada con color propio: festival, temporada, lanzamiento, campaña">
 <div class="mu-escena"><style>
-.color-vivo { --c1:#8a5c00; --c2:#bf4a08; --c3:#b8264f; display:inline-block; padding-block:.12em; margin-block:-.12em; /* lugar para las colas de la g y la j */ color:transparent; background:linear-gradient(in oklab 100deg, var(--c1), var(--c2), var(--c3)) 0 0/300% 100%; background-clip:text; -webkit-background-clip:text; }
+.color-vivo { --c1:light-dark(#8a5c00, #efc05a); --c2:light-dark(#bf4a08, #ff9d61); --c3:light-dark(#b8264f, #ff8fac); display:inline-block; padding-block:.12em; margin-block:-.12em; /* lugar para las colas de la g y la j */ color:transparent; background:linear-gradient(in oklab 100deg, var(--c1), var(--c2), var(--c3)) 0 0/300% 100%; background-clip:text; -webkit-background-clip:text; }
 .color-vivo.manchas { background:radial-gradient(closest-side in oklab, var(--c1), transparent) 0% 40%/75% 320% no-repeat, radial-gradient(closest-side in oklab, var(--c3), transparent) 100% 60%/85% 300% no-repeat, var(--c2); background-clip:text; -webkit-background-clip:text; }
 @property --tg-abre { syntax:"<angle>"; inherits:false; initial-value:-50deg; }
 .color-vivo.abanico { background:conic-gradient(from calc(var(--tg-abre) - 90deg) at 50% 190% in oklab, var(--c1), var(--c2) 90deg, var(--c3) 180deg, var(--c1)); background-clip:text; -webkit-background-clip:text; } /* el centro va debajo de las letras: la unión del círculo nunca se ve */
-.color-vivo::selection { color:#fff; background:var(--c2); }
+.color-vivo::selection { color:light-dark(#fff, #161c1b); background:var(--c2); }
 @media (prefers-reduced-motion: no-preference) { .color-vivo { animation: tg-corre 5s var(--ease-in-out) infinite alternate paused; } .color-vivo.manchas { animation: tg-flota 9s ease-in-out infinite alternate paused; } .color-vivo.abanico { animation: tg-abre 4s ease-in-out infinite alternate paused; } }
 @keyframes tg-corre { to { background-position:100% 0; } }
 @keyframes tg-flota { 35% { background-position:70% 65%, 20% 30%, 0 0; } 70% { background-position:110% 30%, 45% 75%, 0 0; } to { background-position:40% 60%, -10% 40%, 0 0; } }
@@ -1491,7 +1517,7 @@ __r.querySelector('.repetir-m').onclick = () => { els.forEach(x => { x.style.tra
 @media print { .color-vivo, .color-vivo.manchas, .color-vivo.abanico { color:var(--c2); background:none; } } /* las impresoras no pintan fondos: sin esto el título sale en blanco */
 .tintas { display:grid; justify-items:start; gap:14px; font-size:2.2rem; line-height:1.15; font-weight:700; letter-spacing:-.02em; }
 </style>
-<div class="demo"><div class="tintas"><span class="color-vivo">Otoño en la sierra</span><span class="color-vivo manchas" style="--c1:#c04a06;--c2:#b8264f;--c3:#86307c">Fruta de estación</span><span class="color-vivo abanico" style="--c1:#0b7358;--c2:#0b6c91;--c3:#2f52a8">Travesía al sur</span></div></div>
+<div class="demo"><div class="tintas"><span class="color-vivo">Otoño en la sierra</span><span class="color-vivo manchas" style="--c1:light-dark(#c04a06, #ffa66b);--c2:light-dark(#b8264f, #ff8fac);--c3:light-dark(#86307c, #e6a0de)">Fruta de estación</span><span class="color-vivo abanico" style="--c1:light-dark(#0b7358, #63d3b1);--c2:light-dark(#0b6c91, #72c9ea);--c3:light-dark(#2f52a8, #a3b9f7)">Travesía al sur</span></div></div>
 <script type="module">const __r = document.getElementById('texto-degradado');
 
 // segundos: cuánto se mueve cada vez que entra en pantalla. Más de 5 pide un botón de pausa a la vista.
@@ -1559,10 +1585,10 @@ for (const c of __r.querySelectorAll('.busca')) { const i = c.querySelector('inp
 <section class="mu-grupo" id="g-navegacion" aria-labelledby="t-navegacion"><h2 id="t-navegacion">Navegación</h2><div class="mu-grilla">
 <article id="tabs" class="mu-ficha " data-busca="Pestañas con indicador tabs Tab indicator + crossfade pestañas que cambian el contenido de un panel">
 <div class="mu-escena"><style>
-.tabs { position:relative; display:inline-flex; padding:4px; border-radius:12px; background:rgb(29 36 34 / .07); }
+.tabs { position:relative; display:inline-flex; padding:4px; border-radius:12px; background:color-mix(in srgb, var(--tinta) 7%, transparent); }
 .tabs [role=tab] { position:relative; z-index:1; padding:9px 16px; border:0; border-radius:8px; background:none; color:var(--suave); font-family:inherit; font-weight:600; font-size:.92rem; line-height:1.2; cursor:pointer; transition: color var(--t-enter); }
 .tabs [aria-selected=true] { color:var(--tinta); }
-.tabs .indicador { position:absolute; inset:4px auto 4px 0; width:var(--w); transform:translateX(var(--x)); border-radius:8px; background:var(--hoja); box-shadow:var(--elev-1); }
+.tabs .indicador { position:absolute; inset:4px auto 4px 0; width:var(--w); transform:translateX(var(--x)); border-radius:8px; background:light-dark(var(--hoja), color-mix(in srgb, var(--tinta) 16%, var(--hoja))); box-shadow:var(--elev-1); }
 .tabs.lista .indicador { transition: transform 260ms var(--ease-out), width 260ms var(--ease-out); }
 .paneles { display:grid; width:100%; } .paneles > div { grid-area:1/1; transition: opacity var(--t-enter), visibility var(--t-enter); }
 .paneles > div:not(.activo) { opacity:0; visibility:hidden; }
@@ -1608,8 +1634,8 @@ __r.querySelector('.atras').onclick = () => ir(-1); __r.querySelector('.adelante
 <article id="tooltip" class="mu-ficha " data-busca="Un solo tooltip que viaja tooltip Traveling tooltip barras de herramientas con iconos">
 <div class="mu-escena"><style>
 .barra { position:relative; display:inline-flex; gap:4px; padding:5px; border-radius:12px; background:var(--hoja); box-shadow:var(--elev-1); margin-top:36px; }
-.barra button { width:40px; height:40px; border:0; border-radius:7px; background:none; font:600 1rem/1 Georgia,serif; color:inherit; cursor:pointer; } .barra button:hover { background:rgb(29 36 34 / .06); }
-.tip { position:absolute; left:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:7px; background:var(--tinta); color:#fff; font-size:.82rem; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-press); }
+.barra button { width:40px; height:40px; border:0; border-radius:7px; background:none; font:600 1rem/1 Georgia,serif; color:inherit; cursor:pointer; } .barra button:hover { background:color-mix(in srgb, var(--tinta) 6%, transparent); }
+.tip { position:absolute; left:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:7px; background:var(--tinta); color:var(--hoja); font-size:.82rem; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-press); }
 .tip.ver { opacity:1; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-exit); }
 .tip.ver.viaja { transition: transform var(--t-enter) var(--ease-out), opacity var(--t-press); }
 @media (prefers-reduced-motion: reduce) { .tip.ver.viaja { transition:none; } }
@@ -1681,7 +1707,7 @@ for (const f of __r.querySelectorAll('.lupa')) {
 </article>
 <article id="ramas" class="mu-ficha " data-busca="Menú con ramas ramas Branched menu / collapsible sidebar tree menú lateral de un panel o de una documentación, con secciones y páginas adentro">
 <div class="mu-escena"><style>
-.ramas { --linea-rama:#cdd3d0; width:min(100%,264px); font-size:.95rem; line-height:1.3; } .ramas ul { margin:0; padding:0; list-style:none; } .ramas > ul { position:relative; padding-left:14px; } .ramas > ul > li { position:relative; }
+.ramas { --linea-rama:light-dark(#cdd3d0, #46524e); width:min(100%,264px); font-size:.95rem; line-height:1.3; } .ramas ul { margin:0; padding:0; list-style:none; } .ramas > ul { position:relative; padding-left:14px; } .ramas > ul > li { position:relative; }
 .ramas > ul::before { content:""; position:absolute; left:0; top:0; bottom:0; width:2px; border-radius:1px; background:var(--linea-rama); } .rama-marca { position:absolute; left:-14px; top:9px; width:2px; height:22px; border-radius:1px; background:var(--acento); pointer-events:none; } /* el riel y su marca */
 .ramas > ul > li > :is(button, a) { display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:8px; border:0; border-radius:var(--r-sm); background:none; color:var(--tinta); font:inherit; font-weight:600; text-align:left; text-decoration:none; cursor:pointer; }
 .ramas svg { flex:none; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .ramas > ul > li > * > svg:first-child { color:var(--suave); }
@@ -1691,7 +1717,7 @@ for (const f of __r.querySelectorAll('.lupa')) {
 [aria-expanded=false] + .rama-pliegue { grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows 170ms var(--ease-out), visibility 170ms; } [aria-expanded=false] + .rama-pliegue ul { opacity:0; transition-duration:var(--t-press); }
 .rama-pliegue li { position:relative; padding-left:38px; } .rama-pliegue li::before { content:""; box-sizing:border-box; position:absolute; left:18px; top:0; width:16px; height:50%; border:solid var(--linea-rama); border-width:0 0 2px 2px; border-bottom-left-radius:10px; } .rama-pliegue li:not(:last-child)::after { content:""; position:absolute; left:18px; top:0; bottom:0; width:2px; background:var(--linea-rama); }
 .rama-pliegue a { display:flex; align-items:center; min-height:36px; padding:6px 10px; border-radius:var(--r-sm); color:var(--suave); text-decoration:none; transition:color var(--t-press); } .ramas a[aria-current] { color:var(--acento); } .rama-pliegue a[aria-current] { font-weight:600; } .ramas > ul > li > a[aria-current] > svg { color:inherit; } .ramas :is(a, button):focus-visible { outline-offset:-2px; }
-@media (hover:hover) { .ramas :is(a, button):hover { background:rgb(29 36 34 / .06); } .rama-pliegue a:not([aria-current]):hover { color:var(--tinta); } } @media (pointer:coarse) { .ramas :is(a, button) { min-height:44px !important; } }
+@media (hover:hover) { .ramas :is(a, button):hover { background:color-mix(in srgb, var(--tinta) 6%, transparent); } .rama-pliegue a:not([aria-current]):hover { color:var(--tinta); } } @media (pointer:coarse) { .ramas :is(a, button) { min-height:44px !important; } }
 .ramas .rama-trazo { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; stroke:var(--acento); stroke-width:2; stroke-linecap:butt; }
 @media (prefers-reduced-motion:reduce) { .rama-pliegue, .ramas .rama-flecha { transition:none !important; } }
 @media (forced-colors:active) { .ramas .rama-trazo { stroke:Highlight; } .ramas > ul::before, .rama-pliegue li:not(:last-child)::after { background:CanvasText; } .rama-marca { background:Highlight; } }
@@ -1731,7 +1757,7 @@ __r.querySelectorAll('.ramas').forEach(n => ramas(n));
 .menu { position:relative; display:inline-block; }
 .menu ul { position:absolute; z-index:10; top:calc(100% + 8px); left:0; min-width:200px; margin:0; padding:6px; list-style:none; border-radius:14px; background:var(--hoja); box-shadow:var(--elev-3); transform-origin:24px 0; opacity:0; visibility:hidden; transform:scale(.95) translateY(-4px); transition: opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), visibility var(--t-exit); }
 .menu.abierto ul { opacity:1; visibility:visible; transform:none; transition: opacity var(--t-enter), transform var(--t-enter) var(--ease-out), visibility 0s; }
-.menu li button { width:100%; padding:10px 12px; border:0; border-radius:8px; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; } .menu li button:is(:hover,:focus-visible) { background:rgb(29 36 34 / .07); }
+.menu li button { width:100%; padding:10px 12px; border:0; border-radius:8px; background:none; text-align:left; font:inherit; color:inherit; cursor:pointer; } .menu li button:is(:hover,:focus-visible) { background:color-mix(in srgb, var(--tinta) 7%, transparent); }
 @media (prefers-reduced-motion: reduce) { .menu ul { transform:none; } }
 </style>
 <div class="demo" style="min-height:190px;align-items:flex-start"><div class="menu"><button class="btn sec" aria-haspopup="menu" aria-expanded="false">Opciones</button><ul role="menu"><li role="none"><button role="menuitem">Duplicar</button></li><li role="none"><button role="menuitem">Mover a carpeta</button></li><li role="none"><button role="menuitem">Archivar</button></li></ul></div></div>
@@ -1763,7 +1789,7 @@ for (const m of __r.querySelectorAll('.menu')) {
 .dp-arriba .dp-menu { top:auto; bottom:calc(100% + 8px); transform-origin:calc(var(--dx,0px) * -1) 100%; } /* --dx: lo que se corre para no salirse de la pantalla. El origen sigue en la esquina del botón */
 .dp-op { position:relative; display:flex; align-items:center; gap:8px; min-height:40px; padding:0 12px 0 8px; border-radius:8px; white-space:nowrap; cursor:pointer; } @media (pointer:coarse) { .dp-op { min-height:46px; } } .dp-op > span { min-width:0; overflow:hidden; text-overflow:ellipsis; } .dp-op > small { margin-left:auto; padding-left:20px; color:var(--suave); font-size:.88rem; font-weight:400; font-variant-numeric:tabular-nums; }
 .dp-op svg { color:var(--acento); stroke-width:2.2; opacity:0; } .dp-op[aria-selected=true] svg { opacity:1; } .dp-op[aria-disabled=true] { color:var(--suave); cursor:not-allowed; } .dp-op[aria-disabled=true] > span { opacity:.75; }
-.dp-guia { position:absolute; left:6px; right:6px; top:0; height:var(--h,40px); border-radius:8px; background:rgb(29 36 34 / .08); translate:0 var(--y,0px); } .dp-guia.viaja { transition:translate 200ms var(--ease-out), height 200ms var(--ease-out); }
+.dp-guia { position:absolute; left:6px; right:6px; top:0; height:var(--h,40px); border-radius:8px; background:color-mix(in srgb, var(--tinta) 8%, transparent); translate:0 var(--y,0px); } .dp-guia.viaja { transition:translate 200ms var(--ease-out), height 200ms var(--ease-out); }
 @media (prefers-reduced-motion:reduce) { .dp-menu { transform:none; } .dp-guia.viaja, .dp-boton svg { transition:none !important; } }
 @media (forced-colors:active) { .dp-boton, .dp-menu { border:1px solid; } .dp-guia { background:none; outline:2px solid Highlight; outline-offset:-2px; } }
 </style>
@@ -1809,7 +1835,7 @@ __r.querySelectorAll('.dp select').forEach(s => desplegable(s));
 .modal { width:min(420px,calc(100vw - 32px)); padding:24px; border:0; border-radius:20px; background:var(--hoja); color:inherit; box-shadow:var(--elev-3); opacity:0; transform:scale(.96) translateY(8px); transition: opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
 .modal[open] { opacity:1; transform:none; transition-duration:260ms; transition-timing-function:var(--ease-out); }
 @starting-style { .modal[open] { opacity:0; transform:scale(.96) translateY(8px); } }
-.modal::backdrop { background:rgb(20 28 26 / .45); backdrop-filter:blur(3px); opacity:0; transition: opacity var(--t-exit), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
+.modal::backdrop { background:light-dark(rgb(20 28 26 / .45), rgb(0 0 0 / .6)); backdrop-filter:blur(3px); opacity:0; transition: opacity var(--t-exit), overlay var(--t-exit) allow-discrete, display var(--t-exit) allow-discrete; }
 .modal[open]::backdrop { opacity:1; transition-duration:260ms; }
 @starting-style { .modal[open]::backdrop { opacity:0; } }
 @media (prefers-reduced-motion: reduce) { .modal, .modal[open] { transform:none; } }
@@ -1826,14 +1852,14 @@ d.addEventListener('click', e => { const r = d.getBoundingClientRect(); // clic 
 </article>
 <article id="menu-morph" class="mu-ficha " data-busca="Botón que se vuelve menú menu-morph Plus to menu morph botón flotante que se convierte en el panel que abre">
 <div class="mu-escena"><style>
-.crece { position:relative; width:52px; height:52px; border-radius:26px; background:var(--acento); color:#fff; overflow:hidden; transition: width 260ms var(--ease-out), height 260ms var(--ease-out), border-radius 260ms var(--ease-out); }
+.crece { position:relative; width:52px; height:52px; border-radius:26px; background:var(--acento); color:var(--sobre-acento); overflow:hidden; transition: width 260ms var(--ease-out), height 260ms var(--ease-out), border-radius 260ms var(--ease-out); }
 .crece.abierto { width:210px; height:190px; border-radius:18px; transition-duration:var(--t-surface); }
 .crece > button { position:absolute; right:0; bottom:0; width:52px; height:52px; border:0; background:none; color:inherit; font-size:0; cursor:pointer; z-index:1; }
 .crece > button::before, .crece > button::after { content:""; position:absolute; left:17px; top:25px; width:18px; height:2px; border-radius:1px; background:currentColor; transition: rotate var(--t-surface) var(--ease-out); } .crece > button::after { rotate:90deg; }
 .crece.abierto > button::before { rotate:45deg; } .crece.abierto > button::after { rotate:135deg; }
 .crece > div { position:absolute; left:0; bottom:0; width:210px; height:190px; padding:8px; display:grid; align-content:start; opacity:0; visibility:hidden; filter:blur(4px); transition: opacity var(--t-press), visibility var(--t-press), filter var(--t-press); }
 .crece.abierto > div { opacity:1; visibility:visible; filter:none; transition: opacity var(--t-enter) 90ms, filter var(--t-enter) 90ms, visibility 0s; }
-.crece a { padding:9px 12px; border-radius:10px; color:inherit; text-decoration:none; font-weight:600; } .crece a:is(:hover,:focus-visible) { background:rgb(255 255 255 / .16); outline-color:#fff; outline-offset:-2px; }
+.crece a { padding:9px 12px; border-radius:10px; color:inherit; text-decoration:none; font-weight:600; } .crece a:is(:hover,:focus-visible) { background:color-mix(in srgb, currentColor 16%, transparent); outline-color:currentColor; outline-offset:-2px; }
 @media (prefers-reduced-motion: reduce) { .crece, .crece * { transition-duration:1ms !important; transition-delay:0s !important; } }
 </style>
 <div class="demo" style="min-height:200px;align-items:flex-end"><div class="crece"><button aria-expanded="false" aria-label="Crear">+</button><div><a href="#menu-morph">Nueva nota</a><a href="#menu-morph">Subir archivo</a><a href="#menu-morph">Carpeta</a></div></div></div>
@@ -1849,7 +1875,7 @@ b.onclick = () => poner(!c.classList.contains('abierto')); c.addEventListener('k
 <div class="mu-escena"><style>
 .goo { position:relative; width:192px; height:192px; } /* --x y --y: adónde sale cada acción. En una barra, todas en fila: --x:70px, 140px... con --y:0px */
  .goo .capa { position:absolute; inset:0; filter:url(#goo); } .goo .capa i, .goo button { position:absolute; left:70px; top:70px; width:52px; height:52px; border-radius:50%; transition: transform 380ms var(--ease-ios); }
-.goo .capa i { background:var(--acento-2); } .goo button { border:0; background:none; color:#fff; font-family:inherit; font-weight:700; font-size:1.1rem; line-height:1; cursor:pointer; }
+.goo .capa i { background:var(--acento-2); } .goo button { border:0; background:none; color:var(--sobre-acento); font-family:inherit; font-weight:700; font-size:1.1rem; line-height:1; cursor:pointer; }
 .goo button:not(.mas) { opacity:0; visibility:hidden; transition: transform 380ms var(--ease-ios), opacity var(--t-exit), visibility var(--t-exit); }
 .goo.abierto [style*="--x"] { transform:translate(var(--x), var(--y)); opacity:1; visibility:visible; } .goo.abierto .mas { rotate:45deg; } .goo .mas { font-size:0; transition: rotate 300ms var(--ease-out); z-index:1; }
 .goo .mas::before, .goo .mas::after { content:""; position:absolute; left:17px; top:25px; width:18px; height:2px; border-radius:1px; background:currentColor; } .goo .mas::after { rotate:90deg; } /* dibujado: el "+" de la tipografía no queda centrado y se corre al girar */
@@ -1865,7 +1891,7 @@ const g = __r.querySelector('.goo'), b = g.querySelector('.mas'); b.onclick = ()
 <article id="toast" class="mu-ficha " data-busca="Aviso temporal toast Toast open / close confirmar algo que ya pasó, con deshacer">
 <div class="mu-escena"><style>
 .avisos { position:fixed; z-index:50; inset:auto 0 max(20px,env(safe-area-inset-bottom)); display:grid; justify-items:center; gap:8px; pointer-events:none; padding:0 16px; }
-.aviso { pointer-events:auto; display:flex; gap:16px; align-items:center; padding:12px 16px; border-radius:12px; background:var(--tinta); color:#fff; box-shadow:var(--elev-3); }
+.aviso { pointer-events:auto; display:flex; gap:16px; align-items:center; padding:12px 16px; border-radius:12px; background:var(--tinta); color:var(--hoja); box-shadow:var(--elev-3); }
 </style>
 <div class="demo"><button class="btn sec avisar">Archivar mensaje</button></div><div class="avisos" role="status"></div>
 <script type="module">const __r = document.getElementById('toast');
@@ -1897,14 +1923,14 @@ __r.querySelector('.avisar').onclick = () => avisar('Mensaje archivado');
 .racimo { position:relative; isolation:isolate; flex:none; width:var(--w); height:46px; } .racimo.abierto { z-index:5; } /* ocupa lo que la píldora; lo demás flota encima */ .racimo > button, .r-pines > * { position:absolute; left:50%; top:50%; border:0; color:var(--tinta); cursor:pointer; } .racimo svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 .racimo > button { width:var(--w); height:46px; padding:0; translate:-50% -50%; border-radius:23px; background:var(--hoja); box-shadow:var(--elev-2); font-family:inherit; font-size:1rem; font-weight:700; line-height:46px; font-variant-numeric:tabular-nums; transition: width var(--t-enter) var(--ease-out), height var(--t-enter) var(--ease-out); }
 .r-n { position:absolute; right:15px; top:0; transition: opacity var(--t-enter) 80ms; } .r-cerrar { position:absolute; left:calc(50% - 10px); top:calc(50% - 10px); opacity:0; rotate:-90deg; transition: opacity var(--t-press), rotate var(--t-enter) var(--ease-out); }
-.r-pines button { overflow:visible; font:700 .95rem/1 "Segoe UI",system-ui,sans-serif; display:grid; place-items:center; width:44px; height:44px; margin:-22px; padding:0; border-radius:50%; background:var(--c); box-shadow:0 0 0 2px var(--hoja); translate:var(--sx) 0; scale:.64; transition: translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), opacity var(--t-exit), box-shadow var(--t-enter); } .r-pines button.detras { opacity:0; }
+.r-pines button { overflow:visible; font:700 .95rem/1 "Segoe UI",system-ui,sans-serif; display:grid; place-items:center; width:44px; height:44px; margin:-22px; padding:0; border-radius:50%; background:var(--c); color:#1d2422; box-shadow:0 0 0 2px var(--hoja); translate:var(--sx) 0; scale:.64; transition: translate var(--t-enter) var(--ease-out), scale var(--t-enter) var(--ease-out), opacity var(--t-exit), box-shadow var(--t-enter); } .r-pines button.detras { opacity:0; }
 .r-pines i { width:var(--radio); height:2px; margin-top:-1px; transform-origin:0 50%; rotate:var(--a); scale:0 1; background:var(--tinta); opacity:.28; z-index:-1; pointer-events:none; transition: scale var(--t-exit) var(--ease-out), opacity var(--t-exit); } .r-pines i.mira { opacity:.85; }
 .r-pines img, .r-ficha img { width:100%; height:100%; border-radius:50%; object-fit:cover; } .r-ok { position:absolute; right:-4px; bottom:-4px; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--tinta); color:var(--hoja); scale:0; transition: scale var(--t-exit) var(--ease-out); } .racimo .r-ok svg { width:12px; height:12px; stroke-width:2.6; }
 .racimo.abierto { & > button { width:44px; height:44px; transition-duration:var(--t-surface); } & .r-n { opacity:0; transition: opacity var(--t-press); } & .r-cerrar { opacity:1; rotate:0deg; transition: opacity var(--t-enter) 90ms, rotate var(--t-surface) var(--ease-out) 60ms; }
-  & .r-pines button { translate:var(--x) var(--y); scale:1; opacity:1; box-shadow:0 0 0 2px var(--hoja), 0 4px 10px hsl(var(--sombra) / .22); transition: translate var(--t-emphasis) var(--ease-spring) calc(var(--i) * 24ms), scale var(--t-enter) var(--ease-out), opacity var(--t-press), box-shadow var(--t-enter); } & .r-pines button.mira { scale:1.14; z-index:1; }
+  & .r-pines button { translate:var(--x) var(--y); scale:1; opacity:1; box-shadow:0 0 0 2px var(--hoja), 0 4px 10px color-mix(in srgb, var(--sombra) 22%, transparent); transition: translate var(--t-emphasis) var(--ease-spring) calc(var(--i) * 24ms), scale var(--t-enter) var(--ease-out), opacity var(--t-press), box-shadow var(--t-enter); } & .r-pines button.mira { scale:1.14; z-index:1; }
   & .r-pines i { scale:1 1; transition: scale var(--t-surface) var(--ease-out) calc(var(--i) * 24ms + 60ms), opacity var(--t-exit); } & [aria-pressed=true] .r-ok { scale:1; transition: scale var(--t-surface) var(--ease-spring); } }
 .r-ficha { position:absolute; left:50%; top:calc(50% + var(--abajo)); display:flex; align-items:center; gap:12px; width:max-content; max-width:260px; padding:8px 20px 8px 8px; translate:-50% 8px; border-radius:16px; background:var(--hoja); box-shadow:var(--elev-2); line-height:1.3; opacity:0; visibility:hidden; transition: opacity var(--t-exit), translate var(--t-exit) var(--ease-out), visibility var(--t-exit); } .r-ficha.va { opacity:1; visibility:visible; translate:-50% 0; transition: opacity var(--t-enter), translate var(--t-enter) var(--ease-out), visibility 0s; }
-.r-ficha > span:first-child { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--c); font-weight:700; font-size:.88rem; } .r-ficha svg { width:20px; height:20px; fill:none; stroke:var(--tinta); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .r-ficha strong, .r-ficha small { display:block; } .r-ficha small { font-size:.86rem; color:var(--suave); }
+.r-ficha > span:first-child { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:var(--c); color:#1d2422; font-weight:700; font-size:.88rem; } .r-ficha svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .r-ficha strong, .r-ficha small { display:block; } .r-ficha small { font-size:.86rem; color:var(--suave); }
 @media (prefers-reduced-motion: reduce) { .racimo, .racimo *, .r-ficha { transition-property:opacity, visibility !important; } .racimo.abierto .r-pines { animation: r-aparece var(--t-enter); } .r-ficha { translate:-50% 0; } } @keyframes r-aparece { from { opacity:0; } }
 </style>
 <div class="demo" style="justify-content:center;gap:60px 104px;padding:80px 0 132px"><div class="racimo" role="group" aria-label="Quién lo revisa" data-que="personas"><button aria-expanded="false"><span class="r-n" aria-hidden="true"></span><svg class="r-cerrar" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9m0-9l-9 9"/></svg></button><div class="r-pines"><button data-nombre="Ana Ruiz" data-detalle="Diseño, libre hoy" style="--c:#f2a56b"><span>AR</span></button><button data-nombre="Bruno Paz" data-detalle="Desarrollo, libre hoy" style="--c:#86d0a2"><span>BP</span></button><button data-nombre="Carla Núñez" data-detalle="Contenido, vuelve mañana" style="--c:#98c0f4"><span>CN</span></button><button data-nombre="Dante Soto" data-detalle="Producto, libre hoy" style="--c:#f2a0b4"><span>DS</span></button><button data-nombre="Elena Vera" data-detalle="Legales, vuelve el lunes" style="--c:#f3cf72"><span>EV</span></button></div><div class="r-ficha" aria-hidden="true"><span></span><span><strong></strong><small></small></span></div></div>
@@ -1994,16 +2020,16 @@ for (const t of __r.querySelectorAll('.tilt')) {
 .vc-lista .vc-cara { grid-area:1/1; -webkit-backface-visibility:hidden; backface-visibility:hidden; } .vc-lista .vc-dorso { transform:rotateY(180deg); } .vc-lista.vc-vertical .vc-dorso { transform:rotateX(180deg); }
 .vc-lista .vc-cara::before, .vc-lista .vc-cara::after { content:""; position:absolute; inset:0; pointer-events:none; } .vc-lista .vc-cara::before { z-index:1; background:rgb(0 0 0 / var(--vc-tono,0)); } /* se oscurece al ponerse de canto */
 .vc-lista .vc-cara::after { z-index:-1; background:radial-gradient(280px circle at var(--vc-mx,50%) var(--vc-my,0%), rgb(255 255 255 / calc(var(--vc-luz,0) * var(--vc-brillo))), transparent 70%); } /* el reflejo pasa por detrás del texto, para no lavarlo. Una foto de fondo va con z-index:-1: así queda debajo del reflejo */
-.vc-lista::before { content:""; position:absolute; inset:16px 14px -12px; border-radius:var(--vc-radio); background:hsl(var(--sombra) / .38); filter:blur(16px); transform:scaleX(var(--vc-ancho,1)); } .vc-lista.vc-vertical::before { transform:scaleY(var(--vc-ancho,1)); } /* no gira: se afina con la tarjeta */
+.vc-lista::before { content:""; position:absolute; inset:16px 14px -12px; border-radius:var(--vc-radio); background:color-mix(in srgb, var(--sombra) 38%, transparent); filter:blur(16px); transform:scaleX(var(--vc-ancho,1)); } .vc-lista.vc-vertical::before { transform:scaleY(var(--vc-ancho,1)); } /* no gira: se afina con la tarjeta */
 .vc-lista .vc-girar { position:absolute; right:8px; bottom:8px; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:none; color:var(--tinta); cursor:inherit; transform:translateZ(1px); }
-.vc-girar svg { box-sizing:content-box; width:22px; height:22px; padding:6px; border-radius:50%; background:rgb(255 254 251 / .92); box-shadow:var(--elev-1); fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:scale var(--t-enter) var(--ease-out); } @media (hover:hover) { .vc-girar:hover svg { scale:1.1; } }
+.vc-girar svg { box-sizing:content-box; width:22px; height:22px; padding:6px; border-radius:50%; background:color-mix(in srgb, var(--hoja) 92%, transparent); box-shadow:var(--elev-1); fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:scale var(--t-enter) var(--ease-out); } @media (hover:hover) { .vc-girar:hover svg { scale:1.1; } }
 /* Se muda de esquina justo cuando la tarjeta está de canto: siempre queda abajo a la derecha */
 .vc-lista[data-cara=dorso] .vc-girar { right:auto; left:8px; transform:rotateY(180deg) translateZ(1px); } .vc-lista.vc-vertical[data-cara=dorso] .vc-girar { left:auto; right:8px; bottom:auto; top:8px; transform:rotateX(180deg) translateZ(1px); }
 @media (prefers-reduced-motion:reduce) { .vc-girar svg { transition:none; } } @media (forced-colors:active) { .vc-cara, .vc-girar svg { border:1px solid; } }
 /* De acá para abajo, solo las dos piezas de la demo */
 .vc-postal { width:min(100%,344px); } .vc-postal .vc-cara { min-height:228px; } .vc-postal .vc-frente > svg { position:absolute; inset:0; z-index:-1; width:100%; height:100%; } .vc-postal .vc-frente strong { position:absolute; left:18px; top:14px; color:#173a45; font-size:1.3rem; line-height:1.1; letter-spacing:-.02em; }
-.vc-postal .vc-dorso { display:grid; grid-template-columns:1.25fr 1fr; gap:0 14px; padding:16px; font-size:.875rem; line-height:1.45; background:#fbf6ea; } .vc-postal p { margin:0; } .vc-postal .vc-dorso > div:first-child { display:flex; flex-direction:column; justify-content:space-between; gap:8px; padding-right:14px; border-right:1px solid var(--linea); } .vc-postal a { align-self:start; padding:6px 0; color:var(--acento); font-weight:600; } .vc-sello { display:block; width:46px; margin:0 0 14px auto; }
-.vc-ficha { width:min(100%,208px); } .vc-ficha .vc-cara { display:grid; align-content:center; justify-items:center; gap:4px; min-height:228px; padding:20px 16px; text-align:center; } .vc-ficha strong { font-size:1.9rem; line-height:1.1; letter-spacing:-.02em; } .vc-ficha span { font-size:.9rem; color:var(--suave); } .vc-ficha .vc-dorso { --vc-brillo:.14; background:var(--acento); } .vc-ficha .vc-dorso :is(span,strong) { color:#fff; } /* fondo de color con texto blanco: menos reflejo */
+.vc-postal .vc-dorso { display:grid; grid-template-columns:1.25fr 1fr; gap:0 14px; padding:16px; font-size:.875rem; line-height:1.45; background:light-dark(#fbf6ea, #2e2a22); } .vc-postal p { margin:0; } .vc-postal .vc-dorso > div:first-child { display:flex; flex-direction:column; justify-content:space-between; gap:8px; padding-right:14px; border-right:1px solid var(--linea); } .vc-postal a { align-self:start; padding:6px 0; color:var(--acento); font-weight:600; } .vc-sello { display:block; width:46px; margin:0 0 14px auto; }
+.vc-ficha { width:min(100%,208px); } .vc-ficha .vc-cara { display:grid; align-content:center; justify-items:center; gap:4px; min-height:228px; padding:20px 16px; text-align:center; } .vc-ficha strong { font-size:1.9rem; line-height:1.1; letter-spacing:-.02em; } .vc-ficha span { font-size:.9rem; color:var(--suave); } .vc-ficha .vc-dorso { --vc-brillo:.14; background:var(--acento); } .vc-ficha .vc-dorso :is(span,strong) { color:var(--sobre-acento); } /* fondo de color con texto blanco: menos reflejo */
 </style>
 <div class="demo" style="justify-content:center;gap:36px 44px;padding:12px 0 28px">
 <div class="vc vc-postal"><div class="vc-hoja"><button type="button" class="vc-girar" aria-label="Ver el dorso de la postal" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 12.9C4.6 12.5 2.5 11.4 2.5 10c0-1.9 3.4-3.4 7.5-3.4s7.5 1.5 7.5 3.4c0 1.5-2.2 2.7-5.2 3.2M14.6 10.8l-2.5 2.4 2.7 2.2"/></svg></button>
@@ -2058,11 +2084,11 @@ __r.querySelectorAll('.vc').forEach(el => dosCaras(el));
 <div class="mu-escena"><style>
 .rl { --rl-radio:16px; --rl-luz:#fff; --rl-brillo:.3; position:relative; display:grid; perspective:800px; }
 .rl-hoja { position:relative; display:grid; gap:12px; } .rl-cara { position:relative; min-width:0; color:#fff; } .rl-girar { display:none; } /* sin script: una cara debajo de la otra */
-.rl-fondo { position:absolute; inset:0; overflow:hidden; border-radius:var(--rl-radio); background:var(--tinta); } /* lo único que se recorta: las capas van afuera, porque recortar aplana el 3D */
+.rl-fondo { position:absolute; inset:0; overflow:hidden; border-radius:var(--rl-radio); background:#1d2422; } /* lo único que se recorta: las capas van afuera, porque recortar aplana el 3D */
 .rl-plano { --hondo:0; position:absolute; inset:-18px; width:calc(100% + 36px); height:calc(100% + 36px); transform:translate(calc(var(--rl-x,0) * var(--hondo) * -1px), calc(var(--rl-y,0) * var(--hondo) * -1px)); } /* --hondo: px que se corre el fondo, hasta 16 */
 .rl-capa { --alto:0; position:relative; }
 .rl-lista { touch-action:manipulation; -webkit-tap-highlight-color:transparent; opacity:var(--rl-ver,1); } .rl-lista:hover { z-index:1; } /* la etiqueta pasa por encima de la tarjeta vecina */ .rl-gira { cursor:pointer; user-select:none; -webkit-user-select:none; }
-.rl-lista::before { content:""; grid-area:1/1; border-radius:var(--rl-radio); background:hsl(var(--sombra) / .42); filter:blur(18px); opacity:calc(.75 + var(--rl-alza,0) * .25); transform:translate(calc(var(--rl-x,0) * -18px), calc(16px + var(--rl-alza,0) * 8px - var(--rl-y,0) * 12px)) scale(calc((.93 + var(--rl-alza,0) * .05) * var(--rl-ancho,1)), calc(.93 + var(--rl-alza,0) * .05)); } /* la sombra no gira: se corre, crece y se afina */
+.rl-lista::before { content:""; grid-area:1/1; border-radius:var(--rl-radio); background:color-mix(in srgb, var(--sombra) 42%, transparent); filter:blur(18px); opacity:calc(.75 + var(--rl-alza,0) * .25); transform:translate(calc(var(--rl-x,0) * -18px), calc(16px + var(--rl-alza,0) * 8px - var(--rl-y,0) * 12px)) scale(calc((.93 + var(--rl-alza,0) * .05) * var(--rl-ancho,1)), calc(.93 + var(--rl-alza,0) * .05)); } /* la sombra no gira: se corre, crece y se afina */
 .rl-lista .rl-hoja { grid-area:1/1; pointer-events:none; transform-style:preserve-3d; transform:translateY(var(--rl-sube,0px)) rotateX(var(--rl-rx,0deg)) rotateY(var(--rl-ry,0deg)) scale(var(--rl-zoom,1)); }
 .rl-lista .rl-cara { grid-area:1/1; transform-style:preserve-3d; } .rl-lista .rl-dorso { transform:rotateY(180deg); } .rl-lista[data-cara=frente] .rl-dorso, .rl-lista[data-cara=dorso] .rl-frente { visibility:hidden; } /* la cara tapada tampoco recibe foco ni se lee */
 .rl-lista .rl-fondo, .rl-lista .rl-capa, .rl-lista .rl-girar { pointer-events:auto; } /* hoja y caras están en el mismo plano que el fondo: sin esto roban clics */
@@ -2070,7 +2096,7 @@ __r.querySelectorAll('.vc').forEach(el => dosCaras(el));
 .rl-lista .rl-fondo::before, .rl-lista .rl-fondo::after { content:""; position:absolute; inset:0; z-index:1; border-radius:inherit; pointer-events:none; }
 .rl-lista .rl-fondo::after { background:radial-gradient(circle at var(--rl-mx,50%) var(--rl-my,50%), var(--rl-luz), transparent 62%); opacity:calc(var(--rl-brilla,0) * var(--rl-brillo)); } /* la luz queda debajo de las capas: no lava el texto */
 .rl-lista .rl-fondo::before { padding:1.5px; background:radial-gradient(circle at var(--rl-mx,50%) var(--rl-my,50%), var(--rl-luz), transparent 55%); opacity:calc(var(--rl-brilla,0) * .9); -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); } /* el canto que agarra la luz */
-.rl-lista .rl-girar { --alto:38; position:absolute; right:10px; bottom:10px; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:rgb(255 254 251 / .94); color:var(--tinta); box-shadow:var(--elev-2); cursor:pointer; transform:translateZ(calc(1px + var(--alto) * var(--rl-despega,0) * 1px)); } .rl-girar svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:scale var(--t-enter) var(--ease-out); } @media (hover:hover) { .rl-girar:hover svg { scale:1.12; } }
+.rl-lista .rl-girar { --alto:38; position:absolute; right:10px; bottom:10px; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:color-mix(in srgb, var(--hoja) 94%, transparent); color:var(--tinta); box-shadow:var(--elev-2); cursor:pointer; transform:translateZ(calc(1px + var(--alto) * var(--rl-despega,0) * 1px)); } .rl-girar svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:scale var(--t-enter) var(--ease-out); } @media (hover:hover) { .rl-girar:hover svg { scale:1.12; } }
 .rl-lista[data-cara=dorso] .rl-girar { right:auto; left:10px; transform:rotateY(180deg) translateZ(calc(1px + var(--alto) * var(--rl-despega,0) * 1px)); } /* se muda de esquina cuando está de canto: siempre se ve abajo a la derecha */
 .rl-etiqueta { position:absolute; left:0; top:0; z-index:2; padding:5px 10px; border-radius:var(--r-sm); background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-2); font-size:.82rem; font-weight:600; line-height:1.3; white-space:nowrap; pointer-events:none; opacity:0; scale:.9; transform-origin:0 0; transform:translate(var(--rl-ex,0px),var(--rl-ey,0px)) rotate(var(--rl-eg,0deg)); transition:opacity var(--t-exit), scale var(--t-enter) var(--ease-out); } .rl-etiqueta.rl-si { opacity:1; scale:1; }
 @media (prefers-reduced-motion:reduce) { .rl-girar svg { transition:none; } } @media (forced-colors:active) { .rl-fondo, .rl-girar, .rl-etiqueta { border:1px solid; } }
@@ -2209,11 +2235,11 @@ const cerrar = async () => { await mover(false); v.close(); }; v.addEventListene
 </article>
 <article id="holo" class="mu-ficha mu-doble" data-busca="Lámina holográfica holo Holographic foil card una pieza que se colecciona o se guarda con orgullo: entrada, credencial, logro, edición limitada, tarjeta de regalo">
 <div class="mu-escena"><style>
-.holo { --marco:0px; position:relative; isolation:isolate; overflow:hidden; border-radius:18px; color:#fff; touch-action:pan-y; transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--zoom,1)); box-shadow:calc(var(--sx,0) * 1px) calc(var(--sy,0) * 1px + 14px) 30px -6px hsl(var(--sombra) / .38), 0 2px 5px hsl(var(--sombra) / .2); }
+.holo { --marco:0px; position:relative; isolation:isolate; overflow:hidden; border-radius:18px; color:#fff; touch-action:pan-y; transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--zoom,1)); box-shadow:calc(var(--sx,0) * 1px) calc(var(--sy,0) * 1px + 14px) 30px -6px color-mix(in srgb, var(--sombra) 38%, transparent), 0 2px 5px color-mix(in srgb, var(--sombra) 20%, transparent); }
 .holo > canvas { position:absolute; inset:0; z-index:1; width:100%; height:100%; border-radius:inherit; pointer-events:none; } .holo > .nitido { position:relative; z-index:2; }
 /* De acá para abajo, solo las tres piezas de la demo */
 .h-entrada { --marco:9px; width:236px; height:330px; padding:9px; background:linear-gradient(130deg,#d9dee4,#a9b1ba 45%,#e6eaee); } .h-entrada > svg { position:absolute; inset:9px; width:218px; height:312px; border-radius:10px; background:linear-gradient(#221d55,#46307f 38%,#9a4f95 58%,#e08a7f 76%); } .h-entrada > .nitido { display:flex; flex-direction:column; align-items:flex-start; height:100%; padding:16px; } .h-entrada strong { font-size:1.55rem; line-height:1.05; letter-spacing:-.02em; } .h-entrada span:last-child { margin-top:auto; font-weight:600; line-height:1.4; }
-.h-dibujos { flex:1 0 100%; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; min-width:0; margin:0; padding:0; border:0; } .h-dibujos[hidden] { display:none; } .h-dibujos legend { margin:0 auto 10px; padding:0; color:var(--suave); font-size:.92rem; } .h-dibujos label { position:relative; display:grid; place-items:center; min-height:44px; padding:0 15px; border-radius:22px; background:var(--hoja); box-shadow:inset 0 0 0 1px var(--linea); cursor:pointer; transition:background var(--t-exit), color var(--t-exit); } .h-dibujos input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; } .h-dibujos label:has(:checked) { background:var(--acento); color:#fff; box-shadow:none; } .h-dibujos label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:3px; }
+.h-dibujos { flex:1 0 100%; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; min-width:0; margin:0; padding:0; border:0; } .h-dibujos[hidden] { display:none; } .h-dibujos legend { margin:0 auto 10px; padding:0; color:var(--suave); font-size:.92rem; } .h-dibujos label { position:relative; display:grid; place-items:center; min-height:44px; padding:0 15px; border-radius:22px; background:var(--hoja); box-shadow:inset 0 0 0 1px var(--linea); cursor:pointer; transition:background var(--t-exit), color var(--t-exit); } .h-dibujos input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; } .h-dibujos label:has(:checked) { background:var(--acento); color:var(--sobre-acento); box-shadow:none; } .h-dibujos label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:3px; }
 .h-credencial { width:min(290px,100%); aspect-ratio:1.586; padding:20px; background:linear-gradient(140deg,#16323f,#0b1a24); } .h-credencial > .nitido { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; height:100%; } .h-credencial strong { font-size:1.15rem; } .h-credencial small { display:block; font-size:.86rem; color:#c9d6dc; }
 .h-sello { --marco:7px; display:grid; place-items:center; width:148px; height:148px; border-radius:50%; background:#2b2350 radial-gradient(closest-side,#2b2350 calc(100% - 7px),#b9c0c8 calc(100% - 6px)); } .h-sello > .nitido { text-align:center; line-height:1.15; font-weight:600; } .h-sello strong { display:block; font-size:1.5rem; }
 </style>
@@ -2293,7 +2319,7 @@ __r.querySelectorAll('.holo').forEach(el => { const pintar = holo(el), menu = __
 </article>
 <article id="metal" class="mu-ficha mu-doble" data-busca="Tarjeta de metal metal Reflective metal card / brushed metal ID una credencial, tarjeta de socio o de pago que tiene que sentirse de metal; con la cámara, un momento de sorpresa en un lanzamiento">
 <div class="mu-escena"><style>
-.mt { position:relative; isolation:isolate; overflow:hidden; border-radius:22px; color:#f3f5f5; background:linear-gradient(165deg,#5a6163,#2b3032 46%,#3e4446); box-shadow:calc(var(--mt-x,0) * -14px) calc(18px - var(--mt-y,0) * 8px) 34px -8px hsl(var(--sombra) / .45), 0 2px 5px hsl(var(--sombra) / .22); transform:perspective(900px) rotateX(var(--mt-rx,0deg)) rotateY(var(--mt-ry,0deg)); }
+.mt { position:relative; isolation:isolate; overflow:hidden; border-radius:22px; color:#f3f5f5; background:linear-gradient(165deg,#5a6163,#2b3032 46%,#3e4446); box-shadow:calc(var(--mt-x,0) * -14px) calc(18px - var(--mt-y,0) * 8px) 34px -8px color-mix(in srgb, var(--sombra) 45%, transparent), 0 2px 5px color-mix(in srgb, var(--sombra) 22%, transparent); transform:perspective(900px) rotateX(var(--mt-rx,0deg)) rotateY(var(--mt-ry,0deg)); }
 .mt[data-tema=claro] { color:#1b2022; background:linear-gradient(165deg,#e9ebec,#b9bec0 46%,#dcdfe0); } .mt .mt-suave { color:#d3dadb; } .mt[data-tema=claro] .mt-suave { color:#2f3638; }
 .mt > canvas { position:absolute; inset:0; z-index:-1; width:100%; height:100%; pointer-events:none; }
 /* De acá para abajo, solo las dos piezas y los controles de la demo */
@@ -2302,7 +2328,7 @@ __r.querySelectorAll('.holo').forEach(el => { const pintar = holo(el), menu = __
 .mt svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .mt .mt-emblema { width:40px; height:40px; stroke-width:1.1; }
 .mt-datos { display:grid; justify-items:start; gap:3px; line-height:1.2; } .mt-datos strong { font-size:1.5rem; letter-spacing:-.02em; } .mt-carnet .mt-datos strong { font-size:1.2rem; } .mt-datos span { font-size:.92rem; } .mt-numero { font-variant-numeric:tabular-nums; letter-spacing:.06em; }
 .mt-control { flex:1 0 100%; display:grid; justify-items:center; gap:6px; min-width:0; } .mt-control fieldset { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; min-width:0; margin:0; padding:0; border:0; } .mt-control legend { margin:0 auto 10px; padding:0; color:var(--suave); font-size:.92rem; }
-.mt-control label { position:relative; display:grid; place-items:center; min-height:44px; padding:0 16px; border-radius:22px; background:var(--hoja); box-shadow:inset 0 0 0 1px var(--linea); cursor:pointer; transition:background var(--t-exit), color var(--t-exit); } .mt-control input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; } .mt-control label:has(:checked) { background:var(--acento); color:#fff; box-shadow:none; } .mt-control label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:3px; }
+.mt-control label { position:relative; display:grid; place-items:center; min-height:44px; padding:0 16px; border-radius:22px; background:var(--hoja); box-shadow:inset 0 0 0 1px var(--linea); cursor:pointer; transition:background var(--t-exit), color var(--t-exit); } .mt-control input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; } .mt-control label:has(:checked) { background:var(--acento); color:var(--sobre-acento); box-shadow:none; } .mt-control label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:3px; }
 .mt-control[hidden] { display:none; } .mt-control p { min-height:3em; max-width:44ch; margin:0; color:var(--suave); font-size:.9rem; line-height:1.5; text-align:center; text-wrap:balance; }
 </style>
 <div class="demo" style="justify-content:center;gap:36px 48px;padding:12px 0 0">
@@ -2389,12 +2415,12 @@ menu.addEventListener('change', async e => { const cual = e.target.value, este =
 <article id="lista-viva" class="mu-ficha " data-busca="Lista con guía lista-viva Animated list / gliding highlight list listas de cosas que se abren, con scroll propio: archivos, conversaciones, resultados, el panel izquierdo de una app">
 <div class="mu-escena"><style>
 .lv { --radio:9px; --aire:8px; width:min(420px,100%); overflow:hidden; border-radius:calc(var(--radio) + var(--aire)); background:var(--hoja); box-shadow:var(--elev-2); }
-.lv-caja { --arriba:0px; --abajo:0px; position:relative; isolation:isolate; max-height:340px; padding:var(--aire); overflow-y:auto; scroll-padding-block:44px; scrollbar-width:thin; scrollbar-color:rgb(29 36 34 / .28) transparent; mask-image:linear-gradient(transparent, #000 var(--arriba), #000 calc(100% - var(--abajo)), transparent); }
+.lv-caja { --arriba:0px; --abajo:0px; position:relative; isolation:isolate; max-height:340px; padding:var(--aire); overflow-y:auto; scroll-padding-block:44px; scrollbar-width:thin; scrollbar-color:color-mix(in srgb, var(--tinta) 28%, transparent) transparent; mask-image:linear-gradient(transparent, #000 var(--arriba), #000 calc(100% - var(--abajo)), transparent); }
 .lv ul { display:grid; gap:2px; margin:0; padding:0; list-style:none; }
 .lv a { display:grid; grid-template-columns:36px minmax(0,1fr) auto; gap:0 12px; align-items:center; min-height:56px; padding:8px 12px 8px 10px; border-radius:var(--radio); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; } .lv a:focus-visible { outline-offset:-2px; }
 .lv a > span { min-width:0; } .lv strong, .lv small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.35; } .lv strong { font-size:.95rem; font-weight:600; } .lv small, .lv time { color:var(--suave); font-size:.84rem; font-variant-numeric:tabular-nums; }
-.lv svg { box-sizing:border-box; width:36px; height:36px; padding:8px; border-radius:7px; background:rgb(29 36 34 / .06); color:var(--suave); fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:background var(--t-enter), color var(--t-enter); } .lv [aria-current] svg { background:var(--acento); color:#fff; }
-.lv-guia { position:absolute; z-index:-1; left:var(--aire); right:var(--aire); top:0; height:var(--h,56px); border-radius:var(--radio); background:rgb(29 36 34 / .07); translate:0 var(--y,0px); opacity:0; transition:opacity var(--t-exit); } .lv-hay .lv-guia { opacity:1; } .lv-guia.lv-viaja { transition:opacity var(--t-exit), translate var(--t-enter) var(--ease-out), height var(--t-enter) var(--ease-out); }
+.lv svg { box-sizing:border-box; width:36px; height:36px; padding:8px; border-radius:7px; background:color-mix(in srgb, var(--tinta) 6%, transparent); color:var(--suave); fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:background var(--t-enter), color var(--t-enter); } .lv [aria-current] svg { background:var(--acento); color:var(--sobre-acento); }
+.lv-guia { position:absolute; z-index:-1; left:var(--aire); right:var(--aire); top:0; height:var(--h,56px); border-radius:var(--radio); background:color-mix(in srgb, var(--tinta) 7%, transparent); translate:0 var(--y,0px); opacity:0; transition:opacity var(--t-exit); } .lv-hay .lv-guia { opacity:1; } .lv-guia.lv-viaja { transition:opacity var(--t-exit), translate var(--t-enter) var(--ease-out), height var(--t-enter) var(--ease-out); }
 /* Se mueve el link y no la fila: así el observador mide siempre una caja quieta */
 .lv-entra a { animation:lv-entra var(--t-surface) var(--ease-spring) backwards; animation-delay:calc(var(--turno,0) * var(--t-stagger)); } @keyframes lv-entra { from { opacity:0; transform:translateY(var(--desde,14px)) scale(.95); } }
 @media (prefers-reduced-motion:reduce) { .lv-entra a { animation:none; } .lv-guia.lv-viaja { transition:none; } }
@@ -2520,7 +2546,7 @@ ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b
 /* Cada acción espera afuera, a la derecha, y entra con la fila. Su color sigue de largo por debajo de la que viene después. */
 .fd-cajon { position:absolute; inset:0; } .fd-cajon button { --fondo:#52605c; position:absolute; left:100%; top:0; width:var(--ancho,80px); height:100%; padding:0; border:0; background:none; color:#fff; font-family:inherit; font-weight:600; font-size:.8rem; line-height:1.2; cursor:pointer; will-change:transform; }
 .fd-cajon button::before { content:""; position:absolute; inset:0 auto 0 0; width:100vw; background:var(--fondo); transition:filter var(--t-press); translate:var(--tapa,0) 0; } /* --tapa lo mete bajo la esquina redondeada de la fila */ .fd-cajon button:active::before { filter:brightness(.88); }
-.fd-cajon button:last-child { --fondo:var(--mal); } .fd-cajon button:focus-visible { outline:2px solid #fff; outline-offset:-5px; }
+.fd-cajon button:last-child { --fondo:var(--mal); color:var(--sobre-acento); } .fd-cajon button:focus-visible { outline:2px solid currentColor; outline-offset:-5px; }
 .fd-cajon button > span { position:relative; display:grid; justify-items:center; gap:4px; } .fd-cajon svg { transition:scale var(--t-enter) var(--ease-spring); } .fd-salta .fd-cajon button:last-child svg { scale:1.18; }
 .fd-franja { display:flex; align-items:center; gap:4px; min-height:44px; font-size:.94rem; color:var(--suave); } .fd-franja button { min-height:44px; padding:0 10px; border:0; background:none; color:var(--acento); font:inherit; font-weight:600; cursor:pointer; }
 @media (prefers-reduced-motion:reduce) { .fd-cajon svg { transition:none; } }
@@ -2619,7 +2645,7 @@ __r.querySelector('.cotizar').onclick = () => { const dif = (Math.random() - .5)
 <section class="mu-grupo" id="g-carga" aria-labelledby="t-carga"><h2 id="t-carga">Carga</h2><div class="mu-grilla">
 <article id="skeleton" class="mu-ficha " data-busca="Esqueleto y revelado skeleton Skeleton loader and reveal contenido que tarda más de 300ms y cuya forma se conoce">
 <div class="mu-escena"><style>
-.carga { display:grid; width:min(360px,100%); } .carga > * { grid-area:1/1; transition: opacity var(--t-surface), filter var(--t-surface); } .carga .hueso span { display:block; height:14px; margin:5px 0; border-radius:6px; background:rgb(29 36 34 / .12); animation: latido 1.4s ease-in-out infinite; }
+.carga { display:grid; width:min(360px,100%); } .carga > * { grid-area:1/1; transition: opacity var(--t-surface), filter var(--t-surface); } .carga .hueso span { display:block; height:14px; margin:5px 0; border-radius:6px; background:color-mix(in srgb, var(--tinta) 12%, transparent); animation: latido 1.4s ease-in-out infinite; }
 @keyframes latido { 50% { opacity:.45; } } .carga[aria-busy=true] .real { opacity:0; filter:blur(4px); visibility:hidden; } .carga[aria-busy=false] .hueso { opacity:0; }
 @media (prefers-reduced-motion: reduce) { .carga .hueso span { animation:none; } .carga .real { filter:none !important; } }
 </style>
@@ -2631,8 +2657,8 @@ const c = __r.querySelector('.carga'); const alt = () => c.ariaBusy = String(c.a
 </article>
 <article id="shimmer" class="mu-ficha " data-busca="Texto con brillo shimmer Shimmer text estado en curso: pensando, generando">
 <div class="mu-escena"><style>
-.brillo { font-weight:600; color:transparent; background:linear-gradient(100deg,#5b6562 40%,#b9c3c0 50%,#5b6562 60%) 0 0/250% 100%; background-clip:text; animation: brillo 2.2s linear infinite; } @keyframes brillo { from { background-position:125% 0; } to { background-position:-25% 0; } }
-.brillo.organico { background:radial-gradient(60px 40px at 50% 50%,#c0cbc7,transparent) 0 0/220% 100%, radial-gradient(90px 50px at 50% 50%,#8fb0a5,transparent) 0 0/340% 100%, #4d5855; background-clip:text; animation: org1 3.1s linear infinite, org2 4.7s linear infinite; animation-composition:replace; }
+.brillo { font-weight:600; color:transparent; background:linear-gradient(100deg,light-dark(#5b6562, #8b9995) 40%,light-dark(#b9c3c0, #f4f9f7) 50%,light-dark(#5b6562, #8b9995) 60%) 0 0/250% 100%; background-clip:text; animation: brillo 2.2s linear infinite; } @keyframes brillo { from { background-position:125% 0; } to { background-position:-25% 0; } }
+.brillo.organico { background:radial-gradient(60px 40px at 50% 50%,light-dark(#c0cbc7, #f4f9f7),transparent) 0 0/220% 100%, radial-gradient(90px 50px at 50% 50%,light-dark(#8fb0a5, #c3e2d8),transparent) 0 0/340% 100%, light-dark(#4d5855, #8b9995); background-clip:text; animation: org1 3.1s linear infinite, org2 4.7s linear infinite; animation-composition:replace; }
 @property --o1 { syntax:"<percentage>"; inherits:false; initial-value:130%; } @property --o2 { syntax:"<percentage>"; inherits:false; initial-value:130%; }
 .brillo.organico { background-position: var(--o1) 0, var(--o2) 0, 0 0; } @keyframes org1 { to { --o1:-30%; } } @keyframes org2 { to { --o2:-30%; } }
 @media (prefers-reduced-motion: reduce) { .brillo { animation:none !important; background:none; color:var(--suave); } }
@@ -2693,11 +2719,11 @@ new IntersectionObserver(([e]) => panel.classList.toggle('fuera', !e.isIntersect
 .su-nombre { display:flex; font-weight:600; } .su-nombre span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } /* se corta el medio: el final y la extensión siempre se ven */ .su-nombre span { white-space:pre; }
 .su-dato { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; font-variant-numeric:tabular-nums; } .su-dato svg { display:none; width:16px; height:16px; margin-right:-3px; }
 .subida svg { flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
-.su-barra { height:4px; margin-top:6px; border-radius:2px; overflow:hidden; background:rgb(29 36 34 / .12); opacity:0; visibility:hidden; transition:opacity var(--t-enter), visibility var(--t-enter); } .su-barra::before { content:""; display:block; height:100%; border-radius:2px; background:var(--acento); transform:translateX(calc(var(--p,0) * 100% - 100%)); transition:transform 160ms linear; } [data-e=sube] .su-barra { opacity:1; visibility:visible; }
+.su-barra { height:4px; margin-top:6px; border-radius:2px; overflow:hidden; background:color-mix(in srgb, var(--tinta) 12%, transparent); opacity:0; visibility:hidden; transition:opacity var(--t-enter), visibility var(--t-enter); } .su-barra::before { content:""; display:block; height:100%; border-radius:2px; background:var(--acento); transform:translateX(calc(var(--p,0) * 100% - 100%)); transition:transform 160ms linear; } [data-e=sube] .su-barra { opacity:1; visibility:visible; }
 [data-e=listo] .su-dato { color:var(--bien); } [data-e=listo] .su-ok, [data-e=fallo] .su-mal, [data-e=rechazo] .su-mal { display:block; } [data-e=fallo] .su-dato, [data-e=rechazo] .su-dato { color:var(--mal); } .su-ok path { stroke-dasharray:1; }
 @media (prefers-reduced-motion:no-preference) { [data-e=listo] .su-ok path { animation:su-trazo 260ms var(--ease-out) backwards; } } @keyframes su-trazo { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 .su-otra { position:relative; display:none; padding:0; border:0; background:none; color:var(--tinta); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; } .su-otra::after { content:""; position:absolute; inset:-12px -8px; } [data-e=fallo] .su-otra { display:block; } /* el ::after lleva el blanco táctil a 44px sin agrandar la fila */
-.su-quitar { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:var(--r-sm); background:none; color:var(--suave); cursor:pointer; } .su-quitar svg { width:20px; height:20px; } @media (hover:hover) { .su-quitar:hover { background:rgb(29 36 34 / .06); color:var(--tinta); } }
+.su-quitar { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:var(--r-sm); background:none; color:var(--suave); cursor:pointer; } .su-quitar svg { width:20px; height:20px; } @media (hover:hover) { .su-quitar:hover { background:color-mix(in srgb, var(--tinta) 6%, transparent); color:var(--tinta); } }
 .su-enviar { width:100%; margin-top:8px; min-height:48px; } .su-enviar[aria-disabled=true] { background:var(--papel); color:var(--suave); cursor:default; } .su-aviso { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
 @media (prefers-reduced-motion:reduce) { .subida li, .su-zona svg { transition:opacity var(--t-exit); translate:none !important; } }
 </style>
@@ -2759,7 +2785,7 @@ agregar([await foto('Fachada.jpg', '#a9cfd6', '#3f6f5f', 2.4e6), await foto('Sal
 </article>
 <article id="pasos-honestos" class="mu-ficha " data-busca="Mostrar el trabajo pasos-honestos Labor illusion procesos que de verdad tardan: mostrar qué se está haciendo">
 <div class="mu-escena"><style>
-.labor { display:grid; gap:8px; margin:0; padding:0; list-style:none; } .labor li { display:flex; gap:10px; align-items:center; color:var(--suave); transition: color var(--t-enter); } .labor li::before { content:""; width:16px; height:16px; border-radius:50%; border:2px solid #a9b3b0; transition: background var(--t-enter), border-color var(--t-enter); }
+.labor { display:grid; gap:8px; margin:0; padding:0; list-style:none; } .labor li { display:flex; gap:10px; align-items:center; color:var(--suave); transition: color var(--t-enter); } .labor li::before { content:""; width:16px; height:16px; border-radius:50%; border:2px solid light-dark(#a9b3b0, #5d6966); transition: background var(--t-enter), border-color var(--t-enter); }
 .labor li.curso { color:var(--tinta); } .labor li.curso::before { border-color:var(--acento) transparent var(--acento) var(--acento); animation: girar 900ms linear infinite; } .labor li.hecho::before { background:var(--bien); border-color:var(--bien); } @keyframes girar { to { rotate:1turn; } }
 @media (prefers-reduced-motion: reduce) { .labor li.curso::before { animation-duration:3s; } }
 </style>
@@ -2794,8 +2820,8 @@ for (const c of __r.querySelectorAll('.iman')) { const i = c.querySelector('inpu
 </article>
 <article id="hoja" class="mu-ficha " data-busca="Hoja con resistencia e inercia hoja Rubber banding + fling + interruptible hojas inferiores y cajones en celular">
 <div class="mu-escena"><style>
-.tel { position:relative; width:280px; height:340px; overflow:hidden; border-radius:26px; background:#dfe4e1; box-shadow:var(--elev-1); padding:20px; } .hoja { position:absolute; inset:auto 0 -120px; height:320px; padding:10px 20px; border-radius:20px 20px 0 0; background:var(--hoja); box-shadow:var(--elev-3); touch-action:none; cursor:grab; user-select:none; }
-.hoja::before { content:""; display:block; width:38px; height:5px; margin:0 auto 14px; border-radius:3px; background:#b4bdba; }
+.tel { position:relative; width:280px; height:340px; overflow:hidden; border-radius:26px; background:light-dark(#dfe4e1, #141a19); box-shadow:var(--elev-1); padding:20px; } .hoja { position:absolute; inset:auto 0 -120px; height:320px; padding:10px 20px; border-radius:20px 20px 0 0; background:var(--hoja); box-shadow:var(--elev-3); touch-action:none; cursor:grab; user-select:none; }
+.hoja::before { content:""; display:block; width:38px; height:5px; margin:0 auto 14px; border-radius:3px; background:light-dark(#b4bdba, #56625e); }
 </style>
 <div class="demo"><div class="tel"><button class="btn sec abrir-hoja">Ver opciones</button><div class="hoja" role="group" aria-label="Opciones"><strong>Compartir lista</strong><p style="color:var(--suave)">Arrastrá hacia abajo para cerrar o tirá para arriba.</p><button class="btn sec cerrar-hoja">Cerrar</button></div></div></div>
 <script type="module">const __r = document.getElementById('hoja');
@@ -2852,7 +2878,7 @@ for (const c of __r.querySelectorAll('.carril')) { const f = () => { c.style.set
 <article id="rueda" class="mu-ficha " data-busca="Rueda con inercia rueda Wheel picker / time wheel elegir entre opciones con orden, sobre todo en celular: hora, talle, duración, cantidad, frecuencia">
 <div class="mu-escena"><style>
 .rueda { position:relative; display:inline-flex; align-items:center; padding:6px 10px; border-radius:var(--r-lg); background:var(--hoja); box-shadow:var(--elev-2); font-size:1.3rem; font-weight:600; font-variant-numeric:tabular-nums; }
-.rueda::before { content:""; position:absolute; inset:calc(50% - 20px) 8px; border-radius:var(--r-md); background:rgb(29 36 34 / .07); } .rueda > b { position:relative; margin:0 -4px; color:var(--suave); }
+.rueda::before { content:""; position:absolute; inset:calc(50% - 20px) 8px; border-radius:var(--r-md); background:color-mix(in srgb, var(--tinta) 7%, transparent); } .rueda > b { position:relative; margin:0 -4px; color:var(--suave); }
 .g-col { position:relative; height:200px; padding:0 18px; overflow:hidden; border-radius:var(--r-md); perspective:600px; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; } .g-col:active { cursor:grabbing; } .g-col:focus-visible { outline-offset:-2px; } .g-col[aria-disabled=true] { opacity:.45; pointer-events:none; }
 .g-col > * { height:40px; line-height:40px; white-space:nowrap; text-align:center; } .g-ancho { visibility:hidden; } .g-fila { position:absolute; inset:80px 0 auto; backface-visibility:hidden; }
 </style>
@@ -2967,9 +2993,9 @@ __r.querySelectorAll('.di-demo').forEach(demo => { const [caja, poner, clic] = [
 <div class="mu-escena"><style>
 .elas { --alto:36px; --aire:4px; --bola:calc(var(--alto) - var(--aire) * 2); display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:56px; cursor:pointer; }
 .elas input { --x:0px; appearance:none; position:relative; flex:none; width:calc(var(--alto) * 1.9); height:var(--alto); margin:0; border-radius:999px; background:#6f7a77; cursor:inherit; touch-action:pan-y; transition:background .28s; } .elas input:checked { --x:calc(var(--alto) * .9); }
-.elas input::before { content:""; position:absolute; left:var(--aire); top:var(--aire); width:var(--bola); height:var(--bola); border-radius:50%; background:#fff; box-shadow:0 1px 3px hsl(var(--sombra) / .35); translate:var(--x); scale:var(--sx,1) var(--sy,1); transition:transform .18s var(--ease-out); }
+.elas input::before { content:""; position:absolute; left:var(--aire); top:var(--aire); width:var(--bola); height:var(--bola); border-radius:50%; background:#fff; box-shadow:0 1px 3px color-mix(in srgb, var(--sombra) 35%, transparent); translate:var(--x); scale:var(--sx,1) var(--sy,1); transition:transform .18s var(--ease-out); }
 .elas input:not(.elas-lista)::before { transition:translate .22s var(--ease-out); } /* sin script igual se desliza */
-.elas input:is(:checked:not([data-lado]),[data-lado=si]) { background:var(--acento); } .elas input[data-lado=no] { background:#6f7a77; }
+.elas input:is(:checked:not([data-lado]),[data-lado=si]) { background:var(--acento); } .elas input:is(:checked:not([data-lado]),[data-lado=si])::before { background:var(--sobre-acento); } .elas input[data-lado=no] { background:#6f7a77; }
 @media (hover:hover) { .elas:hover input:enabled::before { transform:scale(1.04); } } .elas:active input:enabled::before { transform:scale(1.09); }
 .elas:has(:disabled) { color:var(--suave); cursor:not-allowed; } .elas input:disabled { opacity:.45; }
 @media (prefers-reduced-motion:reduce) { .elas input::before { transition:none !important; } .elas input::before, .elas:hover input:enabled::before { transform:none; } }
@@ -3016,10 +3042,10 @@ __r.querySelectorAll('.elas input').forEach(i => elastico(i));
 .sg label:has(:disabled) { cursor:not-allowed; } .sg label:has(:disabled) > span { opacity:.6; text-decoration:line-through; } .sg-capa > .sg-no { text-decoration:line-through; } .sg:not(:has(:enabled)) { opacity:.5; }
 .sg:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:2px; }
 @media (hover:hover) { .sg label > span { transition:color var(--t-press); } .sg:not(.sg-lleva) label:hover:not(:has(:disabled)) > span { color:var(--tinta); } }
-.sg:not(.sg-lista) label:has(:checked) { background:var(--acento); } .sg:not(.sg-lista) label:has(:checked) > span { color:#fff; } /* sin script igual se ve cuál es */
+.sg:not(.sg-lista) label:has(:checked) { background:var(--acento); } .sg:not(.sg-lista) label:has(:checked) > span { color:var(--sobre-acento); } /* sin script igual se ve cuál es */
 .sg-lista label:has(:checked) { cursor:grab; } .sg-lleva, .sg-lleva label { cursor:grabbing !important; }
 /* Copia de la fila ya pintada, encima de la otra y recortada a la medida del resaltado: por eso el texto cambia de color en el borde exacto */
-.sg-capa { position:absolute; inset:0; display:grid; grid:inherit; padding:inherit; background:var(--acento); color:#fff; pointer-events:none; clip-path:inset(calc(var(--sg-aire) + var(--sg-fino,0px)) calc(100% - var(--sg-der,0px)) calc(var(--sg-aire) + var(--sg-fino,0px)) var(--sg-izq,0px) round calc(var(--sg-radio) - var(--sg-aire))); } .sg-capa[hidden] { display:none; }
+.sg-capa { position:absolute; inset:0; display:grid; grid:inherit; padding:inherit; background:var(--acento); color:var(--sobre-acento); pointer-events:none; clip-path:inset(calc(var(--sg-aire) + var(--sg-fino,0px)) calc(100% - var(--sg-der,0px)) calc(var(--sg-aire) + var(--sg-fino,0px)) var(--sg-izq,0px) round calc(var(--sg-radio) - var(--sg-aire))); } .sg-capa[hidden] { display:none; }
 @media (forced-colors:active) { .sg { border:1px solid; } .sg label:has(:disabled) { color:GrayText; } .sg-capa, .sg:not(.sg-lista) label:has(:checked) { forced-color-adjust:none; background:Highlight; } .sg-capa, .sg:not(.sg-lista) label:has(:checked) > span { color:HighlightText; } }
 .sg-demo { display:grid; justify-items:center; gap:10px; max-width:100%; } .sg-demo output { color:var(--suave); font-size:.92rem; font-variant-numeric:tabular-nums; }
 </style>
@@ -3087,22 +3113,22 @@ __r.querySelectorAll('.sg').forEach(c => { const dice = c.parentElement.querySel
 <details><summary>Detalles</summary><p>Radio interior = exterior menos relleno.</p><p><strong>Evitar:</strong> rellenos más grandes que el radio exterior.</p></details></div>
 </article>
 <article id="borde-translucido" class="mu-ficha mu-doble" data-busca="Bordes translúcidos borde-translucido Transparent borders bordes sobre cualquier color o foto">
-<div class="mu-escena"><style>.bt { padding:18px; border-radius:12px; background:#cfe3dc; border:1px solid rgb(10 40 34 / .14); }</style>
+<div class="mu-escena"><style>.bt { padding:18px; border-radius:12px; background:light-dark(#cfe3dc, #24413a); border:1px solid light-dark(rgb(10 40 34 / .14), rgb(228 235 233 / .14)); }</style>
 <div class="demo ad"><figure><div class="bt" style="border-color:#ccc">Entrega gratis</div><figcaption>Antes: #ccc</figcaption></figure><figure><div class="bt">Entrega gratis</div><figcaption>Después: tinta al 14%</figcaption></figure></div></div>
 <div class="mu-pie"><h3>Bordes translúcidos</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre borde-translucido">borde-translucido</button><p>Bordes sobre cualquier color o foto.</p>
 <details><summary>Detalles</summary><p>Un gris fijo parece pegado encima. Uno transparente toma el color de abajo.</p></details></div>
 </article>
 <article id="sombra-capas" class="mu-ficha mu-doble" data-busca="Sombras en capas y teñidas sombra-capas Layered, tinted shadows todo lo que flota">
 <div class="mu-escena"><style>
-.sc { padding:22px; border-radius:14px; background:var(--hoja); --s:165 45% 18%; box-shadow:0 0 0 1px hsl(var(--s) / .05), 0 1px 1px hsl(var(--s) / .07), 0 4px 6px hsl(var(--s) / .08), 0 12px 20px hsl(var(--s) / .10); }
-.sc.brillo-sup { background:var(--acento); color:#fff; box-shadow:inset 0 1px 0 rgb(255 255 255 / .25), 0 1px 2px hsl(var(--s) / .3), 0 4px 10px hsl(var(--s) / .2); }
+.sc { padding:22px; border-radius:14px; background:var(--hoja); --s:light-dark(hsl(165 45% 18%), hsl(165 60% 5%)); box-shadow:0 0 0 1px color-mix(in srgb, var(--s) 5%, transparent), 0 1px 1px color-mix(in srgb, var(--s) 7%, transparent), 0 4px 6px color-mix(in srgb, var(--s) 8%, transparent), 0 12px 20px color-mix(in srgb, var(--s) 10%, transparent); }
+.sc.brillo-sup { background:var(--acento); color:var(--sobre-acento); box-shadow:inset 0 1px 0 rgb(255 255 255 / .25), 0 1px 2px color-mix(in srgb, var(--s) 30%, transparent), 0 4px 10px color-mix(in srgb, var(--s) 20%, transparent); }
 </style>
-<div class="demo ad" style="background:#bcd6cd;padding:28px;border-radius:14px"><figure><div class="sc" style="box-shadow:0 10px 40px rgb(0 0 0 / .4)">Resumen</div><figcaption style="color:#24413a">Antes: una sombra negra grande</figcaption></figure><figure><div class="sc">Resumen</div><figcaption style="color:#24413a">Después: cuatro capas con el matiz del fondo</figcaption></figure><figure><div class="sc brillo-sup">Con luz superior</div><figcaption style="color:#24413a">Un filo claro de 1px arriba le da volumen</figcaption></figure></div></div>
+<div class="demo ad" style="background:light-dark(#bcd6cd, #2c443d);padding:28px;border-radius:14px"><figure><div class="sc" style="box-shadow:0 10px 40px rgb(0 0 0 / .4)">Resumen</div><figcaption style="color:light-dark(#24413a, #cfe3dc)">Antes: una sombra negra grande</figcaption></figure><figure><div class="sc">Resumen</div><figcaption style="color:light-dark(#24413a, #cfe3dc)">Después: cuatro capas con el matiz del fondo</figcaption></figure><figure><div class="sc brillo-sup">Con luz superior</div><figcaption style="color:light-dark(#24413a, #cfe3dc)">Un filo claro de 1px arriba le da volumen</figcaption></figure></div></div>
 <div class="mu-pie"><h3>Sombras en capas y teñidas</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre sombra-capas">sombra-capas</button><p>Todo lo que flota.</p>
 <details><summary>Detalles</summary><p>Tres o cuatro sombras chicas dan una luz creíble. Sobre color, la sombra toma el matiz del fondo.</p><p><strong>Evitar:</strong> tarjetas en reposo dentro de una grilla plana (alcanza con un borde).</p></details></div>
 </article>
 <article id="centrado-optico" class="mu-ficha mu-doble" data-busca="Centrado óptico centrado-optico Optical centering play en círculos, botones con icono, mayúsculas en insignias">
-<div class="mu-escena"><style>.play { display:grid; place-items:center; width:72px; height:72px; border-radius:50%; background:var(--acento); } .play svg { width:28px; height:28px; fill:#fff; } .play.optico svg { translate:8% 0; }</style>
+<div class="mu-escena"><style>.play { display:grid; place-items:center; width:72px; height:72px; border-radius:50%; background:var(--acento); } .play svg { width:28px; height:28px; fill:var(--sobre-acento); } .play.optico svg { translate:8% 0; }</style>
 <div class="demo ad"><figure><div class="play"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3l20 11L4 25z"/></svg></div><figcaption>Antes: centro matemático</figcaption></figure><figure><div class="play optico"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 3l20 11L4 25z"/></svg></div><figcaption>Después: centro visual</figcaption></figure></div></div>
 <div class="mu-pie"><h3>Centrado óptico</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre centrado-optico">centrado-optico</button><p>Play en círculos, botones con icono, mayúsculas en insignias.</p>
 <details><summary>Detalles</summary><p>El triángulo pesa más a la izquierda. Se corre alrededor de un 8% de su ancho hacia la derecha.</p></details></div>
@@ -3127,7 +3153,7 @@ __r.querySelectorAll('.sg').forEach(c => { const dice = c.parentElement.querySel
 .t-num td, .numeros { font-variant-numeric:tabular-nums; } .t-cod, code { font-variant-numeric:slashed-zero; }
 .t-titulo { text-wrap:balance; } .t-parrafo { text-wrap:pretty; }
 .t-cita { quotes:"“" "”"; margin:0; padding-left:.5em; } .t-cita::before { content:open-quote; position:absolute; translate:-100% 0; } .t-cita::after { content:close-quote; } .t-cita { position:relative; }
-.t-marca { background:#f2d58a; color:inherit; padding:.08em .22em; margin:0 -.22em; border-radius:.2em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.t-marca { background:light-dark(#f2d58a, #6b5518); color:inherit; padding:.08em .22em; margin:0 -.22em; border-radius:.2em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 </style>
 <div class="demo ad"><figure><div class="caja" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Antes: queda una palabra sola</figcaption></figure><figure><div class="caja t-titulo" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Después: text-wrap: balance</figcaption></figure><figure><blockquote class="t-cita" style="max-width:26ch">La cita cuelga la comilla afuera y el texto queda alineado.</blockquote><figcaption>Comillas colgantes</figcaption></figure><figure><p style="margin:0">El resaltado <mark class="t-marca">sobresale un poco del texto</mark> y no lo aprieta.</p><figcaption>Resaltado con aire</figcaption></figure></div></div>
 <div class="mu-pie"><h3>Detalles tipográficos</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre tipografia-fina">tipografia-fina</button><p>Tablas, código, títulos, citas, resaltados.</p>
@@ -3155,7 +3181,7 @@ __r.querySelectorAll('.sg').forEach(c => { const dice = c.parentElement.querySel
 .ga-lista .ga-pie strong { --v:clamp(0,(var(--ab) - .5) * 2.5,1); opacity:var(--v); translate:calc((1 - var(--v)) * -14px) 0; } .ga-lista .ga-pie span { --v:clamp(0,(var(--ab) - .62) * 2.9,1); opacity:var(--v); translate:calc((1 - var(--v)) * -14px) 0; }
 .ga-vertical { --ga-alto:560px; gap:8px; } .ga-vertical li { inset:0 0 auto; width:auto; height:var(--largo); clip-path:inset(var(--corte) 0 round var(--ga-radio)); transform:translateY(var(--pos)) perspective(1000px) rotateX(calc(var(--lado) * var(--ga-inclina) * -1)); }
 .ga-vertical .ga-foto { translate:0 calc(var(--lado) * var(--ga-corre)); } .ga-vertical .ga-pie { translate:0 calc(var(--corte) * -1); } .ga-vertical .ga-pie strong { opacity:1; translate:calc((1 - var(--v)) * -16px) 0; } /* sin mouse no se adivina: el nombre queda siempre */
-.ga :is(a,button):focus-visible { outline:none; } .ga :focus-visible::after { content:""; position:absolute; inset:0; border:3px solid #fff; border-radius:var(--ga-radio); box-shadow:inset 0 0 0 2px var(--tinta); } .ga-lista :focus-visible::after { inset:0 var(--corte); } .ga-vertical :focus-visible::after { inset:var(--corte) 0; } /* por dentro: el recorte se comería un outline */
+.ga :is(a,button):focus-visible { outline:none; } .ga :focus-visible::after { content:""; position:absolute; inset:0; border:3px solid #fff; border-radius:var(--ga-radio); box-shadow:inset 0 0 0 2px #1d2422; } .ga-lista :focus-visible::after { inset:0 var(--corte); } .ga-vertical :focus-visible::after { inset:var(--corte) 0; } /* por dentro: el recorte se comería un outline */
 </style>
 <div class="demo"><ul class="ga"><!-- en un sitio real, en lugar de cada svg: <img class="ga-foto" src="chalten.webp" alt="" loading="lazy">. El nombre ya está escrito al lado. Para comparar sin salir de la página, <button type="button"> en lugar de <a> -->
 <li style="--foco:0.47"><a href="#galeria-acordeon"><svg class="ga-foto" viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="ga-ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6ea8"/><stop offset="0.6" stop-color="#a9cbe0"/></linearGradient><linearGradient id="ga-ch2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c7f8c"/><stop offset="1" stop-color="#0d4552"/></linearGradient></defs><path fill="url(#ga-ch)" d="M0 0h600v480H0z"/><path fill="#c08a6a" d="M0 262L9 252L18 247L26 240L35 236L44 238L53 239L61 237L70 236L78 241L85 248L93 249L100 254L108 253L115 246L123 245L130 250L138 242L145 236L153 226L160 218L168 213L175 206L183 204L190 196L194 198L198 200L202 194L206 192L210 197L214 202L218 202L222 204L227 187L232 172L237 161L242 150L247 132L252 117L257 101L262 84L265 84L268 83L270 76L273 72L276 72L279 67L281 62L284 58L287 64L290 66L292 69L295 71L298 77L301 82L303 87L306 92L309 106L311 120L314 130L316 138L319 151L321 159L324 164L326 170L329 169L333 165L336 162L339 163L342 157L346 150L349 145L352 142L355 150L357 160L360 165L362 170L365 177L367 181L370 191L372 196L379 195L387 198L394 206L401 210L408 207L416 209L423 211L430 214L438 209L445 208L453 203L460 204L468 201L475 192L483 187L490 186L496 198L503 207L509 210L515 217L521 221L528 225L534 229L540 232L548 228L555 229L563 227L570 219L578 224L585 225L593 225L600 220V480H0z"/><path fill="#7d5650" d="M284 58L306 92L326 170L352 142L372 196L430 214L400 300L330 300L318 220L290 170L296 120z"/><path fill="#f4f7f8" d="M0 292L11 294L23 289L34 292L45 294L56 291L68 286L79 277L90 272L101 276L113 285L124 289L135 298L146 301L158 302L169 298L180 300L187 297L193 290L200 291L206 289L213 287L219 281L226 272L232 262L237 260L241 266L246 269L250 277L255 287L259 290L264 295L268 306L276 302L284 296L291 287L299 273L307 266L315 266L322 271L330 270L339 274L348 274L356 279L365 277L374 283L383 281L391 293L400 300L409 293L418 288L426 274L435 263L444 263L453 260L461 259L470 252L479 255L488 260L496 256L505 256L514 260L523 266L531 281L540 290L548 292L555 292L563 286L570 283L578 277L585 271L593 271L600 268V480H0z"/><path fill="#5f6f66" d="M0 326L15 330L30 332L45 332L60 329L75 333L90 338L105 337L120 338L135 340L150 343L165 343L180 346L195 348L210 349L225 347L240 346L258 347L275 348L293 346L310 344L328 344L345 341L363 342L380 344L395 342L410 339L425 333L440 331L455 328L470 327L485 328L500 328L513 325L525 323L538 322L550 319L563 318L575 318L588 316L600 316V480H0z"/><path fill="url(#ga-ch2)" d="M0 366q300-22 600 0v114H0z"/><path fill="#d98d63" opacity=".35" d="M232 372l52 74 58-74z"/><path fill="#2a3a2d" d="M0 410L11 413L23 419L34 420L45 423L56 426L68 429L79 432L90 432L103 436L115 442L128 443L140 446L153 447L165 451L178 457L190 462L204 462L218 464L231 464L245 463L259 468L273 470L286 473L300 476L315 477L330 477L345 477L360 475L375 474L390 473L405 469L420 466L433 460L445 458L458 456L470 456L483 450L495 443L508 441L520 436L530 432L540 430L550 432L560 431L570 425L580 420L590 416L600 414V480H0z"/></svg><span class="ga-pie"><span>Santa Cruz</span><strong>El Chaltén</strong></span></a></li>
@@ -3392,21 +3418,21 @@ for (const el of __r.querySelectorAll('.cp')) carruselProfundidad(el);
 <article id="carpeta" class="mu-ficha mu-entero" data-busca="Carpeta que se despliega carpeta Folder with floating titles and document previews un grupo de 3 a 6 documentos o piezas que van juntos y se eligen por el nombre y por cómo se ven: los papeles de un proyecto, un caso de estudio, un kit de prensa, las entregas de un curso">
 <div class="mu-escena"><style>
 @property --cr-deriva { syntax:"<number>"; inherits:true; initial-value:0; }
-.cr { --cr-alto:440px; --cr-tapa:#45464c; --cr-dorso:#2f3035; --cr-papel:#fffefb; --cr-tinta:#1d2422; container-type:inline-size; width:100%; }
+.cr { --cr-alto:440px; --cr-tapa:#45464c; --cr-dorso:#2f3035; --cr-papel:light-dark(#fffefb, #252d2b); --cr-tinta:light-dark(#1d2422, #e4ebe9); container-type:inline-size; width:100%; }
 .cr-hojas { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:16px; margin:0; padding:0; list-style:none; } .cr:not(.cr-vivo) .cr-hojas > li { border-radius:16px; background:var(--cr-papel); box-shadow:var(--elev-1); }
 .cr-hoja { padding:18px 20px 20px; color:var(--cr-tinta); font-size:.875rem; line-height:1.45; } .cr-hoja h4 { width:max-content; max-width:100%; margin:0 0 18px; overflow:hidden; font-size:1.5em; line-height:26px; font-weight:650; letter-spacing:-.015em; white-space:nowrap; text-overflow:ellipsis; } .cr-hoja h4 a { color:inherit; text-decoration:none; } .cr-hoja p { margin:0 0 12px; text-wrap:pretty; } .cr-hoja :is(img,svg) { display:block; width:100%; height:auto; margin:0 0 12px; border-radius:8px; }
-.cr-hoja table { width:100%; margin:0 0 12px; border-collapse:collapse; } .cr-hoja :is(th,td) { padding:7px 0; border-bottom:1px solid rgb(29 36 34 / .14); font-weight:400; text-align:left; } .cr-hoja td { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .cr-hoja tfoot :is(th,td) { border:0; font-weight:650; }
+.cr-hoja table { width:100%; margin:0 0 12px; border-collapse:collapse; } .cr-hoja :is(th,td) { padding:7px 0; border-bottom:1px solid color-mix(in srgb, var(--cr-tinta) 14%, transparent); font-weight:400; text-align:left; } .cr-hoja td { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .cr-hoja tfoot :is(th,td) { border:0; font-weight:650; }
 .cr-escena { position:relative; height:var(--cr-alto); overflow:clip; overflow-clip-margin:14px; } /* lo recortado de cada hoja no ensancha la página */
 /* La carpeta: dorso con solapa, dos papeles y una tapa que se inclina hacia adelante */
 .cr-dorso, .cr-papeles, .cr-tapa { --cr-x:calc(50% - 105px); position:absolute; left:var(--cr-x); bottom:90px; translate:0 var(--cr-baja,0px); transition:translate var(--t-emphasis) var(--ease-out), transform var(--t-emphasis) var(--ease-spring), opacity var(--t-enter); cursor:pointer; }
 .cr-dorso { width:200px; height:138px; margin-left:5px; border-radius:0 14px 14px; background:var(--cr-dorso); box-shadow:var(--elev-2); } .cr-dorso::before { content:""; position:absolute; left:0; bottom:100%; width:82px; height:13px; margin-bottom:-1px; border-radius:12px 12px 0 0; background:inherit; }
-.cr-papeles { z-index:1; width:170px; height:112px; margin:0 0 12px 20px; } .cr-papeles i { position:absolute; inset:0; border-radius:9px; background:#e4e3de; transform:rotate(-2.5deg); transition:inherit; } .cr-papeles i + i { background:linear-gradient(#d3d2cc,#d3d2cc) 14px 13px/66px 4px no-repeat,var(--cr-papel); transform:translateY(7px) rotate(1deg); }
+.cr-papeles { z-index:1; width:170px; height:112px; margin:0 0 12px 20px; } .cr-papeles i { position:absolute; inset:0; border-radius:9px; background:light-dark(#e4e3de, #7f8a86); transform:rotate(-2.5deg); transition:inherit; } .cr-papeles i + i { background:linear-gradient(light-dark(#d3d2cc, #7f8a86) 0 0) 14px 13px/66px 4px no-repeat,light-dark(var(--cr-papel), #b3bcb8); transform:translateY(7px) rotate(1deg); }
 .cr-tapa { z-index:3; display:flex; flex-direction:column; justify-content:flex-end; width:210px; height:114px; margin:0; padding:0 18px 14px; border:0; border-radius:14px; background:linear-gradient(rgb(255 255 255 / .1),transparent 70%),var(--cr-tapa); box-shadow:inset 0 1px rgb(255 255 255 / .16),var(--elev-2); color:#fff; font:inherit; line-height:1.3; text-align:left; transform-origin:50% 100%; transform:perspective(620px) rotateX(-14deg); }
 .cr-tapa :is(strong,span) { overflow:hidden; font-size:.95rem; font-weight:600; white-space:nowrap; text-overflow:ellipsis; transition:opacity var(--t-exit); } .cr-tapa span { font-size:.82rem; font-weight:400; color:rgb(255 255 255 / .78); } .cr-tapa:focus-visible { outline-offset:4px; }
 [data-estado=nube] .cr-tapa { transform:perspective(620px) rotateX(-32deg); } [data-estado=nube] .cr-papeles i { transform:translateY(-8px) rotate(-4deg); } [data-estado=nube] .cr-papeles i + i { transform:translateY(0) rotate(1.5deg); }
 .cr-escena:is([data-estado=abierta],[data-estado=frente]) { --cr-baja:34px; } .cr-escena:is([data-estado=abierta],[data-estado=frente]) .cr-tapa { transform:perspective(620px) rotateX(-66deg); } .cr-escena:is([data-estado=abierta],[data-estado=frente]) .cr-tapa > * { opacity:0; } .cr-escena:is([data-estado=abierta],[data-estado=frente]) .cr-papeles { opacity:0; transform:translateY(40px); }
 /* Cada hoja es una sola pieza: el título flotante es la misma hoja recortada. El script da lugar, giro, escala y recorte */
-.cr-vivo .cr-hojas { display:block; } .cr-vivo .cr-hojas > li { position:absolute; left:0; top:0; z-index:2; width:250px; height:300px; pointer-events:none; /* lo recortado no se ve, pero taparía a los títulos vecinos */ transform-origin:0 0; filter:drop-shadow(0 0 1px hsl(var(--sombra) / .3)) drop-shadow(0 5px 9px hsl(var(--sombra) / .16)); transition:translate var(--t-emphasis) var(--ease-spring) var(--d,0ms), rotate var(--t-emphasis) var(--ease-spring) var(--d,0ms), scale var(--t-emphasis) var(--ease-spring) var(--d,0ms), opacity var(--t-enter) var(--d,0ms), visibility 0s, z-index var(--t-surface) linear; }
+.cr-vivo .cr-hojas { display:block; } .cr-vivo .cr-hojas > li { position:absolute; left:0; top:0; z-index:2; width:250px; height:300px; pointer-events:none; /* lo recortado no se ve, pero taparía a los títulos vecinos */ transform-origin:0 0; filter:drop-shadow(0 0 1px color-mix(in srgb, var(--sombra) 30%, transparent)) drop-shadow(0 5px 9px color-mix(in srgb, var(--sombra) 16%, transparent)); transition:translate var(--t-emphasis) var(--ease-spring) var(--d,0ms), rotate var(--t-emphasis) var(--ease-spring) var(--d,0ms), scale var(--t-emphasis) var(--ease-spring) var(--d,0ms), opacity var(--t-enter) var(--d,0ms), visibility 0s, z-index var(--t-surface) linear; }
 [data-estado=reposo] .cr-hojas > li { opacity:0; visibility:hidden; transition:translate var(--t-surface) var(--ease-out), rotate var(--t-surface), scale var(--t-surface) var(--ease-out), opacity var(--t-enter) 90ms, visibility 0s var(--t-surface), z-index var(--t-surface) linear; }
 .cr-vivo .cr-hojas > li.cr-adelante { z-index:6; transition-duration:var(--t-emphasis),var(--t-emphasis),var(--t-emphasis),var(--t-enter),0s,0s; }
 .cr-recorte { position:relative; height:100%; pointer-events:auto; overflow:hidden; border-radius:16px; background:var(--cr-papel); transition:clip-path var(--t-surface) var(--ease-out) var(--d,0ms), transform var(--t-enter) var(--ease-out), --cr-deriva var(--t-surface); }
@@ -3418,9 +3444,9 @@ for (const el of __r.querySelectorAll('.cp')) carruselProfundidad(el);
 .cr-puente { position:absolute; display:none; } [data-estado=nube] .cr-puente { display:block; } /* une la carpeta con los títulos para que el mouse no los pierda en el camino */
 .cr-guardar { position:absolute; left:50%; bottom:0; min-height:44px; padding:0 18px; translate:-50% 0; border:0; border-radius:var(--r-sm); background:none; color:inherit; font:inherit; font-size:.92rem; font-weight:600; white-space:nowrap; cursor:pointer; transition:opacity var(--t-enter) 120ms, visibility 0s; } .cr-escena:is([data-estado=reposo],[data-estado=nube]) .cr-guardar { opacity:0; visibility:hidden; transition:none; } @media (hover:hover) { .cr-guardar:hover { text-decoration:underline; text-underline-offset:3px; } }
 .cr-voz { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.cr-completo { width:min(620px,calc(100vw - 32px)); max-height:min(760px,calc(100dvh - 48px)); padding:0; border:0; border-radius:var(--r-lg); background:var(--cr-papel,#fffefb); overflow:auto; overscroll-behavior:contain; transform-origin:0 0; } .cr-completo::backdrop { background:rgb(20 28 26 / .5); animation:cr-velo var(--t-surface); } .cr-completo.cr-sale::backdrop { opacity:0; transition:opacity var(--t-enter); } @keyframes cr-velo { from { opacity:0; } }
+.cr-completo { width:min(620px,calc(100vw - 32px)); max-height:min(760px,calc(100dvh - 48px)); padding:0; border:0; border-radius:var(--r-lg); background:var(--cr-papel,#fffefb); overflow:auto; overscroll-behavior:contain; transform-origin:0 0; } .cr-completo::backdrop { background:light-dark(rgb(20 28 26 / .5), rgb(0 0 0 / .65)); animation:cr-velo var(--t-surface); } .cr-completo.cr-sale::backdrop { opacity:0; transition:opacity var(--t-enter); } @keyframes cr-velo { from { opacity:0; } }
 .cr-completo .cr-hoja { padding:clamp(20px,5vw,36px); font-size:1rem; line-height:1.55; } .cr-completo h4 { max-width:calc(100% - 52px); margin-bottom:20px; font-size:1.7rem; line-height:1.15; white-space:normal; text-wrap:balance; } .cr-completo .cr-hoja :is(p,table,svg,img) { margin-bottom:20px; }
-.cr-cerrar { position:sticky; z-index:1; top:12px; float:right; display:grid; place-items:center; width:44px; height:44px; margin:12px 12px 0 0; padding:0; border:0; border-radius:50%; background:#eceae4; color:#1d2422; cursor:pointer; } .cr-cerrar svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.cr-cerrar { position:sticky; z-index:1; top:12px; float:right; display:grid; place-items:center; width:44px; height:44px; margin:12px 12px 0 0; padding:0; border:0; border-radius:50%; background:light-dark(#eceae4, #39423f); color:var(--cr-tinta,inherit); cursor:pointer; } .cr-cerrar svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
 @media (prefers-reduced-motion:reduce) { .cr-vivo :is(li,.cr-dorso,.cr-papeles,.cr-papeles i,.cr-tapa,.cr-recorte) { transition:none !important; animation:none !important; } .cr-completo::backdrop { animation:none; } }
 @media (forced-colors:active) { .cr-tapa, .cr-dorso, .cr-recorte { border:1px solid; } }
 </style>
@@ -3508,7 +3534,7 @@ for (const el of __r.querySelectorAll('.cr')) carpeta(el);
 <section class="mu-grupo" id="g-efectos-3d" aria-labelledby="t-efectos-3d"><h2 id="t-efectos-3d">3D</h2><div class="mu-grilla">
 <article id="escena-3d" class="mu-ficha mu-entero" data-busca="Producto que se gira escena-3d Interactive 3D scene productos cuya forma decide la compra">
 <div class="mu-escena"><style>
-.giro3d { display:grid; place-items:center; width:100%; height:320px; perspective:1000px; touch-action:pan-y; cursor:grab; border-radius:16px; background:radial-gradient(circle at 50% 40%,#fffefb,#dcdcd2); } .cubo { position:relative; width:170px; height:210px; transform-style:preserve-3d; transform:rotateX(var(--x,-14deg)) rotateY(var(--y,-32deg)); }
+.giro3d { display:grid; place-items:center; width:100%; height:320px; perspective:1000px; touch-action:pan-y; cursor:grab; border-radius:16px; background:radial-gradient(circle at 50% 40%,light-dark(#fffefb, #34403d),light-dark(#dcdcd2, #181f1d)); } .cubo { position:relative; width:170px; height:210px; transform-style:preserve-3d; transform:rotateX(var(--x,-14deg)) rotateY(var(--y,-32deg)); }
 .cubo > * { position:absolute; left:50%; top:50%; display:grid; place-items:center; color:#fff; font:700 1.3rem/1.2 Georgia,serif; text-align:center; backface-visibility:hidden; } .cubo .f { width:170px; height:210px; margin:-105px -85px; background:#14514a; } .cubo .l { width:60px; height:210px; margin:-105px -30px; background:#0c3a35; } .cubo .t { width:170px; height:60px; margin:-30px -85px; background:#2b7a70; }
 </style>
 <div class="demo"><div class="giro3d" tabindex="0" role="img" aria-label="Caja de yerba, se puede girar con el mouse o con las flechas"><div class="cubo"><div class="f" style="transform:translateZ(30px)">Yerba<br>del Monte</div><div class="f" style="transform:rotateY(180deg) translateZ(30px)">500 g</div><div class="l" style="transform:rotateY(90deg) translateZ(85px)"></div><div class="l" style="transform:rotateY(-90deg) translateZ(85px)"></div><div class="t" style="transform:rotateX(90deg) translateZ(105px)"></div><div class="t" style="transform:rotateX(-90deg) translateZ(105px)"></div></div></div></div>
@@ -3566,8 +3592,8 @@ if (!calmo) { let ux = 0, uy = 0; caja.addEventListener('pointermove', e => { co
 </article>
 <article id="navegacion-jugable" class="mu-ficha mu-entero" data-busca="Navegación jugable navegacion-jugable Playable navigation campañas de entretenimiento, portfolios creativos">
 <div class="mu-escena"><style>
-.mundo { position:relative; width:100%; height:260px; overflow:hidden; border-radius:16px; background:linear-gradient(#cfe3dc 70%,#77896f 70%); touch-action:manipulation; } .mundo a { position:absolute; bottom:30%; left:var(--l); translate:-50% 0; width:84px; height:112px; display:grid; place-items:center; border-radius:42px 42px 0 0; background:#38545f; color:#fff; font-weight:700; font-size:.88rem; text-decoration:none; transition: background var(--t-enter), scale var(--t-enter) var(--ease-out); transform-origin:50% 100%; } .mundo a.cerca { background:#a4500f; scale:1.08; }
-.heroe { position:absolute; bottom:calc(30% - 12px); left:0; width:30px; height:44px; margin-left:-15px; border-radius:15px 15px 8px 8px; background:#1d2422; pointer-events:none; } .heroe::before { content:""; position:absolute; top:11px; left:calc(50% + var(--m,1) * 5px - 5px); width:10px; height:5px; background:radial-gradient(circle,#fff 2px,transparent 2.5px) 0 0/5px 5px; } .mundo p { position:absolute; left:16px; top:12px; margin:0; font-size:.88rem; color:#24413a; }
+.mundo { position:relative; width:100%; height:260px; overflow:hidden; border-radius:16px; background:linear-gradient(light-dark(#cfe3dc, #22343a) 70%,light-dark(#77896f, #3d4f42) 70%); touch-action:manipulation; } .mundo a { position:absolute; bottom:30%; left:var(--l); translate:-50% 0; width:84px; height:112px; display:grid; place-items:center; border-radius:42px 42px 0 0; background:light-dark(#38545f, #4a6a77); color:#fff; font-weight:700; font-size:.88rem; text-decoration:none; transition: background var(--t-enter), scale var(--t-enter) var(--ease-out); transform-origin:50% 100%; } .mundo a.cerca { background:#a4500f; scale:1.08; }
+.heroe { position:absolute; bottom:calc(30% - 12px); left:0; width:30px; height:44px; margin-left:-15px; border-radius:15px 15px 8px 8px; background:light-dark(#1d2422, #e4ebe9); pointer-events:none; } .heroe::before { content:""; position:absolute; top:11px; left:calc(50% + var(--m,1) * 5px - 5px); width:10px; height:5px; background:radial-gradient(circle,light-dark(#fff, #1d2422) 2px,transparent 2.5px) 0 0/5px 5px; } .mundo p { position:absolute; left:16px; top:12px; margin:0; font-size:.88rem; color:light-dark(#24413a, #cfe3dc); }
 </style>
 <div class="demo"><nav class="mundo" tabindex="0" aria-label="Secciones"><p>Flechas para caminar, Enter para entrar</p><a href="#trabajos" style="--l:22%">Trabajos</a><a href="#estudio" style="--l:52%">Estudio</a><a href="#contacto" style="--l:82%">Contacto</a><span class="heroe" aria-hidden="true"></span></nav></div>
 <script type="module">const __r = document.getElementById('navegacion-jugable');
@@ -3587,13 +3613,13 @@ m.addEventListener('keyup', e => e.key.startsWith('Arrow') && (dir = 0)); m.addE
 <section class="mu-grupo" id="g-efectos-scroll" aria-labelledby="t-efectos-scroll"><h2 id="t-efectos-scroll">Scroll</h2><div class="mu-grilla">
 <article id="parallax" class="mu-ficha mu-libre" data-busca="Parallax parallax Parallax viajes, hoteles, arquitectura: ayudar a imaginar un lugar">
 <div class="mu-escena"><style>
-.paisaje { position:relative; height:clamp(400px,60vw,78vh); border-radius:18px; overflow:hidden; background:linear-gradient(#eeb98a,#f3dcb4 62%); --p:.5; }
+.paisaje { position:relative; height:clamp(400px,60vw,78vh); border-radius:18px; overflow:hidden; background:linear-gradient(light-dark(#eeb98a, #141f36),light-dark(#f3dcb4, #46536b) 62%); --p:.5; }
 .paisaje svg { position:absolute; left:-2%; bottom:0; width:104%; height:66%; overflow:visible; } /* los trazos siguen por debajo del borde: al subir no dejan hueco */
-.paisaje h3 { position:absolute; inset:17% 0 auto; margin:0; text-align:center; font:700 clamp(2.4rem,8vw,5.4rem)/1 Georgia,serif; letter-spacing:-.02em; color:#3d3423; } .paisaje i { position:absolute; top:7%; right:6%; width:clamp(56px,10vw,130px); aspect-ratio:1; border-radius:50%; background:#fbeecb; }
+.paisaje h3 { position:absolute; inset:17% 0 auto; margin:0; text-align:center; font:700 clamp(2.4rem,8vw,5.4rem)/1 Georgia,serif; letter-spacing:-.02em; color:light-dark(#3d3423, #f3ead6); } .paisaje i { position:absolute; top:7%; right:6%; width:clamp(56px,10vw,130px); aspect-ratio:1; border-radius:50%; background:light-dark(#fbeecb, #e3e8ee); }
 /* --v: px que la capa se aparta del scroll en todo el recorrido. Negativo se atrasa (lejos), positivo se adelanta (cerca). Entre la primera y la última tiene que haber 400 o más: con menos parece una foto quieta */
 @media (prefers-reduced-motion: no-preference) { .paisaje [data-v] { transform:translateY(calc((var(--p) - .5) * var(--v) * -1px)); will-change:transform; } }
 </style>
-<div class="paisaje"><i data-v style="--v:-640"></i><h3 data-v style="--v:-460">Valle del Uco</h3><svg data-v style="--v:-250" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#c2a98b" d="M0 170L180 60l130 90L480 20l190 140 120-70 210 110v900H0z"/></svg><svg data-v style="--v:-90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#94977a" d="M0 190L140 130l170 80 190-90 210 100 150-60 140 50v900H0z"/></svg><svg data-v style="--v:90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#5f7a5d" d="M0 250q160-80 330-20t360-20 310 30v900H0z"/></svg><svg data-v style="--v:300" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#26422f" d="M0 330q240-70 500-15t500-15v900H0z"/></svg></div>
+<div class="paisaje"><i data-v style="--v:-640"></i><h3 data-v style="--v:-460">Valle del Uco</h3><svg data-v style="--v:-250" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="light-dark(#c2a98b, #4d5c74)" d="M0 170L180 60l130 90L480 20l190 140 120-70 210 110v900H0z"/></svg><svg data-v style="--v:-90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="light-dark(#94977a, #35475a)" d="M0 190L140 130l170 80 190-90 210 100 150-60 140 50v900H0z"/></svg><svg data-v style="--v:90" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="light-dark(#5f7a5d, #22363d)" d="M0 250q160-80 330-20t360-20 310 30v900H0z"/></svg><svg data-v style="--v:300" viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true"><path fill="light-dark(#26422f, #101d1f)" d="M0 330q240-70 500-15t500-15v900H0z"/></svg></div>
 <script type="module">const __r = document.getElementById('parallax');
 
 // Escribe --p (0 al entrar por abajo, 1 al salir por arriba). Solo trabaja mientras el elemento se ve.

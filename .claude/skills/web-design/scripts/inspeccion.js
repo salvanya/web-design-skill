@@ -14,6 +14,7 @@
   const sobre = (a, b) => [0, 1, 2].map(i => a[i] * a[3] + b[i] * (1 - a[3])).concat(1);
   const lum = c => { const [r, g, b] = c.map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const contraste = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const lienzo = (() => { const e = document.createElement('i'); e.style.color = 'Canvas'; document.documentElement.append(e); const c = rgba(getComputedStyle(e).color); e.remove(); return c; })(); // blanco, o casi negro si la página usa color-scheme oscuro
   const fondo = el => {
     const capas = [];
     for (let e = el; e; e = e.parentElement) {
@@ -21,7 +22,7 @@
       if (s.backgroundImage !== 'none') return null; // sobre imagen o degradado se mira a ojo
       const c = rgba(s.backgroundColor); if (c[3] > 0) capas.push(c); if (c[3] === 1) break;
     }
-    return capas.reverse().reduce((b, c) => sobre(c, b), [255, 255, 255, 1]);
+    return capas.reverse().reduce((b, c) => sobre(c, b), lienzo);
   };
   const todos = [...document.querySelectorAll('body *')].filter(visible);
   const out = { ancho: document.documentElement.clientWidth, scrollHorizontal: null, contrasteBajo: [], contrasteAMano: [], botonesPartidos: [], botonesApretados: [], blancosChicos: [], radiosNoConcentricos: [], textoFinoChico: [], lineasLargas: [], sinNombre: [], imagenesSinMedidas: [], h1: document.querySelectorAll('h1').length };

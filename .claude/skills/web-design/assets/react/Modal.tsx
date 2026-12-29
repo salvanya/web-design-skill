@@ -21,9 +21,9 @@ function Contenido({ alCerrar, titulo, children }: Props) {
     <motion.dialog ref={ref} aria-label={titulo} onCancel={e => { e.preventDefault(); alCerrar(); }}
       onClick={e => e.target === e.currentTarget && alCerrar()}
       initial={{ opacity: 0 }} animate={{ opacity: 1, transition: entrar }} exit={{ opacity: 0, transition: salir }}
-      className="fixed inset-0 m-0 grid h-dvh max-h-none w-screen max-w-none place-items-center bg-black/45 p-4 backdrop:bg-transparent">
+      className="fixed inset-0 m-0 grid h-dvh max-h-none w-screen max-w-none place-items-center bg-black/45 dark:bg-black/60 p-4 backdrop:bg-transparent">
       <motion.div initial={{ scale: 0.96, y: 8 }} animate={{ scale: 1, y: 0, transition: entrar }} exit={{ scale: 0.97, y: 4, transition: salir }}
-        className="w-full max-w-md rounded-2xl bg-white p-6 text-neutral-900 shadow-2xl">
+        className="w-full max-w-md rounded-2xl bg-white p-6 text-neutral-900 shadow-2xl dark:bg-neutral-800 dark:text-neutral-100 dark:ring-1 dark:ring-white/10">
         <h2 className="text-lg font-semibold">{titulo}</h2>
         {children}
       </motion.div>

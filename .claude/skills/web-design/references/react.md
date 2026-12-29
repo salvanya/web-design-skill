@@ -15,7 +15,7 @@ Instalación: `npm i motion`, e importar de `motion/react`. En proyectos con `fr
 
 ## Componentes listos en `assets/react/`
 
-Probados con React 19, Motion 15 y Tailwind 4. Copiar los que hagan falta junto con `movimiento.ts`, y cambiar los colores por los del proyecto.
+Probados con React 19, Motion 15 y Tailwind 4. Copiar los que hagan falta junto con `movimiento.ts`, y cambiar los colores por los del proyecto. El tema oscuro está en las variantes `dark:`, que en Tailwind siguen al sistema; con un control manual hay que redefinirlas con `@custom-variant dark`.
 
 | Archivo | Equivale a la receta |
 |---|---|

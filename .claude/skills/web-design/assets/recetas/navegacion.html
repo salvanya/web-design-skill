@@ -4,16 +4,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Navegación y orientación</title>
 <link rel="stylesheet" href="_demo.css">
+<script src="_tema.js"></script>
 <body>
 <main>
 <h1>Navegación y orientación</h1>
 <section data-receta="tabs" data-nombre="Tab indicator + crossfade" data-usar="pestañas que cambian el contenido de un panel" data-evitar="elegir un valor o un filtro (usar segmentado)">
 <h2>Pestañas con indicador <code>tabs</code></h2><p>El resaltado viaja a la pestaña nueva y el contenido cruza su opacidad en el mismo lugar.</p>
 <style>
-.tabs { position:relative; display:inline-flex; padding:4px; border-radius:12px; background:rgb(29 36 34 / .07); }
+.tabs { position:relative; display:inline-flex; padding:4px; border-radius:12px; background:color-mix(in srgb, var(--tinta) 7%, transparent); }
 .tabs [role=tab] { position:relative; z-index:1; padding:9px 16px; border:0; border-radius:8px; background:none; color:var(--suave); font-family:inherit; font-weight:600; font-size:.92rem; line-height:1.2; cursor:pointer; transition: color var(--t-enter); }
 .tabs [aria-selected=true] { color:var(--tinta); }
-.tabs .indicador { position:absolute; inset:4px auto 4px 0; width:var(--w); transform:translateX(var(--x)); border-radius:8px; background:var(--hoja); box-shadow:var(--elev-1); }
+.tabs .indicador { position:absolute; inset:4px auto 4px 0; width:var(--w); transform:translateX(var(--x)); border-radius:8px; background:light-dark(var(--hoja), color-mix(in srgb, var(--tinta) 16%, var(--hoja))); box-shadow:var(--elev-1); }
 .tabs.lista .indicador { transition: transform 260ms var(--ease-out), width 260ms var(--ease-out); }
 .paneles { display:grid; width:100%; } .paneles > div { grid-area:1/1; transition: opacity var(--t-enter), visibility var(--t-enter); }
 .paneles > div:not(.activo) { opacity:0; visibility:hidden; }
@@ -57,8 +58,8 @@ document.querySelector('.atras').onclick = () => ir(-1); document.querySelector(
 <h2>Un solo tooltip que viaja <code>tooltip</code></h2><p>Espera un instante la primera vez. Después se desliza de un botón a otro en lugar de parpadear.</p>
 <style>
 .barra { position:relative; display:inline-flex; gap:4px; padding:5px; border-radius:12px; background:var(--hoja); box-shadow:var(--elev-1); margin-top:36px; }
-.barra button { width:40px; height:40px; border:0; border-radius:7px; background:none; font:600 1rem/1 Georgia,serif; color:inherit; cursor:pointer; } .barra button:hover { background:rgb(29 36 34 / .06); }
-.tip { position:absolute; left:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:7px; background:var(--tinta); color:#fff; font-size:.82rem; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-press); }
+.barra button { width:40px; height:40px; border:0; border-radius:7px; background:none; font:600 1rem/1 Georgia,serif; color:inherit; cursor:pointer; } .barra button:hover { background:color-mix(in srgb, var(--tinta) 6%, transparent); }
+.tip { position:absolute; left:0; bottom:calc(100% + 8px); padding:6px 10px; border-radius:7px; background:var(--tinta); color:var(--hoja); font-size:.82rem; line-height:1.2; white-space:nowrap; pointer-events:none; opacity:0; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-press); }
 .tip.ver { opacity:1; transform:translateX(var(--x,0)) translateX(-50%); transition: opacity var(--t-exit); }
 .tip.ver.viaja { transition: transform var(--t-enter) var(--ease-out), opacity var(--t-press); }
 @media (prefers-reduced-motion: reduce) { .tip.ver.viaja { transition:none; } }
@@ -127,7 +128,7 @@ for (const f of document.querySelectorAll('.lupa')) {
 <section data-receta="ramas" data-nombre="Branched menu / collapsible sidebar tree" data-usar="menú lateral de un panel o de una documentación, con secciones y páginas adentro" data-evitar="más de dos niveles; menos de seis páginas (alcanza una lista); sitios chicos, donde el menú va arriba">
 <h2>Menú con ramas <code>ramas</code></h2><p>Cada sección es un tronco y cada página, una rama. Al elegir otra, la línea vuelve hasta donde los dos caminos se separan y sigue hasta la nueva: se ve de dónde a dónde se fue. Un riel une todas las secciones, y su marca señala la actual aunque esté cerrada. Son enlaces y botones comunes.</p>
 <style>
-.ramas { --linea-rama:#cdd3d0; width:min(100%,264px); font-size:.95rem; line-height:1.3; } .ramas ul { margin:0; padding:0; list-style:none; } .ramas > ul { position:relative; padding-left:14px; } .ramas > ul > li { position:relative; }
+.ramas { --linea-rama:light-dark(#cdd3d0, #46524e); width:min(100%,264px); font-size:.95rem; line-height:1.3; } .ramas ul { margin:0; padding:0; list-style:none; } .ramas > ul { position:relative; padding-left:14px; } .ramas > ul > li { position:relative; }
 .ramas > ul::before { content:""; position:absolute; left:0; top:0; bottom:0; width:2px; border-radius:1px; background:var(--linea-rama); } .rama-marca { position:absolute; left:-14px; top:9px; width:2px; height:22px; border-radius:1px; background:var(--acento); pointer-events:none; } /* el riel y su marca */
 .ramas > ul > li > :is(button, a) { display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:8px; border:0; border-radius:var(--r-sm); background:none; color:var(--tinta); font:inherit; font-weight:600; text-align:left; text-decoration:none; cursor:pointer; }
 .ramas svg { flex:none; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; } .ramas > ul > li > * > svg:first-child { color:var(--suave); }
@@ -137,7 +138,7 @@ for (const f of document.querySelectorAll('.lupa')) {
 [aria-expanded=false] + .rama-pliegue { grid-template-rows:0fr; visibility:hidden; transition:grid-template-rows 170ms var(--ease-out), visibility 170ms; } [aria-expanded=false] + .rama-pliegue ul { opacity:0; transition-duration:var(--t-press); }
 .rama-pliegue li { position:relative; padding-left:38px; } .rama-pliegue li::before { content:""; box-sizing:border-box; position:absolute; left:18px; top:0; width:16px; height:50%; border:solid var(--linea-rama); border-width:0 0 2px 2px; border-bottom-left-radius:10px; } .rama-pliegue li:not(:last-child)::after { content:""; position:absolute; left:18px; top:0; bottom:0; width:2px; background:var(--linea-rama); }
 .rama-pliegue a { display:flex; align-items:center; min-height:36px; padding:6px 10px; border-radius:var(--r-sm); color:var(--suave); text-decoration:none; transition:color var(--t-press); } .ramas a[aria-current] { color:var(--acento); } .rama-pliegue a[aria-current] { font-weight:600; } .ramas > ul > li > a[aria-current] > svg { color:inherit; } .ramas :is(a, button):focus-visible { outline-offset:-2px; }
-@media (hover:hover) { .ramas :is(a, button):hover { background:rgb(29 36 34 / .06); } .rama-pliegue a:not([aria-current]):hover { color:var(--tinta); } } @media (pointer:coarse) { .ramas :is(a, button) { min-height:44px !important; } }
+@media (hover:hover) { .ramas :is(a, button):hover { background:color-mix(in srgb, var(--tinta) 6%, transparent); } .rama-pliegue a:not([aria-current]):hover { color:var(--tinta); } } @media (pointer:coarse) { .ramas :is(a, button) { min-height:44px !important; } }
 .ramas .rama-trazo { position:absolute; inset:0; z-index:1; width:100%; height:100%; pointer-events:none; stroke:var(--acento); stroke-width:2; stroke-linecap:butt; }
 @media (prefers-reduced-motion:reduce) { .rama-pliegue, .ramas .rama-flecha { transition:none !important; } }
 @media (forced-colors:active) { .ramas .rama-trazo { stroke:Highlight; } .ramas > ul::before, .rama-pliegue li:not(:last-child)::after { background:CanvasText; } .rama-marca { background:Highlight; } }

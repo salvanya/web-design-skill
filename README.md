@@ -44,6 +44,8 @@ En Claude Code:
 
 Abrí `assets/recetas/index.html`, dentro de la carpeta de la skill, para probar los efectos en vivo. El nombre en verde de cada receta es el que le pedís al agente.
 
+Todas tienen tema claro y oscuro: la galería sigue el de tu sistema y se cambia con el botón redondo de arriba.
+
 Para verlas todas juntas, abrí [`showcase.html`](showcase.html): es un solo archivo, con buscador. Si cambiás una receta, se rehace desde la raíz del repo con `node .claude/skills/web-design/scripts/showcase.mjs`.
 
 Hay botones, navegación, tarjetas, listas, estados de carga, texto, gestos y efectos grandes como parallax, 3D, partículas y scroll storytelling. Están hechas con HTML, CSS y JavaScript, sin dependencias, y cada una indica cuándo usarla y, si corresponde, cuándo evitarla.

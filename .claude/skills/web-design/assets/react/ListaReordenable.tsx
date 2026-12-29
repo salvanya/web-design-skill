@@ -33,8 +33,8 @@ function Fila({ tarea, mover }: { tarea: Tarea; mover: (id: string, d: number) =
   return (
     <Reorder.Item value={tarea} dragListener={false} dragControls={control} transition={resorte}
       whileDrag={{ scale: 1.02, boxShadow: "0 12px 24px rgb(20 40 36 / 0.16)" }}
-      className="flex items-center gap-2 rounded-xl bg-white p-2 ring-1 ring-black/10 select-none">
-      <button aria-label={`Mover ${tarea.texto}`} onPointerDown={e => control.start(e)} onKeyDown={tecla} className="size-9 cursor-grab touch-none text-neutral-600">⠿</button>
+      className="flex items-center gap-2 rounded-xl bg-white p-2 ring-1 ring-black/10 select-none dark:bg-neutral-800 dark:ring-white/10">
+      <button aria-label={`Mover ${tarea.texto}`} onPointerDown={e => control.start(e)} onKeyDown={tecla} className="size-9 cursor-grab touch-none text-neutral-600 dark:text-neutral-400">⠿</button>
       {tarea.texto}
     </Reorder.Item>
   );
