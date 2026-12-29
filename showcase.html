@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="104 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="105 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>6</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>104 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>105 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -669,7 +669,7 @@ deslizar(pago, () => espera(1300), { vuelve: 2200 });
 deslizar(baja, async () => { await espera(1100); if (intentos++ % 2 === 0) throw new Error('Sin conexión, reintentá'); }, { vuelve: 2200 });
 </script></div>
 <div class="mu-pie"><h3>Deslizar para confirmar</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre deslizar-confirmar">deslizar-confirmar</button><p>Una acción importante y puntual, sobre todo en celular: pagar, transferir, dar de baja, abrir una puerta.</p>
-<details><summary>Detalles</summary><p>Un toque sin querer no alcanza: hay que llevar el botón hasta el final. Si se suelta antes, vuelve. Si falla, dice por qué y queda listo para reintentar. Quien no puede arrastrar toca dos veces, y con teclado se usa Enter dos veces.</p><p><strong>Evitar:</strong> acciones que se repiten seguido (usar mantener-confirmar); lo que se puede deshacer (usar deshacer o mecha).</p></details></div>
+<details><summary>Detalles</summary><p>Un toque sin querer no alcanza: hay que llevar el botón hasta el final. Si se suelta antes, vuelve. Si falla, dice por qué y queda listo para reintentar. Quien no puede arrastrar toca dos veces, y con teclado se usa Enter dos veces.</p><p><strong>Evitar:</strong> acciones que se repiten seguido (usar mantener-confirmar); lo que se puede deshacer (usar deshacer o mecha); acciones sobre las filas de una lista (usar fila-deslizable).</p></details></div>
 </article>
 </div></section>
 <section class="mu-grupo" id="g-iconos-estados" aria-labelledby="t-iconos-estados"><h2 id="t-iconos-estados">Iconos y estados</h2><div class="mu-grilla">
@@ -2342,7 +2342,85 @@ ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b
   franja.querySelector('button').onclick = () => { an.reverse(); li.inert = false; franja.textContent = 'Recuperado'; b.focus({ preventScroll: true }); an.finished.then(() => { if (an.playbackRate < 0) { an.cancel(); li._an = null; } }); }; });
 </script></div>
 <div class="mu-pie"><h3>Borrar y deshacer</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre deshacer">deshacer</button><p>Borrar o archivar de una lista.</p>
-<details><summary>Detalles</summary><p>Se va, el hueco se cierra y, si te arrepentís, vuelve al mismo lugar.</p><p><strong>Evitar:</strong> borrados que no se pueden revertir (ahí va una confirmación); un botón que queda en su lugar (usar mecha).</p></details></div>
+<details><summary>Detalles</summary><p>Se va, el hueco se cierra y, si te arrepentís, vuelve al mismo lugar.</p><p><strong>Evitar:</strong> borrados que no se pueden revertir (ahí va una confirmación); un botón que queda en su lugar (usar mecha); varias acciones por fila en el celular (usar fila-deslizable).</p></details></div>
+</article>
+<article id="fila-deslizable" class="mu-ficha " data-busca="Fila que se desliza fila-deslizable Swipe row / swipe to reveal actions bandejas y listas en celular donde cada fila tiene dos o tres acciones: mensajes, avisos, pedidos, tareas">
+<div class="mu-escena"><style>
+.fd-lista { width:min(420px,100%); margin:0; padding:0; list-style:none; } .fd-lista li { display:flow-root; }
+.fd-fila { --r:14px; position:relative; margin-bottom:8px; overflow:clip; border-radius:var(--r); background:color-mix(in oklab,var(--tinta) 9%,var(--hoja)); box-shadow:var(--elev-1); touch-action:pan-y; user-select:none; -webkit-user-select:none; }
+.fd-cara { position:relative; z-index:1; display:grid; grid-template-columns:minmax(0,1fr) auto 44px; gap:0 6px; align-items:center; min-height:68px; padding:10px 6px 10px 18px; border-radius:var(--r); background:var(--hoja); cursor:grab; } .fd-fila.fd-lleva, .fd-lleva .fd-cara { cursor:grabbing; }
+.fd-cara strong, .fd-cara span { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .fd-cara strong { font-weight:500; line-height:1.35; } .fd-cara span { font-size:.88rem; color:var(--suave); } .fd-cara time { font-size:.84rem; color:var(--suave); font-variant-numeric:tabular-nums; }
+.fd-nuevo .fd-cara strong { font-weight:700; } .fd-nuevo .fd-cara::before { content:""; position:absolute; left:6px; top:50%; width:7px; height:7px; margin-top:-3.5px; border-radius:50%; background:var(--acento); }
+.fd-fila svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.fd-mas { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:var(--r-sm); background:none; color:var(--suave); cursor:pointer; } .fd-mas:focus-visible { outline-offset:-3px; } @media (hover:hover) { .fd-mas:hover { color:var(--tinta); } }
+/* Cada acción espera afuera, a la derecha, y entra con la fila. Su color sigue de largo por debajo de la que viene después. */
+.fd-cajon { position:absolute; inset:0; } .fd-cajon button { --fondo:#52605c; position:absolute; left:100%; top:0; width:var(--ancho,80px); height:100%; padding:0; border:0; background:none; color:#fff; font-family:inherit; font-weight:600; font-size:.8rem; line-height:1.2; cursor:pointer; will-change:transform; }
+.fd-cajon button::before { content:""; position:absolute; inset:0 auto 0 0; width:100vw; background:var(--fondo); transition:filter var(--t-press); translate:var(--tapa,0) 0; } /* --tapa lo mete bajo la esquina redondeada de la fila */ .fd-cajon button:active::before { filter:brightness(.88); }
+.fd-cajon button:last-child { --fondo:var(--mal); } .fd-cajon button:focus-visible { outline:2px solid #fff; outline-offset:-5px; }
+.fd-cajon button > span { position:relative; display:grid; justify-items:center; gap:4px; } .fd-cajon svg { transition:scale var(--t-enter) var(--ease-spring); } .fd-salta .fd-cajon button:last-child svg { scale:1.18; }
+.fd-franja { display:flex; align-items:center; gap:4px; min-height:44px; font-size:.94rem; color:var(--suave); } .fd-franja button { min-height:44px; padding:0 10px; border:0; background:none; color:var(--acento); font:inherit; font-weight:600; cursor:pointer; }
+@media (prefers-reduced-motion:reduce) { .fd-cajon svg { transition:none; } }
+@media (forced-colors:active) { .fd-fila, .fd-cara, .fd-cajon button { border:1px solid; } }
+</style>
+<div class="demo" style="flex-direction:column;gap:4px"><ul class="fd-lista">
+<li class="fd-nuevo"><div class="fd-fila"><div class="fd-cara"><div><strong>Marta Ibáñez</strong><span>¿Puedo pasar a buscarlo a las seis?</span></div><time>18:04</time></div></div></li>
+<li><div class="fd-fila"><div class="fd-cara"><div><strong>Taller Ruta 9</strong><span>El auto ya está listo</span></div><time>15:30</time></div></div></li>
+<li><div class="fd-fila"><div class="fd-cara"><div><strong>Consorcio Mitre 840</strong><span>Corte de agua el martes a la mañana</span></div><time>Ayer</time></div></div></li>
+</ul><div class="fd-franja" role="status"></div></div>
+<script type="module">const __r = document.getElementById('fila-deslizable');
+
+let abierta = null; // una sola fila abierta a la vez; tocar afuera la cierra
+document.addEventListener('pointerdown', e => { if (abierta && !abierta.li.contains(e.target)) abierta.cerrar(); });
+// acciones: [{ id, texto, icono, sale }], de adentro hacia afuera. La última es la del deslizamiento completo.
+// sale: la fila se va al cumplirla. hacer(id, fila) recibe cada acción; fila.volver() la trae de nuevo y fila.rotular(id, texto) cambia un nombre.
+export function filaDeslizable(li, { nombre, acciones, hacer = () => {}, completo = true, ancho = 80, desde = .55 }) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), caja = li.querySelector('.fd-fila'), cara = li.querySelector('.fd-cara'), n = acciones.length, D = ancho * n;
+  cara.insertAdjacentHTML('beforeend', '<button type="button" class="fd-mas" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path stroke-width="2.6" d="M4 10h.01M10 10h.01M16 10h.01"/></svg></button>');
+  const mas = cara.querySelector('.fd-mas'), cajon = document.createElement('div'); mas.setAttribute('aria-label', `Acciones de ${nombre}`); cajon.className = 'fd-cajon'; cajon.inert = true; cajon.setAttribute('role', 'group'); cajon.setAttribute('aria-label', `Acciones de ${nombre}`); cajon.style.setProperty('--ancho', ancho + 'px');
+  const botones = acciones.map(a => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<span><svg viewBox="0 0 20 20" aria-hidden="true">${a.icono}</svg><span></span></span>`; b.firstChild.lastChild.textContent = a.texto; b.onclick = () => cumplir(a); return b; }); cajon.append(...botones); caja.append(cajon);
+  let u = 0, v = 0, meta = 0, k = 0, kv = 0, freno = 41, raf = 0, antes, toma = null, arrastro = false, salta = false, abierto = false, yendose = false, pliegue = null, alLlegar = null; // u: cuánto se corrió la fila. k: cuánto avanzó el salto de la última acción
+  const largo = () => caja.clientWidth, umbral = () => Math.min(largo() * .9, Math.max(largo() * desde, D + 48));
+  const pintar = () => { cara.style.transform = `translateX(${-u}px)`; const parte = Math.max(0, u) / n;
+    botones.forEach((b, i) => { const ult = i === n - 1, salto = ult ? k : 0; b.style.transform = `translateX(${-(parte * (n - i) + salto * (u - parte))}px)`; b.firstChild.style.transform = `translateX(${Math.max(0, parte - ancho) / 2 * (1 - salto)}px)`; b.style.setProperty('--tapa', -Math.min(Math.max(0, u), 20) * (i ? Math.max(0, Math.min(1, salto)) : 1) + 'px'); }); };
+  const cuadro = t => { let dt = Math.min((t - antes) / 1000, .04); antes = t; const km = salta ? 1 : 0;
+    for (; dt > 0; dt -= .004) { const p = Math.min(dt, .004); if (!toma?.va) { v += ((meta - u) * 420 - v * freno) * p; u += v * p; if (!meta && u < 0 && v < 0 || yendose && u > meta) { u = meta; v = 0; } } kv += ((km - k) * 620 - kv * 38) * p; k += kv * p; }
+    const quieta = toma?.va || Math.abs(meta - u) < .3 && Math.abs(v) < 6, kq = Math.abs(km - k) < .004 && Math.abs(kv) < .05; if (kq) { k = km; kv = 0; } if (quieta && !toma?.va) { u = meta; v = 0; }
+    pintar(); if (quieta && kq || quieta && alLlegar) { raf = 0; llegar(); } else raf = requestAnimationFrame(cuadro); };
+  const llegar = () => { if (toma?.va) return; const f = alLlegar; alLlegar = null; f?.(); }, andar = () => { if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  const ir = (a, f = null) => { meta = a; alLlegar = f; freno = Math.abs(v) > 500 ? 31 : 41; if (calmo.matches) { u = a; v = kv = 0; k = salta ? 1 : 0; pintar(); llegar(); } else andar(); }; // solo rebota si se la lanzó
+  const saltar = si => { if (si === salta) return; salta = si; caja.classList.toggle('fd-salta', si); if (calmo.matches) { k = si ? 1 : 0; pintar(); } else andar(); };
+  const poner = si => { abierto = si; cajon.inert = !si; mas.setAttribute('aria-expanded', si); if (si) { if (abierta !== yo) abierta?.cerrar(); abierta = yo; } else if (abierta === yo) abierta = null; };
+  const cerrar = () => { if (cajon.contains(document.activeElement)) mas.focus({ preventScroll: true }); poner(false); saltar(false); ir(0); }, abrir = () => { poner(true); saltar(false); ir(D); };
+  const cumplir = a => { if (!a.sale) { cerrar(); return hacer(a.id, yo); }
+    const tenia = li.contains(document.activeElement); yendose = true; poner(false); li.inert = true; if (a === acciones[n - 1]) saltar(true);
+    ir(largo(), () => { li.style.overflow = 'clip'; pliegue ??= li.animate({ height: [li.offsetHeight + 'px', '0px'], opacity: [1, 0] }, { duration: calmo.matches ? 1 : 240, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'both' }); pliegue.playbackRate = 1; pliegue.play(); }); hacer(a.id, yo, tenia); };
+  const volver = () => { yendose = false; li.inert = false; const fin = () => { pliegue?.cancel(); pliegue = null; li.style.overflow = ''; }; if (pliegue) { pliegue.reverse(); pliegue.finished.then(() => { if (!yendose) fin(); }, () => {}); } ir(0, () => saltar(false)); };
+  const yo = { li, nombre, cerrar, abrir, volver, enfocar: () => mas.focus({ preventScroll: true }), rotular: (id, texto) => botones[acciones.findIndex(a => a.id === id)].firstChild.lastChild.textContent = texto };
+  caja.addEventListener('pointerdown', e => { if (e.button || toma || yendose) return; arrastro = false; toma = { id: e.pointerId, x: e.clientX, y: e.clientY, ux: e.clientX, ut: e.timeStamp, va: false }; });
+  caja.addEventListener('pointermove', e => { if (toma?.id !== e.pointerId) return; if (!e.buttons) return void (toma = null); const dx = toma.x - e.clientX, dy = e.clientY - toma.y;
+    if (!toma.va) { if (Math.hypot(dx, dy) < 6) return; if (Math.abs(dy) > Math.abs(dx)) return void (toma = null); // va para arriba o abajo: es scroll
+      caja.setPointerCapture(e.pointerId); if (abierta && abierta !== yo) abierta.cerrar(); toma.va = true; toma.base = u - Math.sign(dx) * Math.min(6, Math.abs(dx)); /* solo se descuenta el margen: un tirón corto puede llegar en un único evento */ arrastro = true; alLlegar = null; v = 0; caja.classList.add('fd-lleva'); }
+    const goma = d => d * .55 / (1 + d * .55 / 90), d = toma.base + dx, tope = completo ? Infinity : D; u = d < 0 ? -goma(-d) : d > tope ? tope + goma(d - tope) : Math.min(d, largo()); // contra un límite cede cada vez menos
+    const dt = e.timeStamp - toma.ut; if (dt > 0) { v = .7 * (toma.ux - e.clientX) / dt * 1000 + .3 * v; toma.ux = e.clientX; toma.ut = e.timeStamp; }
+    if (completo) { const c = umbral(), si = u > (salta ? c - 16 : c); if (si && !salta && e.pointerType === 'touch') navigator.vibrate?.(8); saltar(si); } pintar(); });
+  const soltar = e => { if (toma?.id !== e.pointerId) return; const { va, ut } = toma; toma = null; if (!va) return; caja.classList.remove('fd-lleva'); if (e.timeStamp - ut > 80) v = 0;
+    if (e.type === 'pointercancel') return abierto ? abrir() : cerrar(); if (salta && v > -400) return cumplir(acciones[n - 1]); u + v * .15 > D / 2 ? abrir() : cerrar(); }; // proyecta dónde terminaría con esa velocidad
+  caja.addEventListener('pointerup', soltar); caja.addEventListener('pointercancel', soltar); caja.addEventListener('dragstart', e => e.preventDefault());
+  caja.addEventListener('click', e => { if (arrastro && e.detail) { arrastro = false; e.preventDefault(); return e.stopPropagation(); } if (cajon.contains(e.target)) return;
+    if (mas.contains(e.target)) return abierto ? cerrar() : abrir(); if (abierto) { e.preventDefault(); e.stopPropagation(); cerrar(); } }, true); // soltar después de arrastrar no cuenta como toque
+  li.addEventListener('keydown', e => { if (e.key === 'Escape' && abierto) { e.stopPropagation(); cerrar(); } });
+  return yo;
+}
+const franja = __r.querySelector('.fd-franja'), idas = [];
+const avisar = foco => { const f = idas.at(-1); if (!f) return void (franja.textContent = ''); franja.innerHTML = '<span></span><button type="button">Deshacer</button>'; franja.firstChild.textContent = `Borrado: ${f.nombre}.`; const b = franja.lastChild; b.onclick = () => { idas.pop(); f.volver(); f.enfocar(); avisar(); }; if (foco) b.focus({ preventScroll: true }); };
+for (const li of __r.querySelectorAll('.fd-lista li')) { const nuevo = () => li.classList.contains('fd-nuevo');
+  filaDeslizable(li, { nombre: li.querySelector('strong').textContent, acciones: [
+    { id: 'leido', texto: nuevo() ? 'Leído' : 'No leído', icono: '<path d="M3 5.5h14v9.5H3zM3.5 6l6.5 5 6.5-5"/>' },
+    { id: 'borrar', texto: 'Borrar', sale: true, icono: '<path d="M4 6h12M8 6V4h4v2M5.5 6l.7 10h7.6l.7-10M8.5 9v4M11.5 9v4"/>' } ],
+    hacer: (id, fila, foco) => { if (id === 'leido') { li.classList.toggle('fd-nuevo'); return fila.rotular('leido', nuevo() ? 'Leído' : 'No leído'); } idas.push(fila); avisar(foco); } }); } // borrar en el servidor recién cuando ya no se pueda deshacer
+</script></div>
+<div class="mu-pie"><h3>Fila que se desliza</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre fila-deslizable">fila-deslizable</button><p>Bandejas y listas en celular donde cada fila tiene dos o tres acciones: mensajes, avisos, pedidos, tareas.</p>
+<details><summary>Detalles</summary><p>Al correrla aparecen sus acciones. Si se sigue de largo, la última salta y ocupa toda la fila: al soltar, se cumple. Volver antes de soltar la cancela. Los tres puntos abren lo mismo sin arrastrar, con un toque o con teclado.</p><p><strong>Evitar:</strong> una sola acción por fila (usar deshacer); borrados sin vuelta atrás: el deslizamiento completo tiene que poder deshacerse (si no se puede, usar deslizar-confirmar); tablas de trabajo con mouse, donde las acciones van a la vista; más de tres acciones (usar menu); filas dentro de un carrusel, que también se mueve de costado.</p></details></div>
 </article>
 <article id="disolver" class="mu-ficha " data-busca="Se deshace y cae disolver Gravity dissolve borrar una foto o vaciar la papelera en apps con personalidad">
 <div class="mu-escena"><style>.polvo { position:relative; width:220px; aspect-ratio:4/3; } .polvo .img { position:absolute; inset:0; border-radius:10px; background:linear-gradient(150deg,#e6cf8c,#a4500f 55%,#38545f); } .polvo i { position:absolute; background:linear-gradient(150deg,#e6cf8c,#a4500f 55%,#38545f); }</style>

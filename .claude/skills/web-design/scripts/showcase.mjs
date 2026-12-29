@@ -10,7 +10,7 @@ const GRUPOS = [['botones', 'Botones'], ['iconos-estados', 'Iconos y estados'], 
 // Cómo se dispara cada una. Lo que no figura se activa con un toque.
 const GESTO = {
   'Pasá el mouse': 'learn-more boton-expandible magnetico borde-degradado especular relleno letras acordeon-imagenes agua tooltip dock foco-escena tilt spotlight mazo avatares recorrer-serie holo relieve metal puntaje',
-  'Se mueve sola': 'rim-glow cometa shimmer matriz', 'Mantené apretado': 'tecla mantener-confirmar', 'Arrastrá': 'escena-3d deslizar-confirmar slider-magnetico elastico segmentado rueda hoja reordenar galeria-curva carrusel',
+  'Se mueve sola': 'rim-glow cometa shimmer matriz', 'Mantené apretado': 'tecla mantener-confirmar', 'Arrastrá': 'escena-3d deslizar-confirmar slider-magnetico elastico segmentado rueda hoja reordenar fila-deslizable galeria-curva carrusel',
   'Usá las flechas': 'navegacion-jugable', 'Escribí': 'codigo', 'Compará': 'radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina', 'Bajá por la página': 'parallax video-expandible tipografia-cinetica despiece storytelling',
 };
 const gesto = id => Object.keys(GESTO).find(g => GESTO[g].split(' ').includes(id)) || 'Tocá';
