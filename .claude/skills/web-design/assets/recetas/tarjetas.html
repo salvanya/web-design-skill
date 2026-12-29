@@ -7,7 +7,7 @@
 <body>
 <main>
 <h1>Tarjetas e imágenes</h1>
-<section data-receta="elemento-compartido" data-nombre="Shared element / expanding card" data-usar="abrir una tarjeta a su detalle, dentro de la página o entre páginas" data-evitar="">
+<section data-receta="elemento-compartido" data-nombre="Shared element / expanding card" data-usar="abrir una tarjeta a su detalle, dentro de la página o entre páginas" data-evitar="un dato corto que entra del otro lado de la tarjeta (usar dos-caras)">
 <h2>La tarjeta crece desde su lugar <code>elemento-compartido</code></h2><p>La foto y el título viajan a la vista nueva. Usa View Transitions; si no existe, el cambio es directo.</p>
 <style>
 .grilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; width:100%; }
@@ -33,7 +33,7 @@ lista();
 </script>
 </section><!--fin-->
 
-<section data-receta="tilt" data-nombre="3D tilt" data-usar="una tapa, tarjeta o producto protagonista" data-evitar="grillas de tarjetas con texto">
+<section data-receta="tilt" data-nombre="3D tilt" data-usar="una tapa, tarjeta o producto protagonista" data-evitar="grillas de tarjetas con texto; mostrar algo del otro lado (usar dos-caras)">
 <h2>Inclinación 3D <code>tilt</code></h2><p>Hasta 8 grados, con un reflejo que sigue al mouse.</p>
 <style>
 .tilt { position:relative; width:260px; aspect-ratio:1.586; border-radius:16px; padding:18px; color:#fff; background:linear-gradient(140deg,#14514a,#0b2f2b); box-shadow:var(--elev-3); overflow:hidden; transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform 420ms var(--ease-out); }
@@ -48,6 +48,74 @@ for (const t of document.querySelectorAll('.tilt')) {
     t.classList.add('sigue'); for (const [k, v] of [['--ry', (x - .5) * 16 + 'deg'], ['--rx', (.5 - y) * 16 + 'deg'], ['--mx', x * 100 + '%'], ['--my', y * 100 + '%']]) t.style.setProperty(k, v); });
   t.addEventListener('pointerleave', () => { t.classList.remove('sigue'); t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); });
 }
+</script>
+</section><!--fin-->
+
+<section data-receta="dos-caras" data-nombre="Flip card / two-sided card" data-usar="algo que de verdad tiene dos lados: una postal, una ficha de estudio, una obra y su cartela, una credencial" data-evitar="precios, condiciones y todo lo imprescindible, que del otro lado no se ve; más texto del que entra en una cara (usar elemento-compartido); datos para copiar; grillas enteras; mirar un producto por todos lados (usar escena-3d)">
+<h2>Tarjeta de dos caras <code>dos-caras</code></h2><p>Se da vuelta con un toque, para el lado donde se la empuja. También se agarra, se gira con el dedo y se lanza, y se puede frenar a mitad de camino. Los links de cada cara funcionan, y la cara tapada no recibe foco ni se lee. Mide lo que pida la cara más larga. Sin script se ven las dos, una debajo de la otra.</p>
+<style>
+.vc { --vc-radio:var(--r-lg); --vc-brillo:.3; position:relative; display:grid; perspective:1100px; }
+.vc-hoja { position:relative; display:grid; gap:12px; } .vc-cara { position:relative; isolation:isolate; min-width:0; overflow:hidden; border-radius:var(--vc-radio); background:var(--hoja); } .vc-girar { display:none; } /* sin script: las dos caras, una debajo de la otra */
+.vc-lista { cursor:pointer; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; } .vc-lista.vc-vertical { touch-action:manipulation; } .vc-lleva, .vc-lleva * { cursor:grabbing !important; }
+.vc-lista .vc-hoja { pointer-events:none; transform-style:preserve-3d; transform:rotateX(var(--vc-rx,0deg)) rotateY(var(--vc-ry,0deg)) scale(var(--vc-zoom,1)) var(--vc-giro,rotateY(0deg)); } .vc-lista .vc-hoja > * { pointer-events:auto; } /* la hoja está en el mismo plano que las caras: sin esto les roba clics a los links */
+.vc-lista .vc-cara { grid-area:1/1; -webkit-backface-visibility:hidden; backface-visibility:hidden; } .vc-lista .vc-dorso { transform:rotateY(180deg); } .vc-lista.vc-vertical .vc-dorso { transform:rotateX(180deg); }
+.vc-lista .vc-cara::before, .vc-lista .vc-cara::after { content:""; position:absolute; inset:0; pointer-events:none; } .vc-lista .vc-cara::before { z-index:1; background:rgb(0 0 0 / var(--vc-tono,0)); } /* se oscurece al ponerse de canto */
+.vc-lista .vc-cara::after { z-index:-1; background:radial-gradient(280px circle at var(--vc-mx,50%) var(--vc-my,0%), rgb(255 255 255 / calc(var(--vc-luz,0) * var(--vc-brillo))), transparent 70%); } /* el reflejo pasa por detrás del texto, para no lavarlo. Una foto de fondo va con z-index:-1: así queda debajo del reflejo */
+.vc-lista::before { content:""; position:absolute; inset:16px 14px -12px; border-radius:var(--vc-radio); background:hsl(var(--sombra) / .38); filter:blur(16px); transform:scaleX(var(--vc-ancho,1)); } .vc-lista.vc-vertical::before { transform:scaleY(var(--vc-ancho,1)); } /* no gira: se afina con la tarjeta */
+.vc-lista .vc-girar { position:absolute; right:8px; bottom:8px; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:none; color:var(--tinta); cursor:inherit; transform:translateZ(1px); }
+.vc-girar svg { box-sizing:content-box; width:22px; height:22px; padding:6px; border-radius:50%; background:rgb(255 254 251 / .92); box-shadow:var(--elev-1); fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:scale var(--t-enter) var(--ease-out); } @media (hover:hover) { .vc-girar:hover svg { scale:1.1; } }
+/* Se muda de esquina justo cuando la tarjeta está de canto: siempre queda abajo a la derecha */
+.vc-lista[data-cara=dorso] .vc-girar { right:auto; left:8px; transform:rotateY(180deg) translateZ(1px); } .vc-lista.vc-vertical[data-cara=dorso] .vc-girar { left:auto; right:8px; bottom:auto; top:8px; transform:rotateX(180deg) translateZ(1px); }
+@media (prefers-reduced-motion:reduce) { .vc-girar svg { transition:none; } } @media (forced-colors:active) { .vc-cara, .vc-girar svg { border:1px solid; } }
+/* De acá para abajo, solo las dos piezas de la demo */
+.vc-postal { width:min(100%,344px); } .vc-postal .vc-cara { min-height:228px; } .vc-postal .vc-frente > svg { position:absolute; inset:0; z-index:-1; width:100%; height:100%; } .vc-postal .vc-frente strong { position:absolute; left:18px; top:14px; color:#173a45; font-size:1.3rem; line-height:1.1; letter-spacing:-.02em; }
+.vc-postal .vc-dorso { display:grid; grid-template-columns:1.25fr 1fr; gap:0 14px; padding:16px; font-size:.875rem; line-height:1.45; background:#fbf6ea; } .vc-postal p { margin:0; } .vc-postal .vc-dorso > div:first-child { display:flex; flex-direction:column; justify-content:space-between; gap:8px; padding-right:14px; border-right:1px solid var(--linea); } .vc-postal a { align-self:start; padding:6px 0; color:var(--acento); font-weight:600; } .vc-sello { display:block; width:46px; margin:0 0 14px auto; }
+.vc-ficha { width:min(100%,208px); } .vc-ficha .vc-cara { display:grid; align-content:center; justify-items:center; gap:4px; min-height:228px; padding:20px 16px; text-align:center; } .vc-ficha strong { font-size:1.9rem; line-height:1.1; letter-spacing:-.02em; } .vc-ficha span { font-size:.9rem; color:var(--suave); } .vc-ficha .vc-dorso { --vc-brillo:.14; background:var(--acento); } .vc-ficha .vc-dorso :is(span,strong) { color:#fff; } /* fondo de color con texto blanco: menos reflejo */
+</style>
+<div class="demo" style="justify-content:center;gap:36px 44px;padding:12px 0 28px">
+<div class="vc vc-postal"><div class="vc-hoja"><button type="button" class="vc-girar" aria-label="Ver el dorso de la postal" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 12.9C4.6 12.5 2.5 11.4 2.5 10c0-1.9 3.4-3.4 7.5-3.4s7.5 1.5 7.5 3.4c0 1.5-2.2 2.7-5.2 3.2M14.6 10.8l-2.5 2.4 2.7 2.2"/></svg></button>
+<div class="vc-cara vc-frente"><svg viewBox="0 0 344 228" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un lago entre montañas nevadas, con una cabaña en la orilla"><path fill="#f3d9b1" d="M0 0h344v228H0z"/><circle cx="246" cy="62" r="22" fill="#fff3d6"/><path fill="#9db9bd" d="M0 128l44-38 26 18 52-62 40 44 24-20 52 48 40-32 66 46v30H0z"/><path fill="#fdf8ec" d="M122 46l-23 27 10-3 8 8 8-9 9 7 11-6zM186 70l-13 11 9-1 6 5 6-6 8 4zM278 86l-16 13 10-1 6 5 7-5 10 2z"/><path fill="#4f7f80" d="M0 142l58-22 60 18 70-16 74 20 82-22v34H0z"/><path fill="#2f6670" d="M0 150h344v78H0z"/><path fill="none" stroke="#f3d9b1" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" d="M222 160h48M232 169h30M214 179h54M238 189h20M70 166h34M52 178h26"/><path fill="#1d4a45" d="M0 194c44-14 104-10 150 10 30 12 62 18 96 24H0z"/><path fill="#173a36" d="M24 200l12-46 12 46zM44 206l10-38 10 38zM8 204l9-34 9 34z"/><path fill="#b4540a" d="M84 186l20-15 20 15v22H84z"/><path fill="#6f3206" d="M80 188l24-19 24 19-3 3-21-16-21 16z"/><path fill="#ffe2a6" d="M98 191h12v10H98z"/></svg><strong>Lago Escondido</strong></div>
+<div class="vc-cara vc-dorso"><div><p>Llegamos con lluvia y salió el sol justo para la foto. El domingo volvemos.<br>Un abrazo, Nora</p><a href="#dos-caras">Ver en el mapa</a></div><div><svg class="vc-sello" viewBox="0 0 46 54" aria-hidden="true"><path fill="none" stroke="#b4540a" stroke-width="2" stroke-dasharray="3 2.5" d="M2 2h42v50H2z"/><path fill="#b4540a" d="M6 6h34v42H6z"/><path fill="#fbf6ea" d="M10 38l9-15 6 8 4-5 8 12z"/><circle cx="30" cy="16" r="4" fill="#fbf6ea"/></svg><p>Familia Aguirre<br>Belgrano 418<br>Tandil</p></div></div></div></div>
+<div class="vc vc-vertical vc-ficha"><div class="vc-hoja"><button type="button" class="vc-girar" aria-label="Ver la respuesta" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path transform="rotate(90 10 10)" d="M7.5 12.9C4.6 12.5 2.5 11.4 2.5 10c0-1.9 3.4-3.4 7.5-3.4s7.5 1.5 7.5 3.4c0 1.5-2.2 2.7-5.2 3.2M14.6 10.8l-2.5 2.4 2.7 2.2"/></svg></button>
+<div class="vc-cara vc-frente"><span>En guaraní</span><strong lang="gn">Aguyje</strong></div><div class="vc-cara vc-dorso"><span>En español</span><strong>Gracias</strong></div></div></div></div>
+<script type="module">
+// inclina: grados hacia el mouse (0 = nada). Con la clase vc-vertical gira hacia arriba o abajo; ahí, en pantallas táctiles, va solo con un toque: arrastrar sigue siendo bajar por la página.
+// Con data-cara="dorso" arranca dada vuelta. Devuelve una función: girar() la da vuelta, girar(true) muestra el dorso y girar(false) el frente.
+export function dosCaras(el, { inclina = 8, rigidez = 120, freno = 15, alGirar = () => {} } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), $ = s => el.querySelector(s), hoja = $('.vc-hoja'), frente = $('.vc-frente'), dorso = $('.vc-dorso'), boton = $('.vc-girar'), vertical = el.classList.contains('vc-vertical');
+  const tope = (n, a, b) => Math.max(a, Math.min(b, n)), punto = e => vertical ? -e.clientY : e.clientX, esDorso = g => Math.round(g / 180) % 2 !== 0; // punto: crece hacia donde crece el ángulo
+  let a = el.dataset.cara === 'dorso' ? 180 : 0, v = 0, meta = a, visto, avisado = esDorso(a), x = 0, y = 0, luz = 0, mx = 0, my = 0, encima = false, toma = null, desde = null, comer = false, raf = 0, antes = 0;
+  const mostrar = d => { const tapada = d ? frente : dorso; visto = d; if (tapada.contains(document.activeElement)) boton.focus({ preventScroll: true }); // el foco no se pierde en la cara que se va
+    tapada.inert = true; (d ? dorso : frente).inert = false; el.dataset.cara = d ? 'dorso' : 'frente'; boton.setAttribute('aria-pressed', d); };
+  const pintar = () => { if (esDorso(a) !== visto) mostrar(esDorso(a)); const r = a * Math.PI / 180;
+    for (const [k, n] of Object.entries({ giro: `rotate${vertical ? 'X' : 'Y'}(${a.toFixed(2)}deg)`, ry: `${(x * inclina).toFixed(2)}deg`, rx: `${(-y * inclina).toFixed(2)}deg`, mx: `${(x + 1) * 50}%`, my: `${(y + 1) * 50}%`, luz: luz.toFixed(3), zoom: 1 + luz * .02, tono: (Math.abs(Math.sin(r)) * .32).toFixed(3), ancho: Math.max(.05, Math.abs(Math.cos(r))).toFixed(3) })) el.style.setProperty('--vc-' + k, n); };
+  const control = e => e.target.closest('a,button,input,select,textarea,label,summary');
+  const cuadro = t => { let dt = tope((t - antes) / 1000, 0, .04); antes = t; const lleva = toma?.lleva, k = 1 - Math.exp(-dt * 11), px = lleva ? 0 : toma ? x : encima ? mx : 0, py = lleva ? 0 : toma ? y : encima ? my : 0, pl = encima || lleva ? 1 : 0; // apretada no se inclina: el link no se corre de abajo del cursor
+    x += (px - x) * k; y += (py - y) * k; luz += (pl - luz) * k;
+    if (!lleva) for (; dt > 0; dt -= .004) { const h = Math.min(dt, .004); v += ((meta - a) * rigidez - v * freno) * h; a += v * h; } // resorte en pasos chicos: igual a 60 y a 120 Hz
+    const llego = lleva || Math.abs(v) < 1 && Math.abs(meta - a) < .05, quieto = llego && Math.abs(px - x) + Math.abs(py - y) + Math.abs(pl - luz) < .004; if (quieto) { x = px; y = py; luz = pl; if (!lleva) { a = meta; v = 0; } }
+    pintar(); raf = quieto ? 0 : requestAnimationFrame(cuadro); };
+  const mover = () => { if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  const ir = destino => { const d = esDorso(meta = destino); if (calmo.matches) { if (d !== visto) el.animate({ opacity: [0, 1] }, 160); a = meta; v = x = y = luz = 0; pintar(); } else mover(); if (d !== avisado) alGirar(avisado = d); };
+  const girar = (lado = 1) => ir(esDorso(a) !== esDorso(meta) ? meta - Math.sign(meta - a) * 180 : meta + lado * 180); // tocada antes de llegar a la mitad, vuelve por donde vino
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || calmo.matches) return; const r = el.getBoundingClientRect(); mx = tope((e.clientX - r.left) / r.width * 2 - 1, -1, 1); my = tope((e.clientY - r.top) / r.height * 2 - 1, -1, 1); encima = true; mover(); }); // el no gira, gira la hoja: su medida no cambia
+  el.addEventListener('pointerleave', () => { if (encima) { encima = false; mover(); } });
+  el.addEventListener('dragstart', e => e.preventDefault()); // ni las fotos ni los links se arrastran sueltos
+  el.addEventListener('pointerdown', e => { comer = false; desde = control(e); if (!e.isPrimary || e.button || calmo.matches || vertical && e.pointerType === 'touch' || e.target.closest('input,select,textarea')) return;
+    toma?.oir.abort(); const oir = new AbortController(), t = toma = { oir, p0: punto(e), a0: a, lleva: false, huella: [[e.timeStamp, punto(e)]] }, medida = vertical ? el.offsetHeight : el.offsetWidth, mia = f => [e2 => e2.pointerId === e.pointerId && f(e2), { signal: oir.signal }];
+    const soltar = (e2, lanza) => { oir.abort(); toma = null; if (!t.lleva) return; el.classList.remove('vc-lleva'); comer = true; setTimeout(() => comer = false, 60);
+      const [t0, p0] = t.huella[0], [t1, p1] = t.huella.at(-1); v = !lanza || e2.timeStamp - t1 > 80 ? 0 : tope((p1 - p0) / Math.max(t1 - t0, 16) * 1000 / medida * 180, -1100, 1100); // grados por segundo; si se frenó antes de soltar no es un lanzamiento
+      ir((Math.abs(v) < 200 ? Math.round : v > 0 ? Math.ceil : Math.floor)(a / 180) * 180); }; // lanzada va a la cara que sigue para ese lado; si no, a la más cercana
+    addEventListener('pointermove', ...mia(e2 => { const p = punto(e2); t.huella = [...t.huella.filter(h => e2.timeStamp - h[0] < 80), [e2.timeStamp, p]];
+      if (!t.lleva) { if (Math.abs(p - t.p0) < 5) return; t.lleva = true; t.p0 += Math.sign(p - t.p0) * 5; t.a0 = a; v = 0; el.classList.add('vc-lleva'); try { el.setPointerCapture(e.pointerId); } catch {} } // recién acá: un toque quieto sigue siendo un clic
+      a = t.a0 + (p - t.p0) / medida * 180; mover(); }));
+    addEventListener('pointerup', ...mia(e2 => soltar(e2, true))); addEventListener('pointercancel', ...mia(e2 => soltar(e2, false))); });
+  el.addEventListener('click', e => { if (comer && e.detail) { comer = false; e.preventDefault(); e.stopPropagation(); } }, true); // el clic que cierra un arrastre no abre links ni la da vuelta
+  el.addEventListener('click', e => { const c = control(e) || e.detail && desde; if (c && c !== boton) return; // lo que empezó en un link no la da vuelta
+    const r = el.getBoundingClientRect(), medio = vertical ? -(r.top + r.height / 2) : r.left + r.width / 2; girar(e.detail && punto(e) < medio ? -1 : 1); }); // se hunde el lado que se toca
+  el.classList.add('vc-lista'); pintar(); return d => { if (d === undefined || d !== esDorso(meta)) girar(); };
+}
+document.querySelectorAll('.vc').forEach(el => dosCaras(el));
 </script>
 </section><!--fin-->
 
