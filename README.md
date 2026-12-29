@@ -1,6 +1,6 @@
 # web-design
 
-Una skill de [Claude Code](https://claude.com/claude-code) para que las webs que hace dejen de verse genéricas. Le da al agente criterios de diseño, 97 recetas de animación y pulido visual, y scripts para revisar el resultado en un navegador.
+Una skill de [Claude Code](https://claude.com/claude-code) para que las webs que hace dejen de verse genéricas. Le da al agente criterios de diseño, 98 recetas de animación y pulido visual, y scripts para revisar el resultado en un navegador.
 
 Está escrita en español.
 
@@ -56,7 +56,7 @@ Todo está en `.claude/skills/web-design/`:
 |---|---|
 | `SKILL.md` | Las instrucciones que sigue el agente |
 | `references/` | Guías de layout y tipografía, color, movimiento, efectos, React y herramientas |
-| `assets/recetas/` | Las 97 recetas y la galería |
+| `assets/recetas/` | Las 98 recetas y la galería |
 | `assets/react/` | Componentes para React, Tailwind y Motion: modal, pestañas, listas reordenables y otros |
 | `assets/tokens.css` | Duraciones, curvas y otros valores base |
 | `scripts/` | Las herramientas de abajo |

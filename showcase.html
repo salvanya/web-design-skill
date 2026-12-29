@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="97 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="98 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>16</span></a><a href="#g-iconos-estados">Iconos y estados <span>17</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>7</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>16</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>7</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>97 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>98 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -742,7 +742,7 @@ __r.querySelectorAll('.gel').forEach(g => gelatina(g));
 </style>
 <div class="demo"><div class="caja ajustes"><label class="ajuste">Avisarme cuando salga el pedido<input type="checkbox" role="switch" checked></label><label class="ajuste">Recibir ofertas por correo<input type="checkbox" role="switch"></label><label class="ajuste">Mostrar mi perfil<input type="checkbox" role="switch"></label></div></div></div>
 <div class="mu-pie"><h3>Interruptor de ajuste</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre ajuste">ajuste</button><p>Ajustes de sí o no que se aplican al instante: avisos, privacidad, permisos.</p>
-<details><summary>Detalles</summary><p>El círculo cambia de tamaño: chico apagado, grande prendido y más grande bajo el dedo. Se distingue por tamaño, tilde y relleno, no solo por color. Es un input nativo y toda la fila se puede tocar. Si el servidor rechaza el cambio, vuelve atrás y se avisa en la misma fila.</p><p><strong>Evitar:</strong> opciones que se confirman con un botón Guardar (usar checkbox); modo oscuro (usar interruptor).</p></details></div>
+<details><summary>Detalles</summary><p>El círculo cambia de tamaño: chico apagado, grande prendido y más grande bajo el dedo. Se distingue por tamaño, tilde y relleno, no solo por color. Es un input nativo y toda la fila se puede tocar. Si el servidor rechaza el cambio, vuelve atrás y se avisa en la misma fila.</p><p><strong>Evitar:</strong> opciones que se confirman con un botón Guardar (usar checkbox); modo oscuro (usar interruptor); un aviso suelto al lado de un producto o un pedido (usar campana).</p></details></div>
 </article>
 <article id="interruptor" class="mu-ficha " data-busca="Interruptor de día y noche interruptor Toggle switch / day-night modo oscuro">
 <div class="mu-escena"><style>
@@ -767,6 +767,69 @@ sistema.addEventListener('change', pintar); pintar();
 </script></div>
 <div class="mu-pie"><h3>Interruptor de día y noche</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre interruptor">interruptor</button><p>Modo oscuro.</p>
 <details><summary>Detalles</summary><p>El sol viaja y se vuelve luna: el dibujo muestra el estado sin leer nada. Arranca según el sistema de cada persona.</p><p><strong>Evitar:</strong> cualquier otro ajuste de sí o no (usar ajuste).</p></details></div>
+</article>
+<article id="campana" class="mu-ficha " data-busca="Campana de avisos campana Bell toggle / notify me button un aviso puntual al lado de lo que se quiere seguir: cuando vuelva el stock, cuando salga el pedido, novedades de un canal">
+<div class="mu-escena"><style>
+.cam-lugar { display:inline-grid; justify-items:center; contain:layout; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; }
+.cam-lugar::after { content:attr(data-largo); height:0; padding:0 20px 0 54px; visibility:hidden; } /* reserva el ancho del texto más largo: 54 = 20 de margen + 22 de icono + 12 de separación */
+.cam { position:relative; display:flex; align-items:center; gap:12px; height:44px; padding:0 20px; overflow:hidden; border:0; border-radius:999px; background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; transition: background var(--t-enter), color var(--t-enter), transform 260ms var(--ease-spring); }
+.cam:active { transform:scale(.97); transition: background var(--t-enter), color var(--t-enter), transform var(--t-press) ease-out; }
+.cam[aria-pressed=true] { background:var(--tinta); color:var(--hoja); } .cam:disabled { opacity:.45; cursor:not-allowed; }
+.cam-icono { position:relative; flex:none; width:22px; height:22px; } .cam-icono svg { display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.cam-cuerpo, .cam-badajo { transform-origin:12px 4px; } .cam-onda { opacity:0; stroke-width:1.5; }
+.cam-num { position:absolute; left:12px; top:-6px; display:grid; min-width:17px; height:17px; padding:0 4px; overflow:hidden; border-radius:9px; background:#d93a2b; color:#fff; font-size:11px; line-height:17px; text-align:center; font-variant-numeric:tabular-nums; opacity:0; scale:.3; transition: opacity var(--t-exit), scale var(--t-exit) var(--ease-out); } .cam-num span { grid-area:1/1; }
+.cam-num.cam-hay { opacity:1; scale:1; transition: opacity var(--t-press), scale var(--t-surface) var(--ease-spring); }
+.cam-textos { position:relative; } .cam-textos span { display:block; transition: opacity var(--t-enter), filter var(--t-enter), visibility var(--t-enter); }
+.cam[aria-pressed=false] .cam-si, .cam[aria-pressed=true] .cam-no { position:absolute; left:0; top:0; opacity:0; filter:blur(3px); visibility:hidden; } /* el que no se ve tampoco se lee: el nombre del botón es siempre el texto a la vista */
+@media (prefers-reduced-motion: reduce) { .cam:active { transform:none; } .cam-textos span { filter:none !important; } .cam-num, .cam-num.cam-hay { scale:1; transition: opacity var(--t-enter); } }
+@media (forced-colors: active) { .cam { border:1px solid ButtonText; } .cam[aria-pressed=true] { forced-color-adjust:none; background:Highlight; color:HighlightText; } }
+.cam-demo { display:grid; justify-items:center; gap:16px; } .cam-demo .btn:disabled { opacity:.45; cursor:not-allowed; } .cam-aviso { min-height:1.5em; font-size:.875rem; line-height:1.5; color:var(--suave); }
+</style>
+<div class="demo"><div class="cam-demo">
+<span class="cam-lugar" data-largo="Te vamos a avisar"><button type="button" class="cam" aria-pressed="false"><span class="cam-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="cam-cuerpo"><path d="M12 4v1.6M5 17.4c1.5-1.5 1.9-3.2 1.9-6.7a5.1 5.1 0 0 1 10.2 0c0 3.5.4 5.2 1.9 6.7z"/><path class="cam-badajo" d="M10 20.3a2.2 2.2 0 0 0 4 0"/></g><path class="cam-onda" d="M1.4 7.4a12 12 0 0 0 0 11.2M-1.6 5.9a15.2 15.2 0 0 0 0 14.2"/><path class="cam-onda" d="M22.6 7.4a12 12 0 0 1 0 11.2M25.6 5.9a15.2 15.2 0 0 1 0 14.2"/></svg><span class="cam-num"><span></span></span></span><span class="cam-textos"><span class="cam-no">Avisarme</span><span class="cam-si">Te vamos a avisar</span></span></button></span>
+<button type="button" class="btn sec press cam-probar" disabled>Simular un aviso</button><span role="status" class="cam-aviso"></span></div></div>
+<script type="module">const __r = document.getElementById('campana');
+
+// alCambiar(activada) puede devolver una promesa: si falla, el botón vuelve atrás. Para avisos del navegador, pedir el permiso ahí, nunca al cargar la página.
+export function campana(boton, { alCambiar, avisar = () => {} } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), $ = s => boton.querySelector(s), cuerpo = $('.cam-cuerpo'), badajo = $('.cam-badajo'), ondas = boton.querySelectorAll('.cam-onda'), num = $('.cam-num');
+  const VAIVENES = 2.75, DURA = 900, activa = () => boton.getAttribute('aria-pressed') === 'true'; let vivas = [], ancho, turno, cuenta = 0;
+  const angulo = () => parseFloat(getComputedStyle(cuerpo).rotate) || 0, frenar = () => { const x = angulo(); vivas.forEach(a => a.cancel()); vivas = []; return x; };
+  // Péndulo que se apaga: arranca del ángulo en que esté, así un aviso en plena sacudida no pega un salto.
+  const sonar = fuerza => {
+    if (calmo.matches) return;
+    const x0 = frenar(), giro = u => { const f = Math.max(0, u) * VAIVENES * 2 * Math.PI; return (1 - Math.max(0, u)) ** 2 * (x0 * Math.cos(f) + fuerza * Math.sin(f)); }, pasos = Array.from({ length: 55 }, (_, i) => i / 54);
+    vivas = [cuerpo.animate({ rotate: pasos.map(u => giro(u) + 'deg') }, DURA), badajo.animate({ rotate: pasos.map(u => (giro(u - .05) - giro(u)) * .7 + 'deg') }, DURA)];
+    ondas.forEach((onda, lado) => { // una onda por golpe: izquierda, derecha, izquierda, derecha
+      const afuera = lado ? 1 : -1, cuadros = [{ offset: 0, opacity: 0 }];
+      for (const golpe of [lado, lado + 2]) { const u = (.25 + golpe / 2) / VAIVENES, brillo = (1 - u) ** 1.5 * Math.min(1, fuerza / 18); cuadros.push({ offset: u - .06, opacity: 0, translate: `${-2 * afuera}px` }, { offset: u, opacity: brillo, translate: '0px' }, { offset: u + .2, opacity: 0, translate: `${2 * afuera}px` }); }
+      vivas.push(onda.animate([...cuadros, { offset: 1, opacity: 0 }], DURA)); });
+  };
+  const callar = () => { const x = frenar(); if (x) cuerpo.animate({ rotate: [x + 'deg', '0deg'] }, { duration: 140, easing: 'ease-out' }); };
+  const contar = n => {
+    const habia = cuenta; cuenta = n; num.classList.toggle('cam-hay', n > 0); if (!n) return; // al irse conserva el número mientras se achica
+    const viejo = num.lastElementChild, nuevo = viejo.cloneNode(); nuevo.textContent = n > 9 ? '9+' : n; if (habia && nuevo.textContent === viejo.textContent) return;
+    num.replaceChildren(nuevo); if (!habia || calmo.matches) return;
+    num.prepend(viejo); const o = { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' }; nuevo.animate({ translate: ['0 100%', '0 0'] }, o); viejo.animate({ translate: ['0 0', '0 -100%'] }, { ...o, fill: 'forwards' }).finished.then(() => viejo.remove(), () => {});
+  };
+  const medir = () => parseFloat(getComputedStyle(boton).width); // sin contar la escala de la pulsación
+  const poner = (si, suena = si) => {
+    const antes = medir(); ancho?.cancel(); boton.setAttribute('aria-pressed', si); if (!si) contar(0);
+    if (!calmo.matches) ancho = boton.animate({ width: [antes + 'px', medir() + 'px'] }, { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }); // el lugar está reservado: solo se recalcula la pastilla
+    suena ? sonar(22) : callar();
+  };
+  boton.addEventListener('click', async () => {
+    const si = !activa(), mio = turno = {}; avisar(''); poner(si);
+    try { await alCambiar?.(si); } catch { if (mio !== turno) return; poner(!si, false); avisar(si ? 'No pudimos activar el aviso. Probá de nuevo.' : 'No pudimos apagar el aviso. Probá de nuevo.'); }
+  });
+  return { sumar(n = 1) { if (!activa()) return; contar(cuenta + n); sonar(10); avisar(cuenta === 1 ? '1 aviso nuevo' : `${cuenta} avisos nuevos`); } };
+}
+const aviso = __r.querySelector('.cam-aviso'), probar = __r.querySelector('.cam-probar'), boton = __r.querySelector('.cam');
+const { sumar } = campana(boton, { avisar: t => aviso.textContent = t, alCambiar: si => { probar.disabled = !si; } }); // acá va el pedido real al servidor
+probar.addEventListener('click', () => sumar());
+</script></div>
+<div class="mu-pie"><h3>Campana de avisos</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre campana">campana</button><p>Un aviso puntual al lado de lo que se quiere seguir: cuando vuelva el stock, cuando salga el pedido, novedades de un canal.</p>
+<details><summary>Detalles</summary><p>Al activarla, la campana se sacude colgada de la punta y el badajo la sigue con retraso. La pastilla se invierte y se ensancha hasta el texto nuevo, en un lugar ya reservado: lo de al lado no se corre. Si llega un aviso, la sacudida es más corta y sube el número. Al apagarla no suena. Si el servidor rechaza el cambio, vuelve atrás y lo dice.</p><p><strong>Evitar:</strong> pantallas con varios avisos para configurar (usar ajuste); favoritos y me gusta (usar like).</p></details></div>
 </article>
 <article id="text-swap" class="mu-ficha " data-busca="Texto que cambia de estado text-swap Text state swap etiquetas que cambian de estado en el lugar">
 <div class="mu-escena"><style>.texto-estado { display:inline-block; min-width:6.2em; font-weight:600; } /* ancho del texto más largo: lo de al lado no se corre */</style>
