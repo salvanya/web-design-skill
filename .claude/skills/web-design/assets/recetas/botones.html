@@ -408,7 +408,7 @@ mecha(document.querySelector('.mec'), { hacer: () => {}, deshacer: () => {}, vue
 </script>
 </section><!--fin-->
 
-<section data-receta="boton-progreso" data-nombre="Download / upload progress button" data-usar="descargas, subidas y exportaciones con avance medible" data-evitar="esperas sin porcentaje real (usar boton-estado): no inventarlo">
+<section data-receta="boton-progreso" data-nombre="Download / upload progress button" data-usar="descargas, subidas y exportaciones con avance medible" data-evitar="esperas sin porcentaje real (usar boton-estado): no inventarlo; varios archivos a la vez (usar subida)">
 <h2>Botón que se llena <code>boton-progreso</code></h2><p>El porcentaje sale del avance real. El ancho no cambia y los números no bailan porque los dígitos son tabulares.</p>
 <style>
 .progreso { position:relative; isolation:isolate; overflow:hidden; display:inline-grid; place-items:center; background:var(--tinta); }

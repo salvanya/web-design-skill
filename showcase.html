@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="112 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="113 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -52,7 +52,7 @@ h1 { font-size:1.9rem; line-height:1.15; letter-spacing:-.02em; margin:0 0 28px;
 [data-receta] > h2 code { font:500 .8rem/1 Consolas,monospace; color:var(--acento); margin-left:8px; }
 [data-receta] > p { margin:4px 0 18px; color:var(--suave); max-width:62ch; text-wrap:pretty; }
 .demo { display:flex; flex-wrap:wrap; gap:18px; align-items:center; min-height:88px; }
-.btn { font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; padding:13px 18px; border:0; border-radius:var(--r-sm); background:var(--acento); color:#fff; cursor:pointer; white-space:nowrap; }
+.btn { font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; padding:calc((44px - 1em) / 2) 24px; border:0; border-radius:var(--r-sm); background:var(--acento); color:#fff; cursor:pointer; white-space:nowrap; }
 .btn.sec { background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); }
 .caja { background:var(--hoja); border-radius:var(--r-md); box-shadow:var(--elev-2); padding:20px; }
 :focus-visible { outline:2px solid var(--acento); outline-offset:3px; }
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>5</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>5</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>6</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>112 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>113 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -528,7 +528,7 @@ for (const b of __r.querySelectorAll('.progreso')) {
 }
 </script></div>
 <div class="mu-pie"><h3>Botón que se llena</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre boton-progreso">boton-progreso</button><p>Descargas, subidas y exportaciones con avance medible.</p>
-<details><summary>Detalles</summary><p>El porcentaje sale del avance real. El ancho no cambia y los números no bailan porque los dígitos son tabulares.</p><p><strong>Evitar:</strong> esperas sin porcentaje real (usar boton-estado): no inventarlo.</p></details></div>
+<details><summary>Detalles</summary><p>El porcentaje sale del avance real. El ancho no cambia y los números no bailan porque los dígitos son tabulares.</p><p><strong>Evitar:</strong> esperas sin porcentaje real (usar boton-estado): no inventarlo; varios archivos a la vez (usar subida).</p></details></div>
 </article>
 <article id="stepper" class="mu-ficha " data-busca="De agregar a cantidad stepper Quantity stepper agregar al carrito y ajustar cantidades chicas">
 <div class="mu-escena"><style>
@@ -1210,7 +1210,7 @@ boton.addEventListener('click', () => { if (corre) { turno++; filas.slice(van).f
   if (van >= filas.length) { van = 0; fallo = false; filas.forEach(f => f.poner('pendiente')); } correr(); });
 </script></div>
 <div class="mu-pie"><h3>Marca de estado</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre marca-estado">marca-estado</button><p>Listas de tareas que corren solas: lo que hace un asistente, una importación, una publicación por pasos.</p>
-<details><summary>Detalles</summary><p>Un solo anillo cuenta toda la vida de una tarea. Las ocho rayitas de la espera se funden en el arco que avanza, el arco se cierra y recién ahí se dibuja la tilde o la cruz. Nada se reemplaza, así que se sigue con la vista.</p><p><strong>Evitar:</strong> tareas que tilda la persona, ahí va checkbox; una sola espera sin pasos.</p></details></div>
+<details><summary>Detalles</summary><p>Un solo anillo cuenta toda la vida de una tarea. Las ocho rayitas de la espera se funden en el arco que avanza, el arco se cierra y recién ahí se dibuja la tilde o la cruz. Nada se reemplaza, así que se sigue con la vista.</p><p><strong>Evitar:</strong> tareas que tilda la persona, ahí va checkbox; una sola espera sin pasos; archivos que sube la persona (usar subida).</p></details></div>
 </article>
 <article id="tacha" class="mu-ficha " data-busca="Pendiente que se tacha tacha Spring check / strike-through to-do listas de pendientes que marca la persona: tareas, compras, pasos de una receta, equipaje">
 <div class="mu-escena"><style>
@@ -2679,6 +2679,83 @@ new IntersectionObserver(([e]) => panel.classList.toggle('fuera', !e.isIntersect
 </script></div>
 <div class="mu-pie"><h3>Fondo que acompaña</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre fondo-vivo">fondo-vivo</button><p>Chats y asistentes: el fondo se acelera mientras se prepara la respuesta.</p>
 <details><summary>Detalles</summary><p>Dos manchas suaves derivan despacio y se apuran mientras hay algo en curso. La velocidad cambia con <code>updatePlaybackRate()</code>: acortar <code>animation-duration</code> en marcha las hace saltar de lugar. El estado también se dice con texto. Si se ven franjas, sumar <code>grano</code>.</p><p><strong>Evitar:</strong> fondo decorativo que no responde a nada; detrás de texto largo; pantallas de trabajo.</p></details></div>
+</article>
+<article id="subida" class="mu-ficha " data-busca="Subida de varios archivos subida Multi-file upload / per-file progress and retry subir varios archivos juntos: fotos de un producto, adjuntos de un reclamo, documentos de un trámite">
+<div class="mu-escena"><style>
+.subida { width:min(400px,100%); padding:12px; border-radius:var(--r-lg); background:var(--hoja); box-shadow:var(--elev-2); font-size:.94rem; line-height:20px; }
+.su-zona { position:relative; display:grid; justify-items:center; gap:2px; padding:18px 12px; border:1.5px dashed #7c8784; border-radius:var(--r-sm); text-align:center; transition:background var(--t-enter), border-color var(--t-enter); } .su-zona svg { width:24px; height:24px; margin-bottom:4px; color:var(--acento); transition:translate var(--t-enter) var(--ease-out); }
+.su-zona input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; } /* el campo real cubre la zona: recibe el toque, el teclado y lo que se suelta encima */
+.su-zona strong { font-weight:600; } .su-zona small, .su-dato { color:var(--suave); font-size:.86rem; } .su-zona:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:3px; }
+.su-zona.encima { border-color:var(--acento); border-style:solid; background:color-mix(in srgb, var(--acento) 8%, transparent); } .su-zona.encima svg { translate:0 -4px; } @media (hover:hover) { .su-zona:hover { border-color:var(--acento); } }
+.subida ul { margin:8px 0 0; padding:0; list-style:none; } .subida li { display:grid; grid-template-rows:1fr; transition:grid-template-rows var(--t-enter) var(--ease-out), opacity var(--t-exit), translate var(--t-enter) var(--ease-out); } .subida li + li { border-top:1px solid var(--linea); } @starting-style { .subida li { opacity:0; translate:0 6px; } }
+.subida li.sale { grid-template-rows:0fr; opacity:0; } .su-fila { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:0 12px; align-items:center; min-height:0; padding:0; } .sale .su-fila { overflow:hidden; } .su-fila > * { margin-block:12px; }
+.su-mini { display:grid; place-items:center; width:44px; height:44px; border-radius:var(--r-sm); background:var(--papel); color:var(--suave); font-size:.75rem; font-weight:700; object-fit:cover; }
+.su-nombre { display:flex; font-weight:600; } .su-nombre span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } /* se corta el medio: el final y la extensión siempre se ven */ .su-nombre span { white-space:pre; }
+.su-dato { display:flex; flex-wrap:wrap; align-items:center; gap:0 8px; font-variant-numeric:tabular-nums; } .su-dato svg { display:none; width:16px; height:16px; margin-right:-3px; }
+.subida svg { flex:none; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; }
+.su-barra { height:4px; margin-top:6px; border-radius:2px; overflow:hidden; background:rgb(29 36 34 / .12); opacity:0; visibility:hidden; transition:opacity var(--t-enter), visibility var(--t-enter); } .su-barra::before { content:""; display:block; height:100%; border-radius:2px; background:var(--acento); transform:translateX(calc(var(--p,0) * 100% - 100%)); transition:transform 160ms linear; } [data-e=sube] .su-barra { opacity:1; visibility:visible; }
+[data-e=listo] .su-dato { color:var(--bien); } [data-e=listo] .su-ok, [data-e=fallo] .su-mal, [data-e=rechazo] .su-mal { display:block; } [data-e=fallo] .su-dato, [data-e=rechazo] .su-dato { color:var(--mal); } .su-ok path { stroke-dasharray:1; }
+@media (prefers-reduced-motion:no-preference) { [data-e=listo] .su-ok path { animation:su-trazo 260ms var(--ease-out) backwards; } } @keyframes su-trazo { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+.su-otra { position:relative; display:none; padding:0; border:0; background:none; color:var(--tinta); font:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer; } .su-otra::after { content:""; position:absolute; inset:-12px -8px; } [data-e=fallo] .su-otra { display:block; } /* el ::after lleva el blanco táctil a 44px sin agrandar la fila */
+.su-quitar { display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:var(--r-sm); background:none; color:var(--suave); cursor:pointer; } .su-quitar svg { width:20px; height:20px; } @media (hover:hover) { .su-quitar:hover { background:rgb(29 36 34 / .06); color:var(--tinta); } }
+.su-enviar { width:100%; margin-top:8px; min-height:48px; } .su-enviar[aria-disabled=true] { background:var(--papel); color:var(--suave); cursor:default; } .su-aviso { position:absolute; width:1px; height:1px; margin:0; overflow:hidden; clip-path:inset(50%); }
+@media (prefers-reduced-motion:reduce) { .subida li, .su-zona svg { transition:opacity var(--t-exit); translate:none !important; } }
+</style>
+<div class="demo" style="justify-content:center"><div class="subida">
+<div class="su-zona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9M4.5 15.5v2.25a1.75 1.75 0 0 0 1.75 1.75h11.5a1.75 1.75 0 0 0 1.75-1.75V15.5"/></svg><strong aria-hidden="true">Elegí archivos o soltalos acá</strong><small id="su-reglas">JPG, PNG, WebP o PDF, hasta 10 MB cada uno</small><input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="Elegir archivos" aria-describedby="su-reglas"></div>
+<ul aria-label="Archivos elegidos"></ul><button type="button" class="btn su-enviar">Elegir archivos</button><p class="su-aviso" role="status"></p>
+</div></div>
+<script type="module">const __r = document.getElementById('subida');
+
+// enviar(archivo, avance, señal) devuelve una promesa y llama avance(0 a 1). fetch no informa cuánto se subió; XMLHttpRequest sí:
+//   new Promise((ok, mal) => { const x = new XMLHttpRequest(), datos = new FormData(); datos.append('archivo', archivo); x.upload.onprogress = e => avance(e.loaded / e.total);
+//     x.onload = () => x.status < 300 ? ok() : mal(new Error('No se pudo guardar')); x.onerror = () => mal(new Error('Sin conexión')); señal.addEventListener('abort', () => { x.abort(); mal(señal.reason); }); x.open('POST', '/archivos'); x.send(datos); })
+// El tipo y el peso se vuelven a controlar en el servidor: lo de acá es solo para avisar a tiempo.
+export function subida(raiz, enviar, { topeMB = 10, juntos = 2 } = {}) {
+  const zona = raiz.querySelector('.su-zona'), campo = zona.querySelector('input'), lista = raiz.querySelector('ul'), boton = raiz.querySelector('.su-enviar'), aviso = raiz.querySelector('[role=status]'), tipos = campo.accept.split(',');
+  let items = [], activos = 0;
+  const peso = b => b < 1e6 ? `${Math.max(1, Math.round(b / 1e3))} KB` : `${(b / 1e6).toLocaleString('es', { maximumFractionDigits: 1 })} MB`, cuantos = e => items.filter(i => i.li.dataset.e === e).length, archivos = n => n === 1 ? '1 archivo' : `${n} archivos`;
+  const poner = (i, estado, texto) => { i.li.dataset.e = estado; i.texto.textContent = texto; };
+  const rotular = () => { const n = cuantos('espera'); boton.textContent = activos ? 'Subiendo…' : n ? `Subir ${archivos(n)}` : 'Elegir archivos'; boton.setAttribute('aria-disabled', String(activos > 0)); }; // aria-disabled y no disabled: el foco no se pierde
+  const avance = (i, p) => { if (i.li.dataset.e !== 'sube') return; i.barra.style.setProperty('--p', p); i.barra.setAttribute('aria-valuenow', Math.floor(p * 100)); i.texto.textContent = p < 1 ? `${Math.floor(p * 100)} % de ${peso(i.archivo.size)}` : 'Guardando…'; };
+  async function subirUno(i) {
+    const corte = i.corte = new AbortController(); activos++; poner(i, 'sube', ''); avance(i, 0);
+    try { await enviar(i.archivo, p => avance(i, p), corte.signal); if (!corte.signal.aborted) poner(i, 'listo', `Subido · ${peso(i.archivo.size)}`); }
+    catch (e) { if (!corte.signal.aborted) poner(i, 'fallo', e.message); }
+    activos--; if (!corte.signal.aborted) aviso.textContent = `${i.archivo.name}: ${i.texto.textContent}. ${cuantos('listo')} de ${items.length} subidos.`; // se anuncia cada final, no cada porcentaje
+    seguir();
+  }
+  function seguir() { while (activos < juntos) { const i = items.find(x => x.pedido && x.li.dataset.e === 'espera'); if (!i) break; subirUno(i); } rotular(); }
+  function quitar(i) {
+    i.corte?.abort(); const n = items.indexOf(i); items = items.filter(x => x !== i); (items[n] ?? items[n - 1])?.li.querySelector('.su-quitar').focus(); if (!items.length) campo.focus(); // el foco pasa al vecino
+    i.li.inert = true; i.li.classList.add('sale'); aviso.textContent = `${i.archivo.name} quitado`; Promise.allSettled(i.li.getAnimations().map(a => a.finished)).then(() => i.li.remove()); rotular(); // si ya se había subido, borrarlo también en el servidor
+  }
+  function agregar(nuevos) {
+    for (const archivo of nuevos) {
+      const li = document.createElement('li'), punto = archivo.name.lastIndexOf('.'), corte = punto > 0 ? punto : archivo.name.length;
+      li.innerHTML = '<div class="su-fila"><span class="su-mini" aria-hidden="true"></span><div><div class="su-nombre"><span></span><span></span></div><div class="su-dato"><svg class="su-ok" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3.5 3.5L13 4.5"/></svg><svg class="su-mal" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.75a6.25 6.25 0 1 0 0 12.5a6.25 6.25 0 1 0 0-12.5zM8 5v3.5M8 11v.01"/></svg><span class="su-texto"></span><button type="button" class="su-otra">Reintentar</button></div><div class="su-barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div><button type="button" class="su-quitar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button></div>';
+      const [base, ext] = li.querySelectorAll('.su-nombre span'), i = { archivo, li, texto: li.querySelector('.su-texto'), barra: li.querySelector('.su-barra') }, otra = li.querySelector('.su-otra'), fuera = li.querySelector('.su-quitar');
+      const cola = Math.max(0, corte - 4); base.textContent = archivo.name.slice(0, cola); ext.textContent = archivo.name.slice(cola); i.barra.ariaLabel = `Avance de ${archivo.name}`; otra.ariaLabel = `Reintentar ${archivo.name}`; fuera.ariaLabel = `Quitar ${archivo.name}`;
+      let mini = li.querySelector('.su-mini'); if (archivo.type.startsWith('image/')) { const foto = new Image(); foto.className = 'su-mini'; foto.alt = ''; foto.width = foto.height = 44; foto.src = URL.createObjectURL(archivo); foto.onload = () => { URL.revokeObjectURL(foto.src); mini.replaceWith(foto); }; } mini.textContent = archivo.name.slice(corte + 1, corte + 5).toUpperCase();
+      otra.addEventListener('click', () => { fuera.focus(); poner(i, 'espera', 'En espera'); seguir(); }); fuera.addEventListener('click', () => quitar(i));
+      if (!tipos.includes(archivo.type)) poner(i, 'rechazo', 'Este tipo de archivo no se acepta'); else if (archivo.size > topeMB * 1e6) poner(i, 'rechazo', `Pesa ${peso(archivo.size)}: el máximo es ${topeMB} MB`); else poner(i, 'espera', peso(archivo.size));
+      items.push(i); lista.append(li);
+    }
+    seguir();
+  }
+  campo.addEventListener('change', () => { zona.classList.remove('encima'); agregar(campo.files); campo.value = ''; }); // vaciarlo deja elegir otra vez el mismo archivo
+  for (const [evento, si] of [['dragenter', true], ['dragleave', false], ['drop', false]]) campo.addEventListener(evento, () => zona.classList.toggle('encima', si));
+  boton.addEventListener('click', () => { if (activos) return; if (!cuantos('espera')) return campo.click(); for (const i of items) i.pedido = true; seguir(); });
+  return agregar;
+}
+// De acá para abajo, solo la demo: tres archivos inventados y un servidor de mentira que corta una vez el segundo
+const foto = (nombre, cielo, suelo, bytes) => new Promise(ok => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 88; x.fillStyle = cielo; x.fillRect(0, 0, 88, 88); x.fillStyle = suelo; x.beginPath(); x.moveTo(0, 62); x.lineTo(30, 34); x.lineTo(52, 56); x.lineTo(66, 44); x.lineTo(88, 64); x.lineTo(88, 88); x.lineTo(0, 88); x.fill(); c.toBlob(b => ok(new File([b, new Uint8Array(bytes)], nombre, { type: 'image/jpeg' })), 'image/jpeg'); });
+let corto = false; const simular = (archivo, avance, corte) => new Promise((ok, mal) => { let p = 0; const falla = !corto && archivo.name.startsWith('Salón'), t = setInterval(() => { p = Math.min(1, p + .03 + Math.random() * .07); if (falla && p > .55) { corto = true; clearInterval(t); return mal(new Error('Sin conexión')); } avance(p); if (p === 1) { clearInterval(t); setTimeout(ok, 500); } }, 130); corte.addEventListener('abort', () => { clearInterval(t); mal(corte.reason); }); });
+const agregar = subida(__r.querySelector('.subida'), simular);
+agregar([await foto('Fachada.jpg', '#a9cfd6', '#3f6f5f', 2.4e6), await foto('Salón comedor con ventanales al patio.jpg', '#efd2a6', '#9a5a34', 3.1e6), new File([new Uint8Array(8.4e5)], 'Plano.pdf', { type: 'application/pdf' })]);
+</script></div>
+<div class="mu-pie"><h3>Subida de varios archivos</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre subida">subida</button><p>Subir varios archivos juntos: fotos de un producto, adjuntos de un reclamo, documentos de un trámite.</p>
+<details><summary>Detalles</summary><p>Cada archivo tiene su propio avance y su propio final. Si uno falla, los demás siguen y se reintenta solo ese. Cuando la barra llega al final dice «Guardando…» hasta que el servidor confirma. Lo que no se puede aceptar (tipo o peso) dice por qué y no ofrece reintentar, porque daría lo mismo.</p><p><strong>Evitar:</strong> un solo archivo que sale de un botón (usar boton-progreso); tareas que corren solas, sin archivos (usar marca-estado); archivos de varios gigas, que piden una subida por partes que se pueda retomar.</p></details></div>
 </article>
 <article id="pasos-honestos" class="mu-ficha " data-busca="Mostrar el trabajo pasos-honestos Labor illusion procesos que de verdad tardan: mostrar qué se está haciendo">
 <div class="mu-escena"><style>

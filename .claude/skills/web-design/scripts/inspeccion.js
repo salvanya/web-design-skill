@@ -24,7 +24,7 @@
     return capas.reverse().reduce((b, c) => sobre(c, b), [255, 255, 255, 1]);
   };
   const todos = [...document.querySelectorAll('body *')].filter(visible);
-  const out = { ancho: document.documentElement.clientWidth, scrollHorizontal: null, contrasteBajo: [], contrasteAMano: [], botonesPartidos: [], blancosChicos: [], radiosNoConcentricos: [], textoFinoChico: [], lineasLargas: [], sinNombre: [], imagenesSinMedidas: [], h1: document.querySelectorAll('h1').length };
+  const out = { ancho: document.documentElement.clientWidth, scrollHorizontal: null, contrasteBajo: [], contrasteAMano: [], botonesPartidos: [], botonesApretados: [], blancosChicos: [], radiosNoConcentricos: [], textoFinoChico: [], lineasLargas: [], sinNombre: [], imagenesSinMedidas: [], h1: document.querySelectorAll('h1').length };
 
   const doc = document.documentElement;
   if (doc.scrollWidth > doc.clientWidth + 1) out.scrollHorizontal = {
@@ -52,6 +52,11 @@
       if (el.matches('button,[role=button],a[class*=btn],a[class*=button]') && texto.length) {
         const rango = document.createRange(); rango.selectNodeContents(texto[0]);
         if (new Set([...rango.getClientRects()].map(q => Math.round(q.top))).size > 1) out.botonesPartidos.push(nombre(el));
+      }
+      // Aire del botón, medido desde lo que se ve: con el mismo a los cuatro lados parece una caja apretada.
+      if (el.matches('button,[role=button],a[class*=btn],a[class*=button],a[class*=boton]') && !enLinea && texto.some(n => n.textContent.trim().length > 3) && (s.backgroundImage !== 'none' || rgba(s.backgroundColor)[3] > 0 || parseFloat(s.borderTopWidth) > 0 && rgba(s.borderTopColor)[3] > 0)) {
+        const rango = document.createRange(); rango.selectNodeContents(el); const q = rango.getBoundingClientRect(), lado = Math.min(q.left - r.left, r.right - q.right), arriba = Math.min(q.top - r.top, r.bottom - q.bottom);
+        if (q.height < px * 2 && arriba > 4 && lado < arriba * 1.25) out.botonesApretados.push(`${Math.round(lado)}px al costado y ${Math.round(arriba)}px arriba: ${nombre(el)}`);
       }
       const id = el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.title || el.textContent.trim() || el.querySelector('img[alt]:not([alt=""])') || el.labels?.length || el.value && el.type === 'submit';
       if (!id) out.sinNombre.push(nombre(el));

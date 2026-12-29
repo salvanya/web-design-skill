@@ -27,7 +27,7 @@ La persona quiere decidir qué se toca. Por eso la primera respuesta es una prop
 2. **Revisar el código**: `node "${CLAUDE_SKILL_DIR}/scripts/auditar.mjs" <carpeta>`
 3. **Mirar la página**, con el servidor del proyecto levantado o un archivo local:
    `node "${CLAUDE_SKILL_DIR}/scripts/ver.mjs" <url> --anchos 375,1280 --out <carpeta temporal>`
-   Devuelve capturas y mediciones (contraste, scroll horizontal, botones partidos, radios, blancos táctiles). Abrir las capturas y mirarlas: jerarquía, alineación y personalidad no se miden. Repetir con lo que está escondido abierto (menú, modal, error de formulario): `--js "document.querySelector('.abrir').click()" --nombre modal`. Si la página pide sesión, usar el navegador del agente y evaluar ahí `scripts/inspeccion.js`.
+   Devuelve capturas y mediciones (contraste, scroll horizontal, botones partidos o apretados, radios, blancos táctiles). Abrir las capturas y mirarlas: jerarquía, alineación y personalidad no se miden. Repetir con lo que está escondido abierto (menú, modal, error de formulario): `--js "document.querySelector('.abrir').click()" --nombre modal`. Si la página pide sesión, usar el navegador del agente y evaluar ahí `scripts/inspeccion.js`.
 4. **Probar la acción principal** de punta a punta: que el formulario envíe, que los links lleven a algún lado. Una web linda que pierde contactos sigue rota, y ningún script lo detecta.
 5. **Descartar lo que no aplica.** Los scripts señalan candidatos. Un anillo de foco reemplazado por otro no es un error, y un texto sobre una capa hermana puede figurar con mal contraste sin tenerlo.
 6. **Proponer** con este formato y terminar el turno:
@@ -105,7 +105,7 @@ Los valores y las razones completas están en [movimiento.md](references/movimie
 
 | Tarea | Archivo |
 |---|---|
-| Layout, jerarquía, tipografía, espaciado, celular, textos, estados | [references/fundamentos.md](references/fundamentos.md) |
+| Layout, jerarquía, tipografía, espaciado, celular, formularios, textos, estados | [references/fundamentos.md](references/fundamentos.md) |
 | Paleta, neutros, contraste, degradados, grano, modo oscuro | [references/color.md](references/color.md) |
 | Tiempos, curvas, qué animar, rendimiento, psicología | [references/movimiento.md](references/movimiento.md) |
 | Elegir un efecto grande según el negocio | [references/efectos.md](references/efectos.md) |
