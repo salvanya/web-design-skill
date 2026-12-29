@@ -6,7 +6,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const assets = fileURLToPath(new URL('../assets/', import.meta.url)), leer = f => readFileSync(assets + f, 'utf8').replaceAll('\r\n', '\n');
-const GRUPOS = [['botones', 'Botones'], ['iconos-estados', 'Iconos y estados'], ['numeros', 'Números'], ['texto', 'Texto'], ['navegacion', 'Navegación'], ['superficies', 'Menús y modales'], ['tarjetas', 'Tarjetas e imágenes'], ['listas', 'Listas'], ['carga', 'Carga'], ['gestos', 'Gestos'], ['pulido', 'Pulido visual'], ['galerias', 'Galerías'], ['efectos-3d', '3D e imágenes'], ['efectos-canvas', 'Canvas'], ['efectos-scroll', 'Scroll']];
+const GRUPOS = [['botones', 'Botones'], ['iconos-estados', 'Iconos y estados'], ['numeros', 'Números'], ['texto', 'Texto'], ['navegacion', 'Navegación'], ['superficies', 'Menús y modales'], ['tarjetas', 'Tarjetas e imágenes'], ['listas', 'Listas'], ['carga', 'Carga'], ['gestos', 'Gestos'], ['pulido', 'Pulido visual'], ['galerias', 'Galerías'], ['efectos-3d', '3D'], ['efectos-canvas', 'Canvas'], ['efectos-scroll', 'Scroll']];
 // Cómo se dispara cada una. Lo que no figura se activa con un toque.
 const GESTO = {
   'Pasá el mouse': 'learn-more boton-expandible magnetico borde-degradado especular relleno letras acordeon-imagenes galeria-acordeon agua tooltip dock foco-escena tilt spotlight mazo avatares recorrer-serie lista-viva holo relieve metal puntaje',

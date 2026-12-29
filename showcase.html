@@ -87,7 +87,7 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>1</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>3</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
 <header><h1>107 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
@@ -2945,26 +2945,6 @@ for (const el of __r.querySelectorAll('.ga')) galeriaAcordeon(el, { abierta: 2 }
 <div class="mu-pie"><h3>Galería en acordeón</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre galeria-acordeon">galeria-acordeon</button><p>4 a 6 fotos verticales que llevan cada una a su página: destinos, obras, colecciones, ambientes.</p>
 <details><summary>Detalles</summary><p>Siempre hay una foto abierta y a color; las demás esperan angostas y en gris. La foto no se estira: el panel se destapa y la imagen se corre por detrás, y al final entran la barra y el nombre. Se abre con el mouse, con Tab o con un toque, y el segundo toque sigue el link. En lugares angostos se apila en vertical, con los nombres siempre a la vista. Sin script es una grilla común.</p><p><strong>Evitar:</strong> comparar opciones sin salir de la página (usar acordeon-imagenes); más de 6 fotos (usar carrusel o galeria-curva); fotos que en una franja angosta no se entienden; más de una por página.</p></details></div>
 </article>
-</div></section>
-<section class="mu-grupo" id="g-efectos-3d" aria-labelledby="t-efectos-3d"><h2 id="t-efectos-3d">3D e imágenes</h2><div class="mu-grilla">
-<article id="escena-3d" class="mu-ficha mu-entero" data-busca="Producto que se gira escena-3d Interactive 3D scene productos cuya forma decide la compra">
-<div class="mu-escena"><style>
-.giro3d { display:grid; place-items:center; width:100%; height:320px; perspective:1000px; touch-action:pan-y; cursor:grab; border-radius:16px; background:radial-gradient(circle at 50% 40%,#fffefb,#dcdcd2); } .cubo { position:relative; width:170px; height:210px; transform-style:preserve-3d; transform:rotateX(var(--x,-14deg)) rotateY(var(--y,-32deg)); }
-.cubo > * { position:absolute; left:50%; top:50%; display:grid; place-items:center; color:#fff; font:700 1.3rem/1.2 Georgia,serif; text-align:center; backface-visibility:hidden; } .cubo .f { width:170px; height:210px; margin:-105px -85px; background:#14514a; } .cubo .l { width:60px; height:210px; margin:-105px -30px; background:#0c3a35; } .cubo .t { width:170px; height:60px; margin:-30px -85px; background:#2b7a70; }
-</style>
-<div class="demo"><div class="giro3d" tabindex="0" role="img" aria-label="Caja de yerba, se puede girar con el mouse o con las flechas"><div class="cubo"><div class="f" style="transform:translateZ(30px)">Yerba<br>del Monte</div><div class="f" style="transform:rotateY(180deg) translateZ(30px)">500 g</div><div class="l" style="transform:rotateY(90deg) translateZ(85px)"></div><div class="l" style="transform:rotateY(-90deg) translateZ(85px)"></div><div class="t" style="transform:rotateX(90deg) translateZ(105px)"></div><div class="t" style="transform:rotateX(-90deg) translateZ(105px)"></div></div></div></div>
-<script type="module">const __r = document.getElementById('escena-3d');
-
-for (const e of __r.querySelectorAll('.giro3d')) { const c = e.firstElementChild; let x = -14, y = -32, v = 0, raf; const pintar = () => { x = Math.max(-50, Math.min(50, x)); c.style.setProperty('--x', x + 'deg'); c.style.setProperty('--y', y + 'deg'); };
-  e.addEventListener('pointerdown', ev => { cancelAnimationFrame(raf); e.setPointerCapture(ev.pointerId); let px = ev.clientX, py = ev.clientY; v = 0;
-    const m = q => { v = (q.clientX - px) * .5; y += v; x -= (q.clientY - py) * .35; px = q.clientX; py = q.clientY; pintar(); };
-    const f = () => { e.removeEventListener('pointermove', m); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(function i() { v *= .95; y += v; pintar(); if (Math.abs(v) > .05) raf = requestAnimationFrame(i); }); };
-    e.addEventListener('pointermove', m); e.addEventListener('pointerup', f, { once: true }); e.addEventListener('pointercancel', f, { once: true }); });
-  e.addEventListener('keydown', ev => { const d = { ArrowLeft: [0, -15], ArrowRight: [0, 15], ArrowUp: [-10, 0], ArrowDown: [10, 0] }[ev.key]; if (d) { ev.preventDefault(); x += d[0]; y += d[1]; pintar(); } }); }
-</script></div>
-<div class="mu-pie"><h3>Producto que se gira</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre escena-3d">escena-3d</button><p>Productos cuya forma decide la compra.</p>
-<details><summary>Detalles</summary><p>Esta versión usa CSS 3D y sirve para cajas y libros. Para un modelo GLB real, ver references/efectos.md.</p><p><strong>Evitar:</strong> productos planos o intangibles; si dos fotos alcanzan.</p></details></div>
-</article>
 <article id="acordeon-imagenes" class="mu-ficha mu-entero" data-busca="Acordeón de imágenes acordeon-imagenes Image accordion comparar 3 a 6 estilos o ambientes">
 <div class="mu-escena"><style>
 .acor { display:flex; gap:8px; width:100%; height:320px; } .acor button { position:relative; flex:1 1 0; min-width:0; padding:0; border:0; border-radius:14px; overflow:hidden; background:var(--f); color:#fff; text-align:left; font:inherit; cursor:pointer; transition: flex-grow 520ms var(--ease-ios); } .acor button.abierta { flex-grow:5; }
@@ -3018,6 +2998,26 @@ for (const c of __r.querySelectorAll('.curva')) { let raf = 0; const f = () => {
 </script></div>
 <div class="mu-pie"><h3>Galería curva</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre galeria-curva">galeria-curva</button><p>Estudios de diseño o desarrollo: mostrar oficio.</p>
 <details><summary>Detalles</summary><p>Es una lista con scroll nativo. La curva se calcula según la posición de cada pieza, y funciona con dedo, trackpad, mouse (arrastrando o con las flechas) y teclado.</p><p><strong>Evitar:</strong> tiendas y sitios donde se busca algo puntual.</p></details></div>
+</article>
+</div></section>
+<section class="mu-grupo" id="g-efectos-3d" aria-labelledby="t-efectos-3d"><h2 id="t-efectos-3d">3D</h2><div class="mu-grilla">
+<article id="escena-3d" class="mu-ficha mu-entero" data-busca="Producto que se gira escena-3d Interactive 3D scene productos cuya forma decide la compra">
+<div class="mu-escena"><style>
+.giro3d { display:grid; place-items:center; width:100%; height:320px; perspective:1000px; touch-action:pan-y; cursor:grab; border-radius:16px; background:radial-gradient(circle at 50% 40%,#fffefb,#dcdcd2); } .cubo { position:relative; width:170px; height:210px; transform-style:preserve-3d; transform:rotateX(var(--x,-14deg)) rotateY(var(--y,-32deg)); }
+.cubo > * { position:absolute; left:50%; top:50%; display:grid; place-items:center; color:#fff; font:700 1.3rem/1.2 Georgia,serif; text-align:center; backface-visibility:hidden; } .cubo .f { width:170px; height:210px; margin:-105px -85px; background:#14514a; } .cubo .l { width:60px; height:210px; margin:-105px -30px; background:#0c3a35; } .cubo .t { width:170px; height:60px; margin:-30px -85px; background:#2b7a70; }
+</style>
+<div class="demo"><div class="giro3d" tabindex="0" role="img" aria-label="Caja de yerba, se puede girar con el mouse o con las flechas"><div class="cubo"><div class="f" style="transform:translateZ(30px)">Yerba<br>del Monte</div><div class="f" style="transform:rotateY(180deg) translateZ(30px)">500 g</div><div class="l" style="transform:rotateY(90deg) translateZ(85px)"></div><div class="l" style="transform:rotateY(-90deg) translateZ(85px)"></div><div class="t" style="transform:rotateX(90deg) translateZ(105px)"></div><div class="t" style="transform:rotateX(-90deg) translateZ(105px)"></div></div></div></div>
+<script type="module">const __r = document.getElementById('escena-3d');
+
+for (const e of __r.querySelectorAll('.giro3d')) { const c = e.firstElementChild; let x = -14, y = -32, v = 0, raf; const pintar = () => { x = Math.max(-50, Math.min(50, x)); c.style.setProperty('--x', x + 'deg'); c.style.setProperty('--y', y + 'deg'); };
+  e.addEventListener('pointerdown', ev => { cancelAnimationFrame(raf); e.setPointerCapture(ev.pointerId); let px = ev.clientX, py = ev.clientY; v = 0;
+    const m = q => { v = (q.clientX - px) * .5; y += v; x -= (q.clientY - py) * .35; px = q.clientX; py = q.clientY; pintar(); };
+    const f = () => { e.removeEventListener('pointermove', m); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) raf = requestAnimationFrame(function i() { v *= .95; y += v; pintar(); if (Math.abs(v) > .05) raf = requestAnimationFrame(i); }); };
+    e.addEventListener('pointermove', m); e.addEventListener('pointerup', f, { once: true }); e.addEventListener('pointercancel', f, { once: true }); });
+  e.addEventListener('keydown', ev => { const d = { ArrowLeft: [0, -15], ArrowRight: [0, 15], ArrowUp: [-10, 0], ArrowDown: [10, 0] }[ev.key]; if (d) { ev.preventDefault(); x += d[0]; y += d[1]; pintar(); } }); }
+</script></div>
+<div class="mu-pie"><h3>Producto que se gira</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre escena-3d">escena-3d</button><p>Productos cuya forma decide la compra.</p>
+<details><summary>Detalles</summary><p>Esta versión usa CSS 3D y sirve para cajas y libros. Para un modelo GLB real, ver references/efectos.md.</p><p><strong>Evitar:</strong> productos planos o intangibles; si dos fotos alcanzan.</p></details></div>
 </article>
 </div></section>
 <section class="mu-grupo" id="g-efectos-canvas" aria-labelledby="t-efectos-canvas"><h2 id="t-efectos-canvas">Canvas</h2><div class="mu-grilla">
