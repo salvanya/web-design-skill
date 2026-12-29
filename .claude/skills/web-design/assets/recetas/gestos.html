@@ -44,7 +44,7 @@ document.querySelector('.abrir-hoja').onclick = () => ir(true); document.querySe
 </script>
 </section><!--fin-->
 
-<section data-receta="carrusel" data-nombre="Scroll snap + faded edges" data-usar="fichas horizontales, sobre todo en celular" data-evitar="contenido imprescindible">
+<section data-receta="carrusel" data-nombre="Scroll snap + faded edges" data-usar="fichas horizontales, sobre todo en celular" data-evitar="contenido imprescindible; fotos protagonistas que se miran de a una (usar carrusel-profundidad)">
 <h2>Carrusel nativo con bordes difusos <code>carrusel</code></h2><p>El difuminado avisa que hay más y desaparece al llegar al final. Con mouse se arrastra o se usan las flechas.</p>
 <style>
 .carril { display:flex; gap:14px; width:100%; overflow-x:auto; scroll-snap-type:x mandatory; scroll-padding-left:2px; scrollbar-width:none; padding:6px 2px 14px; --i:0px; --d:36px; mask-image:linear-gradient(to right, transparent, #000 var(--i), #000 calc(100% - var(--d)), transparent); }

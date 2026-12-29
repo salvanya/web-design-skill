@@ -11,6 +11,7 @@ Un efecto por sitio, elegido por lo que ayuda a entender o a sentir. Se propone 
 | `despiece` | Mostrar que lo de adentro vale | Relojes, audio, herramientas | El producto es un servicio |
 | `storytelling` | Explicar algo complejo paso a paso | Software, salud, finanzas | Se explica en una frase |
 | `galeria-acordeon` | Elegir a dónde entrar o comparar de 3 a 6 estilos | Turismo, interiorismo, moda, portfolios | Una franja angosta de la foto no se entiende |
+| `carrusel-profundidad` | Mirar una serie con orden, de a una foto | Fotografía, producto, moda, museos | Hay que comparar las fotos entre sí |
 | `muro-deriva` | Mostrar cantidad y variedad de un vistazo | Estudios, comunidades, archivos, catálogos | Hay menos de 10 fotos o se busca algo puntual |
 | `galeria-curva` | Demostrar oficio digital | Estudios creativos | Vienen a buscar algo puntual |
 | `navegacion-jugable` | Conocer una marca jugando | Entretenimiento, portfolios | Alguien llega con apuro |
