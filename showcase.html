@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="108 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="109 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>4</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>4</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>108 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>109 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -2711,7 +2711,74 @@ export function rueda(sel) {
 __r.querySelectorAll('.rueda select').forEach(rueda);
 </script></div>
 <div class="mu-pie"><h3>Rueda con inercia</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre rueda">rueda</button><p>Elegir entre opciones con orden, sobre todo en celular: hora, talle, duración, cantidad, frecuencia.</p>
-<details><summary>Detalles</summary><p>Se arrastra, se le da impulso o se toca una fila, y siempre encaja en una opción. Con el teclado: flechas, o escribir el valor. Por debajo hay un select común, así que el formulario no se entera del cambio.</p><p><strong>Evitar:</strong> datos que se saben de memoria, como la fecha de nacimiento (es más rápido escribirlos); listas largas sin orden, que piden un buscador.</p></details></div>
+<details><summary>Detalles</summary><p>Se arrastra, se le da impulso o se toca una fila, y siempre encaja en una opción. Con el teclado: flechas, o escribir el valor. Por debajo hay un select común, así que el formulario no se entera del cambio.</p><p><strong>Evitar:</strong> datos que se saben de memoria, como la fecha de nacimiento (es más rápido escribirlos); listas largas sin orden, que piden un buscador; una elección protagonista, con palabras grandes (usar dial).</p></details></div>
+</article>
+<article id="dial" class="mu-ficha mu-doble" data-busca="Dial de palabras dial Option wheel / curved text picker una elección protagonista entre 6 y 20 opciones de una o dos palabras, en grande: género musical, destino, ánimo, especialidad">
+<div class="mu-escena"><style>
+.dial { --di-activa:var(--tinta); --di-texto:var(--suave); display:flex; flex-wrap:wrap; gap:0 .8em; font-size:1.4rem; font-weight:600; line-height:1.4; letter-spacing:-.025em; }
+.dial label { position:relative; width:max-content; border-radius:var(--r-sm); color:color-mix(in oklab,var(--di-activa) calc(var(--c,0) * 100%),var(--di-texto)); cursor:pointer; } .dial:not(.di-vivo) label:has(:checked) { --c:1; text-decoration:underline; text-underline-offset:.2em; }
+.dial input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit; } .dial label:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:2px; }
+.di-vivo { display:grid; align-content:center; width:fit-content; padding-inline:.9em .4em; overflow:clip; font-size:clamp(1.9rem,9cqi,2.75rem); cursor:grab; touch-action:pan-x pinch-zoom; user-select:none; -webkit-user-select:none; /* mide lo que la palabra más larga: al costado, el dedo sigue moviendo la página */
+  -webkit-mask:linear-gradient(transparent,#000 14%,#000 86%,transparent); mask:linear-gradient(transparent,#000 14%,#000 86%,transparent); }
+.di-vivo label { grid-area:1/1; transform-origin:0 50%; white-space:nowrap; will-change:transform; } .di-vivo.di-derecha { padding-inline:.4em .9em; } .di-derecha label { justify-self:end; transform-origin:100% 50%; }
+.di-vivo.di-toma, .di-toma label { cursor:grabbing; } @media (hover:hover) { .di-vivo:not(.di-toma) label:hover { filter:none !important; opacity:1 !important; } } /* la que se está por elegir se lee bien */
+@media (prefers-contrast:more) { .di-vivo label { filter:none !important; color:var(--di-activa); } } @media (forced-colors:active) { .dial label:has(:checked) { color:Highlight; } }
+/* Demo */
+.di-demo { container-type:inline-size; width:100%; } .di-marco { display:grid; justify-items:start; gap:8px; } .di-pregunta { margin:0; color:var(--suave); } .di-pie { display:flex; flex-wrap:wrap; align-items:start; gap:10px; } .di-pie .di-poner { min-width:11.5em; }
+@container (min-width:520px) { .di-marco { grid-template:"dial pregunta" 1fr "dial pie" 1fr / auto auto; justify-content:start; gap:12px 72px; } .di-marco .dial { grid-area:dial; } .di-pregunta { grid-area:pregunta; align-self:end; } .di-pie { grid-area:pie; } }
+</style>
+<div class="demo"><div class="di-demo"><div class="di-marco"><p class="di-pregunta" id="di-pregunta">¿Qué escuchamos?</p>
+<div class="dial" role="radiogroup" aria-labelledby="di-pregunta"><label><input type="radio" name="di-genero" value="chacarera">Chacarera</label><label><input type="radio" name="di-genero" value="rock">Rock</label><label><input type="radio" name="di-genero" value="cumbia">Cumbia</label><label><input type="radio" name="di-genero" value="jazz">Jazz</label><label><input type="radio" name="di-genero" value="tango" checked>Tango</label><label><input type="radio" name="di-genero" value="cuarteto">Cuarteto</label><label><input type="radio" name="di-genero" value="zamba">Zamba</label><label><input type="radio" name="di-genero" value="electrónica">Electrónica</label><label><input type="radio" name="di-genero" value="candombe">Candombe</label><label><input type="radio" name="di-genero" value="chamamé">Chamamé</label><label><input type="radio" name="di-genero" value="folk">Folk</label></div>
+<div class="di-pie"><button class="btn di-poner" type="button">Poner tango</button><button class="btn sec di-sonido" type="button" aria-pressed="false">Clic: no</button></div></div></div></div>
+<script type="module">const __r = document.getElementById('dial');
+
+// visibles: cuántas se ven de cada lado. inclina: grados entre una y otra. curva: 1 es un círculo, 0 una columna recta. desenfoque: px por puesto, a partir de la vecina. lado: 'izquierda' o 'derecha', de dónde se agarra el texto.
+// gira: después de la última vuelve la primera; necesita más opciones que las visibles. rapidez: más alto, más rápido. sonido: volumen del clic, de 0 a 1.
+// Cada radio avisa con su evento 'change'. Para elegir desde afuera: devuelto.ir(i), o marcar el radio y disparar 'change'.
+export function dial(el, opciones = {}) {
+  const op = { visibles: 3, inclina: 6, curva: 1, desenfoque: 1.5, lado: 'izquierda', gira: false, rapidez: 12, sonido: 0, ...opciones }, calmo = matchMedia('(prefers-reduced-motion: reduce)');
+  const radios = [...el.querySelectorAll('input[type=radio]')], fichas = radios.map(r => r.closest('label')), n = radios.length, vis = op.visibles, gira = op.gira && n > vis * 2 + 1;
+  const resto = (a, b) => (a % b + b) % b, tope = (x, a, b) => Math.max(a, Math.min(b, x)), elegida = () => Math.max(0, radios.findIndex(r => r.checked));
+  const PASO = 1.4, giro = Math.max(op.inclina, .01) * Math.PI / 180, radio = PASO / giro, s = op.lado === 'derecha' ? -1 : 1; // en em: si cambia el tamaño de letra no hay nada que medir de nuevo
+  let pos = elegida(), meta = pos, v = 0, raf = 0, antes = 0, paso = pos, toma = null, movio = false, audio, ultimo = 0, ajeno = -1e3, propio = -1e3, junta = 0;
+  radios[pos].checked = true; el.classList.add('di-vivo'); el.classList.toggle('di-derecha', s < 0); el.style.height = `${(2 * radio * Math.sin(vis * giro) + PASO).toFixed(2)}em`;
+  const tic = () => { if (!op.sonido) return; audio ??= new AudioContext(); if (audio.state !== 'running') { audio.resume(); return; } const t = audio.currentTime; if (t - ultimo < .03) return; ultimo = t; // en un giro rápido no se amontonan
+    const o = audio.createOscillator(), g = audio.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(500, t + .03); g.gain.setValueAtTime(op.sonido * .3, t); g.gain.exponentialRampToValueAtTime(.0001, t + .04); o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .05); };
+  const pintar = () => { fichas.forEach((f, i) => { const d = tope(gira ? resto(i - pos + n / 2, n) - n / 2 : i - pos, -vis - 1, vis + 1), p = Math.abs(d), a = d * giro, b = Math.max(0, p - .6) * op.desenfoque;
+      f.style.transform = `translate(${(radio * (Math.cos(a) - 1) * op.curva * s).toFixed(3)}em,${(radio * Math.sin(a)).toFixed(3)}em) rotate(${(a * s).toFixed(4)}rad)`; f.style.opacity = (1 - p / (vis + 1)).toFixed(3);
+      f.style.filter = b > .1 ? `blur(${b.toFixed(2)}px)` : ''; f.style.pointerEvents = p > vis + .5 ? 'none' : ''; f.style.setProperty('--c', Math.max(0, 1 - p).toFixed(3)); });
+    const c = Math.round(pos); if (c !== paso) { paso = c; tic(); } };
+  const cuadro = t => { const dt = Math.min((t - antes) / 1000, .05), w = op.rapidez, e = Math.exp(-w * dt), d = pos - meta, k = v + w * d; antes = t; pos = meta + (d + k * dt) * e; v = (v - w * k * dt) * e; // resorte sin rebote: hereda la velocidad del dedo
+    if (Math.abs(pos - meta) + Math.abs(v) * .05 < .001) { pos = meta; v = 0; raf = 0; } else raf = requestAnimationFrame(cuadro); pintar(); };
+  const llevar = a => { meta = gira ? a : tope(a, 0, n - 1); const r = radios[resto(meta, n)]; if (!r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    if (calmo.matches) { cancelAnimationFrame(raf); raf = 0; pos = meta; v = 0; pintar(); } else if (!raf) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  const ir = i => { const k = i - resto(meta, n); llevar(meta + (gira ? resto(k + Math.floor(n / 2), n) - Math.floor(n / 2) : k)); }; // por el camino más corto
+  el.addEventListener('change', () => { if (elegida() !== resto(meta, n)) ir(elegida()); }); radios[0].form?.addEventListener('reset', () => setTimeout(() => ir(elegida())));
+  el.addEventListener('keydown', e => { if (e.altKey || e.ctrlKey || e.metaKey) return; const a = { ArrowDown: () => llevar(meta + 1), ArrowRight: () => llevar(meta + 1), ArrowUp: () => llevar(meta - 1), ArrowLeft: () => llevar(meta - 1), PageDown: () => llevar(meta + vis), PageUp: () => llevar(meta - vis), Home: () => ir(0), End: () => ir(n - 1) }[e.key];
+    if (a) { e.preventDefault(); a(); radios[resto(meta, n)].focus({ preventScroll: true }); } });
+
+  el.addEventListener('pointerdown', e => { if (!e.isPrimary || e.button || toma) return; movio = false; toma = { id: e.pointerId, y: e.clientY, pos, alto: fichas[0].offsetHeight, ya: e.clientY, ta: e.timeStamp, v: 0, freno: Math.abs(v) > 1.5 }; if (toma.freno) { cancelAnimationFrame(raf); raf = 0; v = 0; } }); // tocarlo girando lo frena
+  el.addEventListener('pointermove', e => { if (e.pointerId !== toma?.id) return;
+    if (!movio) { if (Math.abs(e.clientY - toma.y) < 5) return; movio = true; cancelAnimationFrame(raf); raf = 0; v = 0; toma.pos = pos; toma.y = toma.ya = e.clientY; toma.ta = e.timeStamp; el.setPointerCapture(toma.id); el.classList.add('di-toma'); return; }
+    let p = toma.pos - (e.clientY - toma.y) / toma.alto; if (!gira && (p < 0 || p > n - 1)) { const b = tope(p, 0, n - 1), x = p - b; p = b + x / (1 + Math.abs(x)); } // en las puntas se resiste
+    toma.v = .7 * (toma.ya - e.clientY) / toma.alto * 1000 / Math.max(1, e.timeStamp - toma.ta) + .3 * toma.v; toma.ya = e.clientY; toma.ta = e.timeStamp; pos = p; pintar(); });
+  const soltar = e => { if (e.pointerId !== toma?.id) return; const t = toma; toma = null; el.classList.remove('di-toma'); if (!movio && !t.freno) return; // un toque quieto lo resuelve el label
+    v = movio && e.type === 'pointerup' && e.timeStamp - t.ta < 60 ? tope(t.v, -40, 40) : 0; movio = true; setTimeout(() => { movio = false; }); llevar(Math.round(pos + v * .16)); };
+  el.addEventListener('pointerup', soltar); el.addEventListener('pointercancel', soltar); el.addEventListener('click', e => { if (movio) { e.preventDefault(); e.stopPropagation(); } }, true); // soltar arriba de una palabra no la elige
+
+  // Rueda del mouse: si la página ya venía bajando, pasa de largo; en las puntas la suelta. Si gira no hay puntas, así que espera a que lo estén usando.
+  addEventListener('wheel', e => { if (!el.contains(e.target) || e.timeStamp - ajeno < 250) ajeno = e.timeStamp; }, { capture: true, passive: true });
+  el.addEventListener('wheel', e => { if (e.ctrlKey || e.timeStamp - ajeno < 250 || Math.abs(e.deltaX) > Math.abs(e.deltaY) || (gira && !el.contains(document.activeElement))) return; const y = e.deltaY * (e.deltaMode ? 30 : 1);
+    if (!gira && meta === (y > 0 ? n - 1 : 0)) { junta = 0; if (e.timeStamp - propio < 250) e.preventDefault(); return; } // el envión que sobra no salta a la página
+    e.preventDefault(); propio = e.timeStamp; junta = Math.abs(y) >= 60 ? Math.sign(y) * 40 : junta + y; const k = Math.trunc(junta / 40); if (k) { junta = 0; llevar(meta + k); } }, { passive: false }); // un paso por muesca; el panel táctil acumula
+  pintar(); return { ir, sonido: vol => { op.sonido = vol; tic(); } };
+}
+__r.querySelectorAll('.di-demo').forEach(demo => { const [caja, poner, clic] = ['.dial', '.di-poner', '.di-sonido'].map(q => demo.querySelector(q)), d = dial(caja), cual = () => caja.querySelector(':checked').value;
+  caja.addEventListener('change', () => { poner.textContent = `Poner ${cual()}`; }); poner.onclick = () => { poner.textContent = `Suena ${cual()}`; };
+  clic.onclick = () => { const si = clic.ariaPressed !== 'true'; clic.ariaPressed = String(si); clic.textContent = `Clic: ${si ? 'sí' : 'no'}`; d.sonido(si ? .5 : 0); }; });
+</script></div>
+<div class="mu-pie"><h3>Dial de palabras</h3><span class="mu-gesto">Arrastrá</span><button class="mu-copiar" aria-label="Copiar el nombre dial">dial</button><p>Una elección protagonista entre 6 y 20 opciones de una o dos palabras, en grande: género musical, destino, ánimo, especialidad.</p>
+<details><summary>Detalles</summary><p>Palabras grandes apoyadas en un arco: la elegida queda derecha y nítida, y las demás se inclinan, se apagan y se desenfocan al alejarse. Se arrastra, se lanza, se toca una palabra, se usa la rueda del mouse o las flechas, y siempre encaja en una opción. Al llegar a la punta, la rueda del mouse vuelve a mover la página. Puede sonar un clic en cada paso, apagado salvo que la persona lo pida. Son radios comunes: sin script queda la lista, y el valor viaja en el formulario.</p><p><strong>Evitar:</strong> campos de un formulario (usar rueda o desplegable); comparar opciones entre sí, porque las de lejos no se leen; más de uno por pantalla.</p></details></div>
 </article>
 <article id="elastico" class="mu-ficha mu-doble" data-busca="Interruptor elástico elastico Squish switch / elastic toggle un ajuste protagonista que da gusto tocar: sonido, disponible, modo descanso">
 <div class="mu-escena"><style>
