@@ -16,7 +16,7 @@ Un efecto por sitio, elegido por lo que ayuda a entender o a sentir. Se propone 
 | `particulas` | Mostrar cómo muchos forman un sistema | Datos, redes, logística | Los puntos no representan nada |
 | `agua` | Transmitir calma o frescura | Spas, termas, bienestar | El sitio es para hacer trámites |
 
-Efectos medianos que también definen carácter, uno por pantalla: `tilt`, `holo`, `spotlight`, `rim-glow`, `cometa`, `borde-degradado`, `fondo-vivo`, `magnetico`, `dock`, `gooey`, `disolver`, `confetti`.
+Efectos medianos que también definen carácter, uno por pantalla: `tilt`, `holo`, `spotlight`, `rim-glow`, `cometa`, `especular`, `borde-degradado`, `fondo-vivo`, `magnetico`, `dock`, `gooey`, `disolver`, `confetti`.
 
 ## Condiciones para todos
 

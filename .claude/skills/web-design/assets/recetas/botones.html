@@ -67,7 +67,7 @@ for (const zona of document.querySelectorAll('.zona-iman')) {
 </script>
 </section><!--fin-->
 
-<section data-receta="rim-glow" data-nombre="Rim glow button" data-usar="destacar una acción especial en fondos oscuros" data-evitar="más de uno por página; sitios sobrios; tarjetas y botones muy anchos, donde el reflejo se acelera en los lados largos (usar cometa)">
+<section data-receta="rim-glow" data-nombre="Rim glow button" data-usar="destacar una acción especial en fondos oscuros" data-evitar="más de uno por página; sitios sobrios (usar especular); tarjetas y botones muy anchos, donde el reflejo se acelera en los lados largos (usar cometa)">
 <h2>Borde que brilla <code>rim-glow</code></h2><p>Un reflejo recorre el borde despacio. Usá dos tonos de la marca, no un arcoíris.</p>
 <style>
 @property --giro { syntax:"<angle>"; inherits:false; initial-value:0deg; }
@@ -160,6 +160,54 @@ export function cometa(el, { velocidad = 110, cola = .32, polvo = true, vueltas 
   new IntersectionObserver(es => { visible = es.at(-1).isIntersecting; andar(); }).observe(el);
 }
 document.querySelectorAll('.com').forEach(el => cometa(el));
+</script>
+</section><!--fin-->
+
+<section data-receta="especular" data-nombre="Specular button / glass edge highlight" data-usar="uno o dos botones de vidrio en una página oscura y cuidada: producto, estudio, lanzamiento" data-evitar="fondos claros, donde el reflejo no se ve (usar borde-degradado); llamar la atención sin que nadie se acerque (usar rim-glow o cometa); grillas de tarjetas (usar spotlight)">
+<h2>Canto que refleja <code>especular</code></h2><p>El canto del vidrio brilla del lado del cursor, y enfrente aparece un reflejo más débil. Empieza a encenderse antes de que el mouse llegue, y el brillo se desliza por el borde en lugar de saltar. Sin mouse, la luz queda fija en la pantalla y el reflejo cambia apenas al bajar por la página.</p>
+<style>
+/* --ex y --ey: dónde pega la luz, de 0 a 1. --ef: fuerza. Los valores de acá son los que quedan si no corre el script */
+.esp { --esp-luz:#fff; --esp-canto:rgb(255 255 255 / .17); --ex:.2; --ey:0; --ef:.5; position:relative; isolation:isolate; padding:17px 28px; border:0; border-radius:16px; background:linear-gradient(rgb(255 255 255 / .09), rgb(255 255 255 / .04)); color:#fff; font-family:inherit; font-weight:600; font-size:1rem; line-height:1; white-space:nowrap; cursor:pointer; transition: transform 260ms var(--ease-spring); }
+.esp:active { transform:scale(.97); transition: transform var(--t-press) ease-out; }
+.esp::before, .esp::after { content:""; position:absolute; pointer-events:none; }
+.esp::before { inset:0; padding:1.3px; border-radius:inherit; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); /* solo el canto */
+  background:radial-gradient(72px circle at calc(var(--ex) * 100%) calc(var(--ey) * 100%), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 100%), transparent) 12%, transparent),
+    radial-gradient(58px circle at calc(100% - var(--ex) * 100%) calc(100% - var(--ey) * 100%), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 55%), transparent), transparent), var(--esp-canto); }
+.esp::after { inset:-48px; z-index:-1; /* el resplandor, encima del vidrio y debajo del texto. Sale 48px del botón: la sección que lo contiene lleva overflow-x:clip, o en celulares aparece scroll horizontal */
+  background:radial-gradient(46px circle at calc(48px + (100% - 96px) * var(--ex)) calc(48px + (100% - 96px) * var(--ey)), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 15%), transparent), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 5%), transparent) 45%, transparent),
+    radial-gradient(34px circle at calc(48px + (100% - 96px) * (1 - var(--ex))) calc(48px + (100% - 96px) * (1 - var(--ey))), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 7%), transparent), transparent); }
+@media (prefers-reduced-motion: reduce) { .esp:active { transform:none; filter:brightness(.88); } }
+@media (forced-colors: active) { .esp { border:1px solid ButtonText; } .esp::before, .esp::after { display:none; } }
+.esp-noche { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:20px; width:100%; overflow:clip; padding:52px 20px; border-radius:var(--r-md); background:#0e1514; } .esp-noche :focus-visible { outline-color:#5fd6c6; }
+.esp-redondo { display:grid; place-items:center; width:50px; height:50px; padding:0; border-radius:50%; } .esp-redondo svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+<div class="demo"><div class="esp-noche"><button type="button" class="esp">Ver la colección</button><button type="button" class="esp esp-redondo" aria-label="Escuchar la historia"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8v4h2.5L10 15V5L6.5 8zM13 7.5a3.5 3.5 0 0 1 0 5M15.3 5.2a6.8 6.8 0 0 1 0 9.6"/></svg></button></div></div>
+<script type="module">
+// Una sola luz para todos los botones de la página. alcance: desde cuántos px se enciende. reposo: cuánto brilla sin nadie cerca.
+const calmo = matchMedia('(prefers-reduced-motion: reduce)'), visibles = new Set(); let mouse = null, raf = 0, antes = 0;
+const mirar = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? visibles.add(e.target._esp) : visibles.delete(e.target._esp)); pedir(); });
+const pedir = () => { if (!raf && visibles.size) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+const cuadro = t => {
+  const dt = Math.min(t - antes, 50) / 1000, luz = mouse && !calmo.matches ? mouse : [innerWidth * -.2, -60]; antes = t; let sigue = false;
+  const medidas = [...visibles].map(b => [b, b.el.getBoundingClientRect()]).filter(([, r]) => r.width); // primero medir todo, después escribir
+  for (const [b, r] of medidas) {
+    const nx = (luz[0] - r.left - r.width / 2) / r.width, ny = (luz[1] - r.top - r.height / 2) / r.height;
+    if (Math.hypot(nx, ny) > .12) b.meta = Math.atan2(ny, nx); // justo en el centro no hay un lado: se queda donde estaba
+    const lejos = mouse ? Math.hypot(Math.max(r.left - mouse[0], 0, mouse[0] - r.right), Math.max(r.top - mouse[1], 0, mouse[1] - r.bottom)) : Infinity;
+    const cerca = b.el.matches(':focus-visible') ? 1 : Math.max(0, 1 - lejos / b.alcance), fuerza = b.reposo + (1 - b.reposo) * cerca * cerca * (3 - 2 * cerca);
+    b.angulo ??= b.meta ?? -2; b.fuerza ??= fuerza; // el primer cuadro ya sale en su lugar
+    const falta = Math.atan2(Math.sin((b.meta ?? b.angulo) - b.angulo), Math.cos((b.meta ?? b.angulo) - b.angulo)), paso = calmo.matches ? 1 : 1 - Math.exp(-dt * 9); // por el camino más corto
+    b.angulo += falta * paso; b.fuerza += (fuerza - b.fuerza) * paso; if (Math.abs(falta) > .002 || Math.abs(fuerza - b.fuerza) > .002) sigue = true;
+    const c = Math.cos(b.angulo), s = Math.sin(b.angulo), borde = Math.max(Math.abs(c), Math.abs(s)) * 2; // del ángulo al punto del borde
+    b.el.style.setProperty('--ex', (.5 + c / borde).toFixed(4)); b.el.style.setProperty('--ey', (.5 + s / borde).toFixed(4)); b.el.style.setProperty('--ef', b.fuerza.toFixed(3));
+  }
+  raf = sigue ? requestAnimationFrame(cuadro) : 0;
+};
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse = [e.clientX, e.clientY]; pedir(); } }, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => { mouse = null; pedir(); });
+addEventListener('scroll', pedir, { passive: true, capture: true }); calmo.addEventListener('change', pedir);
+export function especular(el, { alcance = 240, reposo = .38 } = {}) { el._esp = { el, alcance, reposo }; mirar.observe(el); el.addEventListener('focus', pedir); el.addEventListener('blur', pedir); }
+document.querySelectorAll('.esp').forEach(el => especular(el));
 </script>
 </section><!--fin-->
 

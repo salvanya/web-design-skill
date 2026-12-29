@@ -9,7 +9,7 @@ const assets = fileURLToPath(new URL('../assets/', import.meta.url)), leer = f =
 const GRUPOS = [['botones', 'Botones'], ['iconos-estados', 'Iconos y estados'], ['numeros', 'Números'], ['texto', 'Texto'], ['navegacion', 'Navegación'], ['superficies', 'Menús y modales'], ['tarjetas', 'Tarjetas e imágenes'], ['listas', 'Listas'], ['carga', 'Carga'], ['gestos', 'Gestos'], ['pulido', 'Pulido visual'], ['efectos-3d', '3D e imágenes'], ['efectos-canvas', 'Canvas'], ['efectos-scroll', 'Scroll']];
 // Cómo se dispara cada una. Lo que no figura se activa con un toque.
 const GESTO = {
-  'Pasá el mouse': 'learn-more boton-expandible magnetico borde-degradado relleno letras acordeon-imagenes agua tooltip dock foco-escena tilt spotlight mazo avatares recorrer-serie holo puntaje',
+  'Pasá el mouse': 'learn-more boton-expandible magnetico borde-degradado especular relleno letras acordeon-imagenes agua tooltip dock foco-escena tilt spotlight mazo avatares recorrer-serie holo puntaje',
   'Se mueve sola': 'rim-glow cometa shimmer matriz', 'Mantené apretado': 'tecla mantener-confirmar', 'Arrastrá': 'escena-3d deslizar-confirmar slider-magnetico elastico segmentado rueda hoja reordenar galeria-curva carrusel',
   'Usá las flechas': 'navegacion-jugable', 'Escribí': 'codigo', 'Compará': 'radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina', 'Bajá por la página': 'parallax video-expandible tipografia-cinetica despiece storytelling',
 };

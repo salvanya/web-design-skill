@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="99 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="100 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>17</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>7</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>18</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>7</span></a><a href="#g-listas">Listas <span>5</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>6</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-efectos-3d">3D e imágenes <span>3</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>99 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>100 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -165,7 +165,7 @@ for (const zona of __r.querySelectorAll('.zona-iman')) {
 </style>
 <div class="demo" style="background:#0e1514;padding:32px;border-radius:12px"><button class="rim"><span>Generar propuesta</span></button></div></div>
 <div class="mu-pie"><h3>Borde que brilla</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre rim-glow">rim-glow</button><p>Destacar una acción especial en fondos oscuros.</p>
-<details><summary>Detalles</summary><p>Un reflejo recorre el borde despacio. Usá dos tonos de la marca, no un arcoíris.</p><p><strong>Evitar:</strong> más de uno por página; sitios sobrios; tarjetas y botones muy anchos, donde el reflejo se acelera en los lados largos (usar cometa).</p></details></div>
+<details><summary>Detalles</summary><p>Un reflejo recorre el borde despacio. Usá dos tonos de la marca, no un arcoíris.</p><p><strong>Evitar:</strong> más de uno por página; sitios sobrios (usar especular); tarjetas y botones muy anchos, donde el reflejo se acelera en los lados largos (usar cometa).</p></details></div>
 </article>
 <article id="borde-degradado" class="mu-ficha " data-busca="Borde con degradado borde-degradado Gradient border (border-area) un botón con borde sobre una foto o un degradado: el centro deja ver el fondo">
 <div class="mu-escena"><style>
@@ -248,6 +248,55 @@ __r.querySelectorAll('.com').forEach(el => cometa(el));
 </script></div>
 <div class="mu-pie"><h3>Cometa en el borde</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre cometa">cometa</button><p>Un único botón, pastilla o tarjeta que tiene que llamar la atención en una página oscura: probar gratis, plan recomendado, lanzamiento.</p>
 <details><summary>Detalles</summary><p>Una estrella recorre el contorno exacto, a la misma velocidad en los lados largos y en las curvas, con una cola que se apaga y algo de polvo. Con el mouse o el foco se apura, y al tocar se enciende todo el borde. Toma la forma del elemento: sirve igual para un botón, una pastilla o una tarjeta. Fuera de pantalla no gasta nada.</p><p><strong>Evitar:</strong> más de uno por pantalla; fondos claros, donde la luz no se ve; al lado de texto largo, donde distrae (o que se apague sola con vueltas: 2).</p></details></div>
+</article>
+<article id="especular" class="mu-ficha " data-busca="Canto que refleja especular Specular button / glass edge highlight uno o dos botones de vidrio en una página oscura y cuidada: producto, estudio, lanzamiento">
+<div class="mu-escena"><style>
+/* --ex y --ey: dónde pega la luz, de 0 a 1. --ef: fuerza. Los valores de acá son los que quedan si no corre el script */
+.esp { --esp-luz:#fff; --esp-canto:rgb(255 255 255 / .17); --ex:.2; --ey:0; --ef:.5; position:relative; isolation:isolate; padding:17px 28px; border:0; border-radius:16px; background:linear-gradient(rgb(255 255 255 / .09), rgb(255 255 255 / .04)); color:#fff; font-family:inherit; font-weight:600; font-size:1rem; line-height:1; white-space:nowrap; cursor:pointer; transition: transform 260ms var(--ease-spring); }
+.esp:active { transform:scale(.97); transition: transform var(--t-press) ease-out; }
+.esp::before, .esp::after { content:""; position:absolute; pointer-events:none; }
+.esp::before { inset:0; padding:1.3px; border-radius:inherit; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); /* solo el canto */
+  background:radial-gradient(72px circle at calc(var(--ex) * 100%) calc(var(--ey) * 100%), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 100%), transparent) 12%, transparent),
+    radial-gradient(58px circle at calc(100% - var(--ex) * 100%) calc(100% - var(--ey) * 100%), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 55%), transparent), transparent), var(--esp-canto); }
+.esp::after { inset:-48px; z-index:-1; /* el resplandor, encima del vidrio y debajo del texto. Sale 48px del botón: la sección que lo contiene lleva overflow-x:clip, o en celulares aparece scroll horizontal */
+  background:radial-gradient(46px circle at calc(48px + (100% - 96px) * var(--ex)) calc(48px + (100% - 96px) * var(--ey)), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 15%), transparent), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 5%), transparent) 45%, transparent),
+    radial-gradient(34px circle at calc(48px + (100% - 96px) * (1 - var(--ex))) calc(48px + (100% - 96px) * (1 - var(--ey))), color-mix(in srgb, var(--esp-luz) calc(var(--ef) * 7%), transparent), transparent); }
+@media (prefers-reduced-motion: reduce) { .esp:active { transform:none; filter:brightness(.88); } }
+@media (forced-colors: active) { .esp { border:1px solid ButtonText; } .esp::before, .esp::after { display:none; } }
+.esp-noche { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:20px; width:100%; overflow:clip; padding:52px 20px; border-radius:var(--r-md); background:#0e1514; } .esp-noche :focus-visible { outline-color:#5fd6c6; }
+.esp-redondo { display:grid; place-items:center; width:50px; height:50px; padding:0; border-radius:50%; } .esp-redondo svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+<div class="demo"><div class="esp-noche"><button type="button" class="esp">Ver la colección</button><button type="button" class="esp esp-redondo" aria-label="Escuchar la historia"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8v4h2.5L10 15V5L6.5 8zM13 7.5a3.5 3.5 0 0 1 0 5M15.3 5.2a6.8 6.8 0 0 1 0 9.6"/></svg></button></div></div>
+<script type="module">const __r = document.getElementById('especular');
+
+// Una sola luz para todos los botones de la página. alcance: desde cuántos px se enciende. reposo: cuánto brilla sin nadie cerca.
+const calmo = matchMedia('(prefers-reduced-motion: reduce)'), visibles = new Set(); let mouse = null, raf = 0, antes = 0;
+const mirar = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? visibles.add(e.target._esp) : visibles.delete(e.target._esp)); pedir(); });
+const pedir = () => { if (!raf && visibles.size) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+const cuadro = t => {
+  const dt = Math.min(t - antes, 50) / 1000, luz = mouse && !calmo.matches ? mouse : [innerWidth * -.2, -60]; antes = t; let sigue = false;
+  const medidas = [...visibles].map(b => [b, b.el.getBoundingClientRect()]).filter(([, r]) => r.width); // primero medir todo, después escribir
+  for (const [b, r] of medidas) {
+    const nx = (luz[0] - r.left - r.width / 2) / r.width, ny = (luz[1] - r.top - r.height / 2) / r.height;
+    if (Math.hypot(nx, ny) > .12) b.meta = Math.atan2(ny, nx); // justo en el centro no hay un lado: se queda donde estaba
+    const lejos = mouse ? Math.hypot(Math.max(r.left - mouse[0], 0, mouse[0] - r.right), Math.max(r.top - mouse[1], 0, mouse[1] - r.bottom)) : Infinity;
+    const cerca = b.el.matches(':focus-visible') ? 1 : Math.max(0, 1 - lejos / b.alcance), fuerza = b.reposo + (1 - b.reposo) * cerca * cerca * (3 - 2 * cerca);
+    b.angulo ??= b.meta ?? -2; b.fuerza ??= fuerza; // el primer cuadro ya sale en su lugar
+    const falta = Math.atan2(Math.sin((b.meta ?? b.angulo) - b.angulo), Math.cos((b.meta ?? b.angulo) - b.angulo)), paso = calmo.matches ? 1 : 1 - Math.exp(-dt * 9); // por el camino más corto
+    b.angulo += falta * paso; b.fuerza += (fuerza - b.fuerza) * paso; if (Math.abs(falta) > .002 || Math.abs(fuerza - b.fuerza) > .002) sigue = true;
+    const c = Math.cos(b.angulo), s = Math.sin(b.angulo), borde = Math.max(Math.abs(c), Math.abs(s)) * 2; // del ángulo al punto del borde
+    b.el.style.setProperty('--ex', (.5 + c / borde).toFixed(4)); b.el.style.setProperty('--ey', (.5 + s / borde).toFixed(4)); b.el.style.setProperty('--ef', b.fuerza.toFixed(3));
+  }
+  raf = sigue ? requestAnimationFrame(cuadro) : 0;
+};
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse = [e.clientX, e.clientY]; pedir(); } }, { passive: true });
+document.documentElement.addEventListener('pointerleave', () => { mouse = null; pedir(); });
+addEventListener('scroll', pedir, { passive: true, capture: true }); calmo.addEventListener('change', pedir);
+export function especular(el, { alcance = 240, reposo = .38 } = {}) { el._esp = { el, alcance, reposo }; mirar.observe(el); el.addEventListener('focus', pedir); el.addEventListener('blur', pedir); }
+__r.querySelectorAll('.esp').forEach(el => especular(el));
+</script></div>
+<div class="mu-pie"><h3>Canto que refleja</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre especular">especular</button><p>Uno o dos botones de vidrio en una página oscura y cuidada: producto, estudio, lanzamiento.</p>
+<details><summary>Detalles</summary><p>El canto del vidrio brilla del lado del cursor, y enfrente aparece un reflejo más débil. Empieza a encenderse antes de que el mouse llegue, y el brillo se desliza por el borde en lugar de saltar. Sin mouse, la luz queda fija en la pantalla y el reflejo cambia apenas al bajar por la página.</p><p><strong>Evitar:</strong> fondos claros, donde el reflejo no se ve (usar borde-degradado); llamar la atención sin que nadie se acerque (usar rim-glow o cometa); grillas de tarjetas (usar spotlight).</p></details></div>
 </article>
 <article id="boton-estado" class="mu-ficha " data-busca="Botón con espera y confirmación boton-estado Button loading / success acciones que esperan al servidor">
 <div class="mu-escena"><style>
@@ -1798,7 +1847,7 @@ for (const g of __r.querySelectorAll('.luces')) {
 }
 </script></div>
 <div class="mu-pie"><h3>Luz que sigue al mouse</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre spotlight">spotlight</button><p>Grillas de funciones en fondo oscuro.</p>
-<details><summary>Detalles</summary><p>La luz toca también los bordes de las tarjetas vecinas, como si fuera una sola lámpara. No reemplazar las medidas por <code>background-attachment: fixed</code>: es más corto, pero la luz desaparece en cuanto una tarjeta tiene <code>transform</code>.</p><p><strong>Evitar:</strong> fondos claros, donde casi no se percibe.</p></details></div>
+<details><summary>Detalles</summary><p>La luz toca también los bordes de las tarjetas vecinas, como si fuera una sola lámpara. No reemplazar las medidas por <code>background-attachment: fixed</code>: es más corto, pero la luz desaparece en cuanto una tarjeta tiene <code>transform</code>.</p><p><strong>Evitar:</strong> fondos claros, donde casi no se percibe; un botón suelto (usar especular).</p></details></div>
 </article>
 <article id="mazo" class="mu-ficha " data-busca="Mazo que se abre mazo Card stack hover insinuar que hay más elementos: carpetas, colecciones">
 <div class="mu-escena"><style>
