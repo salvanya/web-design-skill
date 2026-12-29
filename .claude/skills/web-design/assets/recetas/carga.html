@@ -18,7 +18,7 @@
 <script type="module">const c = document.querySelector('.carga'); const alt = () => c.ariaBusy = String(c.ariaBusy !== 'true'); document.querySelector('.cargar').onclick = alt; setTimeout(alt, 1200);</script>
 </section><!--fin-->
 
-<section data-receta="shimmer" data-nombre="Shimmer text" data-usar="estado en curso: pensando, generando" data-evitar="títulos y texto que hay que leer">
+<section data-receta="shimmer" data-nombre="Shimmer text" data-usar="estado en curso: pensando, generando" data-evitar="títulos (usar texto-destello o texto-degradado); texto que hay que leer">
 <h2>Texto con brillo <code>shimmer</code></h2><p>La versión orgánica usa dos ritmos distintos y no se nota el bucle.</p>
 <style>
 .brillo { font-weight:600; color:transparent; background:linear-gradient(100deg,#5b6562 40%,#b9c3c0 50%,#5b6562 60%) 0 0/250% 100%; background-clip:text; animation: brillo 2.2s linear infinite; } @keyframes brillo { from { background-position:125% 0; } to { background-position:-25% 0; } }

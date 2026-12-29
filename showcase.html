@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="110 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="112 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <style>
 /* Tokens de movimiento, forma y profundidad. Copiar una sola vez al proyecto,
@@ -87,9 +87,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>3</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>5</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>110 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
+<header><h1>112 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -1477,6 +1477,69 @@ __r.querySelector('.repetir-m').onclick = () => { els.forEach(x => { x.style.tra
 <div class="mu-pie"><h3>Revelar con máscara</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre mascara">mascara</button><p>Un título o una imagen al entrar en pantalla.</p>
 <details><summary>Detalles</summary><p>Un barrido se siente como una entrada. Sin JS el contenido queda visible.</p><p><strong>Evitar:</strong> todas las secciones de la página.</p></details></div>
 </article>
+<article id="texto-degradado" class="mu-ficha " data-busca="Color que corre por las letras texto-degradado Animated gradient text una o dos palabras protagonistas de una portada con color propio: festival, temporada, lanzamiento, campaña">
+<div class="mu-escena"><style>
+.color-vivo { --c1:#8a5c00; --c2:#bf4a08; --c3:#b8264f; display:inline-block; padding-block:.12em; margin-block:-.12em; /* lugar para las colas de la g y la j */ color:transparent; background:linear-gradient(in oklab 100deg, var(--c1), var(--c2), var(--c3)) 0 0/300% 100%; background-clip:text; -webkit-background-clip:text; }
+.color-vivo.manchas { background:radial-gradient(closest-side in oklab, var(--c1), transparent) 0% 40%/75% 320% no-repeat, radial-gradient(closest-side in oklab, var(--c3), transparent) 100% 60%/85% 300% no-repeat, var(--c2); background-clip:text; -webkit-background-clip:text; }
+@property --tg-abre { syntax:"<angle>"; inherits:false; initial-value:-50deg; }
+.color-vivo.abanico { background:conic-gradient(from calc(var(--tg-abre) - 90deg) at 50% 190% in oklab, var(--c1), var(--c2) 90deg, var(--c3) 180deg, var(--c1)); background-clip:text; -webkit-background-clip:text; } /* el centro va debajo de las letras: la unión del círculo nunca se ve */
+.color-vivo::selection { color:#fff; background:var(--c2); }
+@media (prefers-reduced-motion: no-preference) { .color-vivo { animation: tg-corre 5s var(--ease-in-out) infinite alternate paused; } .color-vivo.manchas { animation: tg-flota 9s ease-in-out infinite alternate paused; } .color-vivo.abanico { animation: tg-abre 4s ease-in-out infinite alternate paused; } }
+@keyframes tg-corre { to { background-position:100% 0; } }
+@keyframes tg-flota { 35% { background-position:70% 65%, 20% 30%, 0 0; } 70% { background-position:110% 30%, 45% 75%, 0 0; } to { background-position:40% 60%, -10% 40%, 0 0; } }
+@keyframes tg-abre { to { --tg-abre:50deg; } }
+@media print { .color-vivo, .color-vivo.manchas, .color-vivo.abanico { color:var(--c2); background:none; } } /* las impresoras no pintan fondos: sin esto el título sale en blanco */
+.tintas { display:grid; justify-items:start; gap:14px; font-size:2.2rem; line-height:1.15; font-weight:700; letter-spacing:-.02em; }
+</style>
+<div class="demo"><div class="tintas"><span class="color-vivo">Otoño en la sierra</span><span class="color-vivo manchas" style="--c1:#c04a06;--c2:#b8264f;--c3:#86307c">Fruta de estación</span><span class="color-vivo abanico" style="--c1:#0b7358;--c2:#0b6c91;--c3:#2f52a8">Travesía al sur</span></div></div>
+<script type="module">const __r = document.getElementById('texto-degradado');
+
+// segundos: cuánto se mueve cada vez que entra en pantalla. Más de 5 pide un botón de pausa a la vista.
+export function colorVivo(el, { segundos = 5 } = {}) {
+  let ritmo = 0, meta = 0, raf = 0, antes, reloj, encima = false;
+  const cuadro = t => { ritmo += (meta - ritmo) * (1 - Math.exp(-Math.min(t - antes, 50) / 260)); antes = t; if (Math.abs(meta - ritmo) < .02) ritmo = meta; // arranca y frena de a poco, sin saltos de color
+    for (const a of el.getAnimations()) if (ritmo) { a.playbackRate = ritmo; a.play(); } else a.pause();
+    raf = ritmo === meta ? 0 : requestAnimationFrame(cuadro); };
+  const ir = a => { meta = a; if (!raf && ritmo !== meta) { antes = performance.now(); raf = requestAnimationFrame(cuadro); } };
+  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { encima = true; ir(1); } }); el.addEventListener('pointerleave', () => { encima = false; clearTimeout(reloj); ir(0); });
+  new IntersectionObserver(([e]) => { clearTimeout(reloj); if (!e.isIntersecting) return ir(0); ir(1); if (segundos < Infinity) reloj = setTimeout(() => encima || ir(0), segundos * 1000 - 800); }, { threshold: .5 }).observe(el);
+}
+__r.querySelectorAll('.color-vivo').forEach(el => colorVivo(el));
+</script></div>
+<div class="mu-pie"><h3>Color que corre por las letras</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre texto-degradado">texto-degradado</button><p>Una o dos palabras protagonistas de una portada con color propio: festival, temporada, lanzamiento, campaña.</p>
+<details><summary>Detalles</summary><p>Tres maneras de moverse: el color se desliza, flota en <code>manchas</code> o se abre en <code>abanico</code>. Se mueve cinco segundos al entrar en pantalla y frena de a poco; con el mouse vuelve a andar. Sin script queda quieto, y al imprimir sale en un color liso.</p><p><strong>Evitar:</strong> más de una frase por página; párrafos y texto de menos de 24px; tonos sin contraste 3:1 contra el fondo; violeta a azul si no es la marca; marcas sobrias (usar texto-destello); un estado en curso (usar shimmer); interfaces de trabajo.</p></details></div>
+</article>
+<article id="texto-destello" class="mu-ficha " data-busca="Luz que cruza el texto texto-destello Shiny text / light sweep un título corto o un sello que tiene que sentirse de metal, vidrio o papel de lujo: edición limitada, aniversario, plan premium">
+<div class="mu-escena"><style>
+@property --td-x { syntax:"<percentage>"; inherits:false; initial-value:-60%; }
+.destello { --base:#93a5a0; --luz:#fff; --ancho:26%; --medio:color-mix(in oklab, var(--luz) 45%, var(--base)); display:inline-block; padding-block:.12em; margin-block:-.12em; color:transparent; background:linear-gradient(110deg, var(--base) calc(var(--td-x) - var(--ancho)), var(--medio) calc(var(--td-x) - var(--ancho) * .42), var(--luz) var(--td-x), var(--medio) calc(var(--td-x) + var(--ancho) * .42), var(--base) calc(var(--td-x) + var(--ancho))); background-clip:text; -webkit-background-clip:text; transition: --td-x var(--tarda, 320ms) var(--va, var(--ease-out)); } /* en fondos claros: --base oscuro y una --luz que conserve 3:1 */
+.destello.cromo { --ancho:30%; background:linear-gradient(110deg, var(--base) calc(var(--td-x) - 30%), var(--medio) calc(var(--td-x) - 25%), var(--base) calc(var(--td-x) - 20%), var(--base) calc(var(--td-x) - 14%), var(--luz) calc(var(--td-x) - 4%), var(--luz) calc(var(--td-x) + 3%), var(--base) calc(var(--td-x) + 7%), var(--base) calc(var(--td-x) + 13%), var(--luz) calc(var(--td-x) + 16%), var(--base) calc(var(--td-x) + 21%)); background-clip:text; -webkit-background-clip:text; }
+.destello::selection { color:#0e1514; background:var(--luz); }
+@media (prefers-reduced-motion: reduce) { .destello { transition:none; } }
+.dst-noche { display:grid; justify-items:center; gap:22px; width:100%; padding:40px 16px; border-radius:var(--r-md); background:#0e1514; text-align:center; font-size:2.1rem; line-height:1.15; font-weight:700; letter-spacing:-.02em; }
+@media print { .destello, .destello.cromo { color:#1d2422; background:none; } .dst-noche { background:none; } } /* en papel, tinta oscura y sin la placa */
+</style>
+<div class="demo"><div class="dst-noche"><span class="destello">Edición aniversario</span><span class="destello cromo" style="--base:#8d9399">Titanio grado 5</span></div></div>
+<script type="module">const __r = document.getElementById('texto-destello');
+
+// veces: cuántas pasadas da al entrar en pantalla, con descanso (en ms) entre una y otra. Devuelve la función que lo hace pasar: sirve para festejar algo, como un código aceptado.
+export function destello(el, { veces = 1, dura = 1700, descanso = 900 } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), IZQ = -60, DER = 160; let reloj, encima = false;
+  const poner = (x, ms, curva) => { el.style.setProperty('--tarda', ms + 'ms'); el.style.setProperty('--va', curva); el.style.setProperty('--td-x', x + '%'); };
+  const pasar = (n = 1) => { clearTimeout(reloj); if (calmo.matches || encima || n < 1) return; el.style.transition = 'none'; poner(IZQ, 0, 'linear'); void el.offsetWidth; el.style.transition = ''; poner(DER, dura, 'var(--ease-in-out)'); reloj = setTimeout(pasar, dura + descanso, n - 1); };
+  const donde = e => { const r = el.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 100; };
+  el.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || calmo.matches) return; const x = donde(e);
+    if (!encima) { encima = true; clearTimeout(reloj); const ya = parseFloat(getComputedStyle(el).getPropertyValue('--td-x')); if (ya < -25 || ya > 125) { el.style.transition = 'none'; poner(x < 50 ? IZQ : DER, 0, 'linear'); void el.offsetWidth; el.style.transition = ''; } } // si estaba afuera, entra por el lado del puntero
+    poner(x, 320, 'var(--ease-out)'); });
+  el.addEventListener('pointerleave', e => { if (encima) { encima = false; poner(donde(e) < 50 ? IZQ : DER, 700, 'var(--ease-out)'); } });
+  new IntersectionObserver((es, ojo) => { if (es.some(e => e.isIntersecting)) { ojo.disconnect(); pasar(veces); } }, { threshold: .8 }).observe(el);
+  return pasar;
+}
+__r.querySelectorAll('.destello').forEach((el, i) => destello(el, { dura: 1700 + i * 300 }));
+</script></div>
+<div class="mu-pie"><h3>Luz que cruza el texto</h3><span class="mu-gesto">Pasá el mouse</span><button class="mu-copiar" aria-label="Copiar el nombre texto-destello">texto-destello</button><p>Un título corto o un sello que tiene que sentirse de metal, vidrio o papel de lujo: edición limitada, aniversario, plan premium.</p>
+<details><summary>Detalles</summary><p>Un reflejo inclinado pasa una vez al entrar en pantalla. Con el mouse, la luz sigue al puntero y al salir se escapa por el lado más cercano. Con <code>cromo</code> son varias franjas, como en un metal pulido.</p><p><strong>Evitar:</strong> un estado en curso, que pide un brillo que se repite (usar shimmer); párrafos; más de uno por pantalla; marcas coloridas (usar texto-degradado); botones (usar especular).</p></details></div>
+</article>
 <article id="limpiar-campo" class="mu-ficha " data-busca="Limpiar un campo limpiar-campo Input clear with dissolve buscadores y filtros">
 <div class="mu-escena"><style>
 .busca { position:relative; display:flex; width:min(320px,100%); } .busca input { width:100%; font:inherit; padding:12px 46px 12px 14px; border:1.5px solid #7c8784; border-radius:10px; background:var(--hoja); color:inherit; } .busca button { position:absolute; right:4px; top:4px; bottom:4px; width:40px; border:0; border-radius:7px; display:grid; place-items:center; padding:0; background:none; color:var(--suave); cursor:pointer; } .busca svg { width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
@@ -2576,7 +2639,7 @@ const c = __r.querySelector('.carga'); const alt = () => c.ariaBusy = String(c.a
 </style>
 <div class="demo"><span class="brillo">Analizando documentos</span><span class="brillo organico">Escribiendo la propuesta</span></div></div>
 <div class="mu-pie"><h3>Texto con brillo</h3><span class="mu-gesto">Se mueve sola</span><button class="mu-copiar" aria-label="Copiar el nombre shimmer">shimmer</button><p>Estado en curso: pensando, generando.</p>
-<details><summary>Detalles</summary><p>La versión orgánica usa dos ritmos distintos y no se nota el bucle.</p><p><strong>Evitar:</strong> títulos y texto que hay que leer.</p></details></div>
+<details><summary>Detalles</summary><p>La versión orgánica usa dos ritmos distintos y no se nota el bucle.</p><p><strong>Evitar:</strong> títulos (usar texto-destello o texto-degradado); texto que hay que leer.</p></details></div>
 </article>
 <article id="matriz" class="mu-ficha " data-busca="Matriz de puntos matriz Dot matrix loader espera corta con carácter propio">
 <div class="mu-escena"><style>

@@ -9,7 +9,7 @@ const assets = fileURLToPath(new URL('../assets/', import.meta.url)), leer = f =
 const GRUPOS = [['botones', 'Botones'], ['iconos-estados', 'Iconos y estados'], ['numeros', 'Números'], ['texto', 'Texto'], ['navegacion', 'Navegación'], ['superficies', 'Menús y modales'], ['tarjetas', 'Tarjetas e imágenes'], ['listas', 'Listas'], ['carga', 'Carga'], ['gestos', 'Gestos'], ['pulido', 'Pulido visual'], ['galerias', 'Galerías'], ['efectos-3d', '3D'], ['efectos-canvas', 'Canvas'], ['efectos-scroll', 'Scroll']];
 // Cómo se dispara cada una. Lo que no figura se activa con un toque.
 const GESTO = {
-  'Pasá el mouse': 'learn-more boton-expandible magnetico borde-degradado especular relleno letras galeria-acordeon agua tooltip dock foco-escena tilt spotlight mazo avatares recorrer-serie lista-viva holo relieve metal puntaje',
+  'Pasá el mouse': 'learn-more boton-expandible magnetico borde-degradado especular relleno letras galeria-acordeon agua tooltip dock foco-escena tilt spotlight mazo avatares recorrer-serie lista-viva holo relieve metal puntaje texto-degradado texto-destello',
   'Se mueve sola': 'rim-glow cometa shimmer matriz muro-deriva', 'Mantené apretado': 'tecla mantener-confirmar', 'Arrastrá': 'escena-3d deslizar-confirmar slider-magnetico elastico segmentado rueda dial hoja reordenar fila-deslizable galeria-curva carrusel-profundidad carrusel',
   'Usá las flechas': 'navegacion-jugable', 'Escribí': 'codigo', 'Compará': 'radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina', 'Bajá por la página': 'parallax video-expandible tipografia-cinetica despiece storytelling',
 };
