@@ -7,6 +7,63 @@
 <body>
 <main>
 <h1>Listas y orden</h1>
+<section data-receta="lista-viva" data-nombre="Animated list / gliding highlight list" data-usar="listas de cosas que se abren, con scroll propio: archivos, conversaciones, resultados, el panel izquierdo de una app" data-evitar="elegir un valor de un formulario (usar desplegable); acciones por fila en el celular (usar fila-deslizable); listas de menos de seis filas, que no necesitan scroll propio; tablas con columnas para comparar">
+<h2>Lista con guía <code>lista-viva</code></h2><p>Una sola marca viaja hasta la fila que mirás y, cuando te vas, vuelve a la que está abierta. Las filas entran con un rebote leve por el borde por donde asoman; si se baja rápido, están ahí sin hacer esperar. El difuminado avisa que hay más. Con teclado es una sola parada de Tab y se recorre con flechas, Inicio y Fin.</p>
+<style>
+.lv { --radio:9px; --aire:8px; width:min(420px,100%); overflow:hidden; border-radius:calc(var(--radio) + var(--aire)); background:var(--hoja); box-shadow:var(--elev-2); }
+.lv-caja { --arriba:0px; --abajo:0px; position:relative; isolation:isolate; max-height:340px; padding:var(--aire); overflow-y:auto; scroll-padding-block:44px; scrollbar-width:thin; scrollbar-color:rgb(29 36 34 / .28) transparent; mask-image:linear-gradient(transparent, #000 var(--arriba), #000 calc(100% - var(--abajo)), transparent); }
+.lv ul { display:grid; gap:2px; margin:0; padding:0; list-style:none; }
+.lv a { display:grid; grid-template-columns:36px minmax(0,1fr) auto; gap:0 12px; align-items:center; min-height:56px; padding:8px 12px 8px 10px; border-radius:var(--radio); color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; } .lv a:focus-visible { outline-offset:-2px; }
+.lv a > span { min-width:0; } .lv strong, .lv small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; line-height:1.35; } .lv strong { font-size:.95rem; font-weight:600; } .lv small, .lv time { color:var(--suave); font-size:.84rem; font-variant-numeric:tabular-nums; }
+.lv svg { box-sizing:border-box; width:36px; height:36px; padding:8px; border-radius:7px; background:rgb(29 36 34 / .06); color:var(--suave); fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; transition:background var(--t-enter), color var(--t-enter); } .lv [aria-current] svg { background:var(--acento); color:#fff; }
+.lv-guia { position:absolute; z-index:-1; left:var(--aire); right:var(--aire); top:0; height:var(--h,56px); border-radius:var(--radio); background:rgb(29 36 34 / .07); translate:0 var(--y,0px); opacity:0; transition:opacity var(--t-exit); } .lv-hay .lv-guia { opacity:1; } .lv-guia.lv-viaja { transition:opacity var(--t-exit), translate var(--t-enter) var(--ease-out), height var(--t-enter) var(--ease-out); }
+/* Se mueve el link y no la fila: así el observador mide siempre una caja quieta */
+.lv-entra a { animation:lv-entra var(--t-surface) var(--ease-spring) backwards; animation-delay:calc(var(--turno,0) * var(--t-stagger)); } @keyframes lv-entra { from { opacity:0; transform:translateY(var(--desde,14px)) scale(.95); } }
+@media (prefers-reduced-motion:reduce) { .lv-entra a { animation:none; } .lv-guia.lv-viaja { transition:none; } }
+@media (forced-colors:active) { .lv { border:1px solid; } .lv-guia { background:none; outline:2px solid Highlight; outline-offset:-2px; } }
+</style>
+<div class="demo"><nav class="lv" aria-label="Archivos del proyecto"><div class="lv-caja"><div class="lv-guia" aria-hidden="true"></div><ul>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h3l2 2h6A1.5 1.5 0 0 1 17 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5z"/></svg><span><strong>Casa Funes</strong><small>24 archivos</small></span><time>5 min</time></a></li>
+<li><a href="#" aria-current="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4h11A1.5 1.5 0 0 1 17 5.500v9a1.5 1.5 0 0 1-1.5 1.500h-11A1.5 1.5 0 0 1 3 14.500v-9A1.5 1.5 0 0 1 4.5 4zM3.5 14l4-4 3 3 2-2 4 4M12.5 7.500h.01"/></svg><span><strong>Fachada norte.jpg</strong><small>2,4 MB</small></span><time>18 min</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5h11A1.5 1.5 0 0 1 17 6.500v7a1.5 1.5 0 0 1-1.5 1.500h-11A1.5 1.5 0 0 1 3 13.500v-7A1.5 1.5 0 0 1 4.5 5zM8.5 7.800v4.400l3.7-2.200z"/></svg><span><strong>Recorrido.mp4</strong><small>148 MB</small></span><time>1 h</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h5.500L15 6.500V15.500A1.5 1.5 0 0 1 13.5 17h-7.500A1 1 0 0 1 5 16V4a1 1 0 0 1 1-1zM8 9.500h4M8 12.500h4"/></svg><span><strong>Notas de la reunión</strong><small>3 páginas</small></span><time>3 h</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h5.500L15 6.500V15.500A1.5 1.5 0 0 1 13.5 17h-7.500A1 1 0 0 1 5 16V4a1 1 0 0 1 1-1zM8 9.500h4M8 12.500h4"/></svg><span><strong>Presupuesto cocina.pdf</strong><small>680 KB</small></span><time>Ayer</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4h11A1.5 1.5 0 0 1 17 5.500v9a1.5 1.5 0 0 1-1.5 1.500h-11A1.5 1.5 0 0 1 3 14.500v-9A1.5 1.5 0 0 1 4.5 4zM3.5 14l4-4 3 3 2-2 4 4M12.5 7.500h.01"/></svg><span><strong>Muestras de piso.png</strong><small>5,1 MB</small></span><time>Ayer</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h3l2 2h6A1.5 1.5 0 0 1 17 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5z"/></svg><span><strong>Planos definitivos</strong><small>11 archivos</small></span><time>Lunes</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h5.500L15 6.500V15.500A1.5 1.5 0 0 1 13.5 17h-7.500A1 1 0 0 1 5 16V4a1 1 0 0 1 1-1zM8 9.500h4M8 12.500h4"/></svg><span><strong>Permiso de obra.pdf</strong><small>1,2 MB</small></span><time>Lunes</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 5h11A1.5 1.5 0 0 1 17 6.500v7a1.5 1.5 0 0 1-1.5 1.500h-11A1.5 1.5 0 0 1 3 13.500v-7A1.5 1.5 0 0 1 4.5 5zM8.5 7.800v4.400l3.7-2.200z"/></svg><span><strong>Avance semana 12.mov</strong><small>86 MB</small></span><time>12 dic</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 4h11A1.5 1.5 0 0 1 17 5.500v9a1.5 1.5 0 0 1-1.5 1.500h-11A1.5 1.5 0 0 1 3 14.500v-9A1.5 1.5 0 0 1 4.5 4zM3.5 14l4-4 3 3 2-2 4 4M12.5 7.500h.01"/></svg><span><strong>Jardín, opción B.jpg</strong><small>3,6 MB</small></span><time>10 dic</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3h5.500L15 6.500V15.500A1.5 1.5 0 0 1 13.5 17h-7.500A1 1 0 0 1 5 16V4a1 1 0 0 1 1-1zM8 9.500h4M8 12.500h4"/></svg><span><strong>Lista de proveedores</strong><small>42 filas</small></span><time>4 dic</time></a></li>
+<li><a href="#"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5a1.5 1.5 0 0 1 1.5-1.5h3l2 2h6A1.5 1.5 0 0 1 17 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 13.5z"/></svg><span><strong>Archivo 2025</strong><small>118 archivos</small></span><time>28 nov</time></a></li>
+</ul></div></nav></div>
+<script type="module">
+// Las filas son links comunes: sin este código la lista igual se usa. La fila abierta lleva aria-current.
+// unaVez: cada fila entra animada solo la primera vez. Si se agregan filas o cambia cuál está abierta, llamar a la función que devuelve.
+export function listaViva(caja, { unaVez = false } = {}) {
+  const ul = caja.querySelector('ul'), guia = caja.querySelector('.lv-guia'), calmo = matchMedia('(prefers-reduced-motion: reduce)'), links = () => [...ul.querySelectorAll('li > a')], vistas = new WeakSet(); let fila = null, encima = false, primera = true, mx, my;
+  const seVe = li => li.offsetTop + li.offsetHeight > caja.scrollTop && li.offsetTop < caja.scrollTop + caja.clientHeight;
+  const ubicar = () => { if (fila) { guia.style.setProperty('--y', fila.offsetTop + 'px'); guia.style.setProperty('--h', fila.offsetHeight + 'px'); } };
+  const guiar = a => { const li = a?.closest('li') ?? null; if (li === fila) return; guia.classList.toggle('lv-viaja', !!(li && fila && seVe(fila))); if (li) fila = li; caja.classList.toggle('lv-hay', !!li); ubicar(); if (!li) fila = null; }; // si la fila anterior quedó fuera de la vista, aparece en vez de cruzar toda la lista
+  const reposo = () => guiar(ul.contains(document.activeElement) ? document.activeElement.closest('li > a') : ul.querySelector('[aria-current]'));
+  const parada = a => links().forEach(x => x.tabIndex = x === a ? 0 : -1);
+  const bordes = () => { caja.style.setProperty('--arriba', Math.min(caja.scrollTop, 40) + 'px'); caja.style.setProperty('--abajo', Math.max(0, Math.min(caja.scrollHeight - caja.clientHeight - caja.scrollTop, 40)) + 'px'); };
+  // Sin root: cuenta lo que de verdad se ve, tanto si se mueve la lista como la página
+  const io = new IntersectionObserver(es => { const entran = es.filter(e => e.isIntersecting), medio = caja.getBoundingClientRect(), centro = medio.top + medio.height / 2, muchas = !primera && entran.length > 3;
+    for (const e of es) if (!e.isIntersecting) e.target.classList.remove('lv-entra');
+    entran.forEach((e, i) => { const li = e.target; if (muchas || unaVez && vistas.has(li)) return; vistas.add(li); li.style.setProperty('--turno', primera ? Math.min(i, 7) : 0); li.style.setProperty('--desde', (primera || e.boundingClientRect.top > centro ? 14 : -14) + 'px'); li.classList.add('lv-entra'); }); if (entran.length) primera = false; });
+  caja.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || e.screenX === mx && e.screenY === my) return; mx = e.screenX; my = e.screenY; encima = true; const a = e.target.closest('li > a'); if (a) guiar(a); }); // si lo que se mueve es la lista bajo un mouse quieto, no cuenta
+  caja.addEventListener('pointerleave', () => { encima = false; reposo(); });
+  ul.addEventListener('focusin', e => { const a = e.target.closest('li > a'); if (a) { parada(a); guiar(a); } }); ul.addEventListener('focusout', e => { if (!ul.contains(e.relatedTarget) && !encima) setTimeout(reposo); });
+  ul.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const l = links(), i = l.indexOf(document.activeElement), a = { ArrowDown: l[i + 1], ArrowUp: l[i - 1], Home: l[0], End: l.at(-1) }; if (i < 0 || !(e.key in a)) return; e.preventDefault(); const s = a[e.key]; if (!s) return;
+    s.focus({ preventScroll: true }); s.scrollIntoView({ block: 'nearest', behavior: calmo.matches || e.repeat ? 'instant' : 'smooth' }); });
+  caja.addEventListener('scroll', bordes, { passive: true }); new ResizeObserver(() => { bordes(); ubicar(); }).observe(caja);
+  const actualizar = () => { const l = links(); l.forEach(a => io.observe(a.closest('li'))); if (!l.some(a => a === document.activeElement)) parada(ul.querySelector('[aria-current]') ?? l[0]); bordes(); if (!encima) reposo(); }; actualizar(); return actualizar;
+}
+for (const caja of document.querySelectorAll('.lv-caja')) { const actualizar = listaViva(caja);
+  caja.addEventListener('click', e => { const a = e.target.closest('li > a'); if (!a) return; e.preventDefault(); caja.querySelector('[aria-current]')?.removeAttribute('aria-current'); a.setAttribute('aria-current', 'true'); actualizar(); }); } // acá va abrir el archivo
+</script>
+</section><!--fin-->
+
 <section data-receta="ordenar" data-nombre="Animated sorting (FLIP)" data-usar="ordenar o filtrar filas y tarjetas" data-evitar="más de unas 60 filas visibles">
 <h2>Filas que se reacomodan <code>ordenar</code></h2><p>Cada fila viaja a su lugar nuevo. La función <code>flip</code> sirve para cualquier cambio de layout.</p>
 <style>.filas { display:grid; gap:6px; width:min(420px,100%); margin:0; padding:0; list-style:none; } .filas li { display:flex; justify-content:space-between; padding:12px 16px; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); font-variant-numeric:tabular-nums; }</style>
@@ -68,7 +125,7 @@ ul.addEventListener('click', e => { const b = e.target.closest('button'); if (!b
 </script>
 </section><!--fin-->
 
-<section data-receta="fila-deslizable" data-nombre="Swipe row / swipe to reveal actions" data-usar="bandejas y listas en celular donde cada fila tiene dos o tres acciones: mensajes, avisos, pedidos, tareas" data-evitar="una sola acción por fila (usar deshacer); borrados sin vuelta atrás: el deslizamiento completo tiene que poder deshacerse (si no se puede, usar deslizar-confirmar); tablas de trabajo con mouse, donde las acciones van a la vista; más de tres acciones (usar menu); filas dentro de un carrusel, que también se mueve de costado">
+<section data-receta="fila-deslizable" data-nombre="Swipe row / swipe to reveal actions" data-usar="bandejas y listas en celular donde cada fila tiene dos o tres acciones: mensajes, avisos, pedidos, tareas" data-evitar="una sola acción por fila (usar deshacer); borrados sin vuelta atrás: el deslizamiento completo tiene que poder deshacerse (si no se puede, usar deslizar-confirmar); listas que se recorren con mouse para abrir cosas (usar lista-viva); tablas de trabajo, donde las acciones van a la vista; más de tres acciones (usar menu); filas dentro de un carrusel, que también se mueve de costado">
 <h2>Fila que se desliza <code>fila-deslizable</code></h2><p>Al correrla aparecen sus acciones. Si se sigue de largo, la última salta y ocupa toda la fila: al soltar, se cumple. Volver antes de soltar la cancela. Los tres puntos abren lo mismo sin arrastrar, con un toque o con teclado.</p>
 <style>
 .fd-lista { width:min(420px,100%); margin:0; padding:0; list-style:none; } .fd-lista li { display:flow-root; }
