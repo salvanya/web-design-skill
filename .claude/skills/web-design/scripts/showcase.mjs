@@ -14,7 +14,7 @@ const GESTO = {
   'Usá las flechas': 'navegacion-jugable', 'Escribí': 'codigo', 'Compará': 'radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina', 'Bajá por la página': 'parallax video-expandible tipografia-cinetica despiece storytelling',
 };
 const gesto = id => Object.keys(GESTO).find(g => GESTO[g].split(' ').includes(id)) || 'Tocá';
-const ANCHO = { doble: 'radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina grupo-opacidad elemento-compartido spotlight fondo-vivo holo marca-estado elastico cometa dos-caras relieve metal dial', entero: 'escena-3d galeria-acordeon muro-deriva galeria-curva carrusel-profundidad particulas agua navegacion-jugable carrusel', libre: 'parallax video-expandible tipografia-cinetica despiece storytelling' };
+const ANCHO = { doble: 'radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina grupo-opacidad elemento-compartido spotlight fondo-vivo holo marca-estado elastico cometa dos-caras relieve metal dial', entero: 'escena-3d galeria-acordeon muro-deriva galeria-curva carrusel-profundidad carpeta particulas agua navegacion-jugable carrusel', libre: 'parallax video-expandible tipografia-cinetica despiece storytelling' };
 const ancho = id => Object.keys(ANCHO).find(a => ANCHO[a].split(' ').includes(id)) || '';
 const REPETIR = { 'success-check': '.repetir-ok', palabras: '.repetir-p', mascara: '.repetir-m' }; // se ven una vez: se repiten al entrar en pantalla
 

@@ -7,7 +7,7 @@
 <body>
 <main>
 <h1>Tarjetas e imágenes</h1>
-<section data-receta="elemento-compartido" data-nombre="Shared element / expanding card" data-usar="abrir una tarjeta a su detalle, dentro de la página o entre páginas" data-evitar="un dato corto que entra del otro lado de la tarjeta (usar dos-caras)">
+<section data-receta="elemento-compartido" data-nombre="Shared element / expanding card" data-usar="abrir una tarjeta a su detalle, dentro de la página o entre páginas" data-evitar="un dato corto que entra del otro lado de la tarjeta (usar dos-caras); varios documentos que van juntos (usar carpeta)">
 <h2>La tarjeta crece desde su lugar <code>elemento-compartido</code></h2><p>La foto y el título viajan a la vista nueva. Usa View Transitions; si no existe, el cambio es directo.</p>
 <style>
 .grilla { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:16px; width:100%; }
@@ -229,7 +229,7 @@ for (const g of document.querySelectorAll('.luces')) {
 </script>
 </section><!--fin-->
 
-<section data-receta="mazo" data-nombre="Card stack hover" data-usar="insinuar que hay más elementos: carpetas, colecciones" data-evitar="">
+<section data-receta="mazo" data-nombre="Card stack hover" data-usar="insinuar que hay más elementos: carpetas, colecciones" data-evitar="mostrar qué hay adentro y dejar elegir (usar carpeta)">
 <h2>Mazo que se abre <code>mazo</code></h2><p>Al pasar, las cartas se despliegan y muestran que atrás hay contenido.</p>
 <style>
 .mazo { position:relative; display:block; width:150px; height:190px; margin:14px 70px; } .mazo i { position:absolute; inset:0; border-radius:12px; background:var(--f); border:4px solid #fffefb; box-shadow:var(--elev-2); transform-origin:50% 100%; transform:rotate(calc(var(--n) * 3deg)); transition: transform 420ms var(--ease-spring); }
