@@ -71,7 +71,7 @@ Cada pieza interactiva tiene reposo, hover, foco, pulsado, deshabilitado y carga
 - **Foco:** `:focus-visible { outline: 2px solid; outline-offset: 2px }`. No sacarlo, ni animarlo.
 - **Error:** decir qué pasó y cómo seguir, junto al campo. Color más icono o texto, nunca color solo.
 - **Vacío:** qué va a haber ahí y un botón para empezar.
-- **Borrar:** si se puede deshacer, sin confirmación y con "Deshacer". Si no se puede, confirmación que nombre lo que se pierde; si además se hace seguido, mantener apretado (receta `mantener-confirmar`).
+- **Borrar:** si se puede deshacer, sin confirmación y con "Deshacer" (receta `deshacer` en una lista, `mecha` en un botón suelto). Si no se puede, confirmación que nombre lo que se pierde; si además se hace seguido, mantener apretado (receta `mantener-confirmar`).
 - Probar con un nombre larguísimo, cero elementos y mil elementos.
 
 ## Textos

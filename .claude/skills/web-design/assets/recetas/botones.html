@@ -315,7 +315,7 @@ for (const b of document.querySelectorAll('.letras')) {
 </script>
 </section><!--fin-->
 
-<section data-receta="mantener-confirmar" data-nombre="Hold to confirm" data-usar="acciones sin vuelta atrás que se hacen seguido: borrar, pagar, finalizar" data-evitar="lo que se puede deshacer (usar deshacer); pérdidas graves, que piden un modal que las nombre">
+<section data-receta="mantener-confirmar" data-nombre="Hold to confirm" data-usar="acciones sin vuelta atrás que se hacen seguido: borrar, pagar, finalizar" data-evitar="lo que se puede deshacer (usar deshacer o mecha); pérdidas graves, que piden un modal que las nombre">
 <h2>Mantener para confirmar <code>mantener-confirmar</code></h2><p>El anillo avanza mientras se aprieta y retrocede al soltar. Funciona también con Enter o Espacio. Quien usa lector de pantalla no puede mantener: activa el botón dos veces. El aviso tiene su lugar reservado abajo: si empujara al botón, se movería justo cuando hay que mantenerlo.</p>
 <style>
 .mantener-caja { display:grid; justify-items:center; gap:10px; width:17rem; max-width:100%; }
@@ -349,6 +349,62 @@ for (const b of document.querySelectorAll('.mantener')) {
   b.addEventListener('click', e => { if (e.detail || b.dataset.e !== 'listo') return; // clic sin mouse ni teclado: lector de pantalla o control por voz
     if (Date.now() - armado < 6000) cumplir(); else { armado = Date.now(); aviso.textContent = 'Activá el botón otra vez para borrar.'; } });
 }
+</script>
+</section><!--fin-->
+
+<section data-receta="mecha" data-nombre="Fuse button / undo countdown" data-usar="una acción que se puede revertir desde su propio botón: archivar, publicar, enviar, marcar como entregado" data-evitar="filas que desaparecen de una lista (usar deshacer); lo que no tiene vuelta atrás (usar mantener-confirmar)">
+<h2>Botón con mecha <code>mecha</code></h2><p>La acción se hace al tocar, sin preguntar, y el mismo botón pasa a ser Deshacer mientras una chispa quema el anillo. Escape también deshace. Si la persona se va y vuelve con el mouse o el teclado, la cuenta espera. Un doble clic no archiva y deshace de una. Para lo que el servidor no puede revertir, como un correo, <code>esperar: true</code> lo hace recién cuando la mecha termina.</p>
+<style>
+.mec { display:inline-grid; place-items:center; min-height:44px; padding:0 18px; border:0; border-radius:var(--r-md); background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; touch-action:manipulation; transition: transform 260ms var(--ease-spring); }
+.mec:active:not([data-e=hecho]) { transform:scale(.97); transition: transform var(--t-press) ease-out; } .mec[data-e=hecho] { cursor:default; }
+.mec > span { grid-area:1/1; display:inline-flex; gap:9px; align-items:center; opacity:0; filter:blur(3px); visibility:hidden; transition: opacity var(--t-enter), filter var(--t-enter), visibility var(--t-enter); } /* las tres caras ocupan la misma celda: el ancho no cambia. La que no se ve tampoco se lee */
+.mec[data-e=listo] > .mec-listo, .mec[data-e=arde] > .mec-arde, .mec[data-e=hecho] > .mec-hecho { opacity:1; filter:none; visibility:visible; }
+.mec svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.mec-reloj { position:relative; display:grid; place-items:center; width:24px; height:24px; font-size:11px; font-variant-numeric:tabular-nums; } .mec-reloj svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; stroke-width:2; stroke-linecap:butt; }
+.mec-pista { stroke:var(--linea); } .mec-aro { stroke-dasharray:1 1; } .mec-chispa { transform-origin:12px 12px; } .mec-chispa circle { fill:var(--acento-2); stroke:color-mix(in srgb, var(--acento-2) 30%, transparent); stroke-width:2.5; transform-origin:12px 2px; }
+@media (prefers-reduced-motion: no-preference) { .mec[data-e=arde]:not(.mec-espera) .mec-chispa circle { animation: mec-chispea 260ms ease-in-out infinite alternate; } }
+@keyframes mec-chispea { from { scale:.8; } to { scale:1.25; } }
+@media (prefers-reduced-motion: reduce) { .mec:active:not([data-e=hecho]) { transform:none; } .mec > span { filter:none; } }
+.mec-ficha { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px 28px; padding:16px 18px; } .mec-ficha p { margin:0; line-height:1.4; } .mec-ficha strong { transition: color var(--t-enter); } .mec-ficha p span { font-size:.9rem; color:var(--suave); } .mec-ficha:not(:has([data-e=listo])) strong { color:var(--suave); }
+.mec-aviso { flex-basis:100%; min-height:1.5em; font-size:.875rem; line-height:1.5; color:var(--suave); } @media (max-width:420px) { .mec-aviso { min-height:3em; } } /* lugar reservado: la tarjeta no se estira */
+</style>
+<div class="demo"><div class="caja mec-ficha"><p><strong>Pedido 1042</strong><br><span>Retirado el martes</span></p><button type="button" class="mec" data-e="listo"><span class="mec-listo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v3.5H3zM4.5 7.5V16h11V7.5M8 11h4"/></svg>Archivar</span><span class="mec-arde"><span class="mec-reloj" aria-hidden="true"><svg viewBox="0 0 24 24"><circle class="mec-pista" cx="12" cy="12" r="10"/><circle class="mec-aro" cx="12" cy="12" r="10" pathLength="1" transform="rotate(-90 12 12)"/><g class="mec-chispa"><circle cx="12" cy="2" r="1.7"/></g></svg><span class="mec-seg"></span></span>Deshacer</span><span class="mec-hecho"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>Archivado</span></button><span role="status" class="mec-aviso"></span></div></div>
+<script type="module">
+// hacer y deshacer pueden devolver una promesa; si fallan, el botón muestra lo que quedó de verdad. vuelve: ms hasta ofrecer la acción de nuevo (0 = queda hecho).
+// Con esperar: true, si la persona cierra la página antes de que termine la mecha, la acción no se hace.
+export function mecha(b, { hacer = () => {}, deshacer = () => {}, dura = 5000, esperar = false, vuelve = 0, avisar = () => {}, textos = {} } = {}) {
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)'), $ = s => b.querySelector(s), aro = $('.mec-aro'), chispa = $('.mec-chispa'), seg = $('.mec-seg');
+  const t = { armado: `Archivado. Tenés ${dura / 1000} segundos para deshacerlo.`, hecho: '', deshecho: 'Quedó como estaba.', falla: 'No se pudo archivar. Probá de nuevo.', fallaDeshacer: 'No se pudo deshacer.', ...textos };
+  let relojes = [], pulso, tarea, cola = Promise.resolve(), ultimo = -1000, salio = false;
+  const pasar = e => { b.dataset.e = e; b.setAttribute('aria-disabled', e === 'hecho'); }, encolar = f => cola = cola.catch(() => {}).then(f); // hacer y deshacer nunca se cruzan en el servidor
+  const contar = () => seg.textContent = Math.max(1, Math.ceil((dura - (relojes[0].currentTime || 0)) / 1000));
+  const frenar = si => { if (b.dataset.e !== 'arde') return; b.classList.toggle('mec-espera', si); relojes.forEach(r => si ? r.pause() : r.playState === 'paused' && r.play()); };
+  const apagar = () => { clearInterval(pulso); relojes.forEach(r => r.pause()); b.classList.remove('mec-espera'); };
+  const armar = () => {
+    relojes.forEach(r => r.cancel()); salio = false; pasar('arde'); avisar(t.armado);
+    const o = { duration: dura, easing: calmo.matches ? `steps(${Math.round(dura / 1000)})` : 'linear', fill: 'forwards' }; // el anillo es el reloj: si se frena, se frena todo
+    relojes = [aro.animate({ strokeDashoffset: [0, -1] }, o), chispa.animate({ rotate: ['0deg', '360deg'] }, o)]; relojes[0].onfinish = terminar; contar(); pulso = setInterval(contar, 100);
+    if (!esperar) { const mia = tarea = encolar(hacer); mia.catch(() => tarea === mia && fallar()); }
+  };
+  const fallar = () => { apagar(); pasar('listo'); avisar(t.falla); };
+  const terminar = async () => {
+    clearInterval(pulso); pasar('hecho');
+    if (esperar) try { await encolar(hacer); } catch { fallar(); return; }
+    avisar(t.hecho); // ya no se puede deshacer: el aviso deja de prometerlo
+    if (vuelve) setTimeout(() => { if (b.dataset.e === 'hecho') { pasar('listo'); avisar(''); } }, vuelve);
+  };
+  const volver = () => {
+    apagar(); pasar('listo'); avisar(t.deshecho); if (esperar) return;
+    const mia = tarea; tarea = null; encolar(async () => { if (await mia.then(() => true, () => false)) await deshacer(); }).catch(() => { if (b.dataset.e === 'listo') pasar('hecho'); avisar(t.fallaDeshacer); });
+  };
+  b.addEventListener('click', () => { const ahora = performance.now(); if (b.dataset.e === 'hecho' || ahora - ultimo < 400) return; ultimo = ahora; b.dataset.e === 'listo' ? armar() : volver(); });
+  b.addEventListener('keydown', e => { if (e.key === 'Escape' && b.dataset.e === 'arde') { e.stopPropagation(); volver(); } });
+  // Recién tocado, el mouse sigue encima: la pausa vale solo para quien se fue y volvió.
+  b.addEventListener('pointerenter', e => e.pointerType === 'mouse' && salio && frenar(true)); b.addEventListener('focus', () => salio && b.matches(':focus-visible') && frenar(true));
+  for (const s of ['pointerleave', 'blur']) b.addEventListener(s, () => { salio = true; frenar(false); });
+}
+const aviso = document.querySelector('.mec-aviso');
+mecha(document.querySelector('.mec'), { hacer: () => {}, deshacer: () => {}, vuelve: 2200, avisar: x => aviso.textContent = x }); // hacer y deshacer: los pedidos reales al servidor. vuelve: solo para repetir la demo
 </script>
 </section><!--fin-->
 
@@ -466,7 +522,7 @@ avion(document.querySelector('.volar'), document.querySelector('.v-aviso'), () =
 </script>
 </section><!--fin-->
 
-<section data-receta="deslizar-confirmar" data-nombre="Slide to confirm / slide to pay" data-usar="una acción importante y puntual, sobre todo en celular: pagar, transferir, dar de baja, abrir una puerta" data-evitar="acciones que se repiten seguido (usar mantener-confirmar); lo que se puede deshacer (usar deshacer)">
+<section data-receta="deslizar-confirmar" data-nombre="Slide to confirm / slide to pay" data-usar="una acción importante y puntual, sobre todo en celular: pagar, transferir, dar de baja, abrir una puerta" data-evitar="acciones que se repiten seguido (usar mantener-confirmar); lo que se puede deshacer (usar deshacer o mecha)">
 <h2>Deslizar para confirmar <code>deslizar-confirmar</code></h2><p>Un toque sin querer no alcanza: hay que llevar el botón hasta el final. Si se suelta antes, vuelve. Si falla, dice por qué y queda listo para reintentar. Quien no puede arrastrar toca dos veces, y con teclado se usa Enter dos veces.</p>
 <style>
 .desliza { --alto:56px; --bola:calc(var(--alto) - 8px); --x:0px; --tono:var(--tinta); position:relative; display:block; width:300px; max-width:100%; height:var(--alto); padding:0; border:0; border-radius:999px; background:color-mix(in oklab,var(--tinta) 9%,var(--hoja)); color:var(--tinta); font:inherit; font-weight:600; font-size:.96rem; line-height:1.2; cursor:pointer; touch-action:pan-y; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
