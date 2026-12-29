@@ -10,8 +10,7 @@ Un efecto por sitio, elegido por lo que ayuda a entender o a sentir. Se propone 
 | `escena-3d` | Mirar desde todos lados algo cuya forma decide la compra | Muebles, calzado, tecnología | Dos fotos alcanzan |
 | `despiece` | Mostrar que lo de adentro vale | Relojes, audio, herramientas | El producto es un servicio |
 | `storytelling` | Explicar algo complejo paso a paso | Software, salud, finanzas | Se explica en una frase |
-| `acordeon-imagenes` | Comparar de 3 a 6 estilos | Interiorismo, moda, gastronomía | La colección es grande |
-| `galeria-acordeon` | Elegir a dónde entrar entre 4 y 6 fotos | Turismo, arquitectura, portfolios | Una franja angosta de la foto no se entiende |
+| `galeria-acordeon` | Elegir a dónde entrar o comparar de 3 a 6 estilos | Turismo, interiorismo, moda, portfolios | Una franja angosta de la foto no se entiende |
 | `muro-deriva` | Mostrar cantidad y variedad de un vistazo | Estudios, comunidades, archivos, catálogos | Hay menos de 10 fotos o se busca algo puntual |
 | `galeria-curva` | Demostrar oficio digital | Estudios creativos | Vienen a buscar algo puntual |
 | `navegacion-jugable` | Conocer una marca jugando | Entretenimiento, portfolios | Alguien llega con apuro |
