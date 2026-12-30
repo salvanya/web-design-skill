@@ -57,7 +57,7 @@ Todo está en `.claude/skills/web-design/`:
 | Ruta | Contenido |
 |---|---|
 | `SKILL.md` | Las instrucciones que sigue el agente |
-| `references/` | Guías de layout y tipografía, color, movimiento, efectos, React y herramientas |
+| `references/` | Guías de layout y tipografía, color, movimiento, efectos, buscadores, React y herramientas |
 | `assets/recetas/` | Las 116 recetas y la galería |
 | `assets/react/` | Componentes para React, Tailwind y Motion: modal, pestañas, listas reordenables y otros |
 | `assets/tokens.css` | Duraciones, curvas y otros valores base |

@@ -1,6 +1,6 @@
 ---
 name: web-design
-description: Toolbox de diseño web con recetas de código probadas, auditoría y criterios para que una web deje de verse genérica o "vibecodeada". Cubre layout, tipografía, color, espaciado, textos, animaciones, microinteracciones, transiciones y efectos grandes (parallax, 3D, partículas, scroll storytelling). Usala siempre que haya que crear, rediseñar, mejorar, pulir o revisar una landing, sitio, dashboard, app o componente de interfaz, aunque no se nombre la skill. También ante frases como "se ve barata", "parece hecha con IA", "dale onda", "animá esto", "mejorá el diseño", "make it look better", "polish the UI", "add micro-interactions", o cuando se pide por nombre un efecto (tabs, modal, skeleton, tilt, shared element, tooltip, confetti, shimmer, grain, stagger, ripple, stepper, switch, hold to confirm). No es para gráficos de datos, presentaciones ni lógica de backend.
+description: Toolbox de diseño web con recetas de código probadas, auditoría y criterios para que una web deje de verse genérica o "vibecodeada". Cubre layout, tipografía, color, espaciado, textos, animaciones, microinteracciones, transiciones y efectos grandes (parallax, 3D, partículas, scroll storytelling), y que la página se encuentre en Google y en respuestas de IA (SEO, AEO, GEO). Usala siempre que haya que crear, rediseñar, mejorar, pulir o revisar una landing, sitio, dashboard, app o componente de interfaz, aunque no se nombre la skill. También ante frases como "se ve barata", "parece hecha con IA", "dale onda", "animá esto", "mejorá el diseño", "make it look better", "polish the UI", "add micro-interactions", o cuando se pide por nombre un efecto (tabs, modal, skeleton, tilt, shared element, tooltip, confetti, shimmer, grain, stagger, ripple, stepper, switch, hold to confirm). No es para gráficos de datos, presentaciones ni lógica de backend.
 argument-hint: "[auditar <url o carpeta> | recetas | qué querés mejorar]"
 ---
 
@@ -73,7 +73,7 @@ No son opciones de estilo: es la forma correcta de hacer esas piezas. Van en tod
 
 1. Leer [fundamentos.md](references/fundamentos.md) y, si no hay marca definida, [color.md](references/color.md).
 2. Antes del código, definir en pocas líneas: acción principal, tono en tres adjetivos concretos, tipografía, paleta y **un** recurso con personalidad. Si dos direcciones muy distintas son igual de razonables, preguntar; si no, elegir y contarlo al final.
-3. Construir con textos reales y con todos los estados: vacío, cargando, error, éxito, foco y texto largo.
+3. Construir con textos reales y con todos los estados: vacío, cargando, error, éxito, foco y texto largo. Si la página es pública, seguir [buscadores.md](references/buscadores.md) desde acá: que el texto llegue en el HTML no se agrega al final.
 4. Sumar movimiento al final y solo donde informe algo.
 5. Verificar.
 
@@ -121,6 +121,7 @@ Los valores y las razones completas están en [movimiento.md](references/movimie
 | Layout, jerarquía, tipografía, espaciado, celular, formularios, textos, estados | [references/fundamentos.md](references/fundamentos.md) |
 | Paleta, neutros, contraste, degradados, grano, modo oscuro | [references/color.md](references/color.md) |
 | Tiempos, curvas, qué animar, rendimiento, psicología | [references/movimiento.md](references/movimiento.md) |
+| Que la encuentren en Google y la citen las IA: SEO, AEO, GEO, AIO, SXO | [references/buscadores.md](references/buscadores.md) |
 | Elegir un efecto grande según el negocio | [references/efectos.md](references/efectos.md) |
 | React, Tailwind, Motion | [references/react.md](references/react.md) |
 | Librerías y skills externas | [references/herramientas.md](references/herramientas.md) |

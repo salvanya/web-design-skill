@@ -146,5 +146,6 @@ Cada pieza interactiva tiene reposo, hover, foco, pulsado, deshabilitado y carga
 - Contraste de 4.5:1 en texto y 3:1 en títulos grandes, iconos y bordes de campos.
 - `alt` que describa, o vacío si la imagen decora. Botones de solo icono con `aria-label`.
 - No bloquear el zoom.
+- Si la página es pública, sumar lo de [buscadores.md](buscadores.md).
 - **Imágenes:** en AVIF o WebP y del tamaño en que se ven, con `srcset` y `sizes`. Las de más abajo llevan `loading="lazy"`; la principal nunca, y suma `fetchpriority="high"`.
 - **JavaScript:** lo que no hace falta en la primera pantalla (mapas, videos, 3D, chats) se carga cuando se acerca o cuando lo tocan. Antes de sumar una librería, ver si alcanza con CSS.
