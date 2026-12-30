@@ -30,7 +30,7 @@ Nada de esto asegura un puesto ni una cita. No prometerlo.
 - Una página que no existe responde 404, no un 200 que dice "no encontramos nada".
 - `sitemap.xml` solo con las direcciones definitivas y `lastmod` verdadero.
 - **`noindex` no se combina con `robots.txt`.** Si el robot no puede entrar, no llega a leer el `noindex`, y la dirección puede aparecer igual. Para esconder una página: dejarla entrar y poner `noindex`.
-- Revisar que el `noindex` del sitio de prueba no haya pasado a producción.
+- Revisar que el `noindex` del sitio de prueba no haya pasado a producción. `auditar.mjs` lo busca en el código (`noindex-olvidado`), igual que la falta de `canonical` (`sin-canonica`).
 
 ## Contenido que se puede citar
 
@@ -150,6 +150,8 @@ Sitemap: https://www.example.com/sitemap.xml
 | Texto escondido con órdenes para la IA | Bing puede bajar o sacar la página |
 
 ## Comprobar
+
+`auditar.mjs` lee el código, no el sitio publicado: no ve un `noindex` que agregue el servidor o el alojamiento. Por eso, con la página en línea:
 
 ```bash
 curl -s https://www.example.com/ | grep -c "una frase importante"               # 0: el texto depende de JavaScript

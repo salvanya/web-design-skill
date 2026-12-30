@@ -7,10 +7,11 @@ import { basename, extname, join, relative, resolve } from 'node:path';
 const raiz = resolve(process.argv.slice(2).find(a => !a.startsWith('--')) || '.');
 const SALTEAR = new Set(['node_modules', 'dist', 'build', 'out', 'coverage', 'vendor', 'public/build', '__pycache__']);
 const EXT = new Set(['.css', '.scss', '.html', '.jsx', '.tsx', '.js', '.ts', '.vue', '.svelte', '.astro', '.mdx', '.php', '.njk', '.liquid']);
+const CONFIG = /^(?:_headers|vercel\.json|netlify\.toml)$/; // pueden mandar noindex por cabecera
 const archivos = [];
 (function recorrer(p) {
   const s = statSync(p);
-  if (s.isFile()) { if (EXT.has(extname(p)) && s.size < 600_000 && !/\.min\.|\.d\.ts$|\.(test|spec)\./.test(p)) archivos.push(p); return; }
+  if (s.isFile()) { if ((EXT.has(extname(p)) || CONFIG.test(basename(p))) && s.size < 600_000 && !/\.min\.|\.d\.ts$|\.(test|spec)\./.test(p)) archivos.push(p); return; }
   for (const e of readdirSync(p, { withFileTypes: true })) if (!e.name.startsWith('.') && !SALTEAR.has(e.name)) { try { recorrer(join(p, e.name)); } catch {} }
 })(raiz);
 
@@ -42,7 +43,7 @@ const contar = (m, k) => m.set(k, (m.get(k) || 0) + 1);
 for (const f of archivos) {
   // Los comentarios se vacían sin mover las líneas.
   const src = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, m => m.replace(/[^\n]/g, ' ')), rel = ruta(f);
-  todo.push([rel, src]);
+  todo.push([rel, src, (relative(raiz, f) || basename(f)).replaceAll('\\', '/')]);
   for (const [id, gravedad, re, problema, arreglo] of REGLAS) for (const m of src.matchAll(re)) {
     if (id === 'foco-borrado' && /focus-visible:(?:ring|outline)|focus:ring/.test(src.slice(Math.max(0, m.index - 300), m.index + 300))) continue;
     hallazgos.push({ id, gravedad, problema, arreglo, donde: `${rel}:${src.slice(0, m.index).split('\n').length}${id === 'cliche-texto' ? ` "${m[0]}"` : ''}` });
@@ -118,8 +119,25 @@ for (const [rel, src] of todo) {
       const normal = Math.max(0, ...reglas.filter(x => x.sel === base).map(x => pesoDe(x.d) || 0)); if (normal >= peso || reglas.some(x => x.sel.startsWith(base) && /::?(?:after|before)$/.test(x.sel) && /content\s*:\s*attr\(/.test(x.d))) continue; corre(desde + r.i, r.sel); } }
   for (const m of src.matchAll(/(?<![\w-])(?:hover|aria-(?:selected|current)|data-(?:active|selected)|(?:data|aria)-\[[^\]]+\]):font-(?:semibold|bold)\b/g)) corre(m.index, m[0]);
 }
+// noindex que puede haber quedado del sitio de prueba. No cuenta en páginas que no van en buscadores ni si depende del entorno.
+const NOINDEX = /<meta\b(?=[^>]*\bname\s*=\s*["'{]*(?:robots|googlebot|bingbot)\b)(?=[^>]*\bcontent\s*=\s*["'{`]*[^"'>]*\b(?:noindex|(?<!:\s*)none)\b)[^>]*>|\brobots["']?\s*:\s*(?:["'`][^"'`\n]*\b(?:noindex|(?<!:\s*)none)\b|\{[^}]*\bindex\s*:\s*false)|\bname\s*:\s*["']robots["']\s*,\s*content\s*:\s*["'`][^"'`\n]*\b(?:noindex|(?<!:\s*)none)\b|x-robots-tag["'`\s,:=]*(?:value["']?\s*[:=]\s*)?["'`]?[^"'`\n]*\b(?:noindex|(?<!:\s*)none)\b/gi;
+const PRIVADA = /(?:^|[/._[(-])(?:40\d|50\d|_?error|not-found|admin|panel|dashboard|login|ingresar|registro|signup|sign-?in|cuenta|account|checkout|carrito|cart|gracias|thanks?|thank-you|preview|draft|borrador)(?=[/._\])-]|$)/i;
+const ENTORNO = /process\.env|import\.meta\.env|\bis_?(?:prod|dev|preview|staging)|NODE_ENV|VERCEL_ENV/i;
+for (const [rel, src, desdeRaiz] of todo) if (!PRIVADA.test(desdeRaiz)) for (const m of src.matchAll(NOINDEX)) {
+  const linea = src.slice(src.lastIndexOf('\n', m.index) + 1, m.index);
+  if (/(?<!:)\/\//.test(linea) || ENTORNO.test(src.slice(Math.max(0, m.index - 150), m.index + m[0].length))) continue;
+  hallazgos.push({ id: 'noindex-olvidado', gravedad: 'alta', problema: 'Pide no aparecer en los buscadores', arreglo: 'quitarlo si la página es pública (references/buscadores.md)', donde: `${rel}:${src.slice(0, m.index).split('\n').length}` });
+}
+// Dirección canónica: página por página en HTML suelto; con plantillas o componentes, alcanza con que el proyecto la ponga en algún lado.
+const CABEZA = /<html\b|<head\b|export const metadata|<Head\b|<svelte:head|useHead\(/;
+const publicas = todo.filter(([, s, r]) => CABEZA.test(s) && !PRIVADA.test(r) && !s.match(NOINDEX));
+const suelta = ([rel, s]) => /\.html$/.test(rel) && !/\{\{|\{%|<%|<div id=["'](?:root|app)["']>\s*<\/div>/.test(s);
+const PONE_CANONICA = /\brel["']?\s*[=:,]\s*\{?["'`]?canonical|\balternates["']?\s*:\s*\{[^}]*\bcanonical|<\w[^<>]*\bcanonical(?:url)?\s*=|rel_canonical|wp_head\(/i;
+const canonica = donde => hallazgos.push({ id: 'sin-canonica', gravedad: 'media', problema: 'Falta la dirección canónica', arreglo: '<link rel="canonical"> con la dirección completa en cada página pública (references/buscadores.md)', donde });
+for (const t of publicas) if (suelta(t) && !/\brel\s*=\s*["']?canonical/i.test(t[1])) canonica(t[0]);
+if (publicas.some(t => !suelta(t)) && !todo.some(t => !suelta(t) && PONE_CANONICA.test(t[1]))) canonica('todo el proyecto');
 const junto = todo.map(t => t[1]).join('\n'), falta = (cond, id, gravedad, problema, arreglo) => cond && hallazgos.push({ id, gravedad, problema, arreglo, donde: 'todo el proyecto' });
-const hayHtml = /<html\b|<head\b|export const metadata|<Head\b|<svelte:head|useHead\(/.test(junto);
+const hayHtml = CABEZA.test(junto);
 if (archivos.length) {
   falta(/@keyframes|transition:|animate-|motion\/react|framer-motion|gsap/.test(junto) && !/prefers-reduced-motion|motion-reduce:|motion-safe:|reducedMotion|useReducedMotion/.test(junto), 'sin-movimiento-reducido', 'alta', 'Hay animaciones y nadie respeta prefers-reduced-motion', 'references/movimiento.md');
   falta(!/focus-visible/.test(junto), 'sin-focus-visible', 'media', 'No hay estilos :focus-visible propios', 'definir uno global');
