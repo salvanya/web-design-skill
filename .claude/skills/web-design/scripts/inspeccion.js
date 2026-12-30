@@ -25,7 +25,7 @@
     return capas.reverse().reduce((b, c) => sobre(c, b), lienzo);
   };
   const todos = [...document.querySelectorAll('body *')].filter(visible);
-  const out = { ancho: document.documentElement.clientWidth, scrollHorizontal: null, contrasteBajo: [], contrasteAMano: [], botonesPartidos: [], botonesApretados: [], blancosChicos: [], radiosNoConcentricos: [], textoFinoChico: [], lineasLargas: [], sinNombre: [], imagenesSinMedidas: [], h1: document.querySelectorAll('h1').length };
+  const out = { ancho: document.documentElement.clientWidth, scrollHorizontal: null, contrasteBajo: [], contrasteAMano: [], botonesPartidos: [], botonesDesparejos: [], blancosChicos: [], radiosNoConcentricos: [], textoFinoChico: [], lineasLargas: [], sinNombre: [], imagenesSinMedidas: [], h1: document.querySelectorAll('h1').length };
 
   const doc = document.documentElement;
   if (doc.scrollWidth > doc.clientWidth + 1) out.scrollHorizontal = {
@@ -54,10 +54,15 @@
         const rango = document.createRange(); rango.selectNodeContents(texto[0]);
         if (new Set([...rango.getClientRects()].map(q => Math.round(q.top))).size > 1) out.botonesPartidos.push(nombre(el));
       }
-      // Aire del botón, medido desde lo que se ve: con el mismo a los cuatro lados parece una caja apretada.
+      // Aire del botón, medido desde lo que se ve: de la mayúscula al borde tiene que haber lo mismo arriba que al costado (receta boton-medidas).
       if (el.matches('button,[role=button],a[class*=btn],a[class*=button],a[class*=boton]') && !enLinea && texto.some(n => n.textContent.trim().length > 3) && (s.backgroundImage !== 'none' || rgba(s.backgroundColor)[3] > 0 || parseFloat(s.borderTopWidth) > 0 && rgba(s.borderTopColor)[3] > 0)) {
-        const rango = document.createRange(); rango.selectNodeContents(el); const q = rango.getBoundingClientRect(), lado = Math.min(q.left - r.left, r.right - q.right), arriba = Math.min(q.top - r.top, r.bottom - q.bottom);
-        if (q.height < px * 2 && arriba > 4 && lado < arriba * 1.25) out.botonesApretados.push(`${Math.round(lado)}px al costado y ${Math.round(arriba)}px arriba: ${nombre(el)}`);
+        const rango = document.createRange(); rango.selectNodeContents(el); const q = rango.getBoundingClientRect(), izq = q.left - r.left, der = r.right - q.right;
+        ctx.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const arriba = (r.height - ctx.measureText('H').actualBoundingBoxAscent) / 2;
+        // Del lado del icono no se mide, y si el botón está estirado el costado lo pone la columna.
+        const icono = n => { while (n && n.nodeType === 1 && !n.matches('svg,img')) n = n.firstChild; return n?.nodeType === 1; }, nodos = [...el.childNodes].filter(n => n.nodeType === 1 || n.textContent.trim());
+        const lados = [[izq, s.paddingLeft, s.borderLeftWidth, nodos[0]], [der, s.paddingRight, s.borderRightWidth, nodos.at(-1)]].filter(([v, p, b, n]) => !icono(n) && Math.abs(v - parseFloat(p) - parseFloat(b)) < 1.5).map(l => l[0]);
+        const lado = lados.find(v => v > arriba * 1.25 || v < arriba * .8);
+        if (q.height < px * 2 && lado !== undefined) out.botonesDesparejos.push(`${Math.round(lado)}px al costado y ${Math.round(arriba)}px arriba: ${nombre(el)}`);
       }
       const id = el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.title || el.textContent.trim() || el.querySelector('img[alt]:not([alt=""])') || el.labels?.length || el.value && el.type === 'submit';
       if (!id) out.sinNombre.push(nombre(el));

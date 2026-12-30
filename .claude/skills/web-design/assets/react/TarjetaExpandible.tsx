@@ -34,7 +34,7 @@ export function TarjetasExpandibles({ items }: { items: Item[] }) {
             <motion.h3 layoutId={`${uid}-t-${abierto.id}`} layout="position" transition={superficie} className="w-fit text-2xl font-semibold">{abierto.titulo}</motion.h3>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.12 } }} exit={{ opacity: 0, transition: { duration: 0.08 } }}>
               <p className="max-w-prose">{abierto.texto}</p>
-              <button ref={cerrarRef} onClick={cerrar} className="mt-4 rounded-lg px-4 py-2 font-semibold ring-1 ring-black/15 dark:ring-white/20">Volver</button>
+              <button ref={cerrarRef} onClick={cerrar} className="mt-4 rounded-lg px-[calc(0.5rem_+_(1lh_-_1cap)/2)] py-2 font-semibold ring-1 ring-black/15 dark:ring-white/20">Volver</button>
             </motion.div>
           </motion.article>
         )}

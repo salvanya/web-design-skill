@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="113 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="116 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <script>
 // Solo para la galería: el botón que pasa todas las recetas de claro a oscuro. No copiar a los proyectos: para eso está la receta interruptor.
@@ -74,7 +74,7 @@ h1 { font-size:1.9rem; line-height:1.15; letter-spacing:-.02em; margin:0 0 28px;
 [data-receta] > h2 code { font:500 .8rem/1 Consolas,monospace; color:var(--acento); margin-left:8px; }
 [data-receta] > p { margin:4px 0 18px; color:var(--suave); max-width:62ch; text-wrap:pretty; }
 .demo { display:flex; flex-wrap:wrap; gap:18px; align-items:center; min-height:88px; }
-.btn { font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; padding:calc((44px - 1em) / 2) 24px; border:0; border-radius:var(--r-sm); background:var(--acento); color:var(--sobre-acento); cursor:pointer; white-space:nowrap; }
+.btn { font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; padding:calc((44px - 1em) / 2) calc((44px - 1cap) / 2); border:0; border-radius:var(--r-sm); background:var(--acento); color:var(--sobre-acento); cursor:pointer; white-space:nowrap; }
 .btn.sec { background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); }
 .caja { background:var(--hoja); border-radius:var(--r-md); box-shadow:var(--elev-2); padding:20px; }
 :focus-visible { outline:2px solid var(--acento); outline-offset:3px; }
@@ -113,9 +113,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><div class="mu-arriba tema-lugar"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"></div><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>18</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>5</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>8</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>6</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>8</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><div class="mu-arriba tema-lugar"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"></div><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>19</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>5</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>9</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>6</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>9</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>113 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia. Todas tienen versión clara y oscura: se cambia con el botón al lado del buscador.</p></header>
+<header><h1>116 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia. Todas tienen versión clara y oscura: se cambia con el botón al lado del buscador.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -181,11 +181,11 @@ for (const zona of __r.querySelectorAll('.zona-iman')) {
 <article id="rim-glow" class="mu-ficha " data-busca="Borde que brilla rim-glow Rim glow button destacar una acción especial en fondos oscuros">
 <div class="mu-escena"><style>
 @property --giro { syntax:"<angle>"; inherits:false; initial-value:0deg; }
-.rim { position:relative; isolation:isolate; padding:14px 22px; border:0; border-radius:12px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; }
+.rim { position:relative; isolation:isolate; --lado:calc(14px + (1lh - 1cap) / 2); padding:14px var(--lado); border:0; border-radius:12px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; }
 .rim::before, .rim::after { content:""; position:absolute; inset:-1.5px; border-radius:13.5px; z-index:-2; background:conic-gradient(from var(--giro), #2c3f3b 0 45%, #4fd1c2 62%, #ffb066 74%, #2c3f3b 90%); animation: rim 6s linear infinite; }
 .rim::after { filter:blur(9px); opacity:.55; z-index:-3; }
 .rim > span { position:relative; }
-.rim > span::before { content:""; position:absolute; inset:-14px -22px; border-radius:12px; background:#17211f; z-index:-1; }
+.rim > span::before { content:""; position:absolute; inset:-14px calc(var(--lado) * -1); border-radius:12px; background:#17211f; z-index:-1; }
 @keyframes rim { to { --giro:360deg; } }
 @media (prefers-reduced-motion: reduce) { .rim::before, .rim::after { animation:none; } }
 </style>
@@ -196,7 +196,7 @@ for (const zona of __r.querySelectorAll('.zona-iman')) {
 <article id="borde-degradado" class="mu-ficha " data-busca="Borde con degradado borde-degradado Gradient border (border-area) un botón con borde sobre una foto o un degradado: el centro deja ver el fondo">
 <div class="mu-escena"><style>
 @property --vuelta { syntax:"<angle>"; inherits:false; initial-value:0deg; }
-.borde-g { padding:14px 24px; border:2px solid var(--acento); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
+.borde-g { padding:14px calc(14px + (1lh - 1cap) / 2); border:2px solid var(--acento); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
 /* Firefox todavía no conoce border-area (diciembre de 2026): ahí queda el borde liso de arriba */
 @supports (background-clip: border-area) {
   .borde-g { border-color:transparent; background:conic-gradient(from var(--vuelta), var(--acento), var(--acento-2), light-dark(#38545f, #8fb4c2), var(--acento)) border-box; background-clip:border-area; }
@@ -227,7 +227,7 @@ for (const zona of __r.querySelectorAll('.zona-iman')) {
 @keyframes com-titila { 0% { scale:.7; } 35% { scale:1.1; } 55% { scale:.8; } 100% { scale:1.25; rotate:18deg; } }
 @media (forced-colors: active) { .com-luz { display:none; } }
 .com-noche { display:flex; overflow:clip; flex-wrap:wrap; justify-content:center; align-items:center; gap:36px 56px; width:100%; padding:44px 20px; border-radius:var(--r-md); background:#0e1514; color:#fff; }
-.com-boton { padding:15px 24px; border-radius:999px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
+.com-boton { padding:15px calc(15px + (1lh - 1cap) / 2); border-radius:999px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
 .com-tarjeta { width:min(100%,250px); padding:20px; border-radius:var(--r-lg); background:#17211f; } .com-tarjeta strong { display:block; font-size:1.06rem; } .com-tarjeta p { margin:4px 0 0; font-size:.92rem; line-height:1.5; color:#b3c0bc; }
 .com-noche :focus-visible { outline-color:#5fd6c6; }
 </style>
@@ -278,7 +278,7 @@ __r.querySelectorAll('.com').forEach(el => cometa(el));
 <article id="especular" class="mu-ficha " data-busca="Canto que refleja especular Specular button / glass edge highlight uno o dos botones de vidrio en una página oscura y cuidada: producto, estudio, lanzamiento">
 <div class="mu-escena"><style>
 /* --ex y --ey: dónde pega la luz, de 0 a 1. --ef: fuerza. Los valores de acá son los que quedan si no corre el script */
-.esp { --esp-luz:#fff; --esp-canto:rgb(255 255 255 / .17); --ex:.2; --ey:0; --ef:.5; position:relative; isolation:isolate; padding:17px 28px; border:0; border-radius:16px; background:linear-gradient(rgb(255 255 255 / .09), rgb(255 255 255 / .04)); color:#fff; font-family:inherit; font-weight:600; font-size:1rem; line-height:1; white-space:nowrap; cursor:pointer; transition: transform 260ms var(--ease-spring); }
+.esp { --esp-luz:#fff; --esp-canto:rgb(255 255 255 / .17); --ex:.2; --ey:0; --ef:.5; position:relative; isolation:isolate; padding:17px calc(17px + (1lh - 1cap) / 2); border:0; border-radius:16px; background:linear-gradient(rgb(255 255 255 / .09), rgb(255 255 255 / .04)); color:#fff; font-family:inherit; font-weight:600; font-size:1rem; line-height:1; white-space:nowrap; cursor:pointer; transition: transform 260ms var(--ease-spring); }
 .esp:active { transform:scale(.97); transition: transform var(--t-press) ease-out; }
 .esp::before, .esp::after { content:""; position:absolute; pointer-events:none; }
 .esp::before { inset:0; padding:1.3px; border-radius:inherit; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); /* solo el canto */
@@ -362,7 +362,7 @@ b.addEventListener('click', async () => {
 <article id="tecla" class="mu-ficha " data-busca="Botón con canto tecla 3D push button / press down una acción principal en marcas lúdicas, juegos, educación">
 <div class="mu-escena"><style>
 .tecla { margin-top:5px; padding:0; border:0; border-radius:12px; background:color-mix(in srgb, var(--acento), #000 42%); color:var(--sobre-acento); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; touch-action:manipulation; }
-.tecla > span { display:block; padding:15px 22px; border-radius:inherit; background:var(--acento); transform:translateY(-5px); transition: transform 260ms var(--ease-spring); }
+.tecla > span { display:block; padding:15px calc(15px + (1lh - 1cap) / 2); border-radius:inherit; background:var(--acento); transform:translateY(-5px); transition: transform 260ms var(--ease-spring); }
 .tecla:active > span { transform:translateY(-1px); transition: transform var(--t-press) ease-out; }
 @media (prefers-reduced-motion: reduce) { .tecla:active > span { transform:translateY(-5px); filter:brightness(.88); } }
 </style>
@@ -397,7 +397,7 @@ for (const b of __r.querySelectorAll('.onda')) {
 </article>
 <article id="relleno" class="mu-ficha " data-busca="Relleno que cruza relleno Fill sweep hover botones secundarios con borde en landings y portfolios">
 <div class="mu-escena"><style>
-.relleno { position:relative; isolation:isolate; overflow:hidden; padding:13px 20px; border:1.5px solid var(--tinta); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; transition: color var(--t-exit); }
+.relleno { position:relative; isolation:isolate; overflow:hidden; padding:13px calc(13px + (1lh - 1cap) / 2); border:1.5px solid var(--tinta); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; transition: color var(--t-exit); }
 .relleno::before { content:""; position:absolute; z-index:-1; inset:-2px -14px; background:var(--tinta); transform:translateX(-102%) skewX(-18deg); transition: transform var(--t-exit) var(--ease-out); }
 .relleno:is(:focus-visible,:active) { color:var(--hoja); transition: color var(--t-enter); } .relleno:is(:focus-visible,:active)::before { transform:skewX(-18deg); transition-duration:var(--t-surface); }
 @media (hover: hover) { .relleno:hover { color:var(--hoja); transition: color var(--t-enter); } .relleno:hover::before { transform:skewX(-18deg); transition-duration:var(--t-surface); } }
@@ -409,7 +409,7 @@ for (const b of __r.querySelectorAll('.onda')) {
 </article>
 <article id="letras" class="mu-ficha " data-busca="Letras que giran letras Text roll hover un llamado corto en sitios con personalidad">
 <div class="mu-escena"><style>
-.letras { padding:13px 22px; border:0; border-radius:999px; background:var(--tinta); color:var(--hoja); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1.3; cursor:pointer; }
+.letras { padding:13px calc(13px + (1lh - 1cap) / 2); border:0; border-radius:999px; background:var(--tinta); color:var(--hoja); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1.3; cursor:pointer; }
 .letras .fila { display:inline-flex; overflow:hidden; white-space:pre; }
 .letras .fila i { position:relative; font-style:normal; transition: transform var(--t-exit) var(--ease-out), color var(--t-exit); }
 .letras .fila i::after { content:attr(data-l); position:absolute; left:0; top:100%; color:light-dark(#8fe0d4, #0f6b62); }
@@ -471,7 +471,7 @@ for (const b of __r.querySelectorAll('.mantener')) {
 </article>
 <article id="mecha" class="mu-ficha " data-busca="Botón con mecha mecha Fuse button / undo countdown una acción que se puede revertir desde su propio botón: archivar, publicar, enviar, marcar como entregado">
 <div class="mu-escena"><style>
-.mec { display:inline-grid; place-items:center; min-height:44px; padding:0 18px; border:0; border-radius:var(--r-md); background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; touch-action:manipulation; transition: transform 260ms var(--ease-spring); }
+.mec { display:inline-grid; place-items:center; min-height:44px; padding:0 calc((44px - 1cap) / 2); border:0; border-radius:var(--r-md); background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; touch-action:manipulation; transition: transform 260ms var(--ease-spring); }
 .mec:active:not([data-e=hecho]) { transform:scale(.97); transition: transform var(--t-press) ease-out; } .mec[data-e=hecho] { cursor:default; }
 .mec > span { grid-area:1/1; display:inline-flex; gap:9px; align-items:center; opacity:0; filter:blur(3px); visibility:hidden; transition: opacity var(--t-enter), filter var(--t-enter), visibility var(--t-enter); } /* las tres caras ocupan la misma celda: el ancho no cambia. La que no se ve tampoco se lee */
 .mec[data-e=listo] > .mec-listo, .mec[data-e=arde] > .mec-arde, .mec[data-e=hecho] > .mec-hecho { opacity:1; filter:none; visibility:visible; }
@@ -699,7 +699,7 @@ deslizar(baja, async () => { await espera(1100); if (intentos++ % 2 === 0) throw
 </article>
 </div></section>
 <section class="mu-grupo" id="g-iconos-estados" aria-labelledby="t-iconos-estados"><h2 id="t-iconos-estados">Iconos y estados</h2><div class="mu-grilla">
-<article id="icon-swap" class="mu-ficha " data-busca="Cambio de icono icon-swap Icon swap / crossfade con blur copiar, silenciar, play/pausa: dos iconos en el mismo lugar">
+<article id="icon-swap" class="mu-ficha " data-busca="Cambio de icono icon-swap Icon swap / crossfade con blur copiar, silenciar, play/pausa: dos iconos en el mismo lugar, también con relleno o de varios colores">
 <div class="mu-escena"><style>
 .swap-caja { display:grid; justify-items:center; gap:8px; width:10rem; } .swap-aviso { min-height:1.5em; font-size:.875rem; line-height:1.5; color:var(--suave); } /* lugar reservado: el aviso no corre al botón */
 .swap { display:inline-grid; place-items:center; width:44px; height:44px; border:0; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); color:inherit; cursor:pointer; }
@@ -718,8 +718,8 @@ b.addEventListener('click', async () => {
   clearTimeout(t); t = setTimeout(() => { b.classList.remove('activo'); aviso.textContent = ''; }, 1600);
 });
 </script></div>
-<div class="mu-pie"><h3>Cambio de icono</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre icon-swap">icon-swap</button><p>Copiar, silenciar, play/pausa: dos iconos en el mismo lugar.</p>
-<details><summary>Detalles</summary><p>Un corte seco parece un error. El desenfoque hace que se lea como una transformación.</p></details></div>
+<div class="mu-pie"><h3>Cambio de icono</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre icon-swap">icon-swap</button><p>Copiar, silenciar, play/pausa: dos iconos en el mismo lugar, también con relleno o de varios colores.</p>
+<details><summary>Detalles</summary><p>Un corte seco parece un error. El desenfoque hace que se lea como una transformación.</p><p><strong>Evitar:</strong> dos iconos de línea que muestran el antes y el después de lo mismo (usar icon-forma).</p></details></div>
 </article>
 <article id="icon-morph" class="mu-ficha " data-busca="Icono que se transforma icon-morph Icon morphing menú a cerrar, más a menos: iconos hechos de líneas">
 <div class="mu-escena"><style>
@@ -736,7 +736,62 @@ b.addEventListener('click', async () => {
 <script type="module">const __r = document.getElementById('icon-morph');
 const b = __r.querySelector('.morph'); b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true')));</script></div>
 <div class="mu-pie"><h3>Icono que se transforma</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre icon-morph">icon-morph</button><p>Menú a cerrar, más a menos: iconos hechos de líneas.</p>
-<details><summary>Detalles</summary><p>Las mismas líneas cambian de lugar, y por eso se entiende que es el mismo control.</p><p><strong>Evitar:</strong> iconos con formas muy distintas (usar icon-swap).</p></details></div>
+<details><summary>Detalles</summary><p>Las mismas líneas cambian de lugar, y por eso se entiende que es el mismo control.</p><p><strong>Evitar:</strong> iconos con formas distintas (usar icon-forma, o icon-swap si tienen relleno).</p></details></div>
+</article>
+<article id="icon-forma" class="mu-ficha " data-busca="Un icono que se vuelve otro icon-forma Shape morph between any two line icons dos iconos de línea con formas distintas que dicen el antes y el después de lo mismo: guardar y guardado, buscar y cerrar, ver y ocultar, sobre y avión">
+<div class="mu-escena"><style>
+.forma { display:inline-flex; align-items:center; gap:.5em; min-width:44px; min-height:44px; padding:10px; border:0; border-radius:10px; background:var(--hoja); box-shadow:var(--elev-1); color:inherit; font:inherit; font-weight:600; line-height:24px; cursor:pointer; }
+.forma svg { flex:none; width:24px; height:24px; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.forma.con-texto { padding-right:calc(10px + (1lh - 1cap) / 2); }
+</style>
+<div class="demo"><button class="forma" aria-pressed="false" aria-label="Guardar" data-de="guardar" data-a="listo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3.5h9A1.5 1.5 0 0 1 18 5v15.5l-6-4.5-6 4.5V5A1.5 1.5 0 0 1 7.5 3.5Z"/></svg></button><button class="forma" aria-pressed="false" aria-label="Ocultar el saldo" data-de="ojo" data-a="tachado"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C4.5 8 8 5.5 12 5.5S19.5 8 21.5 12C19.5 16 16 18.5 12 18.5S4.5 16 2.5 12Z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z"/></svg></button><button class="forma" aria-pressed="false" aria-label="Buscador" data-de="lupa" data-a="cruz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0Z"/><path d="M15.2 15.2L20 20"/></svg></button><button class="forma con-texto" aria-pressed="false" data-de="sobre" data-a="avion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15A1.5 1.5 0 0 1 21 7v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17V7A1.5 1.5 0 0 1 4.5 5.5Z"/><path d="M3.5 7.5L12 13.5L20.5 7.5"/></svg><span>Avisar por correo</span></button></div>
+<script type="module">const __r = document.getElementById('icon-forma');
+
+// Un icono es una lista de trazos: un 'd' por línea, que empieza con M absoluta. Un path con varias M se separa en varios.
+// Un círculo se escribe con dos arcos: M(cx-r) cy a r r 0 1 0 2r 0 a r r 0 1 0 -2r 0Z. Los dos iconos comparten viewBox.
+const N = 64, regla = document.createElementNS('http://www.w3.org/2000/svg', 'path'), suma = (v, f) => v.reduce((s, x, i) => s + f(x, i), 0);
+const medidos = new Map(), puntos = d => { if (!medidos.has(d)) { regla.setAttribute('d', d); const l = regla.getTotalLength(); medidos.set(d, Array.from({ length: N }, (_, i) => { const p = regla.getPointAtLength(l * i / (N - 1)); return [p.x, p.y]; })); } return medidos.get(d); };
+const alOcio = window.requestIdleCallback ?? (f => setTimeout(f, 200)); // medir una curva tarda decenas de milisegundos: se hace una sola vez, de a un trazo y antes del primer toque
+const cerrado = p => Math.hypot(p[0][0] - p[N - 1][0], p[0][1] - p[N - 1][1]) < .5, medio = p => [suma(p, q => q[0]) / N, suma(p, q => q[1]) / N];
+function encajar(a, b) { // la manera de recorrer los dos trazos que menos los deforma y menos los gira
+  const ca = medio(a), cb = medio(b), u = a.map(p => [p[0] - ca[0], p[1] - ca[1]]), v = b.map(p => [p[0] - cb[0], p[1] - cb[1]]), largo = suma(u, p => p[0] ** 2 + p[1] ** 2) + suma(v, p => p[0] ** 2 + p[1] ** 2);
+  const mueve = cerrado(a) || !cerrado(b) ? u : v, fijo = mueve === u ? v : u, da = cerrado(mueve), vuelta = N - 1; let mejor = { costo: Infinity };
+  for (let k = 0; k < (da ? vuelta : 1); k += 2) for (const s of [1, -1]) { // una forma cerrada puede empezar a dibujarse desde cualquier punto, y todas en los dos sentidos
+    const cual = i => da ? (k + s * i + 2 * vuelta) % vuelta : s > 0 ? i : vuelta - i; let punto = 0, cruz = 0;
+    for (let i = 0; i < N; i++) { const p = mueve[cual(i)], q = fijo[i]; punto += p[0] * q[0] + p[1] * q[1]; cruz += p[0] * q[1] - p[1] * q[0]; }
+    const giro = Math.atan2(cruz, punto), costo = (largo - 2 * Math.hypot(punto, cruz)) / N + 5 * giro ** 2 + ((ca[0] - cb[0]) ** 2 + (ca[1] - cb[1]) ** 2) / 2; // el giro que mejor superpone uno con otro
+    if (costo < mejor.costo) mejor = { costo, cual, giro: mueve === u ? giro : -giro };
+  }
+  const { giro, cual, costo } = mejor, c = Math.cos(giro), s = Math.sin(giro), orden = fijo.map((_, i) => mueve[cual(i)]), [x, y] = mueve === u ? [orden, v] : [u, orden];
+  return { costo, giro, ca, cb, u: x, v: y.map(p => [p[0] * c + p[1] * s, p[1] * c - p[0] * s]) };
+}
+function emparejar(A, B) { // primero uno con uno; los que sobran van con el más parecido
+  const todos = A.flatMap((a, i) => B.map((b, j) => ({ i, j, ...encajar(a, b) }))).sort((x, y) => x.costo - y.costo), pares = [], hay = (k, n) => pares.some(p => p[k] === n);
+  for (const p of todos) if (!hay('i', p.i) && !hay('j', p.j)) pares.push(p);
+  for (const p of todos) if (!hay('i', p.i) || !hay('j', p.j)) pares.push(p);
+  return pares;
+}
+const enElMedio = ({ u, v, ca, cb, giro }, t) => { const c = Math.cos(giro * t), s = Math.sin(giro * t), mx = ca[0] + (cb[0] - ca[0]) * t, my = ca[1] + (cb[1] - ca[1]) * t;
+  return u.map((p, i) => { const x = p[0] + (v[i][0] - p[0]) * t, y = p[1] + (v[i][1] - p[1]) * t; return [mx + x * c - y * s, my + x * s + y * c]; }); };
+const resorte = s => 1 - Math.exp(-14.4 * s) * (Math.cos(10.8 * s) + 1.333 * Math.sin(10.8 * s)); // llega en unos 300ms y se pasa apenas
+export function iconoVivo(svg, destino = []) {
+  const inicio = [...svg.querySelectorAll('path')].map(p => p.getAttribute('d')); let ahora, cuadro; for (const d of [...inicio, ...destino]) alOcio(() => puntos(d));
+  const dibujar = ds => { while (svg.children.length > ds.length) svg.lastChild.remove(); while (svg.children.length < ds.length) svg.append(regla.cloneNode()); ds.forEach((d, i) => svg.children[i].setAttribute('d', d)); };
+  return ds => { // ds: los trazos del icono de destino. Parte de lo que se ve, aunque esté a mitad de otro cambio
+    cancelAnimationFrame(cuadro); const fin = () => { ahora = ds.map(puntos); dibujar(ds); }; if (matchMedia('(prefers-reduced-motion: reduce)').matches) return fin();
+    const pares = emparejar(ahora ?? inicio.map(puntos), ds.map(puntos)); let t0;
+    const paso = t => { t0 ??= t; const s = (t - t0) / 1000; if (s > .42) return fin(); ahora = pares.map(p => enElMedio(p, resorte(s))); dibujar(ahora.map(p => 'M' + p.map(q => q[0].toFixed(2) + ' ' + q[1].toFixed(2)).join('L'))); cuadro = requestAnimationFrame(paso); };
+    cuadro = requestAnimationFrame(paso);
+  };
+}
+const FINALES = { listo: ['M5 12.5L9.5 17L19 7.5'], cruz: ['M6 6L18 18', 'M18 6L6 18'], avion: ['M21 3L14 21L10.5 13.5L3 10Z', 'M21 3L10.5 13.5'], tachado: ['M2.5 12C4.5 8 8 5.5 12 5.5S19.5 8 21.5 12C19.5 16 16 18.5 12 18.5S4.5 16 2.5 12Z', 'M9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0Z', 'M4.5 4.5L19.5 19.5'] };
+for (const b of __r.querySelectorAll('.forma')) {
+  const svg = b.querySelector('svg'), inicio = [...svg.children].map(p => p.getAttribute('d')), ir = iconoVivo(svg, FINALES[b.dataset.a]);
+  b.addEventListener('click', () => { const si = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(si)); ir(si ? FINALES[b.dataset.a] : inicio); });
+}
+</script></div>
+<div class="mu-pie"><h3>Un icono que se vuelve otro</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre icon-forma">icon-forma</button><p>Dos iconos de línea con formas distintas que dicen el antes y el después de lo mismo: guardar y guardado, buscar y cerrar, ver y ocultar, sobre y avión.</p>
+<details><summary>Detalles</summary><p>Cada trazo se convierte en el más parecido del otro icono: gira y se estira por el camino más corto. Si sobran trazos, se juntan; si faltan, uno se divide. Se puede arrepentir a mitad de camino. Al terminar queda el dibujo original, nítido.</p><p><strong>Evitar:</strong> un icono que es el otro girado: alcanza con rotate; menú a cerrar o más a menos (usar icon-morph, que es solo CSS); iconos con relleno o de varios colores (usar icon-swap); barras que se usan cien veces por día.</p></details></div>
 </article>
 <article id="success-check" class="mu-ficha " data-busca="Confirmación que se siente success-check Success check + pulse (peak-end) cierre de un proceso: pago, alta, envío" data-repetir=".repetir-ok">
 <div class="mu-escena"><style>
@@ -966,8 +1021,8 @@ sistema.addEventListener('change', pintar); pintar();
 <article id="campana" class="mu-ficha " data-busca="Campana de avisos campana Bell toggle / notify me button un aviso puntual al lado de lo que se quiere seguir: cuando vuelva el stock, cuando salga el pedido, novedades de un canal">
 <div class="mu-escena"><style>
 .cam-lugar { display:inline-grid; justify-items:center; contain:layout; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; }
-.cam-lugar::after { content:attr(data-largo); height:0; padding:0 20px 0 54px; visibility:hidden; } /* reserva el ancho del texto más largo: 54 = 20 de margen + 22 de icono + 12 de separación */
-.cam { position:relative; display:flex; align-items:center; gap:12px; height:44px; padding:0 20px; overflow:hidden; border:0; border-radius:999px; background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; transition: background var(--t-enter), color var(--t-enter), transform 260ms var(--ease-spring); }
+.cam-lugar::after { content:attr(data-largo); height:0; padding:0 calc((44px - 1cap) / 2) 0 45px; visibility:hidden; } /* reserva el ancho del texto más largo: 45 = 11 de margen + 22 de icono + 12 de separación */
+.cam { position:relative; display:flex; align-items:center; gap:12px; height:44px; padding:0 calc((44px - 1cap) / 2) 0 11px; overflow:hidden; border:0; border-radius:999px; background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; transition: background var(--t-enter), color var(--t-enter), transform 260ms var(--ease-spring); }
 .cam:active { transform:scale(.97); transition: background var(--t-enter), color var(--t-enter), transform var(--t-press) ease-out; }
 .cam[aria-pressed=true] { background:var(--tinta); color:var(--hoja); } .cam:disabled { opacity:.45; cursor:not-allowed; }
 .cam-icono { position:relative; flex:none; width:22px; height:22px; } .cam-icono svg { display:block; width:100%; height:100%; overflow:visible; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
@@ -1775,7 +1830,69 @@ for (const m of __r.querySelectorAll('.menu')) {
 }
 </script></div>
 <div class="mu-pie"><h3>Menú con origen</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre menu">menu</button><p>Todo menú o popover: crece desde donde se hizo clic.</p>
-<details><summary>Detalles</summary><p>Abre desde el botón, no desde el centro, y cierra más rápido de lo que abre.</p><p><strong>Evitar:</strong> elegir un valor de un formulario (usar desplegable).</p></details></div>
+<details><summary>Detalles</summary><p>Abre desde el botón, no desde el centro, y cierra más rápido de lo que abre.</p><p><strong>Evitar:</strong> elegir un valor de un formulario (usar desplegable); opciones que abren otro menú al costado (usar submenu).</p></details></div>
+</article>
+<article id="submenu" class="mu-ficha mu-doble" data-busca="Submenú que no se escapa submenu Submenu with safe triangle / nested menu todo menú con un segundo nivel: exportar como, mover a, compartir con; el mismo cálculo sirve para el menú de un sitio que abre paneles al pasar el mouse">
+<div class="mu-escena"><style>
+.subm { position:relative; display:inline-block; font-size:.95rem; line-height:20px; } .subm ul { margin:0; padding:6px; list-style:none; border-radius:14px; background:var(--hoja); box-shadow:var(--elev-3); opacity:0; visibility:hidden; transition:opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), visibility var(--t-exit); }
+.subm-lista { position:absolute; z-index:10; top:calc(100% + 8px); left:0; width:200px; transform-origin:24px 0; transform:scale(.95) translateY(-4px); }
+.subm-lista ul { position:absolute; left:calc(100% + 10px); top:var(--sube,-6px); width:150px; transform-origin:0 24px; transform:scale(.96); } .subm-lista[data-lado=izquierda] ul { left:auto; right:calc(100% + 10px); transform-origin:100% 24px; }
+.subm [aria-expanded=true] + ul { opacity:1; visibility:visible; transform:none; transition:opacity var(--t-enter), transform var(--t-enter) var(--ease-out), visibility 0s; } .subm li { position:relative; }
+.subm li button { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:40px; padding:8px 12px; border:0; border-radius:8px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; } .subm li svg { width:16px; height:16px; margin-right:-4px; fill:none; stroke:var(--suave); stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; transition:rotate var(--t-enter) var(--ease-out); }
+.subm li button:focus-visible, .subm li [aria-expanded=true] { background:color-mix(in srgb, var(--tinta) 7%, transparent); } .subm li button:focus-visible { outline-offset:-2px; } @media (hover:hover) { .subm-lista:not([data-rumbo]) button:hover, .subm-lista ul button:hover { background:color-mix(in srgb, var(--tinta) 7%, transparent); } } /* camino al submenú, la fila que se cruza no se prende */
+.subm-boton[aria-expanded=false] + ul ul, .subm-lista[data-lado=adentro] [aria-expanded=false] + ul { display:none; } /* cerrado no ensancha la página */
+.subm-lista[data-lado=adentro] [aria-expanded=true] + ul { position:static; width:auto; padding:0 0 4px 12px; background:none; box-shadow:none; } .subm-lista[data-lado=adentro] [aria-expanded=true] > svg { rotate:90deg; }
+@media (pointer:coarse) { .subm li button { min-height:44px; } } @media (prefers-reduced-motion:reduce) { .subm ul { transform:none !important; } .subm li svg { transition:none; } }
+</style>
+<div class="demo" style="min-height:270px;align-items:flex-start"><div class="subm"><button class="btn sec subm-boton" aria-haspopup="menu" aria-expanded="false">Opciones</button><ul class="subm-lista" role="menu" aria-label="Opciones">
+<li role="none"><button role="menuitem" aria-haspopup="menu" aria-expanded="false">Exportar <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button><ul role="menu" aria-label="Exportar"><li role="none"><button role="menuitem">JPG</button></li><li role="none"><button role="menuitem">PNG</button></li><li role="none"><button role="menuitem">SVG</button></li><li role="none"><button role="menuitem">PDF</button></li></ul></li>
+<li role="none"><button role="menuitem" aria-haspopup="menu" aria-expanded="false">Mover a <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button><ul role="menu" aria-label="Mover a"><li role="none"><button role="menuitem">Borradores</button></li><li role="none"><button role="menuitem">Viajes</button></li><li role="none"><button role="menuitem">Archivo</button></li></ul></li>
+<li role="none"><button role="menuitem">Cambiar nombre</button></li><li role="none"><button role="menuitem">Duplicar</button></li></ul></div></div>
+<script type="module">const __r = document.getElementById('submenu');
+
+// ¿El mouse va hacia el submenú? Sí, si p cae dentro del triángulo que va de donde estaba hace un instante (a) a las dos esquinas del borde cercano.
+export function haciaElSubmenu(a, p, r, margen = 12) {
+  const borde = r.left >= a.x ? r.left : r.right, k = (p.x - a.x) / (borde - a.x); // k: qué parte del camino hizo
+  return k > 0 && k <= 1 && p.y >= a.y + (r.top - margen - a.y) * k && p.y <= a.y + (r.bottom + margen - a.y) * k;
+}
+for (const m of __r.querySelectorAll('.subm')) {
+  const boton = m.querySelector('.subm-boton'), lista = m.querySelector('.subm-lista'), subs = [...lista.querySelectorAll('ul')];
+  let abierta = null, huella = [], t;
+  const botones = ul => [...ul.children].map(li => li.firstElementChild), sub = li => li?.querySelector('ul'), adentro = () => lista.dataset.lado === 'adentro';
+  const elegir = li => { // deja abierto el submenú de esa fila, o ninguno
+    clearTimeout(t); delete lista.dataset.rumbo; if (!sub(li)) li = null; if (li === abierta) return;
+    abierta?.firstElementChild.setAttribute('aria-expanded', 'false'); abierta = li; if (!li) return;
+    const alto = sub(li).offsetHeight, arriba = li.getBoundingClientRect().top; sub(li).style.setProperty('--sube', `${Math.min(-6, Math.max(8 - arriba, innerHeight - 8 - alto - arriba))}px`); // que no se corte abajo
+    li.firstElementChild.setAttribute('aria-expanded', 'true');
+  };
+  const abrir = (si, foco) => {
+    elegir(null); boton.setAttribute('aria-expanded', String(si));
+    if (si) { delete lista.dataset.lado; const r = m.getBoundingClientRect(), der = r.left + lista.offsetWidth, ancho = Math.max(...subs.map(u => u.offsetWidth)) + 12; lista.dataset.lado = der + ancho <= document.documentElement.clientWidth ? 'derecha' : r.left >= ancho ? 'izquierda' : 'adentro'; }
+    if (foco) (si ? botones(lista)[0] : boton).focus();
+  };
+  lista.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || adentro()) return;
+    const p = { x: e.clientX, y: e.clientY, t: e.timeStamp }; while (huella.length > 1 && p.t - huella[1].t > 100) huella.shift(); // se mira el rumbo de los últimos 100ms: un temblor de la mano no lo cambia
+    const a = huella[0]; huella.push(p); clearTimeout(t);
+    const li = e.target.closest('.subm-lista > li'); if (!li) return;
+    if (abierta && li !== abierta && a && haciaElSubmenu(a, p, sub(abierta).getBoundingClientRect())) { lista.dataset.rumbo = ''; t = setTimeout(elegir, 120, li); } // si se detiene acá, era esta fila la que quería
+    else elegir(li);
+  });
+  lista.addEventListener('pointerleave', () => { clearTimeout(t); delete lista.dataset.rumbo; huella = []; });
+  boton.addEventListener('click', () => abrir(boton.getAttribute('aria-expanded') !== 'true', true));
+  lista.addEventListener('click', e => { const b = e.target.closest('[role=menuitem]'), li = b?.parentElement; if (!b) return; if (!sub(li)) return abrir(false, true);
+    elegir(li === abierta && (adentro() || e.pointerType === 'touch') ? null : li); if (!e.detail && abierta) botones(sub(li))[0].focus(); }); // detail 0: vino del teclado
+  m.addEventListener('keydown', e => {
+    const b = document.activeElement, ul = b.closest('ul'), li = b.parentElement; if (!ul) { if (e.key === 'ArrowDown') { e.preventDefault(); abrir(true, true); } return; }
+    const bs = botones(ul), i = bs.indexOf(b), ir = { ArrowDown: (i + 1) % bs.length, ArrowUp: (i - 1 + bs.length) % bs.length, Home: 0, End: bs.length - 1 }[e.key], padre = ul !== lista && ul.parentElement;
+    if (ir !== undefined) bs[ir].focus(); else if (e.key === 'ArrowRight' && sub(li)) { elegir(li); botones(sub(li))[0].focus(); } else if ((e.key === 'ArrowLeft' || e.key === 'Escape') && padre) { padre.firstElementChild.focus(); elegir(null); } else if (e.key === 'Escape') abrir(false, true); else return;
+    e.preventDefault();
+  });
+  document.addEventListener('pointerdown', e => m.contains(e.target) || abrir(false)); m.addEventListener('focusout', e => e.relatedTarget && !m.contains(e.relatedTarget) && abrir(false));
+}
+</script></div>
+<div class="mu-pie"><h3>Submenú que no se escapa</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre submenu">submenu</button><p>Todo menú con un segundo nivel: exportar como, mover a, compartir con; el mismo cálculo sirve para el menú de un sitio que abre paneles al pasar el mouse.</p>
+<details><summary>Detalles</summary><p>Para llegar a una opción de abajo, el mouse va en diagonal y pisa la fila siguiente. Mientras se dirige al submenú, ese cruce no cuenta y el submenú sigue abierto. Si se detiene en la otra fila, cambia. Con teclado se entra con la flecha derecha y se vuelve con la izquierda. En el celular, o si no hay lugar al costado, se abre en el lugar.</p><p><strong>Evitar:</strong> un solo nivel (usar menu); un tercer nivel, que ya pide un modal o una página; elegir un valor de un formulario (usar desplegable).</p></details></div>
 </article>
 <article id="desplegable" class="mu-ficha " data-busca="Selector con guía desplegable Glide select / custom dropdown select elegir un valor entre 4 y 15 opciones: envío, orden, estado, categoría; sobre todo si cada una lleva un dato al lado">
 <div class="mu-escena"><style>
@@ -2690,7 +2807,7 @@ for (const m of __r.querySelectorAll('.matriz')) m.innerHTML = Array.from({ leng
 @media (prefers-reduced-motion: no-preference) { .vivo .mancha { animation: deriva 16s ease-in-out infinite alternate; } .vivo .mancha + .mancha { animation-duration:21s; animation-direction:alternate-reverse; } .vivo.fuera .mancha { animation-play-state:paused; } }
 @keyframes deriva { from { translate:-6% -4%; rotate:0deg; scale:1; } to { translate:34% 22%; rotate:25deg; scale:1.2; } }
 .vivo ol { flex:1; display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; font-size:.94rem; line-height:1.45; } .vivo li { align-self:flex-start; max-width:85%; padding:8px 13px; border-radius:14px; background:rgb(14 21 20 / .55); } .vivo li.mia { align-self:flex-end; background:rgb(255 255 255 / .1); }
-.vivo form { display:flex; gap:8px; } .vivo input { flex:1; min-width:0; height:44px; padding:0 14px; border:1px solid rgb(255 255 255 / .5); border-radius:999px; background:rgb(14 21 20 / .6); color:#fff; font:inherit; } .vivo form button { flex:none; height:44px; padding:0 18px; border:0; border-radius:999px; background:#fff; color:#17211f; font:inherit; font-weight:600; cursor:pointer; } .vivo :focus-visible { outline-color:#fff; }
+.vivo form { display:flex; gap:8px; } .vivo input { flex:1; min-width:0; height:44px; padding:0 14px; border:1px solid rgb(255 255 255 / .5); border-radius:999px; background:rgb(14 21 20 / .6); color:#fff; font:inherit; } .vivo form button { flex:none; height:44px; padding:0 calc((44px - 1cap) / 2); border:0; border-radius:999px; background:#fff; color:#17211f; font:inherit; font-weight:600; cursor:pointer; } .vivo :focus-visible { outline-color:#fff; }
 </style>
 <div class="demo"><div class="vivo"><i class="mancha" style="--c:#116e65" aria-hidden="true"></i><i class="mancha" style="--c:#a4500f" aria-hidden="true"></i><ol role="log" aria-label="Conversación"><li>¿Qué querés planear?</li></ol><form><input name="m" aria-label="Mensaje" autocomplete="off" value="Un fin de semana en las sierras"><button>Enviar</button></form></div></div>
 <script type="module">const __r = document.getElementById('fondo-vivo');
@@ -2711,7 +2828,7 @@ new IntersectionObserver(([e]) => panel.classList.toggle('fuera', !e.isIntersect
 .subida { width:min(400px,100%); padding:12px; border-radius:var(--r-lg); background:var(--hoja); box-shadow:var(--elev-2); font-size:.94rem; line-height:20px; }
 .su-zona { position:relative; display:grid; justify-items:center; gap:2px; padding:18px 12px; border:1.5px dashed #7c8784; border-radius:var(--r-sm); text-align:center; transition:background var(--t-enter), border-color var(--t-enter); } .su-zona svg { width:24px; height:24px; margin-bottom:4px; color:var(--acento); transition:translate var(--t-enter) var(--ease-out); }
 .su-zona input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:16px; } /* el campo real cubre la zona: recibe el toque, el teclado y lo que se suelta encima */
-.su-zona strong { font-weight:600; } .su-zona small, .su-dato { color:var(--suave); font-size:.86rem; } .su-zona:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:3px; }
+.su-zona strong { display:grid; font-weight:600; } .su-zona strong span { grid-area:1/1; transition:opacity var(--t-press); } .su-zona:not(.encima) .su-solta, .su-zona.encima .su-elegi { opacity:0; } /* los dos textos comparten lugar: la zona no cambia de tamaño */ .su-zona small, .su-dato { color:var(--suave); font-size:.86rem; } .su-zona:has(:focus-visible) { outline:2px solid var(--acento); outline-offset:3px; }
 .su-zona.encima { border-color:var(--acento); border-style:solid; background:color-mix(in srgb, var(--acento) 8%, transparent); } .su-zona.encima svg { translate:0 -4px; } @media (hover:hover) { .su-zona:hover { border-color:var(--acento); } }
 .subida ul { margin:8px 0 0; padding:0; list-style:none; } .subida li { display:grid; grid-template-rows:1fr; transition:grid-template-rows var(--t-enter) var(--ease-out), opacity var(--t-exit), translate var(--t-enter) var(--ease-out); } .subida li + li { border-top:1px solid var(--linea); } @starting-style { .subida li { opacity:0; translate:0 6px; } }
 .subida li.sale { grid-template-rows:0fr; opacity:0; } .su-fila { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:0 12px; align-items:center; min-height:0; padding:0; } .sale .su-fila { overflow:hidden; } .su-fila > * { margin-block:12px; }
@@ -2728,7 +2845,7 @@ new IntersectionObserver(([e]) => panel.classList.toggle('fuera', !e.isIntersect
 @media (prefers-reduced-motion:reduce) { .subida li, .su-zona svg { transition:opacity var(--t-exit); translate:none !important; } }
 </style>
 <div class="demo" style="justify-content:center"><div class="subida">
-<div class="su-zona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9M4.5 15.5v2.25a1.75 1.75 0 0 0 1.75 1.75h11.5a1.75 1.75 0 0 0 1.75-1.75V15.5"/></svg><strong aria-hidden="true">Elegí archivos o soltalos acá</strong><small id="su-reglas">JPG, PNG, WebP o PDF, hasta 10 MB cada uno</small><input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="Elegir archivos" aria-describedby="su-reglas"></div>
+<div class="su-zona"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4.5M7.5 9L12 4.5 16.5 9M4.5 15.5v2.25a1.75 1.75 0 0 0 1.75 1.75h11.5a1.75 1.75 0 0 0 1.75-1.75V15.5"/></svg><strong aria-hidden="true"><span class="su-elegi">Elegí archivos o soltalos acá</span><span class="su-solta">Soltá para agregarlos</span></strong><small id="su-reglas">JPG, PNG, WebP o PDF, hasta 10 MB cada uno</small><input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" aria-label="Elegir archivos" aria-describedby="su-reglas"></div>
 <ul aria-label="Archivos elegidos"></ul><button type="button" class="btn su-enviar">Elegir archivos</button><p class="su-aviso" role="status"></p>
 </div></div>
 <script type="module">const __r = document.getElementById('subida');
@@ -2743,9 +2860,10 @@ export function subida(raiz, enviar, { topeMB = 10, juntos = 2 } = {}) {
   const peso = b => b < 1e6 ? `${Math.max(1, Math.round(b / 1e3))} KB` : `${(b / 1e6).toLocaleString('es', { maximumFractionDigits: 1 })} MB`, cuantos = e => items.filter(i => i.li.dataset.e === e).length, archivos = n => n === 1 ? '1 archivo' : `${n} archivos`;
   const poner = (i, estado, texto) => { i.li.dataset.e = estado; i.texto.textContent = texto; };
   const rotular = () => { const n = cuantos('espera'); boton.textContent = activos ? 'Subiendo…' : n ? `Subir ${archivos(n)}` : 'Elegir archivos'; boton.setAttribute('aria-disabled', String(activos > 0)); }; // aria-disabled y no disabled: el foco no se pierde
-  const avance = (i, p) => { if (i.li.dataset.e !== 'sube') return; i.barra.style.setProperty('--p', p); i.barra.setAttribute('aria-valuenow', Math.floor(p * 100)); i.texto.textContent = p < 1 ? `${Math.floor(p * 100)} % de ${peso(i.archivo.size)}` : 'Guardando…'; };
+  const avance = (i, p) => { if (i.li.dataset.e !== 'sube') return; i.barra.style.setProperty('--p', p); i.barra.setAttribute('aria-valuenow', Math.floor(p * 100)); i.texto.textContent = p < 1 ? `${Math.floor(p * 100)} % ${falta(i, p) || `de ${peso(i.archivo.size)}`}` : 'Guardando…'; };
+  const falta = (i, p) => { const van = (performance.now() - i.desde) / 1000, s = van * (1 - p) / p; if (van > 2 && s > 5) i.largo = true; return !i.largo || van < 2 ? '' : s > 90 ? `· quedan ${Math.round(s / 60)} min` : s > 5 ? `· quedan ${Math.ceil(s / 5) * 5} s` : '· falta poco'; }; // recién a los 2s hay con qué calcular; de a 5 para que el número no baile
   async function subirUno(i) {
-    const corte = i.corte = new AbortController(); activos++; poner(i, 'sube', ''); avance(i, 0);
+    const corte = i.corte = new AbortController(); activos++; i.desde = performance.now(); i.largo = false; poner(i, 'sube', ''); avance(i, 0);
     try { await enviar(i.archivo, p => avance(i, p), corte.signal); if (!corte.signal.aborted) poner(i, 'listo', `Subido · ${peso(i.archivo.size)}`); }
     catch (e) { if (!corte.signal.aborted) poner(i, 'fallo', e.message); }
     activos--; if (!corte.signal.aborted) aviso.textContent = `${i.archivo.name}: ${i.texto.textContent}. ${cuantos('listo')} de ${items.length} subidos.`; // se anuncia cada final, no cada porcentaje
@@ -2776,12 +2894,12 @@ export function subida(raiz, enviar, { topeMB = 10, juntos = 2 } = {}) {
 }
 // De acá para abajo, solo la demo: tres archivos inventados y un servidor de mentira que corta una vez el segundo
 const foto = (nombre, cielo, suelo, bytes) => new Promise(ok => { const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 88; x.fillStyle = cielo; x.fillRect(0, 0, 88, 88); x.fillStyle = suelo; x.beginPath(); x.moveTo(0, 62); x.lineTo(30, 34); x.lineTo(52, 56); x.lineTo(66, 44); x.lineTo(88, 64); x.lineTo(88, 88); x.lineTo(0, 88); x.fill(); c.toBlob(b => ok(new File([b, new Uint8Array(bytes)], nombre, { type: 'image/jpeg' })), 'image/jpeg'); });
-let corto = false; const simular = (archivo, avance, corte) => new Promise((ok, mal) => { let p = 0; const falla = !corto && archivo.name.startsWith('Salón'), t = setInterval(() => { p = Math.min(1, p + .03 + Math.random() * .07); if (falla && p > .55) { corto = true; clearInterval(t); return mal(new Error('Sin conexión')); } avance(p); if (p === 1) { clearInterval(t); setTimeout(ok, 500); } }, 130); corte.addEventListener('abort', () => { clearInterval(t); mal(corte.reason); }); });
+let corto = false; const simular = (archivo, avance, corte) => new Promise((ok, mal) => { let p = 0; const falla = !corto && archivo.name.startsWith('Salón'), lento = archivo.size > 8e6 ? .15 : 1, t = setInterval(() => { p = Math.min(1, p + (.03 + Math.random() * .07) * lento); if (falla && p > .55) { corto = true; clearInterval(t); return mal(new Error('Sin conexión')); } avance(p); if (p === 1) { clearInterval(t); setTimeout(ok, 500); } }, 130); corte.addEventListener('abort', () => { clearInterval(t); mal(corte.reason); }); });
 const agregar = subida(__r.querySelector('.subida'), simular);
-agregar([await foto('Fachada.jpg', '#a9cfd6', '#3f6f5f', 2.4e6), await foto('Salón comedor con ventanales al patio.jpg', '#efd2a6', '#9a5a34', 3.1e6), new File([new Uint8Array(8.4e5)], 'Plano.pdf', { type: 'application/pdf' })]);
+agregar([await foto('Fachada.jpg', '#a9cfd6', '#3f6f5f', 9.4e6), await foto('Salón comedor con ventanales al patio.jpg', '#efd2a6', '#9a5a34', 3.1e6), new File([new Uint8Array(8.4e5)], 'Plano.pdf', { type: 'application/pdf' })]);
 </script></div>
 <div class="mu-pie"><h3>Subida de varios archivos</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre subida">subida</button><p>Subir varios archivos juntos: fotos de un producto, adjuntos de un reclamo, documentos de un trámite.</p>
-<details><summary>Detalles</summary><p>Cada archivo tiene su propio avance y su propio final. Si uno falla, los demás siguen y se reintenta solo ese. Cuando la barra llega al final dice «Guardando…» hasta que el servidor confirma. Lo que no se puede aceptar (tipo o peso) dice por qué y no ofrece reintentar, porque daría lo mismo.</p><p><strong>Evitar:</strong> un solo archivo que sale de un botón (usar boton-progreso); tareas que corren solas, sin archivos (usar marca-estado); archivos de varios gigas, que piden una subida por partes que se pueda retomar.</p></details></div>
+<details><summary>Detalles</summary><p>Cada archivo tiene su propio avance y su propio final. Si uno falla, los demás siguen y se reintenta solo ese. Si la subida va para largo, dice cuánto falta. Cuando la barra llega al final dice «Guardando…» hasta que el servidor confirma. Lo que no se puede aceptar (tipo o peso) dice por qué y no ofrece reintentar, porque daría lo mismo.</p><p><strong>Evitar:</strong> un solo archivo que sale de un botón (usar boton-progreso); tareas que corren solas, sin archivos (usar marca-estado); archivos de varios gigas, que piden una subida por partes que se pueda retomar.</p></details></div>
 </article>
 <article id="pasos-honestos" class="mu-ficha " data-busca="Mostrar el trabajo pasos-honestos Labor illusion procesos que de verdad tardan: mostrar qué se está haciendo">
 <div class="mu-escena"><style>
@@ -3133,6 +3251,18 @@ __r.querySelectorAll('.sg').forEach(c => { const dice = c.parentElement.querySel
 <div class="mu-pie"><h3>Centrado óptico</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre centrado-optico">centrado-optico</button><p>Play en círculos, botones con icono, mayúsculas en insignias.</p>
 <details><summary>Detalles</summary><p>El triángulo pesa más a la izquierda. Se corre alrededor de un 8% de su ancho hacia la derecha.</p></details></div>
 </article>
+<article id="boton-medidas" class="mu-ficha mu-doble" data-busca="Medidas de un botón boton-medidas Button padding / optical button sizing todo botón con texto, con icono o con los dos: es la proporción por defecto">
+<div class="mu-escena"><style>
+.bm { --py:.75em; --px:calc(var(--py) + (1lh - 1cap) / 2); display:inline-flex; align-items:center; justify-content:center; gap:.5em; padding:var(--py) var(--px); border:0; border-radius:var(--r-sm); background:var(--acento); color:var(--sobre-acento); font-family:inherit; font-size:1rem; font-weight:600; line-height:1.25; white-space:nowrap; cursor:pointer; } /* 16px de texto: 44 de alto. Con --py:.875em, 48 */
+.bm > svg { flex:none; width:1lh; height:1lh; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.bm > svg:first-child { margin-inline-start:calc(var(--py) - var(--px)); } .bm > svg:last-child { margin-inline-end:calc(var(--py) - var(--px)); } /* el texto va en un span: un texto suelto no cuenta para :first-child. Con el icono solo, queda cuadrado */
+@media (pointer:coarse) { .bm { min-width:44px; min-height:44px; } }
+.bm-fila { display:flex; flex-wrap:wrap; align-items:center; gap:12px; min-height:56px; } .bm-guia { box-shadow:inset 0 0 0 var(--marco, var(--px)) color-mix(in srgb, var(--sobre-acento) 24%, transparent); }
+</style>
+<div class="demo ad"><figure><div class="bm-fila"><button class="bm bm-guia" style="--px:24px;--marco:calc(var(--py) + (1lh - 1cap) / 2)">Reservar</button></div><figcaption>Antes: 12 arriba y 24 al costado. El marco no llega al texto</figcaption></figure><figure><div class="bm-fila"><button class="bm bm-guia">Reservar</button></div><figcaption>Después: el mismo marco toca las letras en los cuatro lados</figcaption></figure><figure><div class="bm-fila"><button class="bm" style="font-size:.875rem">Reservar</button><button class="bm">Reservar</button><button class="bm" style="font-size:1.3rem">Reservar</button></div><figcaption>Tres tamaños, una sola regla: cambia font-size</figcaption></figure><figure><div class="bm-fila"><button class="bm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Agregar</span></button><button class="bm"><span>Seguir</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="bm" aria-label="Agregar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><figcaption>Con icono a un lado, al otro, o solo</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Medidas de un botón</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre boton-medidas">boton-medidas</button><p>Todo botón con texto, con icono o con los dos: es la proporción por defecto.</p>
+<details><summary>Detalles</summary><p>El renglón trae aire arriba y abajo de las letras. Si se lo suma al costado, el espacio que se ve es el mismo en los cuatro lados. Todo depende del tamaño del texto: al cambiarlo, el botón entero acompaña. El icono compensa esa diferencia y queda a la misma distancia de arriba que del costado.</p><p><strong>Evitar:</strong> botones que ocupan todo el ancho, donde el costado lo pone la columna; filas de un menú.</p></details></div>
+</article>
 <article id="grano" class="mu-ficha mu-doble" data-busca="Degradado con grano grano Grain + anti-banding degradados grandes y oscuros de fondo">
 <div class="mu-escena"><style>
 .grad { position:relative; isolation:isolate; min-height:190px; padding:22px; border-radius:16px; overflow:hidden; color:#fff; background:radial-gradient(120% 140% at 15% 0%, #1d7a6f, #0c3a35 55%, #071d1b); }
@@ -3148,16 +3278,24 @@ __r.querySelectorAll('.sg').forEach(c => { const dice = c.parentElement.querySel
 <div class="mu-pie"><h3>Degradado con curva</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre degradado-suave">degradado-suave</button><p>Velos sobre fotos, transiciones entre secciones.</p>
 <details><summary>Detalles</summary><p>Un degradado lineal deja ver dónde termina. Con paradas intermedias se apaga sin línea.</p></details></div>
 </article>
-<article id="tipografia-fina" class="mu-ficha mu-doble" data-busca="Detalles tipográficos tipografia-fina Tabular nums, slashed zero, balance, hanging quotes, highlight tablas, código, títulos, citas, resaltados">
+<article id="tipografia-fina" class="mu-ficha mu-doble" data-busca="Detalles tipográficos tipografia-fina Tabular nums, slashed zero, balance, hanging quotes, highlight, text-box trim, underline offset, superscript, small caps toda página con texto: tablas, código, títulos, citas, resaltados, links, notas al pie, siglas, etiquetas en mayúsculas">
 <div class="mu-escena"><style>
 .t-num td, .numeros { font-variant-numeric:tabular-nums; } .t-cod, code { font-variant-numeric:slashed-zero; }
 .t-titulo { text-wrap:balance; } .t-parrafo { text-wrap:pretty; }
 .t-cita { quotes:"“" "”"; margin:0; padding-left:.5em; } .t-cita::before { content:open-quote; position:absolute; translate:-100% 0; } .t-cita::after { content:close-quote; } .t-cita { position:relative; }
 .t-marca { background:light-dark(#f2d58a, #6b5518); color:inherit; padding:.08em .22em; margin:0 -.22em; border-radius:.2em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.t-link { color:var(--acento); text-underline-offset:.2em; text-decoration-thickness:from-font; }
+.t-nota { position:relative; top:-.5em; font-size:.7em; line-height:0; vertical-align:baseline; } /* con line-height 0 no empuja el renglón */
+.t-sigla { font-variant-caps:all-small-caps; letter-spacing:.03em; } /* mejor si la tipografía trae versalitas; si no, el navegador las achica y quedan más finas */
+.t-sello { display:inline-flex; padding:.7em 1em; border-radius:var(--r-sm); background:var(--acento); color:var(--sobre-acento); font:600 1.05rem/1.5 Georgia,serif; letter-spacing:.06em; } .t-sello.recorte > span { text-box:trim-both cap alphabetic; } .t-sello.recorte { padding:1em; } /* va en el texto de adentro: sobre un contenedor flex no hace nada. Navegadores desde agosto de 2026; en los demás queda como antes */
+.t-fila { display:flex; gap:4px; } .t-fila a { display:inline-grid; justify-items:center; padding:8px 10px; color:inherit; text-decoration:none; } .t-fila a:is(:hover,:focus-visible,[aria-current]) { font-weight:700; } .t-fila a[data-texto]::after { content:attr(data-texto); height:0; overflow:hidden; visibility:hidden; font-weight:700; } /* una copia invisible en negrita reserva el ancho */
 </style>
-<div class="demo ad"><figure><div class="caja" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Antes: queda una palabra sola</figcaption></figure><figure><div class="caja t-titulo" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Después: text-wrap: balance</figcaption></figure><figure><blockquote class="t-cita" style="max-width:26ch">La cita cuelga la comilla afuera y el texto queda alineado.</blockquote><figcaption>Comillas colgantes</figcaption></figure><figure><p style="margin:0">El resaltado <mark class="t-marca">sobresale un poco del texto</mark> y no lo aprieta.</p><figcaption>Resaltado con aire</figcaption></figure></div></div>
-<div class="mu-pie"><h3>Detalles tipográficos</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre tipografia-fina">tipografia-fina</button><p>Tablas, código, títulos, citas, resaltados.</p>
-<details><summary>Detalles</summary><p>Cinco arreglos de una línea.</p></details></div>
+<div class="demo ad"><figure><div class="caja" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Antes: queda una palabra sola</figcaption></figure><figure><div class="caja t-titulo" style="font-size:1.25rem;font-weight:700;line-height:1.2;width:240px">Hacemos muebles que duran toda una vida</div><figcaption>Después: text-wrap: balance</figcaption></figure><figure><blockquote class="t-cita" style="max-width:26ch">La cita cuelga la comilla afuera y el texto queda alineado.</blockquote><figcaption>Comillas colgantes</figcaption></figure><figure><p style="margin:0">El resaltado <mark class="t-marca">sobresale un poco del texto</mark> y no lo aprieta.</p><figcaption>Resaltado con aire</figcaption></figure>
+<figure><div class="t-sello"><span>MESA PARA DOS</span></div><figcaption>Antes: las mayúsculas quedan altas, porque la letra guarda lugar para la «g»</figcaption></figure><figure><div class="t-sello recorte"><span>MESA PARA DOS</span></div><figcaption>Después: text-box recorta ese aire</figcaption></figure>
+<figure><nav class="t-fila" aria-label="Sin reservar"><a href="#tipografia-fina">Resumen</a><a href="#tipografia-fina">Ventas</a><a href="#tipografia-fina">Clientes</a></nav><figcaption>Antes: pasá el mouse, la negrita corre a los vecinos</figcaption></figure><figure><nav class="t-fila" aria-label="Con ancho reservado"><a href="#tipografia-fina" data-texto="Resumen">Resumen</a><a href="#tipografia-fina" data-texto="Ventas">Ventas</a><a href="#tipografia-fina" data-texto="Clientes">Clientes</a></nav><figcaption>Después: el ancho de la negrita ya está reservado</figcaption></figure>
+<figure><p style="margin:0;font-size:1.3rem"><a class="t-link" href="#tipografia-fina">Guía de tipografía ágil</a></p><figcaption>Subrayado separado: no corta la «g» ni la «p»</figcaption></figure><figure><p style="margin:0;max-width:30ch">El plan cuesta $12 por mes<sup class="t-nota">1</sup> e incluye proyectos sin límite, soporte<sup class="t-nota">2</sup> y 30 días de prueba. Exportá a <abbr class="t-sigla">PDF</abbr> o <abbr class="t-sigla">CSV</abbr>.</p><figcaption>Las notas no abren el renglón y las siglas no gritan</figcaption></figure></div></div>
+<div class="mu-pie"><h3>Detalles tipográficos</h3><span class="mu-gesto">Compará</span><button class="mu-copiar" aria-label="Copiar el nombre tipografia-fina">tipografia-fina</button><p>Toda página con texto: tablas, código, títulos, citas, resaltados, links, notas al pie, siglas, etiquetas en mayúsculas.</p>
+<details><summary>Detalles</summary><p>Diez arreglos chicos. Los que valen para toda la página van una sola vez, en los estilos base.</p></details></div>
 </article>
 <article id="grupo-opacidad" class="mu-ficha mu-doble" data-busca="Desvanecer como grupo grupo-opacidad Fade as one group elementos superpuestos que aparecen o se atenúan juntos">
 <div class="mu-escena"><style>.solape { display:flex; } .solape i { width:64px; height:64px; margin-right:-18px; border-radius:50%; background:var(--c); } .solape.bien { opacity:.45; } .solape.mal i { opacity:.45; }</style>

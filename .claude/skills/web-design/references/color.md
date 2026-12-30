@@ -21,6 +21,7 @@ Es un buen punto de partida, no una garantía: el brillo HSB no mide cuánto se 
 - **Una sola familia de grises**, teñida hacia el matiz de la marca. Mezclar `slate`, `gray` y `zinc` es de lo más común en webs generadas.
 - Texto principal casi negro, no `#000`. Dos niveles de texto alcanzan: principal y suave.
 - Verde, rojo y ámbar solo para estados, y siempre acompañados de texto o icono.
+- **Un color, un significado.** Si el azul es "respondido", lo es en el menú, en la tarjeta y en el gráfico, y no se usa para otra cosa. Si un color no significa nada, va en gris.
 - Nombrar por función (`--texto-suave`, `--superficie`), no por color.
 
 ## Contraste

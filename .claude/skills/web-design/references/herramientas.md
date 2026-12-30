@@ -26,6 +26,7 @@ npx skills add Jakubantalik/transitions.dev       # instala sus skills en el age
 | Líneas de tiempo largas con scroll | `gsap` con ScrollTrigger |
 | Componentes accesibles en React | shadcn/ui, Radix o Base UI |
 | Iconos | Un solo set (ver abajo) |
+| Muchos iconos de línea que se transforman, en React, Vue o Svelte | `morphicons` (MIT). Para uno o dos alcanza con la receta `icon-forma` |
 
 ## Elegir los iconos
 

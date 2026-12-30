@@ -1,6 +1,6 @@
 # Fundamentos
 
-Índice: dirección · jerarquía · alineación y espacio · tipografía · forma y profundidad · celular · estados · formularios · textos · base técnica
+Índice: dirección · jerarquía · alineación y espacio · paneles de trabajo · tipografía · forma y profundidad · celular · estados · formularios · textos · base técnica
 
 ## Dirección
 
@@ -27,10 +27,27 @@ Evitar también el reemplazo de moda, porque termina igual de genérico: fondo c
 - Entre secciones, `clamp(48px, 8vw, 112px)`. No todas iguales: el ritmo parejo aburre.
 - Texto corrido entre 45 y 75 caracteres (`max-width: 65ch`), alineado a la izquierda. Centrar solo bloques de hasta tres líneas.
 - Usar `gap` en el contenedor en lugar de márgenes en cada hijo.
-- **Icono junto a texto:** mide lo mismo que el interlineado (`width: 1lh; height: 1lh`) y va a 8px. Con texto de 14/20, un icono de 20. Así queda centrado con el primer renglón aunque el texto ocupe dos. Si el interlineado es 1, como en muchos botones, fijar el tamaño a mano.
-- **Botón:** el doble de aire a los costados que arriba y abajo. 12 y 24px, con un interlineado de 20, dan 44px de alto, que es el mínimo cómodo para el dedo; la acción principal, 48. Con el mismo aire en los cuatro lados parece una caja apretada.
+- **Icono junto a texto:** mide lo mismo que el interlineado (`width: 1lh; height: 1lh`) y va a 8px. Con texto de 14/20, un icono de 20. Así queda centrado con el primer renglón aunque el texto ocupe dos. Si el interlineado es 1, fijar el tamaño a mano.
+- **Botón:** el mismo aire visible en los cuatro lados. El renglón ya trae espacio arriba y abajo de las letras, así que con el mismo relleno en todos lados parece apretado, y con el doble a los costados, estirado. Se suma al costado justo lo que falta: `padding-inline: calc(var(--py) + (1lh - 1cap) / 2)`. Con `--py: .75em` e interlineado 1.25, un texto de 16 da 44px de alto, el mínimo cómodo para el dedo; la acción principal, `.875em` y 48. Si el alto es fijo, es `calc((alto - 1cap) / 2)`. No escribir los costados a mano: al cambiar el tamaño del texto quedan mal.
+- **Icono en un botón:** mide `1lh` y lleva un margen negativo de `calc(var(--py) - var(--px))` del lado del borde. Así queda a la misma distancia de arriba que del costado (receta `boton-medidas`).
 - **Menú lateral:** el título de cada grupo arranca donde arrancan los iconos, no donde arranca la caja del hover. La caja sobresale hacia afuera y el contenido comparte un solo borde, también con el buscador.
 - **Centrado óptico:** triángulos, flechas y mayúsculas en insignias se corrigen a ojo (receta `centrado-optico`).
+
+## Paneles de trabajo
+
+Un tablero se ve caro por el espaciado, no por el color. Pocas medidas, repetidas en todos lados:
+
+| Pieza | Medida de partida |
+|---|---|
+| Menú lateral | 240 a 256px de ancho, con 16 de margen interno |
+| Fila de menú o de lista | 32px de alto con mouse; 44 con `@media (pointer: coarse)` |
+| Tarjeta | 16 adentro y 12 entre tarjetas, en las dos direcciones |
+| Controles | 32px de alto con icono de 16; insignias de 24 |
+
+- Todas las filas del menú con el mismo alto, también el buscador: el ojo baja sin frenarse.
+- Dos o tres columnas y una sola separación entre todas las piezas.
+- Un solo elemento lleva borde de color o relleno fuerte: lo próximo que hay que hacer. Así se sabe por dónde empezar.
+- Cada color significa una cosa y la misma en el menú, las tarjetas y el gráfico ([color.md](color.md)).
 
 ## Tipografía
 
@@ -43,6 +60,27 @@ Evitar también el reemplazo de moda, porque termina igual de genérico: fondo c
 - Comillas tipográficas, y que cuelguen afuera del margen en citas destacadas.
 - `white-space: nowrap` en botones y pestañas. Si no entra, el texto es largo: acortarlo.
 - Fuentes propias en `woff2`, con `font-display: swap` y precarga solo de la del primer pantallazo. Si no se pueden sumar archivos, usar fuentes del sistema o un servicio externo, y avisar que la página pasa a depender de él.
+
+Estilos base, una vez por proyecto:
+
+```css
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+a { text-underline-offset: .2em; }                    /* el subrayado no corta la g ni la p */
+sup, sub { position: relative; font-size: .7em; line-height: 0; vertical-align: baseline; }
+sup { top: -.5em; } sub { bottom: -.25em; }           /* no abren el renglón */
+table { font-variant-numeric: tabular-nums; }
+code { font-variant-numeric: slashed-zero; }
+```
+
+Según el caso:
+
+- **Etiquetas en mayúsculas o con serif, dentro de una caja:** quedan altas, porque la fuente guarda lugar para la "g". `text-box: trim-both cap alphabetic` lo recorta. Va en el texto y no en el contenedor `flex`, donde no hace nada. Con ese recorte el relleno pasa a ser igual en los cuatro lados. Funciona en navegadores desde agosto de 2026.
+- **Negrita al pasar o al elegir:** corre a los vecinos. Reservar el ancho con una copia invisible, o cambiar el color en lugar del peso.
+- **Siglas en medio de un párrafo:** `font-variant-caps: all-small-caps`, si la fuente trae versalitas.
+- **Columnas de menos de 40 caracteres:** `hyphens: auto`, que necesita `lang="es"` en `html`. No en títulos ni botones.
+- **Títulos de tarjetas:** a dos o tres renglones con `line-clamp`, para que la grilla no quede despareja. El título completo tiene que verse al entrar.
+- **Nombres de archivo:** se cortan en el medio. El final y la extensión distinguen un archivo de otro (receta `subida`).
 
 Código de estos detalles: receta `tipografia-fina`.
 
@@ -108,3 +146,5 @@ Cada pieza interactiva tiene reposo, hover, foco, pulsado, deshabilitado y carga
 - Contraste de 4.5:1 en texto y 3:1 en títulos grandes, iconos y bordes de campos.
 - `alt` que describa, o vacío si la imagen decora. Botones de solo icono con `aria-label`.
 - No bloquear el zoom.
+- **Imágenes:** en AVIF o WebP y del tamaño en que se ven, con `srcset` y `sizes`. Las de más abajo llevan `loading="lazy"`; la principal nunca, y suma `fetchpriority="high"`.
+- **JavaScript:** lo que no hace falta en la primera pantalla (mapas, videos, 3D, chats) se carga cuando se acerca o cuando lo tocan. Antes de sumar una librería, ver si alcanza con CSS.

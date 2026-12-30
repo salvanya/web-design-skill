@@ -108,6 +108,16 @@ for (const [rel, src] of todo) {
     if (d && d[1] > 0.2) lento(m.index, m[0].slice(1), d[1] * 1000);
   }
 }
+// Pasar a negrita al elegir o al pasar el mouse: si están en fila, los vecinos se corren.
+const ELEGIDO = /:hover|:focus-visible|\[aria-(?:selected|current|pressed)[^\]]*\]|\[data-(?:state|active|selected)[^\]]*\]|\.(?:is-)?(?:active|activ[oa]|selected|current)(?![\w-])/g, pesoDe = d => { const m = d.match(/(?<![\w-])font-weight\s*:\s*(\d+|bold|normal)/); return m && (m[1] === 'bold' ? 700 : m[1] === 'normal' ? 400 : +m[1]); };
+for (const [rel, src] of todo) {
+  const corre = (i, que) => hallazgos.push({ id: 'negrita-corre', gravedad: 'baja', problema: 'Pasa a negrita y, si está en fila, corre a los vecinos', arreglo: 'reservar el ancho (receta tipografia-fina) o cambiar solo el color', donde: `${rel}:${src.slice(0, i).split('\n').length} "${que}"` });
+  const bloques = /\.s?css$/.test(rel) ? [[0, src]] : [...src.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map(m => [m.index + m[0].indexOf('>') + 1, m[1]]);
+  for (const [desde, css] of bloques) { const reglas = reglasCss(css.replace(/#\{[^}]*\}/g, m => 'x'.repeat(m.length)));
+    for (const r of reglas) { const base = r.sel.replace(ELEGIDO, ''), peso = pesoDe(r.d); if (base === r.sel || !peso || peso < 600) continue;
+      const normal = Math.max(0, ...reglas.filter(x => x.sel === base).map(x => pesoDe(x.d) || 0)); if (normal >= peso || reglas.some(x => x.sel.startsWith(base) && /::?(?:after|before)$/.test(x.sel) && /content\s*:\s*attr\(/.test(x.d))) continue; corre(desde + r.i, r.sel); } }
+  for (const m of src.matchAll(/(?<![\w-])(?:hover|aria-(?:selected|current)|data-(?:active|selected)|(?:data|aria)-\[[^\]]+\]):font-(?:semibold|bold)\b/g)) corre(m.index, m[0]);
+}
 const junto = todo.map(t => t[1]).join('\n'), falta = (cond, id, gravedad, problema, arreglo) => cond && hallazgos.push({ id, gravedad, problema, arreglo, donde: 'todo el proyecto' });
 const hayHtml = /<html\b|<head\b|export const metadata|<Head\b|<svelte:head|useHead\(/.test(junto);
 if (archivos.length) {

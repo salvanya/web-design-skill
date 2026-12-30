@@ -8,7 +8,7 @@
 <body>
 <main>
 <h1>Menús, modales y avisos</h1>
-<section data-receta="menu" data-nombre="Origin-aware dropdown" data-usar="todo menú o popover: crece desde donde se hizo clic" data-evitar="elegir un valor de un formulario (usar desplegable)">
+<section data-receta="menu" data-nombre="Origin-aware dropdown" data-usar="todo menú o popover: crece desde donde se hizo clic" data-evitar="elegir un valor de un formulario (usar desplegable); opciones que abren otro menú al costado (usar submenu)">
 <h2>Menú con origen <code>menu</code></h2><p>Abre desde el botón, no desde el centro, y cierra más rápido de lo que abre.</p>
 <style>
 .menu { position:relative; display:inline-block; }
@@ -28,6 +28,67 @@ for (const m of document.querySelectorAll('.menu')) {
     if (e.key === 'Escape') abrir(false, true); else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); } });
   document.addEventListener('pointerdown', e => m.contains(e.target) || abrir(false));
   m.addEventListener('focusout', e => e.relatedTarget && !m.contains(e.relatedTarget) && abrir(false));
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="submenu" data-nombre="Submenu with safe triangle / nested menu" data-usar="todo menú con un segundo nivel: exportar como, mover a, compartir con; el mismo cálculo sirve para el menú de un sitio que abre paneles al pasar el mouse" data-evitar="un solo nivel (usar menu); un tercer nivel, que ya pide un modal o una página; elegir un valor de un formulario (usar desplegable)">
+<h2>Submenú que no se escapa <code>submenu</code></h2><p>Para llegar a una opción de abajo, el mouse va en diagonal y pisa la fila siguiente. Mientras se dirige al submenú, ese cruce no cuenta y el submenú sigue abierto. Si se detiene en la otra fila, cambia. Con teclado se entra con la flecha derecha y se vuelve con la izquierda. En el celular, o si no hay lugar al costado, se abre en el lugar.</p>
+<style>
+.subm { position:relative; display:inline-block; font-size:.95rem; line-height:20px; } .subm ul { margin:0; padding:6px; list-style:none; border-radius:14px; background:var(--hoja); box-shadow:var(--elev-3); opacity:0; visibility:hidden; transition:opacity var(--t-exit) var(--ease-out), transform var(--t-exit) var(--ease-out), visibility var(--t-exit); }
+.subm-lista { position:absolute; z-index:10; top:calc(100% + 8px); left:0; width:200px; transform-origin:24px 0; transform:scale(.95) translateY(-4px); }
+.subm-lista ul { position:absolute; left:calc(100% + 10px); top:var(--sube,-6px); width:150px; transform-origin:0 24px; transform:scale(.96); } .subm-lista[data-lado=izquierda] ul { left:auto; right:calc(100% + 10px); transform-origin:100% 24px; }
+.subm [aria-expanded=true] + ul { opacity:1; visibility:visible; transform:none; transition:opacity var(--t-enter), transform var(--t-enter) var(--ease-out), visibility 0s; } .subm li { position:relative; }
+.subm li button { display:flex; justify-content:space-between; align-items:center; width:100%; min-height:40px; padding:8px 12px; border:0; border-radius:8px; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; } .subm li svg { width:16px; height:16px; margin-right:-4px; fill:none; stroke:var(--suave); stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; transition:rotate var(--t-enter) var(--ease-out); }
+.subm li button:focus-visible, .subm li [aria-expanded=true] { background:color-mix(in srgb, var(--tinta) 7%, transparent); } .subm li button:focus-visible { outline-offset:-2px; } @media (hover:hover) { .subm-lista:not([data-rumbo]) button:hover, .subm-lista ul button:hover { background:color-mix(in srgb, var(--tinta) 7%, transparent); } } /* camino al submenú, la fila que se cruza no se prende */
+.subm-boton[aria-expanded=false] + ul ul, .subm-lista[data-lado=adentro] [aria-expanded=false] + ul { display:none; } /* cerrado no ensancha la página */
+.subm-lista[data-lado=adentro] [aria-expanded=true] + ul { position:static; width:auto; padding:0 0 4px 12px; background:none; box-shadow:none; } .subm-lista[data-lado=adentro] [aria-expanded=true] > svg { rotate:90deg; }
+@media (pointer:coarse) { .subm li button { min-height:44px; } } @media (prefers-reduced-motion:reduce) { .subm ul { transform:none !important; } .subm li svg { transition:none; } }
+</style>
+<div class="demo" style="min-height:270px;align-items:flex-start"><div class="subm"><button class="btn sec subm-boton" aria-haspopup="menu" aria-expanded="false">Opciones</button><ul class="subm-lista" role="menu" aria-label="Opciones">
+<li role="none"><button role="menuitem" aria-haspopup="menu" aria-expanded="false">Exportar <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button><ul role="menu" aria-label="Exportar"><li role="none"><button role="menuitem">JPG</button></li><li role="none"><button role="menuitem">PNG</button></li><li role="none"><button role="menuitem">SVG</button></li><li role="none"><button role="menuitem">PDF</button></li></ul></li>
+<li role="none"><button role="menuitem" aria-haspopup="menu" aria-expanded="false">Mover a <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button><ul role="menu" aria-label="Mover a"><li role="none"><button role="menuitem">Borradores</button></li><li role="none"><button role="menuitem">Viajes</button></li><li role="none"><button role="menuitem">Archivo</button></li></ul></li>
+<li role="none"><button role="menuitem">Cambiar nombre</button></li><li role="none"><button role="menuitem">Duplicar</button></li></ul></div></div>
+<script type="module">
+// ¿El mouse va hacia el submenú? Sí, si p cae dentro del triángulo que va de donde estaba hace un instante (a) a las dos esquinas del borde cercano.
+export function haciaElSubmenu(a, p, r, margen = 12) {
+  const borde = r.left >= a.x ? r.left : r.right, k = (p.x - a.x) / (borde - a.x); // k: qué parte del camino hizo
+  return k > 0 && k <= 1 && p.y >= a.y + (r.top - margen - a.y) * k && p.y <= a.y + (r.bottom + margen - a.y) * k;
+}
+for (const m of document.querySelectorAll('.subm')) {
+  const boton = m.querySelector('.subm-boton'), lista = m.querySelector('.subm-lista'), subs = [...lista.querySelectorAll('ul')];
+  let abierta = null, huella = [], t;
+  const botones = ul => [...ul.children].map(li => li.firstElementChild), sub = li => li?.querySelector('ul'), adentro = () => lista.dataset.lado === 'adentro';
+  const elegir = li => { // deja abierto el submenú de esa fila, o ninguno
+    clearTimeout(t); delete lista.dataset.rumbo; if (!sub(li)) li = null; if (li === abierta) return;
+    abierta?.firstElementChild.setAttribute('aria-expanded', 'false'); abierta = li; if (!li) return;
+    const alto = sub(li).offsetHeight, arriba = li.getBoundingClientRect().top; sub(li).style.setProperty('--sube', `${Math.min(-6, Math.max(8 - arriba, innerHeight - 8 - alto - arriba))}px`); // que no se corte abajo
+    li.firstElementChild.setAttribute('aria-expanded', 'true');
+  };
+  const abrir = (si, foco) => {
+    elegir(null); boton.setAttribute('aria-expanded', String(si));
+    if (si) { delete lista.dataset.lado; const r = m.getBoundingClientRect(), der = r.left + lista.offsetWidth, ancho = Math.max(...subs.map(u => u.offsetWidth)) + 12; lista.dataset.lado = der + ancho <= document.documentElement.clientWidth ? 'derecha' : r.left >= ancho ? 'izquierda' : 'adentro'; }
+    if (foco) (si ? botones(lista)[0] : boton).focus();
+  };
+  lista.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || adentro()) return;
+    const p = { x: e.clientX, y: e.clientY, t: e.timeStamp }; while (huella.length > 1 && p.t - huella[1].t > 100) huella.shift(); // se mira el rumbo de los últimos 100ms: un temblor de la mano no lo cambia
+    const a = huella[0]; huella.push(p); clearTimeout(t);
+    const li = e.target.closest('.subm-lista > li'); if (!li) return;
+    if (abierta && li !== abierta && a && haciaElSubmenu(a, p, sub(abierta).getBoundingClientRect())) { lista.dataset.rumbo = ''; t = setTimeout(elegir, 120, li); } // si se detiene acá, era esta fila la que quería
+    else elegir(li);
+  });
+  lista.addEventListener('pointerleave', () => { clearTimeout(t); delete lista.dataset.rumbo; huella = []; });
+  boton.addEventListener('click', () => abrir(boton.getAttribute('aria-expanded') !== 'true', true));
+  lista.addEventListener('click', e => { const b = e.target.closest('[role=menuitem]'), li = b?.parentElement; if (!b) return; if (!sub(li)) return abrir(false, true);
+    elegir(li === abierta && (adentro() || e.pointerType === 'touch') ? null : li); if (!e.detail && abierta) botones(sub(li))[0].focus(); }); // detail 0: vino del teclado
+  m.addEventListener('keydown', e => {
+    const b = document.activeElement, ul = b.closest('ul'), li = b.parentElement; if (!ul) { if (e.key === 'ArrowDown') { e.preventDefault(); abrir(true, true); } return; }
+    const bs = botones(ul), i = bs.indexOf(b), ir = { ArrowDown: (i + 1) % bs.length, ArrowUp: (i - 1 + bs.length) % bs.length, Home: 0, End: bs.length - 1 }[e.key], padre = ul !== lista && ul.parentElement;
+    if (ir !== undefined) bs[ir].focus(); else if (e.key === 'ArrowRight' && sub(li)) { elegir(li); botones(sub(li))[0].focus(); } else if ((e.key === 'ArrowLeft' || e.key === 'Escape') && padre) { padre.firstElementChild.focus(); elegir(null); } else if (e.key === 'Escape') abrir(false, true); else return;
+    e.preventDefault();
+  });
+  document.addEventListener('pointerdown', e => m.contains(e.target) || abrir(false)); m.addEventListener('focusout', e => e.relatedTarget && !m.contains(e.relatedTarget) && abrir(false));
 }
 </script>
 </section><!--fin-->

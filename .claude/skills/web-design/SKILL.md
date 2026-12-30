@@ -27,7 +27,7 @@ La persona quiere decidir qué se toca. Por eso la primera respuesta es una prop
 2. **Revisar el código**: `node "${CLAUDE_SKILL_DIR}/scripts/auditar.mjs" <carpeta>`
 3. **Mirar la página**, con el servidor del proyecto levantado o un archivo local:
    `node "${CLAUDE_SKILL_DIR}/scripts/ver.mjs" <url> --anchos 375,1280 --out <carpeta temporal>`
-   Devuelve capturas y mediciones (contraste, scroll horizontal, botones partidos o apretados, radios, blancos táctiles). Abrir las capturas y mirarlas: jerarquía, alineación y personalidad no se miden. Repetir con lo que está escondido abierto (menú, modal, error de formulario): `--js "document.querySelector('.abrir').click()" --nombre modal`. Si la página pide sesión, usar el navegador del agente y evaluar ahí `scripts/inspeccion.js`.
+   Devuelve capturas y mediciones (contraste, scroll horizontal, botones partidos o con aire desparejo, radios, blancos táctiles). Abrir las capturas y mirarlas: jerarquía, alineación y personalidad no se miden. Repetir con lo que está escondido abierto (menú, modal, error de formulario): `--js "document.querySelector('.abrir').click()" --nombre modal`. Si la página pide sesión, usar el navegador del agente y evaluar ahí `scripts/inspeccion.js`.
 4. **Probar la acción principal** de punta a punta: que el formulario envíe, que los links lleven a algún lado. Una web linda que pierde contactos sigue rota, y ningún script lo detecta.
 5. **Descartar lo que no aplica.** Los scripts señalan candidatos. Un anillo de foco reemplazado por otro no es un error, y un texto sobre una capa hermana puede figurar con mal contraste sin tenerlo.
 6. **Proponer** con este formato y terminar el turno:
@@ -56,6 +56,18 @@ Mi recomendación: hacer 1 a 5 y 8.
 La numeración sigue de una tabla a la otra, para poder elegir por número. Primero lo que no funciona, después lo que más nota quien visita, con un máximo de unas doce filas. Un hallazgo repetido en veinte archivos es una sola fila. La columna "Qué se nota hoy" describe lo que ve una persona, no la propiedad CSS.
 
 7. **Aplicar solo lo elegido** y verificar (más abajo).
+
+## Siempre, aunque no lo pidan
+
+No son opciones de estilo: es la forma correcta de hacer esas piezas. Van en todo lo que se construye o se toca, y si faltan en una web que se audita, entran en Arreglos. Solo cede ante un sistema de diseño del proyecto que ya defina otra cosa.
+
+| Pieza | Regla | Código |
+|---|---|---|
+| Botón | El mismo aire visible en los cuatro lados: `costado = arriba + (1lh - 1cap) / 2`. Rellenos en `em`. El icono, a la misma distancia de arriba que del costado | `boton-medidas` |
+| Menú con otro nivel, o que abre al pasar el mouse | No se cierra ni cambia mientras el mouse va en diagonal hacia lo que abrió | `submenu` |
+| Texto | Los estilos base de [fundamentos.md](references/fundamentos.md#tipografía), una vez por proyecto | `tipografia-fina` |
+| Texto que pasa a negrita | El ancho de la negrita ya está reservado: los vecinos no se corren | `tipografia-fina` |
+| Icono que cambia de estado | Nunca un corte seco. Se transforma si son de línea; se funde si tienen relleno | `icon-morph`, `icon-forma`, `icon-swap` |
 
 ## Construir
 

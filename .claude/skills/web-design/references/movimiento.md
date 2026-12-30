@@ -40,7 +40,9 @@ Escala de partida: .95 a .98. Desplazamiento: 4 a 12px, salvo paneles completos.
 - **Interrumpir:** las transiciones CSS se redirigen solas desde donde están; los `@keyframes` arrancan de cero. Para estados que van y vienen usar transiciones, `Animation.reverse()` o resortes, no keyframes.
 - **Gestos:** al soltar cuenta la velocidad, no solo la distancia. Pasado un límite se ofrece resistencia (receta `hoja`).
 - **El control no se mueve bajo el dedo.** El aviso que aparece al usarlo (error, "Copiado", ayuda) tiene su lugar reservado con `min-height` o un ancho fijo. Si no, empuja al botón justo cuando se lo aprieta (receta `mantener-confirmar`).
-- **Tooltips:** 250ms de espera para el primero, cero para los siguientes.
+- **Tooltips:** 250ms de espera para el primero, cero para los siguientes. La espera deja cruzar la barra sin tapar lo que hay detrás.
+- **Menús que abren al pasar el mouse, y todo submenú:** el camino más corto hacia una opción es en diagonal y pisa la fila de al lado. Mientras el mouse se dirige a lo que se abrió, no se cierra ni cambia; si se detiene unos 120ms en otra fila, cambia. No reemplazarlo por una demora fija, que hace lento todo el menú (receta `submenu`).
+- **Iconos que cambian de estado:** si el segundo es el primero girado, `rotate`. Si comparten líneas, como menú y cerrar, `icon-morph`. Si son de línea y distintos, `icon-forma`. Con relleno o varios colores, `icon-swap`. Interpolar dos `d` con CSS solo sirve si tienen los mismos comandos en el mismo orden; si no, salta.
 - **Scroll:** cada elemento aparece una sola vez, y no todas las secciones. El contenido tiene que verse aunque falle el JS. No secuestrar el scroll.
 
 ## Rendimiento

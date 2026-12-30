@@ -72,11 +72,11 @@ for (const zona of document.querySelectorAll('.zona-iman')) {
 <h2>Borde que brilla <code>rim-glow</code></h2><p>Un reflejo recorre el borde despacio. Usá dos tonos de la marca, no un arcoíris.</p>
 <style>
 @property --giro { syntax:"<angle>"; inherits:false; initial-value:0deg; }
-.rim { position:relative; isolation:isolate; padding:14px 22px; border:0; border-radius:12px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; }
+.rim { position:relative; isolation:isolate; --lado:calc(14px + (1lh - 1cap) / 2); padding:14px var(--lado); border:0; border-radius:12px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; }
 .rim::before, .rim::after { content:""; position:absolute; inset:-1.5px; border-radius:13.5px; z-index:-2; background:conic-gradient(from var(--giro), #2c3f3b 0 45%, #4fd1c2 62%, #ffb066 74%, #2c3f3b 90%); animation: rim 6s linear infinite; }
 .rim::after { filter:blur(9px); opacity:.55; z-index:-3; }
 .rim > span { position:relative; }
-.rim > span::before { content:""; position:absolute; inset:-14px -22px; border-radius:12px; background:#17211f; z-index:-1; }
+.rim > span::before { content:""; position:absolute; inset:-14px calc(var(--lado) * -1); border-radius:12px; background:#17211f; z-index:-1; }
 @keyframes rim { to { --giro:360deg; } }
 @media (prefers-reduced-motion: reduce) { .rim::before, .rim::after { animation:none; } }
 </style>
@@ -87,7 +87,7 @@ for (const zona of document.querySelectorAll('.zona-iman')) {
 <h2>Borde con degradado <code>borde-degradado</code></h2><p>El degradado pinta solo el borde, sin una capa que tape el centro. Quieto en reposo: gira al pasar el mouse, con el foco o mientras algo se procesa (clase <code>girando</code>). Dos o tres tonos de la marca, todos con contraste 3:1 contra el fondo.</p>
 <style>
 @property --vuelta { syntax:"<angle>"; inherits:false; initial-value:0deg; }
-.borde-g { padding:14px 24px; border:2px solid var(--acento); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
+.borde-g { padding:14px calc(14px + (1lh - 1cap) / 2); border:2px solid var(--acento); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
 /* Firefox todavía no conoce border-area (diciembre de 2026): ahí queda el borde liso de arriba */
 @supports (background-clip: border-area) {
   .borde-g { border-color:transparent; background:conic-gradient(from var(--vuelta), var(--acento), var(--acento-2), light-dark(#38545f, #8fb4c2), var(--acento)) border-box; background-clip:border-area; }
@@ -118,7 +118,7 @@ for (const zona of document.querySelectorAll('.zona-iman')) {
 @keyframes com-titila { 0% { scale:.7; } 35% { scale:1.1; } 55% { scale:.8; } 100% { scale:1.25; rotate:18deg; } }
 @media (forced-colors: active) { .com-luz { display:none; } }
 .com-noche { display:flex; overflow:clip; flex-wrap:wrap; justify-content:center; align-items:center; gap:36px 56px; width:100%; padding:44px 20px; border-radius:var(--r-md); background:#0e1514; color:#fff; }
-.com-boton { padding:15px 24px; border-radius:999px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
+.com-boton { padding:15px calc(15px + (1lh - 1cap) / 2); border-radius:999px; background:#17211f; color:#fff; font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; }
 .com-tarjeta { width:min(100%,250px); padding:20px; border-radius:var(--r-lg); background:#17211f; } .com-tarjeta strong { display:block; font-size:1.06rem; } .com-tarjeta p { margin:4px 0 0; font-size:.92rem; line-height:1.5; color:#b3c0bc; }
 .com-noche :focus-visible { outline-color:#5fd6c6; }
 </style>
@@ -168,7 +168,7 @@ document.querySelectorAll('.com').forEach(el => cometa(el));
 <h2>Canto que refleja <code>especular</code></h2><p>El canto del vidrio brilla del lado del cursor, y enfrente aparece un reflejo más débil. Empieza a encenderse antes de que el mouse llegue, y el brillo se desliza por el borde en lugar de saltar. Sin mouse, la luz queda fija en la pantalla y el reflejo cambia apenas al bajar por la página.</p>
 <style>
 /* --ex y --ey: dónde pega la luz, de 0 a 1. --ef: fuerza. Los valores de acá son los que quedan si no corre el script */
-.esp { --esp-luz:#fff; --esp-canto:rgb(255 255 255 / .17); --ex:.2; --ey:0; --ef:.5; position:relative; isolation:isolate; padding:17px 28px; border:0; border-radius:16px; background:linear-gradient(rgb(255 255 255 / .09), rgb(255 255 255 / .04)); color:#fff; font-family:inherit; font-weight:600; font-size:1rem; line-height:1; white-space:nowrap; cursor:pointer; transition: transform 260ms var(--ease-spring); }
+.esp { --esp-luz:#fff; --esp-canto:rgb(255 255 255 / .17); --ex:.2; --ey:0; --ef:.5; position:relative; isolation:isolate; padding:17px calc(17px + (1lh - 1cap) / 2); border:0; border-radius:16px; background:linear-gradient(rgb(255 255 255 / .09), rgb(255 255 255 / .04)); color:#fff; font-family:inherit; font-weight:600; font-size:1rem; line-height:1; white-space:nowrap; cursor:pointer; transition: transform 260ms var(--ease-spring); }
 .esp:active { transform:scale(.97); transition: transform var(--t-press) ease-out; }
 .esp::before, .esp::after { content:""; position:absolute; pointer-events:none; }
 .esp::before { inset:0; padding:1.3px; border-radius:inherit; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); /* solo el canto */
@@ -250,7 +250,7 @@ b.addEventListener('click', async () => {
 <h2>Botón con canto <code>tecla</code></h2><p>La cara baja sobre su propio canto, como una tecla. La zona que se toca queda quieta, así el dedo no la pierde al hundirse.</p>
 <style>
 .tecla { margin-top:5px; padding:0; border:0; border-radius:12px; background:color-mix(in srgb, var(--acento), #000 42%); color:var(--sobre-acento); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; touch-action:manipulation; }
-.tecla > span { display:block; padding:15px 22px; border-radius:inherit; background:var(--acento); transform:translateY(-5px); transition: transform 260ms var(--ease-spring); }
+.tecla > span { display:block; padding:15px calc(15px + (1lh - 1cap) / 2); border-radius:inherit; background:var(--acento); transform:translateY(-5px); transition: transform 260ms var(--ease-spring); }
 .tecla:active > span { transform:translateY(-1px); transition: transform var(--t-press) ease-out; }
 @media (prefers-reduced-motion: reduce) { .tecla:active > span { transform:translateY(-5px); filter:brightness(.88); } }
 </style>
@@ -284,7 +284,7 @@ for (const b of document.querySelectorAll('.onda')) {
 <section data-receta="relleno" data-nombre="Fill sweep hover" data-usar="botones secundarios con borde en landings y portfolios" data-evitar="interfaces de trabajo; la acción principal, que ya va llena">
 <h2>Relleno que cruza <code>relleno</code></h2><p>Entra en diagonal y vuelve por donde vino, más rápido. Al ser una transición, se puede cortar a mitad de camino sin saltos.</p>
 <style>
-.relleno { position:relative; isolation:isolate; overflow:hidden; padding:13px 20px; border:1.5px solid var(--tinta); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; transition: color var(--t-exit); }
+.relleno { position:relative; isolation:isolate; overflow:hidden; padding:13px calc(13px + (1lh - 1cap) / 2); border:1.5px solid var(--tinta); border-radius:999px; background:none; color:var(--tinta); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; cursor:pointer; transition: color var(--t-exit); }
 .relleno::before { content:""; position:absolute; z-index:-1; inset:-2px -14px; background:var(--tinta); transform:translateX(-102%) skewX(-18deg); transition: transform var(--t-exit) var(--ease-out); }
 .relleno:is(:focus-visible,:active) { color:var(--hoja); transition: color var(--t-enter); } .relleno:is(:focus-visible,:active)::before { transform:skewX(-18deg); transition-duration:var(--t-surface); }
 @media (hover: hover) { .relleno:hover { color:var(--hoja); transition: color var(--t-enter); } .relleno:hover::before { transform:skewX(-18deg); transition-duration:var(--t-surface); } }
@@ -296,7 +296,7 @@ for (const b of document.querySelectorAll('.onda')) {
 <section data-receta="letras" data-nombre="Text roll hover" data-usar="un llamado corto en sitios con personalidad" data-evitar="textos de más de 16 letras; más de uno por pantalla">
 <h2>Letras que giran <code>letras</code></h2><p>Cada letra sube y deja ver su copia en otro color. El lector de pantalla recibe la palabra entera, no letra por letra.</p>
 <style>
-.letras { padding:13px 22px; border:0; border-radius:999px; background:var(--tinta); color:var(--hoja); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1.3; cursor:pointer; }
+.letras { padding:13px calc(13px + (1lh - 1cap) / 2); border:0; border-radius:999px; background:var(--tinta); color:var(--hoja); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1.3; cursor:pointer; }
 .letras .fila { display:inline-flex; overflow:hidden; white-space:pre; }
 .letras .fila i { position:relative; font-style:normal; transition: transform var(--t-exit) var(--ease-out), color var(--t-exit); }
 .letras .fila i::after { content:attr(data-l); position:absolute; left:0; top:100%; color:light-dark(#8fe0d4, #0f6b62); }
@@ -356,7 +356,7 @@ for (const b of document.querySelectorAll('.mantener')) {
 <section data-receta="mecha" data-nombre="Fuse button / undo countdown" data-usar="una acción que se puede revertir desde su propio botón: archivar, publicar, enviar, marcar como entregado" data-evitar="filas que desaparecen de una lista (usar deshacer); lo que no tiene vuelta atrás (usar mantener-confirmar)">
 <h2>Botón con mecha <code>mecha</code></h2><p>La acción se hace al tocar, sin preguntar, y el mismo botón pasa a ser Deshacer mientras una chispa quema el anillo. Escape también deshace. Si la persona se va y vuelve con el mouse o el teclado, la cuenta espera. Un doble clic no archiva y deshace de una. Para lo que el servidor no puede revertir, como un correo, <code>esperar: true</code> lo hace recién cuando la mecha termina.</p>
 <style>
-.mec { display:inline-grid; place-items:center; min-height:44px; padding:0 18px; border:0; border-radius:var(--r-md); background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; touch-action:manipulation; transition: transform 260ms var(--ease-spring); }
+.mec { display:inline-grid; place-items:center; min-height:44px; padding:0 calc((44px - 1cap) / 2); border:0; border-radius:var(--r-md); background:var(--hoja); color:var(--tinta); box-shadow:var(--elev-1); font-family:inherit; font-weight:600; font-size:.95rem; line-height:1; white-space:nowrap; cursor:pointer; touch-action:manipulation; transition: transform 260ms var(--ease-spring); }
 .mec:active:not([data-e=hecho]) { transform:scale(.97); transition: transform var(--t-press) ease-out; } .mec[data-e=hecho] { cursor:default; }
 .mec > span { grid-area:1/1; display:inline-flex; gap:9px; align-items:center; opacity:0; filter:blur(3px); visibility:hidden; transition: opacity var(--t-enter), filter var(--t-enter), visibility var(--t-enter); } /* las tres caras ocupan la misma celda: el ancho no cambia. La que no se ve tampoco se lee */
 .mec[data-e=listo] > .mec-listo, .mec[data-e=arde] > .mec-arde, .mec[data-e=hecho] > .mec-hecho { opacity:1; filter:none; visibility:visible; }
