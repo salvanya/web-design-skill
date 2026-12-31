@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Muestrario de la skill web-design</title>
-<meta name="description" content="116 animaciones y efectos para interfaces, funcionando en una sola página.">
+<meta name="description" content="115 animaciones y efectos para interfaces, funcionando en una sola página.">
 <!-- Generado con scripts/showcase.mjs. No editar a mano: cambiar las recetas y volver a generarlo. -->
 <script>
 // Solo para la galería: el botón que pasa todas las recetas de claro a oscuro. No copiar a los proyectos: para eso está la receta interruptor.
@@ -113,9 +113,9 @@ body { background:var(--pagina); }
 </style>
 <body>
 <div class="mu-marco">
-<aside class="mu-lado"><div class="mu-arriba tema-lugar"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"></div><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>19</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>5</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>9</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>6</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>9</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
+<aside class="mu-lado"><div class="mu-arriba tema-lugar"><input class="mu-buscar" type="search" placeholder="Buscar" aria-label="Buscar una animación"></div><nav aria-label="Categorías"><a href="#g-botones">Botones <span>19</span></a><a href="#g-iconos-estados">Iconos y estados <span>19</span></a><a href="#g-numeros">Números <span>5</span></a><a href="#g-texto">Texto <span>5</span></a><a href="#g-navegacion">Navegación <span>6</span></a><a href="#g-superficies">Menús y modales <span>9</span></a><a href="#g-tarjetas">Tarjetas e imágenes <span>10</span></a><a href="#g-listas">Listas <span>7</span></a><a href="#g-carga">Carga <span>5</span></a><a href="#g-gestos">Gestos <span>7</span></a><a href="#g-pulido">Pulido visual <span>9</span></a><a href="#g-galerias">Galerías <span>5</span></a><a href="#g-efectos-3d">3D <span>1</span></a><a href="#g-efectos-canvas">Canvas <span>3</span></a><a href="#g-efectos-scroll">Scroll <span>5</span></a></nav></aside>
 <main class="mu-cuerpo">
-<header><h1>116 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia. Todas tienen versión clara y oscura: se cambia con el botón al lado del buscador.</p></header>
+<header><h1>115 animaciones y efectos, funcionando</h1><p>Tocá, arrastrá o pasá el mouse: cada ficha dice cómo se activa. El nombre en verde es el que le pedís al agente; un clic lo copia. Todas tienen versión clara y oscura: se cambia con el botón al lado del buscador.</p></header>
 <section class="mu-grupo" id="g-botones" aria-labelledby="t-botones"><h2 id="t-botones">Botones</h2><div class="mu-grilla">
 <article id="press" class="mu-ficha " data-busca="Pulsación press Button press / squash todo botón: que se hunda un poco al pulsar">
 <div class="mu-escena"><style>
@@ -1291,7 +1291,7 @@ boton.addEventListener('click', () => { if (corre) { turno++; filas.slice(van).f
   if (van >= filas.length) { van = 0; fallo = false; filas.forEach(f => f.poner('pendiente')); } correr(); });
 </script></div>
 <div class="mu-pie"><h3>Marca de estado</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre marca-estado">marca-estado</button><p>Listas de tareas que corren solas: lo que hace un asistente, una importación, una publicación por pasos.</p>
-<details><summary>Detalles</summary><p>Un solo anillo cuenta toda la vida de una tarea. Las ocho rayitas de la espera se funden en el arco que avanza, el arco se cierra y recién ahí se dibuja la tilde o la cruz. Nada se reemplaza, así que se sigue con la vista.</p><p><strong>Evitar:</strong> tareas que tilda la persona, ahí va checkbox; una sola espera sin pasos; archivos que sube la persona (usar subida).</p></details></div>
+<details><summary>Detalles</summary><p>Un solo anillo cuenta toda la vida de una tarea. Las ocho rayitas de la espera se funden en el arco que avanza, el arco se cierra y recién ahí se dibuja la tilde o la cruz. Nada se reemplaza, así que se sigue con la vista.</p><p><strong>Evitar:</strong> tareas que tilda la persona, ahí va checkbox; una sola espera sin pasos; inventar demoras o pasos falsos; archivos que sube la persona (usar subida).</p></details></div>
 </article>
 <article id="tacha" class="mu-ficha " data-busca="Pendiente que se tacha tacha Spring check / strike-through to-do listas de pendientes que marca la persona: tareas, compras, pasos de una receta, equipaje">
 <div class="mu-escena"><style>
@@ -2900,22 +2900,6 @@ agregar([await foto('Fachada.jpg', '#a9cfd6', '#3f6f5f', 9.4e6), await foto('Sal
 </script></div>
 <div class="mu-pie"><h3>Subida de varios archivos</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre subida">subida</button><p>Subir varios archivos juntos: fotos de un producto, adjuntos de un reclamo, documentos de un trámite.</p>
 <details><summary>Detalles</summary><p>Cada archivo tiene su propio avance y su propio final. Si uno falla, los demás siguen y se reintenta solo ese. Si la subida va para largo, dice cuánto falta. Cuando la barra llega al final dice «Guardando…» hasta que el servidor confirma. Lo que no se puede aceptar (tipo o peso) dice por qué y no ofrece reintentar, porque daría lo mismo.</p><p><strong>Evitar:</strong> un solo archivo que sale de un botón (usar boton-progreso); tareas que corren solas, sin archivos (usar marca-estado); archivos de varios gigas, que piden una subida por partes que se pueda retomar.</p></details></div>
-</article>
-<article id="pasos-honestos" class="mu-ficha " data-busca="Mostrar el trabajo pasos-honestos Labor illusion procesos que de verdad tardan: mostrar qué se está haciendo">
-<div class="mu-escena"><style>
-.labor { display:grid; gap:8px; margin:0; padding:0; list-style:none; } .labor li { display:flex; gap:10px; align-items:center; color:var(--suave); transition: color var(--t-enter); } .labor li::before { content:""; width:16px; height:16px; border-radius:50%; border:2px solid light-dark(#a9b3b0, #5d6966); transition: background var(--t-enter), border-color var(--t-enter); }
-.labor li.curso { color:var(--tinta); } .labor li.curso::before { border-color:var(--acento) transparent var(--acento) var(--acento); animation: girar 900ms linear infinite; } .labor li.hecho::before { background:var(--bien); border-color:var(--bien); } @keyframes girar { to { rotate:1turn; } }
-@media (prefers-reduced-motion: reduce) { .labor li.curso::before { animation-duration:3s; } }
-</style>
-<div class="demo"><ol class="labor"><li>Leyendo 128 filas</li><li>Cruzando con la lista de precios</li><li>Armando el resumen</li></ol><button class="btn sec trabajar">Procesar</button></div>
-<script type="module">const __r = document.getElementById('pasos-honestos');
-
-const li = [...__r.querySelectorAll('.labor li')], b = __r.querySelector('.trabajar');
-const marcar = n => li.forEach((x, i) => { x.className = i < n ? 'hecho' : i === n ? 'curso' : ''; if (i === n) x.ariaCurrent = 'step'; else x.ariaCurrent = null; }); // llamar con cada evento del servidor
-b.onclick = async () => { b.disabled = true; for (let n = 0; n <= 3; n++) { marcar(n); await new Promise(r => setTimeout(r, 700)); } b.disabled = false; };
-</script></div>
-<div class="mu-pie"><h3>Mostrar el trabajo</h3><span class="mu-gesto">Tocá</span><button class="mu-copiar" aria-label="Copiar el nombre pasos-honestos">pasos-honestos</button><p>Procesos que de verdad tardan: mostrar qué se está haciendo.</p>
-<details><summary>Detalles</summary><p>La espera pesa menos si se ve qué pasa. Cada paso tiene que salir de un evento real.</p><p><strong>Evitar:</strong> inventar demoras o pasos falsos.</p></details></div>
 </article>
 </div></section>
 <section class="mu-grupo" id="g-gestos" aria-labelledby="t-gestos"><h2 id="t-gestos">Gestos</h2><div class="mu-grilla">

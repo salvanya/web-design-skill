@@ -78,7 +78,7 @@ La meta es la frecuencia de la pantalla: 60 cuadros por segundo o más. Si no se
 |---|---|
 | Menos de 150ms | Nada |
 | 150ms a 1s | Señal en el propio control (receta `boton-estado`) |
-| 1 a 10s | Esqueleto con la forma final (receta `skeleton`) o los pasos (`pasos-honestos`) |
+| 1 a 10s | Esqueleto con la forma final (receta `skeleton`) o los pasos (`marca-estado`) |
 | Más de 10s | Progreso medible (receta `boton-progreso`), y poder irse y volver |
 
 Cuando el servidor casi siempre acepta, actualizar al instante y revertir con un aviso si falla (receta `like`).

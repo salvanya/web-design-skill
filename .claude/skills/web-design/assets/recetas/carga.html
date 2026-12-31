@@ -144,19 +144,4 @@ const agregar = subida(document.querySelector('.subida'), simular);
 agregar([await foto('Fachada.jpg', '#a9cfd6', '#3f6f5f', 9.4e6), await foto('Salón comedor con ventanales al patio.jpg', '#efd2a6', '#9a5a34', 3.1e6), new File([new Uint8Array(8.4e5)], 'Plano.pdf', { type: 'application/pdf' })]);
 </script>
 </section><!--fin-->
-
-<section data-receta="pasos-honestos" data-nombre="Labor illusion" data-usar="procesos que de verdad tardan: mostrar qué se está haciendo" data-evitar="inventar demoras o pasos falsos">
-<h2>Mostrar el trabajo <code>pasos-honestos</code></h2><p>La espera pesa menos si se ve qué pasa. Cada paso tiene que salir de un evento real.</p>
-<style>
-.labor { display:grid; gap:8px; margin:0; padding:0; list-style:none; } .labor li { display:flex; gap:10px; align-items:center; color:var(--suave); transition: color var(--t-enter); } .labor li::before { content:""; width:16px; height:16px; border-radius:50%; border:2px solid light-dark(#a9b3b0, #5d6966); transition: background var(--t-enter), border-color var(--t-enter); }
-.labor li.curso { color:var(--tinta); } .labor li.curso::before { border-color:var(--acento) transparent var(--acento) var(--acento); animation: girar 900ms linear infinite; } .labor li.hecho::before { background:var(--bien); border-color:var(--bien); } @keyframes girar { to { rotate:1turn; } }
-@media (prefers-reduced-motion: reduce) { .labor li.curso::before { animation-duration:3s; } }
-</style>
-<div class="demo"><ol class="labor"><li>Leyendo 128 filas</li><li>Cruzando con la lista de precios</li><li>Armando el resumen</li></ol><button class="btn sec trabajar">Procesar</button></div>
-<script type="module">
-const li = [...document.querySelectorAll('.labor li')], b = document.querySelector('.trabajar');
-const marcar = n => li.forEach((x, i) => { x.className = i < n ? 'hecho' : i === n ? 'curso' : ''; if (i === n) x.ariaCurrent = 'step'; else x.ariaCurrent = null; }); // llamar con cada evento del servidor
-b.onclick = async () => { b.disabled = true; for (let n = 0; n <= 3; n++) { marcar(n); await new Promise(r => setTimeout(r, 700)); } b.disabled = false; };
-</script>
-</section><!--fin-->
 </main>
