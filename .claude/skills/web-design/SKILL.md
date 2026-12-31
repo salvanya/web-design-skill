@@ -68,6 +68,11 @@ No son opciones de estilo: es la forma correcta de hacer esas piezas. Van en tod
 | Texto | Los estilos base de [fundamentos.md](references/fundamentos.md#tipografía), una vez por proyecto | `tipografia-fina` |
 | Texto que pasa a negrita | El ancho de la negrita ya está reservado: los vecinos no se corren | `tipografia-fina` |
 | Icono que cambia de estado | Nunca un corte seco. Se transforma si son de línea; se funde si tienen relleno | `icon-morph`, `icon-forma`, `icon-swap` |
+| Tabla | Sin líneas verticales, palabras a la izquierda, números a la derecha y una sola columna en negrita | [fundamentos.md](references/fundamentos.md#tablas) |
+| Página que bloquea el scroll o cambia de alto | El lugar de la barra está reservado: `scrollbar-gutter: stable` en `html` | [fundamentos.md](references/fundamentos.md#base-técnica) |
+| Menú con iconos y nombres | El icono, con el grosor de la letra y menos brillo; pleno solo en la sección activa | `menu-compacto` |
+| Modo oscuro | El texto lleva un paso menos de peso, sin bajar de 400 en texto chico | [color.md](references/color.md#modo-oscuro) |
+| Atajo de teclado a la vista | Va en `kbd`, en `em`, y no abre el renglón | `tecla-atajo` |
 
 ## Construir
 

@@ -39,6 +39,7 @@ Es un buen punto de partida, no una garantía: el brillo HSB no mide cuánto se 
 
 - No es invertir. Fondo gris muy oscuro con matiz, texto cerca del 90% de blanco y acentos menos saturados.
 - La altura se muestra aclarando la superficie: sobre negro las sombras casi no se ven.
+- **El texto claro sobre oscuro parece más grueso** que el mismo texto al revés. Bajarle un paso: de 700 a 600, de 600 a 500, de 500 a 400. Nunca menos de 400 en texto chico. Con una fuente variable alcanza con unos 30 a 50 puntos. Mirar los dos temas uno al lado del otro.
 - Un acento claro ya no admite texto blanco encima: el color de ese texto también cambia (`--sobre-acento` en las recetas).
 - Lo que se distinguía por ser más blanco que su fondo (la pestaña activa, un menú) necesita aclararse o un filo de 1px.
 - Los tintes translúcidos salen del texto, `color-mix(in srgb, var(--tinta) 8%, transparent)`, y sirven en los dos temas.

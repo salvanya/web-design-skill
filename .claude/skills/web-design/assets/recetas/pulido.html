@@ -87,4 +87,27 @@
 <style>.solape { display:flex; } .solape i { width:64px; height:64px; margin-right:-18px; border-radius:50%; background:var(--c); } .solape.bien { opacity:.45; } .solape.mal i { opacity:.45; }</style>
 <div class="demo ad"><figure><div class="solape mal"><i style="--c:#0f6b62"></i><i style="--c:#b4540a"></i><i style="--c:#38545f"></i></div><figcaption>Antes: opacidad en cada uno</figcaption></figure><figure><div class="solape bien"><i style="--c:#0f6b62"></i><i style="--c:#b4540a"></i><i style="--c:#38545f"></i></div><figcaption>Después: opacidad en el grupo</figcaption></figure></div>
 </section><!--fin-->
+
+<section data-receta="tecla-atajo" data-nombre="Keyboard key / kbd shortcut hint" data-usar="nombrar una tecla o un atajo dentro de un texto, un botón o un menú: ayuda, buscadores, paneles" data-evitar="un botón que se aprieta (usar tecla); páginas que se miran desde el celular, donde no hay teclado">
+<h2>Tecla de atajo <code>tecla-atajo</code></h2><p>Una sola etiqueta <code>kbd</code>. Mide en proporción al texto que la rodea, entra en el renglón sin abrirlo y saca todos sus tonos de un color.</p>
+<style>
+.atajo { --cara:light-dark(#fdfdfb, #404d49); --escala:.85; --canto:max(1px, .15em); /* crece con la letra y nunca baja de un píxel */
+  display:inline-block; box-sizing:border-box; min-width:calc(1.5em + var(--canto)); padding:.22em .42em calc(.22em + var(--canto)); border-radius:.36em; font-family:inherit; font-size:calc(1em * var(--escala)); font-weight:500; line-height:1; text-align:center; white-space:nowrap;
+  vertical-align:calc((1cap / var(--escala) - 1cap) / 2); /* sube la mitad de lo que se achicó la mayúscula: queda centrada con las del texto */
+  color:oklab(from var(--cara) clamp(0, (.6 - l) * 1000, 1) 0 0); /* negro sobre cara clara, blanco sobre oscura */
+  /* oklab y no oklch: en los casi grises el navegador descarta el matiz, y el tono sale rojizo */
+  background:linear-gradient(oklab(from var(--cara) calc(l - .035) a b), var(--cara));
+  box-shadow:inset 0 max(1px, .05em) 0 rgb(255 255 255 / .28), inset 0 calc(-1 * var(--canto)) 0 oklab(from var(--cara) calc(l - .14) a b), 0 0 0 max(1px, .04em) oklab(from var(--cara) calc(l - .2) a b / .55); }
+@supports (color:contrast-color(red)) { .atajo { color:contrast-color(var(--cara)); } } /* navegadores desde abril de 2026: elige midiendo el contraste */
+.combo { font:inherit; white-space:nowrap; } .combo .atajo + .atajo { margin-left:.35em; } .atajo-pista .atajo { margin-block:-.5em; } /* no estira el botón */
+@media (hover:none) { .atajo-pista { display:none; } } /* la pista de un botón sobra donde no hay teclado */
+@media (forced-colors:active) { .atajo { outline:1px solid; } }
+.atajo-antes { display:inline-block; padding:2px 6px; border:1px solid #9aa5a1; border-bottom-width:3px; border-radius:4px; font:inherit; } .at-texto { margin:0; max-width:27ch; font-size:1.12rem; } .at-fila { display:flex; flex-wrap:wrap; gap:12px; align-items:center; min-height:64px; }
+</style>
+<div class="demo ad"><figure><p class="at-texto">Buscá con <kbd class="atajo-antes">Ctrl</kbd> <kbd class="atajo-antes">K</kbd>, bajá con <kbd class="atajo-antes">J</kbd> y cerrá con <kbd class="atajo-antes">Esc</kbd> cuando termines.</p><figcaption>Antes: abre los renglones y pesa más que el texto</figcaption></figure><figure><p class="at-texto">Buscá con <kbd class="combo"><kbd class="atajo" data-mac="⌘">Ctrl</kbd><kbd class="atajo">K</kbd></kbd>, bajá con <kbd class="atajo">J</kbd> y cerrá con <kbd class="atajo">Esc</kbd> cuando termines.</p><figcaption>Después: el interlineado no cambia</figcaption></figure>
+<figure><div class="at-fila"><span style="font-size:13px"><kbd class="atajo">K</kbd></span><span style="font-size:20px"><kbd class="atajo">K</kbd></span><span style="font-size:56px;line-height:1"><kbd class="atajo">K</kbd></span><button class="btn">Guardar <kbd class="combo atajo-pista" style="margin-left:.4em"><kbd class="atajo" style="--cara:var(--acento)" data-mac="⌘">Ctrl</kbd><kbd class="atajo" style="--cara:var(--acento)">S</kbd></kbd></button></div><figcaption>El mismo código en 13, 20 y 56px, y en un botón</figcaption></figure><figure><div class="at-fila" style="font-size:30px;line-height:1"><kbd class="atajo" style="--cara:#f2c230">K</kbd><kbd class="atajo" style="--cara:#3aa66a">K</kbd><kbd class="atajo" style="--cara:#b3372a">K</kbd><kbd class="atajo" style="--cara:#1f5f9e">K</kbd><kbd class="atajo" style="--cara:#262b2a">K</kbd></div><figcaption>Una variable, <code>--cara</code>: el canto, el brillo y la letra salen de ahí</figcaption></figure></div>
+<script type="module">
+if (/Mac|iPhone|iPad/.test(navigator.platform)) for (const k of document.querySelectorAll('.atajo[data-mac]')) k.textContent = k.dataset.mac; // en Mac el atajo es otro
+</script>
+</section><!--fin-->
 </main>

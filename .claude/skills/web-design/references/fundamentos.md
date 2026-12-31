@@ -1,6 +1,6 @@
 # Fundamentos
 
-Índice: dirección · jerarquía · alineación y espacio · paneles de trabajo · tipografía · forma y profundidad · celular · estados · formularios · textos · base técnica
+Índice: dirección · jerarquía · alineación y espacio · paneles de trabajo · tablas · tipografía · forma y profundidad · celular · estados · formularios · textos · base técnica
 
 ## Dirección
 
@@ -23,7 +23,8 @@ Evitar también el reemplazo de moda, porque termina igual de genérico: fondo c
 
 - **Dos o tres ejes verticales** en toda la página. Encabezado, títulos, tablas y pie arrancan del mismo borde. Muchos sangrados distintos es lo que más se nota sin que nadie sepa nombrarlo.
 - Escala de espacio única: 4, 8, 12, 16, 24, 32, 48, 64, 96. Nada de 13 o 27px.
-- El espacio agrupa: el título va más cerca de su texto que de la sección anterior, más o menos la mitad.
+- El espacio agrupa: el título va más cerca de su texto que de la sección anterior, más o menos la mitad. Entre grupos que solo se separan con espacio, al menos el doble que adentro: 8 y 16, o 12 y 24. Si la distancia es la misma, no se ven grupos.
+- **Si no entra, sacar algo** antes de achicar los espacios. Menos cosas con aire se ven mejor que todas apretadas.
 - Entre secciones, `clamp(48px, 8vw, 112px)`. No todas iguales: el ritmo parejo aburre.
 - Texto corrido entre 45 y 75 caracteres (`max-width: 65ch`), alineado a la izquierda. Centrar solo bloques de hasta tres líneas.
 - Usar `gap` en el contenedor en lugar de márgenes en cada hijo.
@@ -31,6 +32,8 @@ Evitar también el reemplazo de moda, porque termina igual de genérico: fondo c
 - **Botón:** el mismo aire visible en los cuatro lados. El renglón ya trae espacio arriba y abajo de las letras, así que con el mismo relleno en todos lados parece apretado, y con el doble a los costados, estirado. Se suma al costado justo lo que falta: `padding-inline: calc(var(--py) + (1lh - 1cap) / 2)`. Con `--py: .75em` e interlineado 1.25, un texto de 16 da 44px de alto, el mínimo cómodo para el dedo; la acción principal, `.875em` y 48. Si el alto es fijo, es `calc((alto - 1cap) / 2)`. No escribir los costados a mano: al cambiar el tamaño del texto quedan mal.
 - **Icono en un botón:** mide `1lh` y lleva un margen negativo de `calc(var(--py) - var(--px))` del lado del borde. Así queda a la misma distancia de arriba que del costado (receta `boton-medidas`).
 - **Menú lateral:** el título de cada grupo arranca donde arrancan los iconos, no donde arranca la caja del hover. La caja sobresale hacia afuera y el contenido comparte un solo borde, también con el buscador.
+- **Icono y texto en un menú:** con el mismo peso y el mismo brillo compiten. El grosor del trazo se iguala al de la letra y se baja el brillo del icono, a un 65%, sin perder el contraste de 3:1. El de la sección activa va pleno. En un menú cerrado, solo con iconos, van plenos todos.
+- **Menú que se achica:** barra, encabezado y contenido se mueven con un solo valor. Los iconos no cambian de lugar y los nombres solo se desvanecen (receta `menu-compacto`).
 - **Centrado óptico:** triángulos, flechas y mayúsculas en insignias se corrigen a ojo (receta `centrado-optico`).
 
 ## Paneles de trabajo
@@ -49,12 +52,25 @@ Un tablero se ve caro por el espaciado, no por el color. Pocas medidas, repetida
 - Un solo elemento lleva borde de color o relleno fuerte: lo próximo que hay que hacer. Así se sabe por dónde empezar.
 - Cada color significa una cosa y la misma en el menú, las tarjetas y el gráfico ([color.md](color.md)).
 
+## Tablas
+
+- Sin líneas verticales ni una caja por celda: alcanza con una línea fina entre filas.
+- Palabras a la izquierda y números a la derecha, con los mismos decimales. El encabezado se alinea como su columna. Nada centrado.
+- Una sola columna en negrita, la que se vino a buscar. Las demás, en peso normal.
+- Códigos, teléfonos y fechas no se suman ni se comparan por tamaño: van a la izquierda, como texto.
+
+```css
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--linea); text-align: start; }
+.numero { text-align: end; }        /* en el th y en los td de la columna */
+```
+
 ## Tipografía
 
 - Una o dos familias. Si son dos, que contrasten de verdad. Revisar que tengan tildes, ñ y dígitos tabulares.
 - Seis a ocho tamaños. Por ejemplo 14, 16, 18, 22, 28, 36, 48, 64. Para títulos, `clamp()`.
 - Interlineado: 1.5 a 1.6 en texto, 1.05 a 1.2 en títulos. Espaciado entre letras de -0.01 a -0.03em en títulos grandes, cero en texto.
-- Cuerpo de 16px o más. Por debajo de 18px, peso 400 como mínimo: las finas se deshacen.
+- Cuerpo de 16px o más. Por debajo de 18px, peso 400 como mínimo: las finas se deshacen. En modo oscuro, un paso menos de peso ([color.md](color.md#modo-oscuro)).
 - `text-wrap: balance` en títulos y `pretty` en párrafos.
 - Tablas, precios y contadores con `font-variant-numeric: tabular-nums`. Código con `slashed-zero`.
 - Comillas tipográficas, y que cuelguen afuera del margen en citas destacadas.
@@ -141,6 +157,7 @@ Cada pieza interactiva tiene reposo, hover, foco, pulsado, deshabilitado y carga
 
 ## Base técnica
 
+- **Barra de scroll:** `html { scrollbar-gutter: stable; }` si la página bloquea el scroll al abrir un modal, o si cambia de alto al filtrar o cambiar de pestaña. Sin eso, la barra aparece o desaparece y todo se corre unos píxeles al costado. Reemplaza al `padding-right` calculado con JavaScript. En celulares y donde la barra flota sobre el contenido no cambia nada. En las páginas cortas queda una franja vacía del color de fondo de `html`.
 - `lang`, `title` y `description` propios por página, `og:image` de 1200x630, favicon y `theme-color`.
 - Un `h1` por página y niveles sin saltos. `button` para acciones y `a` para ir a otro lado.
 - Contraste de 4.5:1 en texto y 3:1 en títulos grandes, iconos y bordes de campos.

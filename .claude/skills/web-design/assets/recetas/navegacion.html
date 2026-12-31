@@ -8,7 +8,7 @@
 <body>
 <main>
 <h1>Navegación y orientación</h1>
-<section data-receta="tabs" data-nombre="Tab indicator + crossfade" data-usar="pestañas que cambian el contenido de un panel" data-evitar="elegir un valor o un filtro (usar segmentado)">
+<section data-receta="tabs" data-nombre="Tab indicator + crossfade" data-usar="pestañas que cambian el contenido de un panel" data-evitar="elegir un valor o un filtro (usar segmentado); partes de una ficha con borde (usar pestanas-carpeta)">
 <h2>Pestañas con indicador <code>tabs</code></h2><p>El resaltado viaja a la pestaña nueva y el contenido cruza su opacidad en el mismo lugar.</p>
 <style>
 .tabs { position:relative; display:inline-flex; padding:4px; border-radius:12px; background:color-mix(in srgb, var(--tinta) 7%, transparent); }
@@ -125,7 +125,7 @@ for (const f of document.querySelectorAll('.lupa')) {
 </script>
 </section><!--fin-->
 
-<section data-receta="ramas" data-nombre="Branched menu / collapsible sidebar tree" data-usar="menú lateral de un panel o de una documentación, con secciones y páginas adentro" data-evitar="más de dos niveles; menos de seis páginas (alcanza una lista); sitios chicos, donde el menú va arriba">
+<section data-receta="ramas" data-nombre="Branched menu / collapsible sidebar tree" data-usar="menú lateral de un panel o de una documentación, con secciones y páginas adentro" data-evitar="más de dos niveles; menos de seis páginas (alcanza una lista); sitios chicos, donde el menú va arriba; un menú que se achica a iconos (usar menu-compacto)">
 <h2>Menú con ramas <code>ramas</code></h2><p>Cada sección es un tronco y cada página, una rama. Al elegir otra, la línea vuelve hasta donde los dos caminos se separan y sigue hasta la nueva: se ve de dónde a dónde se fue. Un riel une todas las secciones, y su marca señala la actual aunque esté cerrada. Son enlaces y botones comunes.</p>
 <style>
 .ramas { --linea-rama:light-dark(#cdd3d0, #46524e); width:min(100%,264px); font-size:.95rem; line-height:1.3; } .ramas ul { margin:0; padding:0; list-style:none; } .ramas > ul { position:relative; padding-left:14px; } .ramas > ul > li { position:relative; }
@@ -166,6 +166,73 @@ export function ramas(nav) {
   let ancho = nav.offsetWidth; new ResizeObserver(() => { if (nav.offsetWidth !== ancho) { ancho = nav.offsetWidth; quieto(); } }).observe(nav); document.fonts.ready.then(quieto); quieto(); return marcar; // si cambia el ancho, un texto puede pasar a dos renglones
 }
 document.querySelectorAll('.ramas').forEach(n => ramas(n));
+</script>
+</section><!--fin-->
+
+<section data-receta="pestanas-carpeta" data-nombre="Folder tabs / inverted corner tabs" data-usar="de 2 a 5 pestañas que son partes de una misma ficha: pedido, cliente, producto; la elegida y su panel son una sola hoja" data-evitar="pestañas sueltas sobre la página, sin un panel con borde (usar tabs); elegir un valor o un filtro (usar segmentado)">
+<h2>Pestañas de carpeta <code>pestanas-carpeta</code></h2><p>La pestaña elegida se abre hacia los costados y se une al panel con un solo borde, sin cortes. Al cambiar, la lengüeta se desliza. Contra el borde de la ficha, la curva desaparece y esa esquina queda recta.</p>
+<style>
+.pc { --pc-r:12px; --pc-fondo:var(--hoja); --pc-linea:color-mix(in srgb, var(--tinta) 18%, var(--hoja)); /* línea opaca: donde se superponen dos, una translúcida se vería doble */ width:min(100%,400px); }
+.pc-fila { position:relative; z-index:1; display:flex; margin-bottom:-1px; overflow-x:auto; scrollbar-width:none; } /* baja 1px para tapar el borde del panel, y recorta la curva que se saldría de la ficha */
+.pc-fila [role=tab] { position:relative; z-index:1; flex:none; min-height:44px; padding:0 18px; border:0; background:none; color:var(--suave); font:inherit; font-size:.95rem; font-weight:600; white-space:nowrap; cursor:pointer; transition:color var(--t-enter); }
+.pc-fila [aria-selected=true] { color:var(--tinta); } .pc-fila [role=tab]:focus-visible { outline-offset:-6px; border-radius:var(--pc-r); } @media (hover:hover) { .pc-fila [role=tab]:hover { color:var(--tinta); } }
+.pc-lengua { position:absolute; left:0; top:0; bottom:0; width:var(--w); translate:var(--x) 0; border:1px solid var(--pc-linea); border-bottom:0; border-radius:var(--pc-r) var(--pc-r) 0 0; background:var(--pc-fondo); }
+/* Cada curva es una caja vacía con una esquina redondeada: el borde dibuja el arco y la sombra, recortada a la caja, pinta lo que queda afuera. */
+.pc-lengua::before, .pc-lengua::after { content:""; box-sizing:border-box; position:absolute; bottom:0; width:var(--pc-r); height:var(--pc-r); border:0 solid var(--pc-linea); border-bottom-width:1px; box-shadow:0 0 0 var(--pc-r) var(--pc-fondo); clip-path:inset(0); }
+.pc-lengua::before { right:100%; border-right-width:1px; border-bottom-right-radius:var(--pc-r); } .pc-lengua::after { left:100%; border-left-width:1px; border-bottom-left-radius:var(--pc-r); }
+.pc-fila:has(+ .al-inicio) .pc-lengua::before, .pc-fila:has(+ .al-final) .pc-lengua::after { display:none; }
+.pc.listo .pc-lengua { transition:translate 260ms var(--ease-out), width 260ms var(--ease-out); }
+.pc-hoja { display:grid; border:1px solid var(--pc-linea); border-radius:var(--pc-r); background:var(--pc-fondo); transition:border-radius var(--t-enter) var(--ease-out); } .pc-hoja.al-inicio { border-top-left-radius:0; } .pc-hoja.al-final { border-top-right-radius:0; }
+.pc-hoja > div { grid-area:1/1; min-width:0; padding:18px 20px 20px; border-radius:inherit; transition:opacity var(--t-enter), visibility var(--t-enter); } .pc-hoja > div:not(.activo) { opacity:0; visibility:hidden; transition-duration:var(--t-exit); } .pc-hoja p { margin:0; } .pc-hoja p + p { margin-top:4px; color:var(--suave); }
+@media (prefers-reduced-motion:reduce) { .pc.listo .pc-lengua, .pc-hoja { transition:none; } } @media (forced-colors:active) { .pc-lengua::before, .pc-lengua::after { display:none; } }
+</style>
+<div class="demo"><div class="pc"><div class="pc-fila" role="tablist" aria-label="Pedido 1048"><span class="pc-lengua"></span><button role="tab" id="pc-t1" aria-controls="pc-p1" aria-selected="false" tabindex="-1">Pedido</button><button role="tab" id="pc-t2" aria-controls="pc-p2" aria-selected="true">Entrega</button><button role="tab" id="pc-t3" aria-controls="pc-p3" aria-selected="false" tabindex="-1">Factura</button></div>
+<div class="pc-hoja"><div role="tabpanel" id="pc-p1" aria-labelledby="pc-t1" tabindex="0"><p>Mesa Tero, guatambú, 180 × 90</p><p>Seña paga el 12 de mayo</p></div><div role="tabpanel" id="pc-p2" aria-labelledby="pc-t2" tabindex="0" class="activo"><p>Jueves 28, entre las 9 y las 13</p><p>Belgrano 1420, planta baja</p></div><div role="tabpanel" id="pc-p3" aria-labelledby="pc-t3" tabindex="0"><p>Factura B, a nombre de Inés Prat</p><p>Se envía al entregar</p></div></div></div></div>
+<script type="module">
+for (const pc of document.querySelectorAll('.pc')) {
+  const fila = pc.querySelector('.pc-fila'), hoja = pc.querySelector('.pc-hoja'), lengua = pc.querySelector('.pc-lengua'), tabs = [...fila.querySelectorAll('[role=tab]')], elegida = () => tabs.find(t => t.ariaSelected === 'true');
+  const esquinas = () => { const a = elegida(), r = parseFloat(getComputedStyle(lengua).borderTopLeftRadius), izq = a.offsetLeft - fila.scrollLeft; hoja.classList.toggle('al-inicio', izq < r); hoja.classList.toggle('al-final', izq + a.offsetWidth > fila.clientWidth - r); };
+  const ubicar = () => { const a = elegida(); lengua.style.setProperty('--x', a.offsetLeft + 'px'); lengua.style.setProperty('--w', a.offsetWidth + 'px'); esquinas(); };
+  const elegir = t => { for (const x of tabs) { const si = x === t; x.ariaSelected = String(si); x.tabIndex = si ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).classList.toggle('activo', si); } ubicar();
+    const falta = Math.min(0, t.offsetLeft - fila.scrollLeft) || Math.max(0, t.offsetLeft + t.offsetWidth - fila.scrollLeft - fila.clientWidth); if (falta) fila.scrollBy({ left: falta }); }; // si las pestañas no entran, la elegida queda entera a la vista
+  fila.addEventListener('click', e => { const t = e.target.closest('[role=tab]'); if (t) elegir(t); }); fila.addEventListener('scroll', esquinas, { passive: true });
+  fila.addEventListener('keydown', e => { const i = tabs.indexOf(e.target), n = tabs.length, j = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key]; if (i < 0 || j === undefined) return; e.preventDefault(); elegir(tabs[j]); tabs[j].focus({ preventScroll: true }); });
+  ubicar(); new ResizeObserver(ubicar).observe(fila); document.fonts.ready.then(ubicar); requestAnimationFrame(() => pc.classList.add('listo')); // sin animar la primera posición
+}
+</script>
+</section><!--fin-->
+
+<section data-receta="menu-compacto" data-nombre="Collapsible sidebar / icon rail" data-usar="menú lateral de un panel que se usa todo el día: se achica a iconos para dejarle lugar al contenido" data-evitar="menos de cuatro páginas; celulares (ahí va un cajón o una barra abajo); iconos que no se entienden sin el nombre; secciones que se pliegan (usar ramas)">
+<h2>Menú que se achica <code>menu-compacto</code></h2><p>Un solo valor mueve la barra, el encabezado y el contenido, así nada llega tarde. Los iconos no cambian de lugar y los nombres solo se desvanecen. Abierto, el icono acompaña al texto con menos brillo; cerrado, brillan todos y el nombre aparece al lado.</p>
+<style>
+@property --mc-ancho { syntax:"<length>"; inherits:true; initial-value:0px; } /* registrada: sin esto el navegador no la anima */
+.mc { --mc-ancho:196px; /* en una página, 240 a 256 */ position:relative; display:grid; grid-template-columns:var(--mc-ancho) minmax(0,1fr); width:100%; height:300px; overflow:clip; border-radius:var(--r-md); background:var(--hoja); box-shadow:var(--elev-1); transition:--mc-ancho 260ms var(--ease-out); }
+.mc:has(.mc-boton[aria-expanded=false]) { --mc-ancho:64px; transition-duration:200ms; }
+.mc-lado { position:relative; z-index:1; min-width:0; padding:12px; border-right:1px solid var(--linea); } .mc-lado ul { display:grid; grid-template-columns:minmax(0,1fr); gap:2px; margin:8px 0 0; padding:0; list-style:none; }
+/* 12 de margen, 10 de relleno y medio icono dan 32: el centro de una barra de 64. Por eso el icono no se mueve al cerrar. */
+.mc-lado :is(a, .mc-boton) { position:relative; display:flex; align-items:center; gap:10px; width:100%; height:40px; padding:0 10px; border:0; border-radius:var(--r-sm); background:none; color:var(--tinta); font:inherit; font-size:.95rem; font-weight:500; line-height:1.3; text-align:left; text-decoration:none; cursor:pointer; }
+.mc-lado svg { flex:none; width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; opacity:.65; transition:opacity var(--t-enter); }
+.mc-lado :is(a, .mc-boton) > span { flex:1; min-width:0; overflow:clip; white-space:nowrap; transition:opacity var(--t-enter) 60ms; } .mc-boton > span { font-weight:700; }
+.mc-lado [aria-current] { background:color-mix(in srgb, var(--tinta) 9%, transparent); } .mc-lado [aria-current] svg, .mc-lado:has([aria-expanded=false]) svg { opacity:1; }
+.mc-lado:has([aria-expanded=false]) :is(a, .mc-boton) > span { opacity:0; transition:opacity var(--t-press); }
+.mc-lado a::after { content:attr(data-nombre); content:attr(data-nombre) / ""; /* sin texto para el lector: ya leyó el nombre */ position:absolute; left:calc(100% + 18px); top:50%; translate:0 -50%; padding:5px 10px; border-radius:6px; background:var(--tinta); color:var(--hoja); font-size:.86rem; white-space:nowrap; pointer-events:none; opacity:0; visibility:hidden; }
+.mc-lado:has([aria-expanded=false]) a:focus-visible::after { opacity:1; visibility:visible; transition:opacity var(--t-press); }
+@media (hover:hover) { .mc-lado :is(a, .mc-boton):not([aria-current]):hover { background:color-mix(in srgb, var(--tinta) 5%, transparent); } .mc-lado:has([aria-expanded=false]) a:hover::after { opacity:1; visibility:visible; transition:opacity var(--t-press); } }
+@media (pointer:coarse) { .mc-lado :is(a, .mc-boton) { height:44px; } }
+.mc-cuerpo { contain:layout paint; /* el recálculo de cada cuadro queda acá adentro */ background:var(--papel); } .mc-cuerpo header { display:flex; align-items:center; height:56px; padding:0 20px; border-bottom:1px solid var(--linea); background:var(--hoja); font-weight:600; white-space:nowrap; }
+.mc-fichas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding:20px; } .mc-fichas div { height:84px; border-radius:var(--r-sm); background:var(--hoja); box-shadow:var(--elev-1); } /* columnas fijas: con auto-fill, las tarjetas saltarían de renglón a mitad de camino */
+@media (prefers-reduced-motion:reduce) { .mc { transition:none; } }
+</style>
+<div class="demo"><div class="mc"><nav class="mc-lado" aria-label="Taller"><button class="mc-boton" aria-expanded="true" aria-label="Taller Tero, menú con nombres"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.8" y="3.8" width="14.4" height="12.4" rx="2.4"/><path d="M7.8 3.8v12.4"/></svg><span aria-hidden="true">Taller Tero</span></button><ul><li><a href="#menu-compacto" aria-current="page"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 6.6L10 3l6.8 3.6v6.8L10 17l-6.8-3.6zM3.2 6.6L10 10.2l6.8-3.6M10 10.2V17"/></svg><span>Pedidos</span></a></li><li><a href="#menu-compacto"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.8" r="3.3"/><path d="M3.6 16.8c.6-3.2 3.1-4.8 6.4-4.8s5.8 1.6 6.4 4.8"/></svg><span>Clientes</span></a></li><li><a href="#menu-compacto"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="4.4" width="14" height="12.6" rx="2.2"/><path d="M3 8.4h14M7 2.8v3M13 2.8v3"/></svg><span>Entregas</span></a></li><li><a href="#menu-compacto"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 16.6h13.2M5.6 13.4V9.8M10 13.4V4.4M14.4 13.4V7.4"/></svg><span>Ventas</span></a></li></ul></nav><div class="mc-cuerpo"><header>Pedidos</header><div class="mc-fichas"><div></div><div></div><div></div><div></div></div></div></div></div>
+<script type="module">
+// El estado vive en aria-expanded y el CSS lo lee de ahí. Para recordarlo entre visitas, guardarlo y escribirlo en el HTML antes de pintar: si no, la página abre con un salto.
+for (const mc of document.querySelectorAll('.mc')) {
+  const boton = mc.querySelector('.mc-boton'), enlaces = [...mc.querySelectorAll('.mc-lado a')];
+  for (const a of enlaces) a.dataset.nombre = a.textContent.trim();
+  if (mc.clientWidth < 440) boton.ariaExpanded = 'false'; // sin lugar para los dos, arranca cerrado
+  boton.addEventListener('click', () => { boton.ariaExpanded = String(boton.ariaExpanded !== 'true'); });
+  mc.querySelector('.mc-lado ul').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return; for (const x of enlaces) x.toggleAttribute('aria-current', false); a.setAttribute('aria-current', 'page'); mc.querySelector('header').textContent = a.dataset.nombre; });
+}
 </script>
 </section><!--fin-->
 </main>

@@ -11,10 +11,10 @@ const GRUPOS = [['botones', 'Botones'], ['iconos-estados', 'Iconos y estados'], 
 const GESTO = {
   'Pasá el mouse': 'learn-more boton-expandible magnetico borde-degradado especular relleno letras galeria-acordeon agua tooltip dock foco-escena tilt spotlight mazo avatares recorrer-serie lista-viva holo relieve metal puntaje texto-degradado texto-destello',
   'Se mueve sola': 'rim-glow cometa shimmer matriz muro-deriva', 'Mantené apretado': 'tecla mantener-confirmar', 'Arrastrá': 'escena-3d deslizar-confirmar slider-magnetico elastico segmentado rueda dial hoja reordenar fila-deslizable galeria-curva carrusel-profundidad carrusel',
-  'Usá las flechas': 'navegacion-jugable', 'Escribí': 'codigo', 'Compará': 'boton-medidas radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina', 'Bajá por la página': 'parallax video-expandible tipografia-cinetica despiece storytelling',
+  'Usá las flechas': 'navegacion-jugable', 'Escribí': 'codigo', 'Compará': 'boton-medidas radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina tecla-atajo', 'Bajá por la página': 'parallax video-expandible tipografia-cinetica despiece storytelling',
 };
 const gesto = id => Object.keys(GESTO).find(g => GESTO[g].split(' ').includes(id)) || 'Tocá';
-const ANCHO = { doble: 'submenu boton-medidas radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina grupo-opacidad elemento-compartido spotlight fondo-vivo holo marca-estado elastico cometa dos-caras relieve metal dial', entero: 'escena-3d galeria-acordeon muro-deriva galeria-curva carrusel-profundidad carpeta particulas agua navegacion-jugable carrusel', libre: 'parallax video-expandible tipografia-cinetica despiece storytelling' };
+const ANCHO = { doble: 'submenu menu-compacto boton-medidas radio-concentrico borde-translucido sombra-capas centrado-optico grano degradado-suave tipografia-fina grupo-opacidad tecla-atajo elemento-compartido spotlight fondo-vivo holo marca-estado elastico cometa dos-caras relieve metal dial', entero: 'escena-3d galeria-acordeon muro-deriva galeria-curva carrusel-profundidad carpeta particulas agua navegacion-jugable carrusel', libre: 'parallax video-expandible tipografia-cinetica despiece storytelling' };
 const ancho = id => Object.keys(ANCHO).find(a => ANCHO[a].split(' ').includes(id)) || '';
 const REPETIR = { 'success-check': '.repetir-ok', palabras: '.repetir-p', mascara: '.repetir-m' }; // se ven una vez: se repiten al entrar en pantalla
 
